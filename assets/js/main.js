@@ -275,7 +275,7 @@
 
   /* ── 4. dataLayer para medición editorial ──────────────────────────────── */
   var trackedClicks = document.querySelectorAll(
-    '.js-track-conversation, .js-track-linkedin, .js-track-related-article, .js-track-origin-project, .js-track-project-insight, .js-track-pillar-hub, .js-track-article-card, .js-track-newsletter-interest, .js-track-newsletter-issue'
+    '.js-track-conversation, .js-track-portfolio-contact, .js-track-linkedin, .js-track-related-article, .js-track-origin-project, .js-track-project-insight, .js-track-pillar-hub, .js-track-article-card, .js-track-newsletter-interest, .js-track-newsletter-issue'
   );
   if (trackedClicks.length) {
     window.dataLayer = window.dataLayer || [];
@@ -284,6 +284,7 @@
         var href = link.getAttribute('href') || '';
         var eventName = 'content_navigation_click';
         if (link.classList.contains('js-track-conversation')) eventName = 'conversation_cta_click';
+        else if (link.classList.contains('js-track-portfolio-contact')) eventName = 'portfolio_contact_click';
         else if (link.classList.contains('js-track-linkedin')) eventName = 'linkedin_cta_click';
         else if (link.classList.contains('js-track-related-article')) eventName = 'related_article_click';
         else if (link.classList.contains('js-track-origin-project')) eventName = 'article_to_project_click';
@@ -330,7 +331,83 @@
     });
   }
 
-  /* ── 6. Seccion activa ─────────────────────────────────────────────────── */
+  /* ── 6. Portfolio: filtros por categoría y contadores ─────────────────── */
+  var pfFilters = document.querySelector('[data-pf-filters]');
+  if (pfFilters) {
+    var pfItems = Array.prototype.slice.call(document.querySelectorAll('[data-pf-item]'));
+    var pfSections = Array.prototype.slice.call(document.querySelectorAll('[data-pf-section]'));
+    var pfButtons = Array.prototype.slice.call(pfFilters.querySelectorAll('[data-pf-filter]'));
+    var pfEmpty = document.querySelector('[data-pf-empty]');
+
+    var applyPfFilter = function (key, pushUrl) {
+      pfButtons.forEach(function (button) {
+        button.setAttribute('aria-pressed', String(button.getAttribute('data-pf-filter') === key));
+      });
+      pfItems.forEach(function (item) {
+        var show = key === 'all' || item.getAttribute('data-group') === key;
+        item.hidden = !show;
+        // Lo que vuelve a aparecer no debe quedar con la animación de entrada pendiente.
+        if (show) item.querySelectorAll('[data-reveal]').forEach(function (el) { el.classList.add('is-visible'); });
+        if (show && item.hasAttribute('data-reveal')) item.classList.add('is-visible');
+      });
+      var anyVisible = false;
+      pfSections.forEach(function (section) {
+        var visible = section.querySelector('[data-pf-item]:not([hidden])');
+        section.hidden = !visible;
+        if (visible) anyVisible = true;
+      });
+      if (pfEmpty) pfEmpty.hidden = anyVisible;
+      if (pushUrl) {
+        try {
+          var url = new URL(window.location.href);
+          if (key === 'all') url.searchParams.delete('categoria');
+          else url.searchParams.set('categoria', key);
+          window.history.replaceState(null, '', url);
+        } catch (e) { /* sin historial: el filtro igual funciona */ }
+      }
+    };
+
+    pfFilters.addEventListener('click', function (event) {
+      var button = event.target.closest('[data-pf-filter]');
+      if (button) applyPfFilter(button.getAttribute('data-pf-filter'), true);
+    });
+
+    // Un enlace con ?categoria=ia abre el portfolio ya filtrado.
+    try {
+      var initial = new URL(window.location.href).searchParams.get('categoria');
+      if (initial && pfButtons.some(function (b) { return b.getAttribute('data-pf-filter') === initial; })) applyPfFilter(initial, false);
+    } catch (e) { /* ignorar */ }
+  }
+
+  var counters = document.querySelectorAll('[data-count]');
+  if (counters.length && !reduceMotion && 'IntersectionObserver' in window) {
+    var countObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          countObserver.unobserve(entry.target);
+          var el = entry.target;
+          var target = parseInt(el.getAttribute('data-count'), 10);
+          if (isNaN(target) || target < 1) return;
+          var start = null;
+          var duration = 900;
+          var step = function (now) {
+            if (start === null) start = now;
+            var progress = Math.min((now - start) / duration, 1);
+            el.textContent = String(Math.round(target * (1 - Math.pow(1 - progress, 3))));
+            if (progress < 1) window.requestAnimationFrame(step);
+            else el.textContent = String(target);
+          };
+          el.textContent = '0';
+          window.requestAnimationFrame(step);
+        });
+      },
+      { threshold: 0.6 }
+    );
+    Array.prototype.forEach.call(counters, function (el) { countObserver.observe(el); });
+  }
+
+  /* ── 7. Seccion activa ─────────────────────────────────────────────────── */
   var trackSections = function (linkSelector) {
     var links = Array.prototype.slice.call(document.querySelectorAll(linkSelector));
     if (!links.length || !('IntersectionObserver' in window)) return;

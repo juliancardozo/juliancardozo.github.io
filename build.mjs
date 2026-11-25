@@ -22,6 +22,7 @@ import { blogIndex, articlePage } from './src/templates/blog.mjs';
 import { pillarPage } from './src/templates/pillar.mjs';
 import { newsletterIndex, newsletterIssuePage } from './src/templates/newsletter.mjs';
 import { prosePage } from './src/templates/prose-page.mjs';
+import { portfolioPage } from './src/templates/portfolio.mjs';
 import { href } from './src/templates/components.mjs';
 import { articles as articlesEs } from './src/data/articles.js';
 
@@ -154,6 +155,33 @@ const articleJsonLd = (article, t, url) => ({
   ],
 });
 
+const portfolioJsonLd = (projects, t, url) => ({
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: t.portfolio.meta.title,
+  description: t.portfolio.meta.description,
+  url,
+  inLanguage: t.lang,
+  author: { '@id': `${site.baseUrl}/#person`, name: site.author, url: site.baseUrl },
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: projects.length,
+    itemListElement: projects.map((project, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': 'CreativeWork',
+        name: project.title,
+        description: project.tagline,
+        url: project.demoUrl || (project.featured && !project.redirectUrl ? `${site.baseUrl}${href(t, 'project', project.slug)}` : project.repositoryUrl || url),
+        keywords: (project.stack || []).join(', '),
+        // El repositorio privado no se publica como `codeRepository`: no es accesible para quien lo lea.
+        ...(project.repositoryUrl && project.repoVisibility !== 'private' ? { codeRepository: project.repositoryUrl } : {}),
+      },
+    })),
+  },
+});
+
 const pillarJsonLd = (pillar, t, url, articles, projects) => ({
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
@@ -204,7 +232,7 @@ const build = async () => {
   // Limpieza de la salida generada (nunca toca src/, assets/img ni archivos de configuracion).
   const generatedDirs = new Set(['blog', 'newsletter', ...locales.flatMap((code) => {
     const t = content[code];
-    return t.prefix ? [t.prefix.replace(/^\//, '')] : [t.routes.project, t.routes.topic, t.routes.privacy];
+    return t.prefix ? [t.prefix.replace(/^\//, '')] : [t.routes.project, t.routes.topic, t.routes.privacy, t.routes.portfolio];
   })]);
   for (const dir of generatedDirs) {
     if (existsSync(out(dir))) await rm(out(dir), { recursive: true, force: true });
@@ -235,6 +263,15 @@ const build = async () => {
       content: home({ t, featured, lab, labFilters, pillars, newsletter }),
       jsonLd: homeJsonLd(t),
     }, '1.0');
+
+    await page('portfolio', '', {
+      title: `${t.portfolio.meta.title} | ${site.author}`,
+      description: t.portfolio.meta.description,
+      bodyClass: 'page-portfolio',
+      styles: ['/assets/css/portfolio.css'],
+      content: portfolioPage({ t, projects, featured, lab, articles }),
+      jsonLd: portfolioJsonLd([...featured, ...lab], t, `${site.baseUrl}${href(t, 'portfolio')}`),
+    }, '0.9');
 
     const blogPath = href(t, 'blog');
     await page('blog', '', {

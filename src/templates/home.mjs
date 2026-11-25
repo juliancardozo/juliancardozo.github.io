@@ -184,6 +184,9 @@ export const home = ({ t, featured, pillars }) => {
         })
         .join('')}
     </div>
+    <div class="hero__ctas portfolio-cta" data-reveal>
+      <a class="btn btn--primary" href="${href(t, 'portfolio')}">${esc(s.productos.portfolioCta)}<span aria-hidden="true">→</span></a>
+    </div>
     ${
       others.length
         ? `<div class="more-projects" data-reveal>

@@ -28,7 +28,7 @@ export const content = {
   es: {
     lang: 'es',
     prefix: '',
-    routes: { blog: 'blog', project: 'proyectos', topic: 'temas', newsletter: 'newsletter', privacy: 'privacidad' },
+    routes: { blog: 'blog', project: 'proyectos', topic: 'temas', newsletter: 'newsletter', privacy: 'privacidad', portfolio: 'portfolio' },
     dateLocale: 'es-UY',
     ogLocale: 'es_UY',
     meta: {
@@ -58,7 +58,7 @@ export const content = {
     nav: [
       { href: '#fortalezas', label: 'Fortalezas' },
       { href: '#recorrido', label: 'Trayectoria' },
-      { href: '#productos', label: 'Proyectos' },
+      { href: '/portfolio/', label: 'Portfolio' },
       { href: '/blog/', label: 'Blog' },
       { kind: 'github', label: 'GitHub' },
       { href: '#contacto', label: 'Contacto', cta: true },
@@ -171,6 +171,7 @@ export const content = {
         lead: 'Además de liderar, construyo productos propios de punta a punta. Cada caso de estudio muestra el problema, las decisiones técnicas y el estado real.',
         highlight: ['micuota', 'patio', 'milo-care', 'webspec-ai'],
         moreLabel: 'Más casos de estudio',
+        portfolioCta: 'Ver el portfolio completo',
         github: {
           title: 'Todo mi código público está en GitHub',
           body: '50 repositorios públicos, principalmente en Java, TypeScript y Python.',
@@ -407,6 +408,71 @@ export const content = {
         awsCertLabel: 'Certificación AWS Cloud Practitioner',
         newsletterLabel: 'Newsletter',
         privacyLabel: 'Privacidad',
+      },
+    },
+
+    // Pagina /portfolio/: vitrina de todos los proyectos, con sus articulos, su web y su repositorio.
+    portfolio: {
+      navLabel: 'Portfolio',
+      meta: {
+        title: 'Portfolio: productos y proyectos construidos',
+        description:
+          'Productos en línea, herramientas y experimentos de Julián Cardozo, cada uno con su sitio, su repositorio de GitHub y los artículos donde cuento cómo se construyó. Los repos privados se abren por invitación: escribime para dar feedback o contribuir.',
+      },
+      eyebrow: 'Portfolio',
+      title: 'Lo que construí, a la vista.',
+      lead: 'Productos en producción, herramientas y experimentos. Cada uno con su sitio, su código y los artículos donde cuento cómo se tomaron las decisiones. Si un repositorio es privado, escribime: quiero tu feedback o tu contribución.',
+      stats: {
+        projects: 'proyectos en el portfolio',
+        online: 'en línea hoy',
+        publicRepos: 'repositorios públicos',
+        privateRepos: 'privados, abiertos a feedback',
+      },
+      filterLabel: 'Filtrar proyectos',
+      filterAll: 'Todo',
+      groups: [
+        { key: 'producto', label: 'Productos y plataformas', categories: ['fintech', 'plataforma', 'producto', 'ecommerce'] },
+        { key: 'ia', label: 'IA', categories: ['ia'] },
+        { key: 'creativo', label: 'Música y juegos', categories: ['musica', 'juegos'] },
+        { key: 'ingenieria', label: 'Backend, herramientas y clientes', categories: ['herramientas', 'clientes'] },
+        { key: 'academico', label: 'Académicos', categories: ['academico'] },
+      ],
+      showcase: {
+        eyebrow: 'Productos',
+        title: 'Productos con caso de estudio',
+        lead: 'Los proyectos donde llevé una idea de cero a producción o a un MVP funcional: qué problema resuelven, cómo están hechos y qué escribí a partir de ellos.',
+      },
+      lab: {
+        eyebrow: 'Laboratorio',
+        title: 'Herramientas, experimentos y trabajo previo',
+        lead: 'Prototipos, trabajo para clientes y proyectos académicos. Más chicos, pero igual de verificables en el código.',
+      },
+      labels: {
+        web: 'Ver online',
+        code: 'Código en GitHub',
+        repoPrivate: 'Repositorio privado',
+        repoPrivateHint: 'Acceso por invitación',
+        repoPrivateTitle: 'Repositorio privado: GitHub pide acceso. Escribime y te invito.',
+        contribute: 'Contribuir o dar feedback',
+        caseStudy: 'Caso de estudio',
+        articles: 'Artículos de este proyecto',
+        client: 'Trabajo para cliente: código bajo acuerdo de confidencialidad',
+        noWeb: 'Sin sitio público',
+        stackLabel: 'Stack',
+        index: 'Proyecto',
+      },
+      mailto: {
+        subject: 'Portfolio · {title}: feedback o contribución',
+        body: 'Hola Julián:\n\nVi {title} en tu portfolio y me gustaría:\n\n[ ] Dar feedback\n[ ] Contribuir al proyecto\n[ ] Pedir acceso al repositorio\n\nMi GitHub o LinkedIn:\n\nComentarios:\n',
+      },
+      empty: 'No hay proyectos en esta categoría todavía.',
+      closing: {
+        eyebrow: 'Colaboración',
+        title: '¿Querés contribuir o dar feedback?',
+        lead: 'Los repositorios privados se abren por invitación. Contame qué proyecto te interesa y cómo te gustaría aportar: revisión de código, feedback de producto, pruebas o ideas. Respondo todos los mensajes.',
+        cta: 'Escribime',
+        subject: 'Portfolio: feedback o contribución',
+        body: 'Hola Julián:\n\nVi tu portfolio y me gustaría conversar sobre:\n\nProyecto:\nCómo me gustaría aportar:\n',
       },
     },
 

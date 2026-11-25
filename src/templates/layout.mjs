@@ -16,6 +16,8 @@ export const layout = ({
   ogType = 'website',
   // Ruta equivalente de esta pagina en cada idioma: { es: '/blog/', en: '/en/blog/' }.
   alternates = null,
+  // Hojas de estilo adicionales, solo para las paginas que las necesitan.
+  styles = [],
 }) => {
   const canonical = `${site.baseUrl}${path}`;
   const homePath = href(t);
@@ -63,6 +65,7 @@ ${
 <link rel="alternate" type="application/rss+xml" title="Blog de Julián Cardozo" href="/feed.xml" />
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="/assets/css/main.css" />
+${styles.map((sheet) => `<link rel="stylesheet" href="${esc(sheet)}" />`).join('\n')}
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -129,6 +132,7 @@ ${content}
     <p class="site-footer__name">${esc(site.author)} · ${year}</p>
     <p class="site-footer__note">${esc(t.ui.footerNote)}</p>
     <ul class="site-footer__links">
+      <li><a href="${esc(href(t, 'portfolio'))}">${esc(t.portfolio.navLabel)}</a></li>
       <li><a href="${esc(href(t, 'newsletter'))}">Newsletter</a></li>
       <li><a href="${esc(href(t, 'privacy'))}">${esc(t.ui.privacy)}</a></li>
       <li><a href="${esc(site.links.github)}" target="_blank" rel="noopener noreferrer">GitHub</a></li>

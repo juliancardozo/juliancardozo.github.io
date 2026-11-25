@@ -48,6 +48,20 @@ y `npm run build`. Si falta la traducción, el build avisa y publica el texto en
 - `featured: true` → tarjeta destacada en el home **y** página propia en `/proyectos/<slug>/`.
 - `featured: false` → tarjeta compacta y filtrable en el Laboratorio.
 
+### Portfolio (`/portfolio/` y `/en/portfolio/`)
+
+Vitrina de **todos** los proyectos (destacados y laboratorio), generada desde `projects.js` por
+`src/templates/portfolio.mjs`, con su propia hoja `src/assets/css/portfolio.css`. Cada proyecto muestra:
+
+- **Web**: `demoUrl`.
+- **Repositorio**: `repositoryUrl`. Si el repo es privado, agregar `repoVisibility: 'private'`:
+  se enlaza con un candado y aparece el botón **Contribuir o dar feedback**, que abre un email
+  prellenado a `site.links.email` con el proyecto en el asunto. Sin `repositoryUrl` (trabajo
+  para clientes) no se muestra ningún enlace de código.
+- **Artículos relacionados**: los de `articles.js` con `projectSlug` igual al `slug` del proyecto.
+- Los contadores del encabezado se calculan de los datos. Los filtros (`portfolio.groups` en
+  `site.js` y `en/site.js`) agrupan por `project.category`; `?categoria=ia` abre la página filtrada.
+
 Los filtros del Laboratorio se declaran en `labFilters` (mismo archivo) y se cruzan contra
 `project.category`. Un filtro sin proyectos detrás se oculta solo.
 

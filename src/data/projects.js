@@ -7,6 +7,10 @@
  * `featured: true`  -> tarjeta destacada en el home + pagina propia en /proyectos/<slug>/
  * `featured: false` -> tarjeta compacta y filtrable en el Laboratorio.
  *
+ * `repoVisibility: 'private'` -> el repositorio es privado: /portfolio/ lo enlaza con el candado
+ * y ofrece el boton de contacto por email. Por omision se asume publico; sin `repositoryUrl`
+ * (trabajo para clientes) no se muestra ningun enlace de codigo.
+ *
  * Regla de contenido: todo lo que se afirma aca tiene que poder verificarse en el
  * repositorio, en el sitio publicado o en la documentacion del proyecto. El campo
  * `evidence` existe justamente para dejar esa trazabilidad a la vista.
@@ -190,6 +194,8 @@ export const projects = [
       'Ampliar el modelo a otras especies y a clínicas veterinarias.',
     ],
     repositoryUrl: 'https://github.com/juliancardozo/milo-care',
+    // Repositorio privado: el portfolio lo enlaza igual y habilita el contacto por email para feedback o contribuciones.
+    repoVisibility: 'private',
     demoUrl: 'https://milocare.org/',
     demoLabel: 'Ir a Milo Care',
   },
@@ -240,6 +246,8 @@ export const projects = [
       'Ampliar la cobertura a otras jurisdicciones de la región manteniendo la separación estricta por país.',
     ],
     repositoryUrl: 'https://github.com/juliancardozo/compliance-uy',
+    // Repositorio privado: el portfolio lo enlaza igual y habilita el contacto por email para feedback o contribuciones.
+    repoVisibility: 'private',
     demoUrl: '',
   },
 

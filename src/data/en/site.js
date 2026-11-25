@@ -6,7 +6,7 @@
 export const en = {
   lang: 'en',
   prefix: '/en',
-  routes: { blog: 'blog', project: 'projects', topic: 'topics', newsletter: 'newsletter', privacy: 'privacy' },
+  routes: { blog: 'blog', project: 'projects', topic: 'topics', newsletter: 'newsletter', privacy: 'privacy', portfolio: 'portfolio' },
   dateLocale: 'en-US',
   ogLocale: 'en_US',
   meta: {
@@ -35,7 +35,7 @@ export const en = {
   nav: [
     { href: '#fortalezas', label: 'Strengths' },
     { href: '#recorrido', label: 'Career' },
-    { href: '#productos', label: 'Projects' },
+    { href: '/en/portfolio/', label: 'Portfolio' },
     { href: '/en/blog/', label: 'Blog' },
     { kind: 'github', label: 'GitHub' },
     { href: '#contacto', label: 'Contact', cta: true },
@@ -148,6 +148,7 @@ export const en = {
       lead: 'Alongside leading, I build my own products end to end. Every case study shows the problem, the technical decisions and the real status.',
       highlight: ['micuota', 'patio', 'milo-care', 'webspec-ai'],
       moreLabel: 'More case studies',
+      portfolioCta: 'See the full portfolio',
       github: {
         title: 'All my public code is on GitHub',
         body: '50 public repositories, mainly in Java, TypeScript and Python.',
@@ -383,6 +384,71 @@ export const en = {
       awsCertLabel: 'AWS Cloud Practitioner certification',
       newsletterLabel: 'Newsletter',
       privacyLabel: 'Privacy',
+    },
+  },
+
+  // /portfolio/ page: showcase of every project with its articles, website and repository.
+  portfolio: {
+    navLabel: 'Portfolio',
+    meta: {
+      title: 'Portfolio: products and projects I built',
+      description:
+        "Live products, tools and experiments by Julián Cardozo, each with its site, its GitHub repository and the articles where I explain how it was built. Private repos open by invitation: write to me to give feedback or contribute.",
+    },
+    eyebrow: 'Portfolio',
+    title: 'What I built, out in the open.',
+    lead: "Live products, tools and experiments. Each one comes with its site, its code and the articles where I explain how the decisions were made. If a repository is private, write to me: I'd love your feedback or your contribution.",
+    stats: {
+      projects: 'projects in the portfolio',
+      online: 'live today',
+      publicRepos: 'public repositories',
+      privateRepos: 'private, open to feedback',
+    },
+    filterLabel: 'Filter projects',
+    filterAll: 'All',
+    groups: [
+      { key: 'producto', label: 'Products and platforms', categories: ['fintech', 'plataforma', 'producto', 'ecommerce'] },
+      { key: 'ia', label: 'AI', categories: ['ia'] },
+      { key: 'creativo', label: 'Music and games', categories: ['musica', 'juegos'] },
+      { key: 'ingenieria', label: 'Backend, tools and clients', categories: ['herramientas', 'clientes'] },
+      { key: 'academico', label: 'Academic', categories: ['academico'] },
+    ],
+    showcase: {
+      eyebrow: 'Products',
+      title: 'Products with a case study',
+      lead: 'The projects where I took an idea from zero to production or to a working MVP: the problem they solve, how they are built and what I wrote because of them.',
+    },
+    lab: {
+      eyebrow: 'Lab',
+      title: 'Tools, experiments and earlier work',
+      lead: 'Prototypes, client work and academic projects. Smaller, but just as verifiable in the code.',
+    },
+    labels: {
+      web: 'View online',
+      code: 'Code on GitHub',
+      repoPrivate: 'Private repository',
+      repoPrivateHint: 'Access by invitation',
+      repoPrivateTitle: 'Private repository: GitHub will ask for access. Write to me and I will invite you.',
+      contribute: 'Contribute or give feedback',
+      caseStudy: 'Case study',
+      articles: 'Articles about this project',
+      client: 'Client work: code under a confidentiality agreement',
+      noWeb: 'No public site',
+      stackLabel: 'Stack',
+      index: 'Project',
+    },
+    mailto: {
+      subject: 'Portfolio · {title}: feedback or contribution',
+      body: "Hi Julián,\n\nI saw {title} in your portfolio and I'd like to:\n\n[ ] Give feedback\n[ ] Contribute to the project\n[ ] Ask for access to the repository\n\nMy GitHub or LinkedIn:\n\nComments:\n",
+    },
+    empty: 'There are no projects in this category yet.',
+    closing: {
+      eyebrow: 'Collaboration',
+      title: 'Want to contribute or give feedback?',
+      lead: "Private repositories open by invitation. Tell me which project interests you and how you'd like to help: code review, product feedback, testing or ideas. I answer every message.",
+      cta: 'Email me',
+      subject: 'Portfolio: feedback or contribution',
+      body: "Hi Julián,\n\nI saw your portfolio and I'd like to talk about:\n\nProject:\nHow I'd like to help:\n",
     },
   },
 
