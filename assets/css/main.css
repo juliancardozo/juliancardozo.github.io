@@ -1845,7 +1845,7 @@ a.cat-label:hover { text-decoration: underline; text-underline-offset: 3px; }
 }
 .site-footer__name { font-weight: 560; color: var(--ink); }
 .site-footer__note { flex: 1 1 22rem; }
-.site-footer__links { display: flex; gap: 1.25rem; }
+.site-footer__links { display: flex; flex-wrap: wrap; gap: 0.6rem 1.25rem; }
 .site-footer__links a {
   text-decoration: none;
   border-bottom: 1px solid var(--line-strong);
