@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Qué es Hugging Face: quién lo usa, para qué sirve y cuánto cuesta | Julián Cardozo</title>
+<meta name="description" content="Una explicación breve de Hugging Face: el Hub de modelos, datasets y Spaces, quién lo usa, cómo aprovecharlo para ganar productividad en ingeniería y cuánto cuestan sus planes, la inferencia y el hardware." />
+<meta name="author" content="Julián Cardozo" />
+<meta name="keywords" content="Engineering Manager, Technical Leadership, Software Engineering, Product Builder, Java, Spring Boot, Fintech, Payment Platforms, APIs, Cloud, DevSecOps, AI-assisted development, Spec-driven development, Uruguay, LATAM" />
+<meta name="robots" content="index, follow" />
+<meta name="google-site-verification" content="_9BYvf-62uRivZ6uGYEifB2Gs6wYawZ0DcW4PvrZpRo" />
+<link rel="canonical" href="https://juliancardozo.github.io/blog/hugging-face-que-es-quien-lo-usa-costos/" />
+<link rel="alternate" hreflang="es" href="https://juliancardozo.github.io/blog/hugging-face-que-es-quien-lo-usa-costos/" />
+<link rel="alternate" hreflang="en" href="https://juliancardozo.github.io/en/blog/hugging-face-que-es-quien-lo-usa-costos/" />
+<link rel="alternate" hreflang="x-default" href="https://juliancardozo.github.io/blog/hugging-face-que-es-quien-lo-usa-costos/" />
+<meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Julián Cardozo" />
+<meta property="og:locale" content="es_UY" />
+<meta property="og:title" content="Qué es Hugging Face: quién lo usa, para qué sirve y cuánto cuesta | Julián Cardozo" />
+<meta property="og:description" content="Una explicación breve de Hugging Face: el Hub de modelos, datasets y Spaces, quién lo usa, cómo aprovecharlo para ganar productividad en ingeniería y cuánto cuestan sus planes, la inferencia y el hardware." />
+<meta property="og:url" content="https://juliancardozo.github.io/blog/hugging-face-que-es-quien-lo-usa-costos/" />
+<meta property="og:image" content="https://juliancardozo.github.io/assets/img/og-cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Qué es Hugging Face: quién lo usa, para qué sirve y cuánto cuesta | Julián Cardozo" />
+<meta name="twitter:description" content="Una explicación breve de Hugging Face: el Hub de modelos, datasets y Spaces, quién lo usa, cómo aprovecharlo para ganar productividad en ingeniería y cuánto cuestan sus planes, la inferencia y el hardware." />
+<meta name="twitter:image" content="https://juliancardozo.github.io/assets/img/og-cover.png" />
+<link rel="alternate" type="application/rss+xml" title="Blog de Julián Cardozo" href="/feed.xml" />
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/assets/css/main.css" />
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KJ49CP7L');</script>
+<!-- End Google Tag Manager -->
+<!-- OpenAI Ads Measurement Pixel -->
+<script>
+(function (w, d, s, u) {
+  if (w.oaiq) return;
+  var q = function () { q.q.push(arguments); };
+  q.q = [];
+  w.oaiq = q;
+  var js = d.createElement(s); js.async = true; js.src = u;
+  var f = d.getElementsByTagName(s)[0]; f.parentNode.insertBefore(js, f);
+})(window, document, "script", "https://bzrcdn.openai.com/sdk/oaiq.min.js");
+oaiq("init", { pixelId: "N3bjU59DcWbZMaWFgpKk4j" });
+oaiq("measure", "page_viewed", { type: "contents", contents: [{ id: location.pathname, name: document.title, content_type: "page" }] });
+</script>
+<!-- End OpenAI Ads Measurement Pixel -->
+<script>/* Habilita las animaciones de entrada solo si hay JS. Si main.js no llega a correr, todo se muestra igual. */
+if('IntersectionObserver' in window){document.documentElement.classList.add('js');window.__revealFallback=setTimeout(function(){document.documentElement.classList.remove('js')},2500)}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://juliancardozo.github.io/blog/hugging-face-que-es-quien-lo-usa-costos/#article","headline":"Hugging Face en cinco minutos: qué es, quién lo usa y cuánto cuesta","description":"Una guía breve sobre Hugging Face: qué ofrece, qué perfiles lo usan y para qué, cómo puede ahorrarle tiempo a un equipo de ingeniería y cuánto cuestan sus planes, su inferencia y su hardware.","datePublished":"2026-11-26","dateModified":"2026-11-26","inLanguage":"es","url":"https://juliancardozo.github.io/blog/hugging-face-que-es-quien-lo-usa-costos/","mainEntityOfPage":"https://juliancardozo.github.io/blog/hugging-face-que-es-quien-lo-usa-costos/","articleSection":"IA y agentes","keywords":"IA, Open-weight","isPartOf":{"@type":"Blog","@id":"https://juliancardozo.github.io/blog/#blog"},"author":{"@id":"https://juliancardozo.github.io/#person","name":"Julián Cardozo","url":"https://juliancardozo.github.io"},"publisher":{"@id":"https://juliancardozo.github.io/#person","name":"Julián Cardozo","url":"https://juliancardozo.github.io"},"citation":"https://huggingface.co/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Julián Cardozo","item":"https://juliancardozo.github.io/"},{"@type":"ListItem","position":2,"name":"Blog de tecnología y producto","item":"https://juliancardozo.github.io/blog/"},{"@type":"ListItem","position":3,"name":"Hugging Face en cinco minutos: qué es, quién lo usa y cuánto cuesta","item":"https://juliancardozo.github.io/blog/hugging-face-que-es-quien-lo-usa-costos/"}]}]}</script>
+</head>
+<body class="page-article">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KJ49CP7L"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip-link" href="#main">Ir al contenido</a>
+<header class="site-header">
+  <div class="shell site-header__inner">
+    <a class="site-header__brand" href="/">
+      <span class="site-header__mark" aria-hidden="true">JC</span>
+      <span class="site-header__name">Julián Cardozo</span>
+    </a>
+    <nav class="site-nav" aria-label="Secciones del sitio">
+      <ul>
+        <li><a href="/#fortalezas">Fortalezas</a></li><li><a href="/#recorrido">Trayectoria</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/blog/">Blog</a></li><li><a class="site-nav__github" href="https://github.com/juliancardozo" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a></li><li><a href="/#contacto" class="site-nav__cta">Contacto</a></li>
+      </ul>
+    </nav>
+    <a class="site-lang" href="/en/blog/hugging-face-que-es-quien-lo-usa-costos/" hreflang="en" lang="en" aria-label="Read this page in English">EN</a>
+  </div>
+</header>
+<main id="main">
+
+<article class="article">
+  <header class="shell article__head">
+    <a class="case__back" href="/blog/"><span aria-hidden="true">←</span> Volver al blog</a>
+    <p class="article__meta"><a class="cat-label" data-cat="ia-agentes" href="/blog/?categoria=ia-agentes#articulos">IA y agentes</a><time datetime="2026-11-26">26 de noviembre de 2026</time><span>4 min de lectura</span></p>
+    <h1 class="article__title">Hugging Face en cinco minutos: qué es, quién lo usa y cuánto cuesta</h1>
+    <p class="article__lead">Hugging Face es, en pocas palabras, el lugar donde la comunidad de inteligencia artificial publica y comparte sus modelos. Funciona de forma parecida a GitHub, pero en lugar de código aloja modelos, conjuntos de datos y aplicaciones de demostración, y suma servicios pagos para ejecutarlos.</p>
+  </header>
+  <div class="shell article__layout">
+    <aside class="article__aside">
+      
+      <div><p>Contexto</p>
+      <span>Guía breve · sitio y página de precios de Hugging Face, noviembre de 2026</span>
+      <a href="https://huggingface.co/" target="_blank" rel="noopener noreferrer">Hugging Face <span aria-hidden="true">↗</span></a></div>
+    </aside>
+    <div class="article__content">
+      
+      
+      
+        <section>
+          
+          <h2>Qué es</h2>
+          <p>El núcleo es el Hub, un repositorio público que según el propio sitio reúne más de 2 millones de modelos, más de 500.000 datasets y más de un millón de aplicaciones. Cada modelo tiene su página con documentación, licencia, archivos descargables y, a menudo, una demo para probarlo en el navegador.</p><p>Alrededor del Hub hay cuatro piezas que conviene conocer:</p>
+          
+          
+          
+          <ul class="article__list"><li><strong>Modelos y datasets:</strong> se descargan con una línea de código o se suben como si fueran un repositorio de git.</li><li><strong>Spaces:</strong> aplicaciones de demostración (Gradio, Streamlit o Docker) alojadas por Hugging Face, útiles para mostrar un prototipo sin montar infraestructura.</li><li><strong>Inference Providers:</strong> una API única para consultar modelos servidos por distintos proveedores, sin descargar nada.</li><li><strong>Librerías open source:</strong> Transformers, Datasets, Diffusers, Tokenizers, PEFT, TRL y smolagents, entre otras, que se volvieron el estándar de facto para trabajar con modelos abiertos.</li></ul>
+          
+        </section>
+        <section>
+          
+          <h2>Quién lo usa y para qué</h2>
+          <p>Hugging Face afirma que más de 400.000 organizaciones usan la plataforma, y entre ellas muestra a Meta, Google, Microsoft, Amazon, Intel y Ai2. Los usos más comunes se agrupan por perfil.</p>
+          
+          
+          
+          <figure class="article__table">
+            <figcaption>Perfiles habituales y su uso principal de Hugging Face</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Perfiles habituales y su uso principal de Hugging Face"><table>
+              <thead><tr><th scope="col">Perfil</th><th scope="col">Para qué lo usa</th></tr></thead>
+              <tbody><tr><th scope="row">Laboratorios de IA</th><td>Publicar modelos abiertos, como las familias Llama o Qwen</td></tr><tr><th scope="row">Investigadores</th><td>Compartir datasets, reproducir resultados y comparar modelos</td></tr><tr><th scope="row">Ingenieros de software</th><td>Integrar un modelo existente en un producto sin entrenarlo</td></tr><tr><th scope="row">Equipos de datos y ML</th><td>Ajustar modelos con datos propios (fine-tuning) y versionarlos</td></tr><tr><th scope="row">Empresas</th><td>Alojar modelos privados y servirlos con controles de acceso y auditoría</td></tr></tbody>
+            </table></div>
+          </figure>
+          
+        </section>
+        <section>
+          
+          <h2>Cómo ayuda a la productividad de un ingeniero</h2>
+          <p>Para quien desarrolla software, la ventaja principal es no empezar de cero. Algunos usos concretos:</p>
+          
+          
+          
+          <ul class="article__list"><li><strong>Buscar antes de construir.</strong> Para clasificar textos, transcribir audio o extraer datos de documentos suele existir un modelo ya entrenado que resuelve el problema.</li><li><strong>Probar sin instalar.</strong> La demo de un Space o una llamada a Inference Providers permite evaluar un modelo en minutos, antes de comprometer infraestructura.</li><li><strong>Comparar proveedores con un solo código.</strong> Inference Providers enruta la misma llamada a distintos proveedores y permite elegir por precio (<code>:cheapest</code>) o velocidad (<code>:fastest</code>).</li><li><strong>Llevar el modelo a casa.</strong> Si el caso de uso exige privacidad o costo predecible, el mismo modelo se descarga y se ejecuta en la infraestructura propia.</li><li><strong>Mostrar un prototipo.</strong> Un Space convierte un script en una demo con URL para validar una idea con usuarios o con el negocio.</li></ul><figure class="article__code">
+            <figcaption>Usar un modelo del Hub en pocas líneas, con la librería Transformers</figcaption>
+            <pre tabindex="0"><code class="language-python">from transformers import pipeline
+
+clasificador = pipeline(&quot;sentiment-analysis&quot;)
+clasificador(&quot;La entrega llegó antes de lo previsto&quot;)</code></pre>
+          </figure>
+          
+        </section>
+        <section>
+          
+          <h2>Cuánto cuesta</h2>
+          <p>Publicar y descargar modelos y datasets públicos es gratis. Se paga por cuentas con más capacidad, por almacenamiento privado y por cómputo. Los valores siguientes son los de la página de precios al 26 de noviembre de 2026.</p>
+          
+          
+          
+          <figure class="article__table">
+            <figcaption>Precios principales de Hugging Face (USD)</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Precios principales de Hugging Face (USD)"><table>
+              <thead><tr><th scope="col">Servicio</th><th scope="col">Precio</th></tr></thead>
+              <tbody><tr><th scope="row">Cuenta PRO</th><td>9 por mes; incluye 2 de créditos de inferencia mensuales y más cuota de ZeroGPU</td></tr><tr><th scope="row">Team</th><td>20 por usuario por mes; suma SSO, auditoría y grupos de recursos</td></tr><tr><th scope="row">Inference Providers</th><td>Mismo precio que el proveedor, sin recargo de Hugging Face</td></tr><tr><th scope="row">Inference Endpoints (servidor dedicado)</th><td>Desde 0,03 por hora en CPU y 0,50 por hora con una GPU T4</td></tr><tr><th scope="row">Hardware para Spaces</th><td>CPU básica y ZeroGPU gratis; GPU desde 0,40 por hora</td></tr><tr><th scope="row">Almacenamiento privado</th><td>18 por TB por mes, con descuentos por volumen y transferencia incluida</td></tr></tbody>
+            </table></div>
+          </figure><p class="article__note"><span>Un detalle a tener en cuenta</span>Las cuentas gratuitas no incluyen créditos para Inference Providers: para usarlo hay que tener PRO o comprar créditos. Para Enterprise, la página de precios y la portada muestran valores distintos, por lo que conviene consultarlo directamente.</p>
+          
+        </section>
+        <section>
+          
+          <h2>Beneficios y límites</h2>
+          <p>Entre los beneficios están el acceso al catálogo más grande de modelos abiertos, la libertad de elegir entre ejecutarlos en la nube o en infraestructura propia y precios de entrada bajos. Entre los límites: la calidad de los modelos es muy dispareja, cada uno tiene su propia licencia (no todos permiten uso comercial) y descargar código o pesos de terceros exige los mismos cuidados de seguridad que cualquier dependencia externa.</p>
+          
+          
+          
+          
+          
+        </section>
+      
+      <p class="article__takeaway">En síntesis: Hugging Face es el repositorio central de la IA abierta. Para un ingeniero, sirve para encontrar un modelo ya entrenado, probarlo en minutos y decidir después si conviene consumirlo como servicio o ejecutarlo en infraestructura propia. Lo básico es gratis y el costo aparece con el cómputo y el almacenamiento privado.</p>
+      
+      <aside class="article__linkedin" aria-labelledby="article-linkedin-title">
+      <svg class="article__linkedin-icon" aria-hidden="true" viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+      <div>
+        <p class="article__conversation-label">Sigamos en LinkedIn</p>
+        <h2 id="article-linkedin-title">¿Te sirvió este artículo? Conectemos en LinkedIn</h2>
+        <p>Ahí comparto cada artículo nuevo, notas cortas sobre arquitectura, IA aplicada y liderazgo de equipos, y las conversaciones que surgen a partir de ellos.</p>
+        <a class="btn btn--primary js-track-linkedin" href="https://www.linkedin.com/in/juliancardozoviggiano/" target="_blank" rel="noopener noreferrer">Seguir en LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </aside>
+      <aside class="article__conversation">
+      <p class="article__conversation-label">Continuemos la conversación</p>
+      <h2>¿Tu equipo está evaluando IA aplicada? Me interesa conocer el problema que están intentando resolver.</h2>
+      <p>Si este tema se relaciona con tu producto, equipo o investigación, escribime. Respondo personalmente y sin compromiso comercial.</p>
+      <a class="btn btn--primary js-track-conversation" href="mailto:julian.cardozo.viggiano@gmail.com?subject=Conversaci%C3%B3n%20sobre%3A%20Hugging%20Face%20en%20cinco%20minutos%3A%20qu%C3%A9%20es%2C%20qui%C3%A9n%20lo%20usa%20y%20cu%C3%A1nto%20cuesta&amp;body=%C2%BFTu%20equipo%20est%C3%A1%20evaluando%20IA%20aplicada%3F%20Me%20interesa%20conocer%20el%20problema%20que%20est%C3%A1n%20intentando%20resolver.%0A%0ALlegu%C3%A9%20desde%20el%20art%C3%ADculo%3A%20Hugging%20Face%20en%20cinco%20minutos%3A%20qu%C3%A9%20es%2C%20qui%C3%A9n%20lo%20usa%20y%20cu%C3%A1nto%20cuesta%0Ahttps%3A%2F%2Fjuliancardozo.github.io%2Fblog%2Fhugging-face-que-es-quien-lo-usa-costos%2F">Escribirme sobre este tema</a>
+    </aside>
+    </div>
+  </div>
+  <section class="shell article__related" aria-labelledby="related-articles-title">
+    <p class="section__eyebrow">Seguir leyendo</p>
+    <h2 id="related-articles-title">Artículos relacionados</h2>
+    <ul>
+      <li data-cat="ia-agentes"><a href="/blog/gpt-live-voz-razonamiento-separados-openai-api/" class="js-track-related-article">
+        <span class="cat-label" data-cat="ia-agentes">IA y agentes</span>
+        <strong>GPT-Live-1.1: la voz y el razonamiento pasan a ser dos modelos distintos</strong>
+        <small>OpenAI publicó GPT-Live-1.1, un modelo de voz full-duplex que no razona por sí mismo: conversa, escucha mientras habla y delega el razonamiento y las herramientas a un segundo modelo que elige el equipo. Qué dice la documentación, cómo se compara con la Realtime API y con una cadena de voz clásica, y qué consecuencias tiene esa separación para la arquitectura, el costo, la latencia, el prompting y la evaluación.</small>
+      </a></li><li data-cat="modelos-ia"><a href="/blog/llama-4-scout-open-weight-usa/" class="js-track-related-article">
+        <span class="cat-label" data-cat="modelos-ia">Modelos y tendencias de IA</span>
+        <strong>Llama 4 Scout: qué aporta el open-weight multimodal de Meta a equipos de producto</strong>
+        <small>Análisis de Llama 4 Scout: arquitectura MoE multimodal, contexto de 10 millones de tokens, licencia comercial específica y requisitos reales de despliegue.</small>
+      </a></li><li data-cat="modelos-ia"><a href="/blog/qwen3-235b-open-weight-china/" class="js-track-related-article">
+        <span class="cat-label" data-cat="modelos-ia">Modelos y tendencias de IA</span>
+        <strong>Qwen3-235B-A22B: el caso de China para inferencia open-weight a gran escala</strong>
+        <small>Análisis del flagship open-weight de Qwen: MoE de 235B/22B activos, 119 idiomas, hasta 1M de contexto y licencia Apache 2.0.</small>
+      </a></li>
+    </ul>
+    <p class="article__related-more">
+      <a href="/blog/?categoria=ia-agentes#articulos" class="js-track-related-category">Más artículos de IA y agentes <span aria-hidden="true">→</span></a>
+      
+    </p>
+  </section>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="shell site-footer__inner">
+    <p class="site-footer__name">Julián Cardozo · 2026</p>
+    <p class="site-footer__note">Sitio estático sin frameworks ni dependencias: HTML, CSS y un generador propio en Node.</p>
+    <ul class="site-footer__links">
+      <li><a href="/portfolio/">Portfolio</a></li>
+      <li><a href="/newsletter/">Newsletter</a></li>
+      <li><a href="/privacidad/">Privacidad</a></li>
+      <li><a href="https://github.com/juliancardozo" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li><a class="js-track-linkedin" href="https://www.linkedin.com/in/juliancardozoviggiano/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="mailto:julian.cardozo.viggiano@gmail.com">Email</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

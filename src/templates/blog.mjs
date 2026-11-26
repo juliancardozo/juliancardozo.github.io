@@ -73,7 +73,9 @@ const articleCard = (t, article, b) => `
 export const blogIndex = ({ t, articles, pillars, newsletter, categories }) => {
   const b = t.blog;
   const sorted = [...articles].sort((a, z) => z.date.localeCompare(a.date));
-  const [featured, ...rest] = sorted;
+  // Un artículo con `featured: true` queda como principal aunque haya otros más recientes.
+  const featured = sorted.find((article) => article.featured) || sorted[0];
+  const rest = sorted.filter((article) => article !== featured);
   const latest = rest.slice(0, 3);
   const byCategory = categories
     .map((category) => ({ ...category, items: sorted.filter((article) => article.categorySlug === category.slug) }))
@@ -89,7 +91,7 @@ export const blogIndex = ({ t, articles, pillars, newsletter, categories }) => {
         <dl class="blog-hero__stats">
           <div><dt>${esc(b.statsArticles)}</dt><dd>${sorted.length}</dd></div>
           <div><dt>${esc(b.statsCategories)}</dt><dd>${byCategory.length}</dd></div>
-          <div><dt>${esc(b.statsUpdated)}</dt><dd><time datetime="${esc(featured.date)}">${esc(formattedDate(t, featured.date))}</time></dd></div>
+          <div><dt>${esc(b.statsUpdated)}</dt><dd><time datetime="${esc(sorted[0].date)}">${esc(formattedDate(t, sorted[0].date))}</time></dd></div>
         </dl>
         <div class="hero__ctas">
           <a class="btn btn--primary js-track-newsletter-interest" href="${href(t, 'newsletter')}#suscribirme">${esc(b.subscribeCta)}</a>

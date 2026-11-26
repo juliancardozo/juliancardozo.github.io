@@ -6,7 +6,125 @@ import { categories } from './categories.js';
 
 const articleEntries = [
   {
+    slug: 'hugging-face-que-es-quien-lo-usa-costos',
+    seoTitle: 'Qué es Hugging Face: quién lo usa, para qué sirve y cuánto cuesta',
+    seoDescription: 'Una explicación breve de Hugging Face: el Hub de modelos, datasets y Spaces, quién lo usa, cómo aprovecharlo para ganar productividad en ingeniería y cuánto cuestan sus planes, la inferencia y el hardware.',
+    title: 'Hugging Face en cinco minutos: qué es, quién lo usa y cuánto cuesta',
+    description: 'Una guía breve sobre Hugging Face: qué ofrece, qué perfiles lo usan y para qué, cómo puede ahorrarle tiempo a un equipo de ingeniería y cuánto cuestan sus planes, su inferencia y su hardware.',
+    category: 'IA y agentes',
+    tags: ['IA', 'Open-weight'],
+    date: '2026-11-26',
+    readingTime: '4 min de lectura',
+    projectSlug: '',
+    relatedSlugs: ['gpt-live-voz-razonamiento-separados-openai-api', 'llama-4-scout-open-weight-usa', 'qwen3-235b-open-weight-china'],
+    contextLabel: 'Guía breve · sitio y página de precios de Hugging Face, noviembre de 2026',
+    sourceUrl: 'https://huggingface.co/',
+    sourceLabel: 'Hugging Face',
+    lead: 'Hugging Face es, en pocas palabras, el lugar donde la comunidad de inteligencia artificial publica y comparte sus modelos. Funciona de forma parecida a GitHub, pero en lugar de código aloja modelos, conjuntos de datos y aplicaciones de demostración, y suma servicios pagos para ejecutarlos.',
+    sections: [
+      {
+        title: 'Qué es',
+        paragraphs: [
+          'El núcleo es el Hub, un repositorio público que según el propio sitio reúne más de 2 millones de modelos, más de 500.000 datasets y más de un millón de aplicaciones. Cada modelo tiene su página con documentación, licencia, archivos descargables y, a menudo, una demo para probarlo en el navegador.',
+          'Alrededor del Hub hay cuatro piezas que conviene conocer:',
+        ],
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              '**Modelos y datasets:** se descargan con una línea de código o se suben como si fueran un repositorio de git.',
+              '**Spaces:** aplicaciones de demostración (Gradio, Streamlit o Docker) alojadas por Hugging Face, útiles para mostrar un prototipo sin montar infraestructura.',
+              '**Inference Providers:** una API única para consultar modelos servidos por distintos proveedores, sin descargar nada.',
+              '**Librerías open source:** Transformers, Datasets, Diffusers, Tokenizers, PEFT, TRL y smolagents, entre otras, que se volvieron el estándar de facto para trabajar con modelos abiertos.',
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Quién lo usa y para qué',
+        paragraphs: [
+          'Hugging Face afirma que más de 400.000 organizaciones usan la plataforma, y entre ellas muestra a Meta, Google, Microsoft, Amazon, Intel y Ai2. Los usos más comunes se agrupan por perfil.',
+        ],
+        blocks: [
+          {
+            type: 'table',
+            caption: 'Perfiles habituales y su uso principal de Hugging Face',
+            head: ['Perfil', 'Para qué lo usa'],
+            rows: [
+              ['Laboratorios de IA', 'Publicar modelos abiertos, como las familias Llama o Qwen'],
+              ['Investigadores', 'Compartir datasets, reproducir resultados y comparar modelos'],
+              ['Ingenieros de software', 'Integrar un modelo existente en un producto sin entrenarlo'],
+              ['Equipos de datos y ML', 'Ajustar modelos con datos propios (fine-tuning) y versionarlos'],
+              ['Empresas', 'Alojar modelos privados y servirlos con controles de acceso y auditoría'],
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Cómo ayuda a la productividad de un ingeniero',
+        paragraphs: [
+          'Para quien desarrolla software, la ventaja principal es no empezar de cero. Algunos usos concretos:',
+        ],
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              '**Buscar antes de construir.** Para clasificar textos, transcribir audio o extraer datos de documentos suele existir un modelo ya entrenado que resuelve el problema.',
+              '**Probar sin instalar.** La demo de un Space o una llamada a Inference Providers permite evaluar un modelo en minutos, antes de comprometer infraestructura.',
+              '**Comparar proveedores con un solo código.** Inference Providers enruta la misma llamada a distintos proveedores y permite elegir por precio (`:cheapest`) o velocidad (`:fastest`).',
+              '**Llevar el modelo a casa.** Si el caso de uso exige privacidad o costo predecible, el mismo modelo se descarga y se ejecuta en la infraestructura propia.',
+              '**Mostrar un prototipo.** Un Space convierte un script en una demo con URL para validar una idea con usuarios o con el negocio.',
+            ],
+          },
+          {
+            type: 'code',
+            caption: 'Usar un modelo del Hub en pocas líneas, con la librería Transformers',
+            lang: 'python',
+            text: `from transformers import pipeline
+
+clasificador = pipeline("sentiment-analysis")
+clasificador("La entrega llegó antes de lo previsto")`,
+          },
+        ],
+      },
+      {
+        title: 'Cuánto cuesta',
+        paragraphs: [
+          'Publicar y descargar modelos y datasets públicos es gratis. Se paga por cuentas con más capacidad, por almacenamiento privado y por cómputo. Los valores siguientes son los de la página de precios al 26 de noviembre de 2026.',
+        ],
+        blocks: [
+          {
+            type: 'table',
+            caption: 'Precios principales de Hugging Face (USD)',
+            head: ['Servicio', 'Precio'],
+            rows: [
+              ['Cuenta PRO', '9 por mes; incluye 2 de créditos de inferencia mensuales y más cuota de ZeroGPU'],
+              ['Team', '20 por usuario por mes; suma SSO, auditoría y grupos de recursos'],
+              ['Inference Providers', 'Mismo precio que el proveedor, sin recargo de Hugging Face'],
+              ['Inference Endpoints (servidor dedicado)', 'Desde 0,03 por hora en CPU y 0,50 por hora con una GPU T4'],
+              ['Hardware para Spaces', 'CPU básica y ZeroGPU gratis; GPU desde 0,40 por hora'],
+              ['Almacenamiento privado', '18 por TB por mes, con descuentos por volumen y transferencia incluida'],
+            ],
+          },
+          {
+            type: 'note',
+            label: 'Un detalle a tener en cuenta',
+            text: 'Las cuentas gratuitas no incluyen créditos para Inference Providers: para usarlo hay que tener PRO o comprar créditos. Para Enterprise, la página de precios y la portada muestran valores distintos, por lo que conviene consultarlo directamente.',
+          },
+        ],
+      },
+      {
+        title: 'Beneficios y límites',
+        paragraphs: [
+          'Entre los beneficios están el acceso al catálogo más grande de modelos abiertos, la libertad de elegir entre ejecutarlos en la nube o en infraestructura propia y precios de entrada bajos. Entre los límites: la calidad de los modelos es muy dispareja, cada uno tiene su propia licencia (no todos permiten uso comercial) y descargar código o pesos de terceros exige los mismos cuidados de seguridad que cualquier dependencia externa.',
+        ],
+      },
+    ],
+    takeaway: 'En síntesis: Hugging Face es el repositorio central de la IA abierta. Para un ingeniero, sirve para encontrar un modelo ya entrenado, probarlo en minutos y decidir después si conviene consumirlo como servicio o ejecutarlo en infraestructura propia. Lo básico es gratis y el costo aparece con el cómputo y el almacenamiento privado.',
+  },
+  {
     slug: 'gpt-live-voz-razonamiento-separados-openai-api',
+    featured: true,
     seoTitle: 'GPT-Live-1.1: el modelo de voz y el modelo que razona son dos modelos distintos',
     seoDescription: 'Un análisis de GPT-Live-1.1, el modelo de voz full-duplex de OpenAI: por qué la voz y el razonamiento quedan en modelos separados, cómo funciona la delegación al backend, qué cuesta y qué implica para la ingeniería de agentes de voz.',
     title: 'GPT-Live-1.1: la voz y el razonamiento pasan a ser dos modelos distintos',
