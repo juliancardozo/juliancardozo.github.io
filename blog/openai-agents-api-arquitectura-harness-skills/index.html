@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OpenAI Agents API: la arquitectura del harness explicada en lo básico | Julián Cardozo</title>
+<meta name="description" content="Una introducción breve a la arquitectura de la Agents API de OpenAI: qué es el harness, qué hace el entorno, qué queda en manos de la aplicación, cómo se cargan las skills y qué dicen los papers y repositorios recientes." />
+<meta name="author" content="Julián Cardozo" />
+<meta name="keywords" content="Engineering Manager, Technical Leadership, Software Engineering, Product Builder, Java, Spring Boot, Fintech, Payment Platforms, APIs, Cloud, DevSecOps, AI-assisted development, Spec-driven development, Uruguay, LATAM" />
+<meta name="robots" content="index, follow" />
+<meta name="google-site-verification" content="_9BYvf-62uRivZ6uGYEifB2Gs6wYawZ0DcW4PvrZpRo" />
+<link rel="canonical" href="https://juliancardozo.github.io/blog/openai-agents-api-arquitectura-harness-skills/" />
+<link rel="alternate" hreflang="es" href="https://juliancardozo.github.io/blog/openai-agents-api-arquitectura-harness-skills/" />
+<link rel="alternate" hreflang="en" href="https://juliancardozo.github.io/en/blog/openai-agents-api-arquitectura-harness-skills/" />
+<link rel="alternate" hreflang="x-default" href="https://juliancardozo.github.io/blog/openai-agents-api-arquitectura-harness-skills/" />
+<meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Julián Cardozo" />
+<meta property="og:locale" content="es_UY" />
+<meta property="og:title" content="OpenAI Agents API: la arquitectura del harness explicada en lo básico | Julián Cardozo" />
+<meta property="og:description" content="Una introducción breve a la arquitectura de la Agents API de OpenAI: qué es el harness, qué hace el entorno, qué queda en manos de la aplicación, cómo se cargan las skills y qué dicen los papers y repositorios recientes." />
+<meta property="og:url" content="https://juliancardozo.github.io/blog/openai-agents-api-arquitectura-harness-skills/" />
+<meta property="og:image" content="https://juliancardozo.github.io/assets/img/og-cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="OpenAI Agents API: la arquitectura del harness explicada en lo básico | Julián Cardozo" />
+<meta name="twitter:description" content="Una introducción breve a la arquitectura de la Agents API de OpenAI: qué es el harness, qué hace el entorno, qué queda en manos de la aplicación, cómo se cargan las skills y qué dicen los papers y repositorios recientes." />
+<meta name="twitter:image" content="https://juliancardozo.github.io/assets/img/og-cover.png" />
+<link rel="alternate" type="application/rss+xml" title="Blog de Julián Cardozo" href="/feed.xml" />
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/assets/css/main.css" />
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KJ49CP7L');</script>
+<!-- End Google Tag Manager -->
+<!-- OpenAI Ads Measurement Pixel -->
+<script>
+(function (w, d, s, u) {
+  if (w.oaiq) return;
+  var q = function () { q.q.push(arguments); };
+  q.q = [];
+  w.oaiq = q;
+  var js = d.createElement(s); js.async = true; js.src = u;
+  var f = d.getElementsByTagName(s)[0]; f.parentNode.insertBefore(js, f);
+})(window, document, "script", "https://bzrcdn.openai.com/sdk/oaiq.min.js");
+oaiq("init", { pixelId: "N3bjU59DcWbZMaWFgpKk4j" });
+oaiq("measure", "page_viewed", { type: "contents", contents: [{ id: location.pathname, name: document.title, content_type: "page" }] });
+</script>
+<!-- End OpenAI Ads Measurement Pixel -->
+<script>/* Habilita las animaciones de entrada solo si hay JS. Si main.js no llega a correr, todo se muestra igual. */
+if('IntersectionObserver' in window){document.documentElement.classList.add('js');window.__revealFallback=setTimeout(function(){document.documentElement.classList.remove('js')},2500)}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://juliancardozo.github.io/blog/openai-agents-api-arquitectura-harness-skills/#article","headline":"OpenAI Agents API: qué es el harness y cómo se arma un agente alrededor de él","description":"Una lectura rápida de la arquitectura de la Agents API de OpenAI: las tres piezas (harness, entorno y servidor de aplicación), el ciclo de una sesión, cómo se incorporan las skills y qué muestran los papers y repositorios publicados desde octubre de 2026.","datePublished":"2026-11-26","dateModified":"2026-11-26","inLanguage":"es","url":"https://juliancardozo.github.io/blog/openai-agents-api-arquitectura-harness-skills/","mainEntityOfPage":"https://juliancardozo.github.io/blog/openai-agents-api-arquitectura-harness-skills/","articleSection":"IA y agentes","keywords":"IA, Agentes, Arquitectura","isPartOf":{"@type":"Blog","@id":"https://juliancardozo.github.io/blog/#blog"},"author":{"@id":"https://juliancardozo.github.io/#person","name":"Julián Cardozo","url":"https://juliancardozo.github.io"},"publisher":{"@id":"https://juliancardozo.github.io/#person","name":"Julián Cardozo","url":"https://juliancardozo.github.io"},"citation":"https://developers.openai.com/api/docs/guides/agents-api/architecture"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Julián Cardozo","item":"https://juliancardozo.github.io/"},{"@type":"ListItem","position":2,"name":"Blog de tecnología y producto","item":"https://juliancardozo.github.io/blog/"},{"@type":"ListItem","position":3,"name":"OpenAI Agents API: qué es el harness y cómo se arma un agente alrededor de él","item":"https://juliancardozo.github.io/blog/openai-agents-api-arquitectura-harness-skills/"}]}]}</script>
+</head>
+<body class="page-article">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KJ49CP7L"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip-link" href="#main">Ir al contenido</a>
+<header class="site-header">
+  <div class="shell site-header__inner">
+    <a class="site-header__brand" href="/">
+      <span class="site-header__mark" aria-hidden="true">JC</span>
+      <span class="site-header__name">Julián Cardozo</span>
+    </a>
+    <nav class="site-nav" aria-label="Secciones del sitio">
+      <ul>
+        <li><a href="/#fortalezas">Fortalezas</a></li><li><a href="/#recorrido">Trayectoria</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/blog/">Blog</a></li><li><a class="site-nav__github" href="https://github.com/juliancardozo" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a></li><li><a href="/#contacto" class="site-nav__cta">Contacto</a></li>
+      </ul>
+    </nav>
+    <a class="site-lang" href="/en/blog/openai-agents-api-arquitectura-harness-skills/" hreflang="en" lang="en" aria-label="Read this page in English">EN</a>
+  </div>
+</header>
+<main id="main">
+
+<article class="article">
+  <header class="shell article__head">
+    <a class="case__back" href="/blog/"><span aria-hidden="true">←</span> Volver al blog</a>
+    <p class="article__meta"><a class="cat-label" data-cat="ia-agentes" href="/blog/?categoria=ia-agentes#articulos">IA y agentes</a><time datetime="2026-11-26">26 de noviembre de 2026</time><span>6 min de lectura</span></p>
+    <h1 class="article__title">OpenAI Agents API: qué es el harness y cómo se arma un agente alrededor de él</h1>
+    <p class="article__lead">Un agente de IA es, en esencia, un modelo que trabaja en un ciclo: lee la tarea, decide usar una herramienta, mira el resultado y vuelve a decidir. El programa que sostiene ese ciclo se llama harness. Con la Agents API, todavía en beta, OpenAI ofrece ese harness como un servicio: la aplicación le envía trabajo y recibe resultados, sin tener que programar el ciclo. Entender qué hace cada pieza es lo primero para decidir qué se delega y qué sigue siendo responsabilidad del equipo.</p>
+  </header>
+  <div class="shell article__layout">
+    <aside class="article__aside">
+      
+      <div><p>Contexto</p>
+      <span>Guía breve · documentación de OpenAI y fuentes publicadas desde octubre de 2026</span>
+      <a href="https://developers.openai.com/api/docs/guides/agents-api/architecture" target="_blank" rel="noopener noreferrer">Agents API: arquitectura (documentación de OpenAI) <span aria-hidden="true">↗</span></a></div>
+    </aside>
+    <div class="article__content">
+      
+      
+      
+        <section>
+          
+          <h2>Las tres piezas</h2>
+          <p>La guía de arquitectura lo resume en una frase: &quot;OpenAI ejecuta el harness del agente. La aplicación le envía trabajo y recibe resultados. Se agrega un entorno cuando el agente necesita cómputo o archivos&quot;. De ahí salen tres componentes.</p>
+          
+          
+          
+          <figure class="article__table">
+            <figcaption>Componentes de la Agents API, según la documentación de OpenAI</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Componentes de la Agents API, según la documentación de OpenAI"><table>
+              <thead><tr><th scope="col">Pieza</th><th scope="col">Qué hace</th><th scope="col">Quién la opera</th></tr></thead>
+              <tbody><tr><th scope="row">Harness</th><td>Una instancia de Codex alojada por OpenAI que ejecuta el ciclo de modelo y herramientas y conserva la sesión</td><td>OpenAI</td></tr><tr><th scope="row">Entorno</th><td>El lugar donde el agente corre comandos, ejecuta código y trabaja con archivos</td><td>OpenAI (<code>openai_hosted</code>), el equipo (<code>self_hosted</code>) o ninguno (<code>none</code>)</td></tr><tr><th scope="row">Servidor de aplicación</th><td>El código que conecta el agente con el producto: envía tareas, recibe eventos y resuelve las function tools</td><td>El equipo</td></tr></tbody>
+            </table></div>
+          </figure><figure class="article__mermaid">
+            <figcaption>Cómo se relacionan las piezas en una sesión</figcaption>
+            <pre class="mermaid" aria-label="El servidor de aplicación crea una sesión en la Agents API y recibe eventos. El harness, alojado por OpenAI, llama al modelo y a las herramientas. Puede llamar directamente a servidores MCP remotos, pedirle a la aplicación que resuelva function tools y ejecutar comandos en un entorno, que puede ser un sandbox de OpenAI o uno propio.">flowchart LR
+  A[&quot;Servidor de aplicación&lt;br/&gt;tareas, eventos, function tools&quot;] --&gt;|&quot;crea sesión y envía mensajes&quot;| H[&quot;Harness (Codex alojado)&lt;br/&gt;ciclo modelo + herramientas&quot;]
+  H --&gt;|&quot;eventos en streaming&quot;| A
+  H &lt;--&gt;|&quot;modelo&quot;| M[&quot;Modelo&lt;br/&gt;p. ej. gpt-6-astra&quot;]
+  H &lt;--&gt;|&quot;llamadas MCP&quot;| P[&quot;Servidores MCP remotos&quot;]
+  H &lt;--&gt;|&quot;comandos y archivos&quot;| E[&quot;Entorno&lt;br/&gt;sandbox de OpenAI o propio&quot;]</pre>
+            <p class="architecture__description">El servidor de aplicación crea una sesión en la Agents API y recibe eventos. El harness, alojado por OpenAI, llama al modelo y a las herramientas. Puede llamar directamente a servidores MCP remotos, pedirle a la aplicación que resuelva function tools y ejecutar comandos en un entorno, que puede ser un sandbox de OpenAI o uno propio.</p>
+          </figure>
+          
+        </section>
+        <section>
+          
+          <h2>El ciclo de una sesión</h2>
+          <p>La unidad de trabajo es la sesión, que según la documentación &quot;conserva la configuración, la conversación y el trabajo guardado de un agente a lo largo del tiempo&quot;. Cada ciclo de trabajo dentro de ella es un turno: un mensaje a una sesión inactiva inicia uno nuevo, y un mensaje durante un turno activo lo redirige.</p><p>El recorrido básico es corto: crear la sesión con el modelo, las instrucciones y el entorno; suscribirse al stream de eventos; esperar el evento que indica si el turno terminó, falló o fue cancelado; y leer el resultado guardado. La documentación advierte dos detalles que conviene no pasar por alto: el stream no repite los eventos que la aplicación se perdió, y &quot;un turno completado no garantiza que cada herramienta haya funcionado&quot;.</p>
+          
+          
+          
+          <figure class="article__code">
+            <figcaption>Crear una sesión con sandbox de OpenAI (TypeScript, adaptado de la guía de sesiones)</figcaption>
+            <pre tabindex="0"><code class="language-typescript">const events = await client.beta.agents.sessions.create({
+  agent: {
+    model: &quot;gpt-6-astra&quot;,
+    instructions: &quot;Write clean code, run it, and report the actual output.&quot;,
+  },
+  environment: { type: &quot;openai_hosted&quot; },
+  input: &quot;Create tree.py, run it and show me the output.&quot;,
+  stream: true,
+});</code></pre>
+          </figure>
+          
+        </section>
+        <section>
+          
+          <h2>El entorno: dónde trabaja el agente</h2>
+          <p>El sandbox de OpenAI es un espacio Linux con Python, Node.js y herramientas de línea de comandos, con tres tamaños (de 1 vCPU y 1 GB a 4 vCPU y 16 GB). La red puede quedar habilitada, deshabilitada o restringida a una lista de hasta 100 dominios. Los archivos que el agente deja en <code>/workspace/outputs</code> se publican como artefactos al terminar el turno, y el sandbox puede borrarse tras una hora sin actividad.</p><p>Con un entorno propio, el equipo levanta el cómputo y conecta un executor a la sesión; puede ser una laptop, un contenedor Docker o una función Lambda. A cambio de más control, el equipo asume el aprovisionamiento, la reconexión y la persistencia de archivos. El cómputo del sandbox se cobra con las tarifas estándar de contenedores, y el uso del modelo, aparte, con las tarifas de cada modelo.</p>
+          
+          
+          
+          
+          
+        </section>
+        <section>
+          
+          <h2>Skills: el conocimiento que el harness descubre</h2>
+          <p>Una skill es una carpeta con un archivo <code>SKILL.md</code>: un nombre, una descripción y las instrucciones, más scripts o referencias opcionales. OpenAI adopta el estándar abierto Agent Skills. En la Agents API, las carpetas viven en el entorno y la sesión declara dónde buscarlas con <code>capability_directories</code> (hasta 32 rutas). El harness encuentra cada <code>SKILL.md</code> y solo agrega al contexto su nombre y descripción; el contenido completo se lee cuando hace falta.</p><p>La documentación incluye una advertencia de seguridad: las skills deben tratarse como código no confiable hasta revisarlas, y no conviene exponer a los usuarios finales un catálogo abierto de skills.</p>
+          
+          
+          
+          <figure class="article__code">
+            <figcaption>Declarar directorios de skills en un entorno propio (documentación de OpenAI)</figcaption>
+            <pre tabindex="0"><code class="language-json">{
+  &quot;environment&quot;: {
+    &quot;type&quot;: &quot;self_hosted&quot;,
+    &quot;workspace_directory&quot;: &quot;/workspace&quot;,
+    &quot;capability_directories&quot;: [
+      &quot;/workspace/capabilities/legal&quot;,
+      &quot;/workspace/capabilities/engineering&quot;
+    ]
+  }
+}</code></pre>
+          </figure>
+          
+        </section>
+        <section>
+          
+          <h2>Tendencias: repositorios y skills</h2>
+          <p>El ecosistema de skills creció rápido y empieza a especializarse por dominio. Un relevamiento de GitHub Trending publicado por CoddyKit el 15 de noviembre de 2026 y el ranking de skilld.dev para el período del 27 de octubre al 26 de noviembre muestran, entre otros, estos repositorios. Las cifras de estrellas son las que informan esas fuentes y cambian a diario.</p>
+          
+          
+          
+          <figure class="article__table">
+            <figcaption>Repositorios de skills destacados en noviembre de 2026</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Repositorios de skills destacados en noviembre de 2026"><table>
+              <thead><tr><th scope="col">Repositorio</th><th scope="col">Qué ofrece</th><th scope="col">Fuente</th></tr></thead>
+              <tbody><tr><th scope="row"><code>google-labs-code/stitch-skills</code></th><td>Skills para pasar de diseño a código con Google Stitch</td><td>CoddyKit</td></tr><tr><th scope="row"><code>NVIDIA/SkillEvaluator</code></th><td>Validación, deduplicación y evaluación en vivo de skills</td><td>CoddyKit</td></tr><tr><th scope="row"><code>Tencent/LoopForge</code></th><td>Agentes de código con procedimientos repetibles, sandboxes Docker y aprobación humana</td><td>CoddyKit</td></tr><tr><th scope="row"><code>cloudflare/security-audit-skill</code></th><td>Auditoría de seguridad como skill</td><td>skilld.dev</td></tr><tr><th scope="row"><code>janestreet/agent_skills</code></th><td>Skills de Jane Street, entre ellas un tutor socrático</td><td>skilld.dev</td></tr><tr><th scope="row"><code>cathrynlavery/diagram-design</code></th><td>Generación de diagramas</td><td>skilld.dev</td></tr></tbody>
+            </table></div>
+          </figure><p>Dos señales se repiten: las grandes empresas ya publican skills propias, y aparecen herramientas para medir su calidad, como la de NVIDIA. Es la misma evolución que tuvieron los paquetes de software: primero se comparten, después se evalúan.</p>
+          
+        </section>
+        <section>
+          
+          <h2>Lo que dice la investigación reciente</h2>
+          <p>Tres papers publicados en arXiv en octubre de 2026 coinciden en que el harness no es un detalle de infraestructura sino una parte del resultado.</p>
+          
+          
+          
+          <ul class="article__list"><li><strong>&quot;When the harness decides success&quot;</strong> (Lencevicius, 19 de octubre). Recortar el contexto no costó nada cuando el agente podía volver a consultar un dato, pero llevó el éxito al nivel del azar cuando el dato no podía volver a observarse. Conclusión práctica: la forma en que el harness compacta el historial decide si el agente acierta, no solo cuánto cuesta.</li><li><strong>&quot;FOCUS: Active Critic Learning for Long-Horizon Language Model Agents&quot;</strong> (Jiang y otros, 26 de octubre). Separa la gestión del contexto del resto del entrenamiento y usa los cortes de compactación para asignar mérito en tareas largas.</li><li><strong>&quot;Context Compaction for World Models&quot;</strong> (Tirmazi, 28 de octubre). Plantea la memoria en dos capas, la del modelo y la del harness, y muestra que compactar en el harness permite recuperar información hasta cuatro veces más allá de la ventana de contexto sin reentrenar.</li></ul>
+          
+        </section>
+        <section>
+          
+          <h2>Qué sigue siendo del equipo</h2>
+          <p>Delegar el harness no elimina el trabajo de ingeniería; lo concentra. El equipo sigue a cargo de las function tools y sus permisos, del entorno cuando es propio, de la recuperación ante eventos perdidos, de verificar que cada herramienta haya funcionado aunque el turno figure como completado y de revisar las skills que se cargan. Es el reparto que en este blog se describió como <a href="/blog/harness-engineering-agentes-codigo-guias-sensores/">guías y sensores</a>: OpenAI ofrece el ciclo; las reglas y los controles siguen siendo del equipo.</p>
+          
+          
+          
+          
+          
+        </section>
+        <section>
+          
+          <h2>Referencias</h2>
+          
+          
+          
+          
+          <ul class="article__list"><li>OpenAI. <a href="https://developers.openai.com/api/docs/guides/agents-api/architecture" target="_blank" rel="noopener noreferrer">Agents API: arquitectura</a>, <a href="https://developers.openai.com/api/docs/guides/agents-api/sessions" target="_blank" rel="noopener noreferrer">sesiones</a>, <a href="https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted" target="_blank" rel="noopener noreferrer">entorno alojado por OpenAI</a> y <a href="https://developers.openai.com/api/docs/guides/tools-skills" target="_blank" rel="noopener noreferrer">Skills</a>. Consultadas el 26 de noviembre de 2026.</li><li>Lencevicius, R. <a href="https://arxiv.org/abs/2610.26632" target="_blank" rel="noopener noreferrer">When the harness decides success: state that cannot be re-observed</a>. arXiv, 19 de octubre de 2026.</li><li>Jiang, Z. y otros. <a href="https://arxiv.org/abs/2610.35801" target="_blank" rel="noopener noreferrer">FOCUS: Active Critic Learning for Long-Horizon Language Model Agents</a>. arXiv, 26 de octubre de 2026.</li><li>Tirmazi, H. <a href="https://arxiv.org/abs/2610.38980" target="_blank" rel="noopener noreferrer">Context Compaction for World Models</a>. arXiv, 28 de octubre de 2026.</li><li>CoddyKit. <a href="https://www.coddykit.com/blog/github-trending-november-2026-from-google-s-design-to-code-skills-to-nvidia-s-ag-5130027" target="_blank" rel="noopener noreferrer">GitHub Trending November 2026</a>. 15 de noviembre de 2026.</li><li>skilld.dev. <a href="https://skilld.dev/skills/trending" target="_blank" rel="noopener noreferrer">Trending Agent Skills, November 2026</a>. Período del 27 de octubre al 26 de noviembre de 2026.</li></ul>
+          
+        </section>
+      
+      <p class="article__takeaway">En síntesis: la Agents API separa al agente en tres piezas. OpenAI opera el harness, que sostiene el ciclo de modelo y herramientas; el entorno da cómputo y archivos; y la aplicación conecta todo con el producto. Las skills se cargan como carpetas que el harness descubre, el ecosistema ya se especializa por dominio y la investigación reciente confirma que cómo el harness maneja el contexto influye directamente en si el agente acierta.</p>
+      
+      <aside class="article__linkedin" aria-labelledby="article-linkedin-title">
+      <svg class="article__linkedin-icon" aria-hidden="true" viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+      <div>
+        <p class="article__conversation-label">Sigamos en LinkedIn</p>
+        <h2 id="article-linkedin-title">¿Te sirvió este artículo? Conectemos en LinkedIn</h2>
+        <p>Ahí comparto cada artículo nuevo, notas cortas sobre arquitectura, IA aplicada y liderazgo de equipos, y las conversaciones que surgen a partir de ellos.</p>
+        <a class="btn btn--primary js-track-linkedin" href="https://www.linkedin.com/in/juliancardozoviggiano/" target="_blank" rel="noopener noreferrer">Seguir en LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </aside>
+      <aside class="article__conversation">
+      <p class="article__conversation-label">Continuemos la conversación</p>
+      <h2>¿Tu equipo está evaluando IA aplicada? Me interesa conocer el problema que están intentando resolver.</h2>
+      <p>Si este tema se relaciona con tu producto, equipo o investigación, escribime. Respondo personalmente y sin compromiso comercial.</p>
+      <a class="btn btn--primary js-track-conversation" href="mailto:julian.cardozo.viggiano@gmail.com?subject=Conversaci%C3%B3n%20sobre%3A%20OpenAI%20Agents%20API%3A%20qu%C3%A9%20es%20el%20harness%20y%20c%C3%B3mo%20se%20arma%20un%20agente%20alrededor%20de%20%C3%A9l&amp;body=%C2%BFTu%20equipo%20est%C3%A1%20evaluando%20IA%20aplicada%3F%20Me%20interesa%20conocer%20el%20problema%20que%20est%C3%A1n%20intentando%20resolver.%0A%0ALlegu%C3%A9%20desde%20el%20art%C3%ADculo%3A%20OpenAI%20Agents%20API%3A%20qu%C3%A9%20es%20el%20harness%20y%20c%C3%B3mo%20se%20arma%20un%20agente%20alrededor%20de%20%C3%A9l%0Ahttps%3A%2F%2Fjuliancardozo.github.io%2Fblog%2Fopenai-agents-api-arquitectura-harness-skills%2F">Escribirme sobre este tema</a>
+    </aside>
+    </div>
+  </div>
+  <section class="shell article__related" aria-labelledby="related-articles-title">
+    <p class="section__eyebrow">Seguir leyendo</p>
+    <h2 id="related-articles-title">Artículos relacionados</h2>
+    <ul>
+      <li data-cat="ia-agentes"><a href="/blog/harness-engineering-agentes-codigo-guias-sensores/" class="js-track-related-article">
+        <span class="cat-label" data-cat="ia-agentes">IA y agentes</span>
+        <strong>Harness engineering: cómo dar confianza al trabajo de un agente de código</strong>
+        <small>Una lectura técnica del modelo que Birgitta Böckeler publicó en martinfowler.com para quienes usan agentes de código: guías y sensores, controles computacionales e inferenciales, el momento en que conviene ejecutar cada uno, las tres dimensiones que un harness puede regular y sus límites. Incluye la aplicación del modelo a Website Factory, un sistema multiagente propio, y lo que ese ejercicio deja ver.</small>
+      </a></li><li data-cat="ia-agentes"><a href="/blog/superpowers-metodologia-agentes-codigo-skills/" class="js-track-related-article">
+        <span class="cat-label" data-cat="ia-agentes">IA y agentes</span>
+        <strong>Superpowers: cuando la metodología de ingeniería se vuelve código que el agente ejecuta</strong>
+        <small>Un análisis de Superpowers, el proyecto open source de Jesse Vincent que convierte brainstorming, planificación, TDD, revisión de código y verificación en skills obligatorias para agentes de código. Qué flujo impone, cómo están escritas sus reglas, por qué cada tarea va a un subagente nuevo, cómo se prueban las skills con evidencia, qué cuesta adoptarlo y un plan concreto para incorporarlo en un equipo.</small>
+      </a></li><li data-cat="ia-agentes"><a href="/blog/gpt-live-voz-razonamiento-separados-openai-api/" class="js-track-related-article">
+        <span class="cat-label" data-cat="ia-agentes">IA y agentes</span>
+        <strong>GPT-Live-1.1: la voz y el razonamiento pasan a ser dos modelos distintos</strong>
+        <small>OpenAI publicó GPT-Live-1.1, un modelo de voz full-duplex que no razona por sí mismo: conversa, escucha mientras habla y delega el razonamiento y las herramientas a un segundo modelo que elige el equipo. Qué dice la documentación, cómo se compara con la Realtime API y con una cadena de voz clásica, y qué consecuencias tiene esa separación para la arquitectura, el costo, la latencia, el prompting y la evaluación.</small>
+      </a></li>
+    </ul>
+    <p class="article__related-more">
+      <a href="/blog/?categoria=ia-agentes#articulos" class="js-track-related-category">Más artículos de IA y agentes <span aria-hidden="true">→</span></a>
+      
+    </p>
+  </section>
+</article><script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs';
+  const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  mermaid.initialize({ startOnLoad: true, theme: dark ? 'dark' : 'neutral', securityLevel: 'strict', fontFamily: 'Helvetica, Arial, sans-serif', themeVariables: dark ? { fontSize: '15px', edgeLabelBackground: '#161a1f', textColor: '#e9eaed' } : { fontSize: '15px' }, flowchart: { padding: 16 } });
+</script>
+</main>
+<footer class="site-footer">
+  <div class="shell site-footer__inner">
+    <p class="site-footer__name">Julián Cardozo · 2026</p>
+    <p class="site-footer__note">Sitio estático sin frameworks ni dependencias: HTML, CSS y un generador propio en Node.</p>
+    <ul class="site-footer__links">
+      <li><a href="/portfolio/">Portfolio</a></li>
+      <li><a href="/newsletter/">Newsletter</a></li>
+      <li><a href="/privacidad/">Privacidad</a></li>
+      <li><a href="https://github.com/juliancardozo" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li><a class="js-track-linkedin" href="https://www.linkedin.com/in/juliancardozoviggiano/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="mailto:julian.cardozo.viggiano@gmail.com">Email</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

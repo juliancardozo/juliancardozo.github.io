@@ -6,6 +6,173 @@ import { categories } from './categories.js';
 
 const articleEntries = [
   {
+    slug: 'openai-agents-api-arquitectura-harness-skills',
+    seoTitle: 'OpenAI Agents API: la arquitectura del harness explicada en lo básico',
+    seoDescription: 'Una introducción breve a la arquitectura de la Agents API de OpenAI: qué es el harness, qué hace el entorno, qué queda en manos de la aplicación, cómo se cargan las skills y qué dicen los papers y repositorios recientes.',
+    title: 'OpenAI Agents API: qué es el harness y cómo se arma un agente alrededor de él',
+    description: 'Una lectura rápida de la arquitectura de la Agents API de OpenAI: las tres piezas (harness, entorno y servidor de aplicación), el ciclo de una sesión, cómo se incorporan las skills y qué muestran los papers y repositorios publicados desde octubre de 2026.',
+    category: 'IA y agentes',
+    tags: ['IA', 'Agentes', 'Arquitectura'],
+    date: '2026-11-26',
+    readingTime: '6 min de lectura',
+    projectSlug: '',
+    relatedSlugs: ['harness-engineering-agentes-codigo-guias-sensores', 'superpowers-metodologia-agentes-codigo-skills', 'gpt-live-voz-razonamiento-separados-openai-api'],
+    contextLabel: 'Guía breve · documentación de OpenAI y fuentes publicadas desde octubre de 2026',
+    sourceUrl: 'https://developers.openai.com/api/docs/guides/agents-api/architecture',
+    sourceLabel: 'Agents API: arquitectura (documentación de OpenAI)',
+    lead: 'Un agente de IA es, en esencia, un modelo que trabaja en un ciclo: lee la tarea, decide usar una herramienta, mira el resultado y vuelve a decidir. El programa que sostiene ese ciclo se llama harness. Con la Agents API, todavía en beta, OpenAI ofrece ese harness como un servicio: la aplicación le envía trabajo y recibe resultados, sin tener que programar el ciclo. Entender qué hace cada pieza es lo primero para decidir qué se delega y qué sigue siendo responsabilidad del equipo.',
+    sections: [
+      {
+        title: 'Las tres piezas',
+        paragraphs: [
+          'La guía de arquitectura lo resume en una frase: "OpenAI ejecuta el harness del agente. La aplicación le envía trabajo y recibe resultados. Se agrega un entorno cuando el agente necesita cómputo o archivos". De ahí salen tres componentes.',
+        ],
+        blocks: [
+          {
+            type: 'table',
+            caption: 'Componentes de la Agents API, según la documentación de OpenAI',
+            head: ['Pieza', 'Qué hace', 'Quién la opera'],
+            rows: [
+              ['Harness', 'Una instancia de Codex alojada por OpenAI que ejecuta el ciclo de modelo y herramientas y conserva la sesión', 'OpenAI'],
+              ['Entorno', 'El lugar donde el agente corre comandos, ejecuta código y trabaja con archivos', 'OpenAI (`openai_hosted`), el equipo (`self_hosted`) o ninguno (`none`)'],
+              ['Servidor de aplicación', 'El código que conecta el agente con el producto: envía tareas, recibe eventos y resuelve las function tools', 'El equipo'],
+            ],
+          },
+          {
+            type: 'mermaid',
+            caption: 'Cómo se relacionan las piezas en una sesión',
+            description: 'El servidor de aplicación crea una sesión en la Agents API y recibe eventos. El harness, alojado por OpenAI, llama al modelo y a las herramientas. Puede llamar directamente a servidores MCP remotos, pedirle a la aplicación que resuelva function tools y ejecutar comandos en un entorno, que puede ser un sandbox de OpenAI o uno propio.',
+            text: `flowchart LR
+  A["Servidor de aplicación<br/>tareas, eventos, function tools"] -->|"crea sesión y envía mensajes"| H["Harness (Codex alojado)<br/>ciclo modelo + herramientas"]
+  H -->|"eventos en streaming"| A
+  H <-->|"modelo"| M["Modelo<br/>p. ej. gpt-6-astra"]
+  H <-->|"llamadas MCP"| P["Servidores MCP remotos"]
+  H <-->|"comandos y archivos"| E["Entorno<br/>sandbox de OpenAI o propio"]`,
+          },
+        ],
+      },
+      {
+        title: 'El ciclo de una sesión',
+        paragraphs: [
+          'La unidad de trabajo es la sesión, que según la documentación "conserva la configuración, la conversación y el trabajo guardado de un agente a lo largo del tiempo". Cada ciclo de trabajo dentro de ella es un turno: un mensaje a una sesión inactiva inicia uno nuevo, y un mensaje durante un turno activo lo redirige.',
+          'El recorrido básico es corto: crear la sesión con el modelo, las instrucciones y el entorno; suscribirse al stream de eventos; esperar el evento que indica si el turno terminó, falló o fue cancelado; y leer el resultado guardado. La documentación advierte dos detalles que conviene no pasar por alto: el stream no repite los eventos que la aplicación se perdió, y "un turno completado no garantiza que cada herramienta haya funcionado".',
+        ],
+        blocks: [
+          {
+            type: 'code',
+            caption: 'Crear una sesión con sandbox de OpenAI (TypeScript, adaptado de la guía de sesiones)',
+            lang: 'typescript',
+            text: `const events = await client.beta.agents.sessions.create({
+  agent: {
+    model: "gpt-6-astra",
+    instructions: "Write clean code, run it, and report the actual output.",
+  },
+  environment: { type: "openai_hosted" },
+  input: "Create tree.py, run it and show me the output.",
+  stream: true,
+});`,
+          },
+        ],
+      },
+      {
+        title: 'El entorno: dónde trabaja el agente',
+        paragraphs: [
+          'El sandbox de OpenAI es un espacio Linux con Python, Node.js y herramientas de línea de comandos, con tres tamaños (de 1 vCPU y 1 GB a 4 vCPU y 16 GB). La red puede quedar habilitada, deshabilitada o restringida a una lista de hasta 100 dominios. Los archivos que el agente deja en `/workspace/outputs` se publican como artefactos al terminar el turno, y el sandbox puede borrarse tras una hora sin actividad.',
+          'Con un entorno propio, el equipo levanta el cómputo y conecta un executor a la sesión; puede ser una laptop, un contenedor Docker o una función Lambda. A cambio de más control, el equipo asume el aprovisionamiento, la reconexión y la persistencia de archivos. El cómputo del sandbox se cobra con las tarifas estándar de contenedores, y el uso del modelo, aparte, con las tarifas de cada modelo.',
+        ],
+      },
+      {
+        title: 'Skills: el conocimiento que el harness descubre',
+        paragraphs: [
+          'Una skill es una carpeta con un archivo `SKILL.md`: un nombre, una descripción y las instrucciones, más scripts o referencias opcionales. OpenAI adopta el estándar abierto Agent Skills. En la Agents API, las carpetas viven en el entorno y la sesión declara dónde buscarlas con `capability_directories` (hasta 32 rutas). El harness encuentra cada `SKILL.md` y solo agrega al contexto su nombre y descripción; el contenido completo se lee cuando hace falta.',
+          'La documentación incluye una advertencia de seguridad: las skills deben tratarse como código no confiable hasta revisarlas, y no conviene exponer a los usuarios finales un catálogo abierto de skills.',
+        ],
+        blocks: [
+          {
+            type: 'code',
+            caption: 'Declarar directorios de skills en un entorno propio (documentación de OpenAI)',
+            lang: 'json',
+            text: `{
+  "environment": {
+    "type": "self_hosted",
+    "workspace_directory": "/workspace",
+    "capability_directories": [
+      "/workspace/capabilities/legal",
+      "/workspace/capabilities/engineering"
+    ]
+  }
+}`,
+          },
+        ],
+      },
+      {
+        title: 'Tendencias: repositorios y skills',
+        paragraphs: [
+          'El ecosistema de skills creció rápido y empieza a especializarse por dominio. Un relevamiento de GitHub Trending publicado por CoddyKit el 15 de noviembre de 2026 y el ranking de skilld.dev para el período del 27 de octubre al 26 de noviembre muestran, entre otros, estos repositorios. Las cifras de estrellas son las que informan esas fuentes y cambian a diario.',
+        ],
+        blocks: [
+          {
+            type: 'table',
+            caption: 'Repositorios de skills destacados en noviembre de 2026',
+            head: ['Repositorio', 'Qué ofrece', 'Fuente'],
+            rows: [
+              ['`google-labs-code/stitch-skills`', 'Skills para pasar de diseño a código con Google Stitch', 'CoddyKit'],
+              ['`NVIDIA/SkillEvaluator`', 'Validación, deduplicación y evaluación en vivo de skills', 'CoddyKit'],
+              ['`Tencent/LoopForge`', 'Agentes de código con procedimientos repetibles, sandboxes Docker y aprobación humana', 'CoddyKit'],
+              ['`cloudflare/security-audit-skill`', 'Auditoría de seguridad como skill', 'skilld.dev'],
+              ['`janestreet/agent_skills`', 'Skills de Jane Street, entre ellas un tutor socrático', 'skilld.dev'],
+              ['`cathrynlavery/diagram-design`', 'Generación de diagramas', 'skilld.dev'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Dos señales se repiten: las grandes empresas ya publican skills propias, y aparecen herramientas para medir su calidad, como la de NVIDIA. Es la misma evolución que tuvieron los paquetes de software: primero se comparten, después se evalúan.',
+          },
+        ],
+      },
+      {
+        title: 'Lo que dice la investigación reciente',
+        paragraphs: [
+          'Tres papers publicados en arXiv en octubre de 2026 coinciden en que el harness no es un detalle de infraestructura sino una parte del resultado.',
+        ],
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              '**"When the harness decides success"** (Lencevicius, 19 de octubre). Recortar el contexto no costó nada cuando el agente podía volver a consultar un dato, pero llevó el éxito al nivel del azar cuando el dato no podía volver a observarse. Conclusión práctica: la forma en que el harness compacta el historial decide si el agente acierta, no solo cuánto cuesta.',
+              '**"FOCUS: Active Critic Learning for Long-Horizon Language Model Agents"** (Jiang y otros, 26 de octubre). Separa la gestión del contexto del resto del entrenamiento y usa los cortes de compactación para asignar mérito en tareas largas.',
+              '**"Context Compaction for World Models"** (Tirmazi, 28 de octubre). Plantea la memoria en dos capas, la del modelo y la del harness, y muestra que compactar en el harness permite recuperar información hasta cuatro veces más allá de la ventana de contexto sin reentrenar.',
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Qué sigue siendo del equipo',
+        paragraphs: [
+          'Delegar el harness no elimina el trabajo de ingeniería; lo concentra. El equipo sigue a cargo de las function tools y sus permisos, del entorno cuando es propio, de la recuperación ante eventos perdidos, de verificar que cada herramienta haya funcionado aunque el turno figure como completado y de revisar las skills que se cargan. Es el reparto que en este blog se describió como [guías y sensores](/blog/harness-engineering-agentes-codigo-guias-sensores/): OpenAI ofrece el ciclo; las reglas y los controles siguen siendo del equipo.',
+        ],
+      },
+      {
+        title: 'Referencias',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              'OpenAI. [Agents API: arquitectura](https://developers.openai.com/api/docs/guides/agents-api/architecture), [sesiones](https://developers.openai.com/api/docs/guides/agents-api/sessions), [entorno alojado por OpenAI](https://developers.openai.com/api/docs/guides/agents-api/environments/openai-hosted) y [Skills](https://developers.openai.com/api/docs/guides/tools-skills). Consultadas el 26 de noviembre de 2026.',
+              'Lencevicius, R. [When the harness decides success: state that cannot be re-observed](https://arxiv.org/abs/2610.26632). arXiv, 19 de octubre de 2026.',
+              'Jiang, Z. y otros. [FOCUS: Active Critic Learning for Long-Horizon Language Model Agents](https://arxiv.org/abs/2610.35801). arXiv, 26 de octubre de 2026.',
+              'Tirmazi, H. [Context Compaction for World Models](https://arxiv.org/abs/2610.38980). arXiv, 28 de octubre de 2026.',
+              'CoddyKit. [GitHub Trending November 2026](https://www.coddykit.com/blog/github-trending-november-2026-from-google-s-design-to-code-skills-to-nvidia-s-ag-5130027). 15 de noviembre de 2026.',
+              'skilld.dev. [Trending Agent Skills, November 2026](https://skilld.dev/skills/trending). Período del 27 de octubre al 26 de noviembre de 2026.',
+            ],
+          },
+        ],
+      },
+    ],
+    takeaway: 'En síntesis: la Agents API separa al agente en tres piezas. OpenAI opera el harness, que sostiene el ciclo de modelo y herramientas; el entorno da cómputo y archivos; y la aplicación conecta todo con el producto. Las skills se cargan como carpetas que el harness descubre, el ecosistema ya se especializa por dominio y la investigación reciente confirma que cómo el harness maneja el contexto influye directamente en si el agente acierta.',
+  },
+  {
     slug: 'hugging-face-que-es-quien-lo-usa-costos',
     seoTitle: 'Qué es Hugging Face: quién lo usa, para qué sirve y cuánto cuesta',
     seoDescription: 'Una explicación breve de Hugging Face: el Hub de modelos, datasets y Spaces, quién lo usa, cómo aprovecharlo para ganar productividad en ingeniería y cuánto cuestan sus planes, la inferencia y el hardware.',
