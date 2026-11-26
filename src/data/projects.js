@@ -135,8 +135,6 @@ export const projects = [
       'Hardening de RLS con rol restringido y `SET app.tenant_id` por conexión.',
     ],
     repositoryUrl: 'https://github.com/juliancardozo/AutoStock-mvp',
-    demoUrl: 'https://patio-uy.netlify.app/',
-    demoLabel: 'Sitio del producto',
   },
 
   {
