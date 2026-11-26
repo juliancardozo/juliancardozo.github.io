@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GPT-Live-1.1: el modelo de voz y el modelo que razona son dos modelos distintos | Julián Cardozo</title>
+<meta name="description" content="Un análisis de GPT-Live-1.1, el modelo de voz full-duplex de OpenAI: por qué la voz y el razonamiento quedan en modelos separados, cómo funciona la delegación al backend, qué cuesta y qué implica para la ingeniería de agentes de voz." />
+<meta name="author" content="Julián Cardozo" />
+<meta name="keywords" content="Engineering Manager, Technical Leadership, Software Engineering, Product Builder, Java, Spring Boot, Fintech, Payment Platforms, APIs, Cloud, DevSecOps, AI-assisted development, Spec-driven development, Uruguay, LATAM" />
+<meta name="robots" content="index, follow" />
+<meta name="google-site-verification" content="_9BYvf-62uRivZ6uGYEifB2Gs6wYawZ0DcW4PvrZpRo" />
+<link rel="canonical" href="https://juliancardozo.github.io/blog/gpt-live-voz-razonamiento-separados-openai-api/" />
+<link rel="alternate" hreflang="es" href="https://juliancardozo.github.io/blog/gpt-live-voz-razonamiento-separados-openai-api/" />
+<link rel="alternate" hreflang="en" href="https://juliancardozo.github.io/en/blog/gpt-live-voz-razonamiento-separados-openai-api/" />
+<link rel="alternate" hreflang="x-default" href="https://juliancardozo.github.io/blog/gpt-live-voz-razonamiento-separados-openai-api/" />
+<meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Julián Cardozo" />
+<meta property="og:locale" content="es_UY" />
+<meta property="og:title" content="GPT-Live-1.1: el modelo de voz y el modelo que razona son dos modelos distintos | Julián Cardozo" />
+<meta property="og:description" content="Un análisis de GPT-Live-1.1, el modelo de voz full-duplex de OpenAI: por qué la voz y el razonamiento quedan en modelos separados, cómo funciona la delegación al backend, qué cuesta y qué implica para la ingeniería de agentes de voz." />
+<meta property="og:url" content="https://juliancardozo.github.io/blog/gpt-live-voz-razonamiento-separados-openai-api/" />
+<meta property="og:image" content="https://juliancardozo.github.io/assets/img/og-cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="GPT-Live-1.1: el modelo de voz y el modelo que razona son dos modelos distintos | Julián Cardozo" />
+<meta name="twitter:description" content="Un análisis de GPT-Live-1.1, el modelo de voz full-duplex de OpenAI: por qué la voz y el razonamiento quedan en modelos separados, cómo funciona la delegación al backend, qué cuesta y qué implica para la ingeniería de agentes de voz." />
+<meta name="twitter:image" content="https://juliancardozo.github.io/assets/img/og-cover.png" />
+<link rel="alternate" type="application/rss+xml" title="Blog de Julián Cardozo" href="/feed.xml" />
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/assets/css/main.css" />
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KJ49CP7L');</script>
+<!-- End Google Tag Manager -->
+<!-- OpenAI Ads Measurement Pixel -->
+<script>
+(function (w, d, s, u) {
+  if (w.oaiq) return;
+  var q = function () { q.q.push(arguments); };
+  q.q = [];
+  w.oaiq = q;
+  var js = d.createElement(s); js.async = true; js.src = u;
+  var f = d.getElementsByTagName(s)[0]; f.parentNode.insertBefore(js, f);
+})(window, document, "script", "https://bzrcdn.openai.com/sdk/oaiq.min.js");
+oaiq("init", { pixelId: "N3bjU59DcWbZMaWFgpKk4j" });
+oaiq("measure", "page_viewed", { type: "contents", contents: [{ id: location.pathname, name: document.title, content_type: "page" }] });
+</script>
+<!-- End OpenAI Ads Measurement Pixel -->
+<script>/* Habilita las animaciones de entrada solo si hay JS. Si main.js no llega a correr, todo se muestra igual. */
+if('IntersectionObserver' in window){document.documentElement.classList.add('js');window.__revealFallback=setTimeout(function(){document.documentElement.classList.remove('js')},2500)}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://juliancardozo.github.io/blog/gpt-live-voz-razonamiento-separados-openai-api/#article","headline":"GPT-Live-1.1: la voz y el razonamiento pasan a ser dos modelos distintos","description":"OpenAI publicó GPT-Live-1.1, un modelo de voz full-duplex que no razona por sí mismo: conversa, escucha mientras habla y delega el razonamiento y las herramientas a un segundo modelo que elige el equipo. Qué dice la documentación, cómo se compara con la Realtime API y con una cadena de voz clásica, y qué consecuencias tiene esa separación para la arquitectura, el costo, la latencia, el prompting y la evaluación.","datePublished":"2026-11-26","dateModified":"2026-11-26","inLanguage":"es","url":"https://juliancardozo.github.io/blog/gpt-live-voz-razonamiento-separados-openai-api/","mainEntityOfPage":"https://juliancardozo.github.io/blog/gpt-live-voz-razonamiento-separados-openai-api/","articleSection":"IA y agentes","keywords":"IA, Agentes, Arquitectura","isPartOf":{"@type":"Blog","@id":"https://juliancardozo.github.io/blog/#blog"},"author":{"@id":"https://juliancardozo.github.io/#person","name":"Julián Cardozo","url":"https://juliancardozo.github.io"},"publisher":{"@id":"https://juliancardozo.github.io/#person","name":"Julián Cardozo","url":"https://juliancardozo.github.io"},"citation":"https://developers.openai.com/api/docs/models/gpt-live-1.1"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Julián Cardozo","item":"https://juliancardozo.github.io/"},{"@type":"ListItem","position":2,"name":"Blog de tecnología y producto","item":"https://juliancardozo.github.io/blog/"},{"@type":"ListItem","position":3,"name":"GPT-Live-1.1: la voz y el razonamiento pasan a ser dos modelos distintos","item":"https://juliancardozo.github.io/blog/gpt-live-voz-razonamiento-separados-openai-api/"}]}]}</script>
+</head>
+<body class="page-article">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KJ49CP7L"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip-link" href="#main">Ir al contenido</a>
+<header class="site-header">
+  <div class="shell site-header__inner">
+    <a class="site-header__brand" href="/">
+      <span class="site-header__mark" aria-hidden="true">JC</span>
+      <span class="site-header__name">Julián Cardozo</span>
+    </a>
+    <nav class="site-nav" aria-label="Secciones del sitio">
+      <ul>
+        <li><a href="/#fortalezas">Fortalezas</a></li><li><a href="/#recorrido">Trayectoria</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/blog/">Blog</a></li><li><a class="site-nav__github" href="https://github.com/juliancardozo" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a></li><li><a href="/#contacto" class="site-nav__cta">Contacto</a></li>
+      </ul>
+    </nav>
+    <a class="site-lang" href="/en/blog/gpt-live-voz-razonamiento-separados-openai-api/" hreflang="en" lang="en" aria-label="Read this page in English">EN</a>
+  </div>
+</header>
+<main id="main">
+
+<article class="article">
+  <header class="shell article__head">
+    <a class="case__back" href="/blog/"><span aria-hidden="true">←</span> Volver al blog</a>
+    <p class="article__meta"><a class="cat-label" data-cat="ia-agentes" href="/blog/?categoria=ia-agentes#articulos">IA y agentes</a><time datetime="2026-11-26">26 de noviembre de 2026</time><span>12 min de lectura</span></p>
+    <h1 class="article__title">GPT-Live-1.1: la voz y el razonamiento pasan a ser dos modelos distintos</h1>
+    <p class="article__lead">Cuando una persona conversa con un asistente de voz, tiende a suponer que habla con un solo sistema: el mismo que la escucha es el que piensa la respuesta. Con GPT-Live-1.1, OpenAI hace explícito lo contrario. El modelo se ocupa de la conversación hablada, escucha mientras habla y decide cuándo pedir ayuda; el razonamiento, la consulta de datos y el uso de herramientas quedan a cargo de otro modelo, que el equipo elige por separado. Esa división, que parece un detalle de implementación, cambia cómo se diseña, se cobra, se instruye y se evalúa un agente de voz.</p>
+  </header>
+  <div class="shell article__layout">
+    <aside class="article__aside">
+      
+      <div><p>Contexto</p>
+      <span>Análisis técnico · documentación de OpenAI para desarrolladores, noviembre de 2026</span>
+      <a href="https://developers.openai.com/api/docs/models/gpt-live-1.1" target="_blank" rel="noopener noreferrer">GPT-Live-1.1 en la documentación de OpenAI <span aria-hidden="true">↗</span></a></div>
+    </aside>
+    <div class="article__content">
+      
+      
+      
+        <section>
+          
+          <h2>Contexto: dónde se ubica GPT-Live en la plataforma de OpenAI</h2>
+          <p>La documentación de OpenAI para desarrolladores se organiza hoy en siete áreas: Overview, Models, Agents, Tools, Audio &amp; voice, Production y API reference. La división ya anticipa la idea central de este artículo. Los modelos de texto y razonamiento, los agentes y las herramientas alojadas (búsqueda web, búsqueda en archivos, Code Interpreter, MCP) viven en un lado; la voz tiene su propia sección, con sus propias formas de conexión, sus propios límites y su propia tarifa.</p><p>Dentro de Audio &amp; voice conviven tres caminos para construir un agente que habla. La guía de voice agents los presenta así: la Realtime API, para &quot;voz, razonamiento y uso de herramientas en una sola sesión&quot;; la cadena de voz (chained pipeline), para quien quiere &quot;control sobre cada etapa de voz y texto&quot;; y GPT-Live, para &quot;conversaciones full-duplex con un backend separado&quot;. GPT-Live-1.1 es la versión más reciente de ese tercer camino.</p>
+          
+          
+          
+          <figure class="article__table">
+            <figcaption>Los tres caminos para construir un agente de voz, según la guía de voice agents de OpenAI</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Los tres caminos para construir un agente de voz, según la guía de voice agents de OpenAI"><table>
+              <thead><tr><th scope="col">Camino</th><th scope="col">Quién razona</th><th scope="col">Cuándo lo recomienda la documentación</th></tr></thead>
+              <tbody><tr><th scope="row">Realtime API (speech-to-speech)</th><td>El mismo modelo que escucha y habla</td><td>Un solo modelo que interpreta el audio, decide qué hacer y responde con voz</td></tr><tr><th scope="row">Cadena de voz (STT → agente → TTS)</th><td>El modelo de texto del medio</td><td>Cuando se necesita inspeccionar o transformar el texto entre el reconocimiento de voz, el agente y la síntesis</td></tr><tr><th scope="row">GPT-Live</th><td>Un modelo de backend, elegido por separado</td><td>Conversación full-duplex en la que la voz delega razonamiento y herramientas</td></tr></tbody>
+            </table></div>
+          </figure>
+          
+        </section>
+        <section>
+          
+          <h2>Qué es GPT-Live-1.1</h2>
+          <p>La ficha oficial lo describe como un &quot;modelo de voz full-duplex para conversaciones multilingües&quot;. El identificador es <code>gpt-live-1.1</code>, con una única snapshot del mismo nombre. Acepta audio y texto como entrada y produce audio y texto como salida. Frente a su predecesor, <code>gpt-live-1</code>, OpenAI declara mejoras en la precisión de la transcripción y en la consistencia del acento y la voz entre idiomas.</p><p>Full-duplex significa que el canal funciona en ambas direcciones a la vez: en palabras de la documentación, &quot;GPT-Live-1.1 puede escuchar mientras habla&quot;. Es lo que permite que una persona interrumpa, corrija o agregue un dato sin esperar a que el asistente termine su frase, algo que en una cadena clásica de reconocimiento y síntesis suele resolverse con heurísticas de detección de turno.</p><p>Hay dos datos de la ficha que conviene leer con atención. El primero: el modelo solo se expone a través de un endpoint propio, <code>v1/live/sessions</code>. No está disponible en Chat Completions, en Responses ni en el endpoint <code>v1/realtime</code>. El segundo: entre sus capacidades figuran streaming y function calling, pero no razonamiento ni salidas estructuradas. La ficha no informa ventana de contexto, máximo de tokens de salida ni fecha de corte de conocimiento.</p>
+          
+          
+          
+          <figure class="article__table">
+            <figcaption>Ficha técnica de GPT-Live-1.1, según la documentación oficial (consultada el 26 de noviembre de 2026)</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Ficha técnica de GPT-Live-1.1, según la documentación oficial (consultada el 26 de noviembre de 2026)"><table>
+              <thead><tr><th scope="col">Atributo</th><th scope="col">Valor</th></tr></thead>
+              <tbody><tr><th scope="row">Identificador</th><td><code>gpt-live-1.1</code> (única snapshot)</td></tr><tr><th scope="row">Modalidades</th><td>Entrada: audio y texto. Salida: audio y texto</td></tr><tr><th scope="row">Endpoint</th><td><code>v1/live/sessions</code> (no Chat Completions, Responses ni Realtime)</td></tr><tr><th scope="row">Conexión</th><td>WebRTC (recomendado), WebSocket y telefonía SIP</td></tr><tr><th scope="row">Capacidades declaradas</th><td>Streaming y function calling</td></tr><tr><th scope="row">Precio de la sesión de voz</th><td>USD 0,05 por minuto activo y USD 0,02 por minuto en espera</td></tr><tr><th scope="row">Límites</th><td>Sesiones concurrentes, separados de los de <code>gpt-live-1</code></td></tr><tr><th scope="row">No informado</th><td>Ventana de contexto, salida máxima, fecha de corte</td></tr></tbody>
+            </table></div>
+          </figure>
+          
+        </section>
+        <section>
+          
+          <h2>Un modelo para hablar, otro para pensar</h2>
+          <p>La guía de inicio describe la división sin ambigüedad: &quot;GPT-Live maneja la conversación. Escucha, habla y decide cuándo pedirle ayuda al backend&quot;. El backend, a su vez, &quot;razona, usa herramientas y devuelve resultados para que GPT-Live los comunique&quot;. Y agrega una frase que define la arquitectura: el modelo o agente de backend se elige &quot;de forma independiente del modelo de voz&quot;.</p><p>OpenAI ofrece dos formas de conectar ese backend. En la delegación a Responses, GPT-Live llama al modelo de Responses que el equipo configura, le pasa el contexto de la conversación y devuelve el resultado a la llamada en curso; las herramientas alojadas corren en ese modelo y sus resultados vuelven solos. En la delegación al cliente, la aplicación recibe el pedido, arma el contexto, ejecuta su propio agente o flujo de trabajo y le devuelve el resultado a GPT-Live. El ejemplo de la guía de delegación usa <code>gpt-6-luna</code> como backend y sugiere <code>gpt-6-sol</code> para tareas más complejas.</p><p>Un punto que la documentación subraya: la voz y el trabajo delegado avanzan en paralelo. Si la persona interrumpe al asistente, el trabajo del backend puede seguir corriendo, y es la aplicación la que decide si lo termina o lo cancela. Detener la voz no detiene el razonamiento.</p>
+          
+          
+          
+          <figure class="article__mermaid">
+            <figcaption>La división de responsabilidades en una sesión de GPT-Live, según la documentación</figcaption>
+            <pre class="mermaid" aria-label="El usuario habla con GPT-Live a través de WebRTC, WebSocket o SIP. GPT-Live escucha y habla en simultáneo. Cuando la conversación lo requiere, delega una tarea a un backend: puede ser un modelo de Responses elegido por el equipo, con herramientas alojadas como búsqueda web, búsqueda en archivos o MCP, o un agente propio de la aplicación con sus APIs internas. El backend devuelve el resultado y GPT-Live lo comunica con voz. Un canal sideband permite al servidor supervisar o controlar la sesión.">flowchart LR
+  U[&quot;Usuario&lt;br/&gt;audio&quot;] &lt;--&gt;|&quot;WebRTC · WebSocket · SIP&quot;| L[&quot;GPT-Live-1.1&lt;br/&gt;escucha, habla, decide cuándo delegar&quot;]
+  L --&gt;|&quot;tarea + contexto&quot;| D{&quot;Delegación&quot;}
+  D --&gt;|&quot;Responses&quot;| R[&quot;Modelo de backend&lt;br/&gt;p. ej. gpt-6-luna o gpt-6-sol&quot;]
+  D --&gt;|&quot;Cliente&quot;| C[&quot;Agente propio&lt;br/&gt;APIs y reglas de negocio&quot;]
+  R --&gt; T[&quot;Herramientas alojadas&lt;br/&gt;web, archivos, MCP&quot;]
+  R --&gt;|&quot;resultado&quot;| L
+  C --&gt;|&quot;resultado&quot;| L
+  S[&quot;Servidor&lt;br/&gt;canal sideband&quot;] -.-&gt;|&quot;supervisa y controla&quot;| L</pre>
+            <p class="architecture__description">El usuario habla con GPT-Live a través de WebRTC, WebSocket o SIP. GPT-Live escucha y habla en simultáneo. Cuando la conversación lo requiere, delega una tarea a un backend: puede ser un modelo de Responses elegido por el equipo, con herramientas alojadas como búsqueda web, búsqueda en archivos o MCP, o un agente propio de la aplicación con sus APIs internas. El backend devuelve el resultado y GPT-Live lo comunica con voz. Un canal sideband permite al servidor supervisar o controlar la sesión.</p>
+          </figure><figure class="article__code">
+            <figcaption>Esquema de una sesión con delegación a Responses, simplificado a partir de la guía de delegación</figcaption>
+            <pre tabindex="0"><code class="language-json">{
+  &quot;model&quot;: &quot;gpt-live-1.1&quot;,
+  &quot;instructions&quot;: &quot;Rol, tono y cuándo pedir ayuda al backend&quot;,
+  &quot;delegation&quot;: {
+    &quot;responses&quot;: {
+      &quot;model&quot;: &quot;gpt-6-luna&quot;,
+      &quot;reasoning&quot;: { &quot;effort&quot;: &quot;medium&quot; },
+      &quot;max_output_tokens&quot;: 2000
+    }
+  }
+}</code></pre>
+          </figure><p class="article__note"><span>Sobre el ejemplo</span>El fragmento es ilustrativo. La guía de delegación usa <code>gpt-live-1</code> en su ejemplo y documenta, para el backend, la configuración de <code>reasoning</code>, <code>text</code>, <code>max_output_tokens</code> y <code>service_tier</code>. Los nombres exactos de los campos deben verificarse en la referencia de la API antes de usarlos.</p>
+          
+        </section>
+        <section>
+          
+          <h2>Por qué separar la voz del razonamiento</h2>
+          <p>La documentación no explica las razones de diseño, pero las consecuencias de la separación permiten inferirlas. Una conversación hablada exige respuestas en cientos de milisegundos: un silencio de dos segundos se percibe como una falla. El razonamiento útil, en cambio, puede necesitar varios segundos, consultar una base de datos o encadenar herramientas. Pedirle a un mismo modelo que haga ambas cosas obliga a elegir entre fluidez y profundidad.</p><p>Con dos modelos, cada uno optimiza lo suyo. El de voz puede mantener la conversación viva, reconocer una interrupción o pedir una aclaración mientras el de backend trabaja. El de backend puede ser el modelo más capaz disponible, uno más barato para tareas simples o un agente propio con acceso a sistemas internos, sin que eso afecte la naturalidad de la voz. Es el mismo principio de separación de responsabilidades que la ingeniería de software aplica desde hace décadas, llevado a la arquitectura de modelos.</p>
+          
+          
+          
+          
+          
+        </section>
+        <section>
+          
+          <h2>Lo que la separación implica para la ingeniería</h2>
+          <p>Separar la voz del razonamiento no simplifica el sistema: traslada la complejidad a lugares distintos. Para un equipo que construye sobre las APIs de OpenAI, estos son los cambios más concretos.</p>
+          
+          
+          
+          <ul class="article__list"><li><strong>El prompting se divide en dos.</strong> La guía de prompting indica usar las instrucciones de la sesión para el rol, el estilo de habla y el criterio de cuándo pedir ayuda, y darle al modelo de backend los procedimientos y las herramientas. Un prompt único con todo mezclado deja de ser la unidad de trabajo.</li><li><strong>La decisión de delegar es un comportamiento que hay que diseñar.</strong> La ficha del modelo pide describir &quot;en lenguaje natural&quot; cuándo pasarle una tarea al backend. Esa descripción es, en la práctica, una regla de enrutamiento escrita en prosa, y conviene versionarla y probarla como cualquier otra regla.</li><li><strong>Lo que se dice no equivale a lo que se hizo.</strong> La documentación advierte que una frase como &quot;lo estoy verificando&quot; no confirma que el trabajo del backend haya empezado, y recomienda esperar el resultado antes de informar un precio o confirmar una reserva. El riesgo de que la voz prometa algo que el backend no hizo pasa a ser un modo de falla propio de esta arquitectura.</li><li><strong>La concurrencia es parte del diseño.</strong> Como la voz y el backend avanzan en paralelo, la aplicación necesita una política para el trabajo en curso cuando la persona interrumpe, cambia de tema o corta la llamada: terminarlo, cancelarlo o descartarlo.</li><li><strong>Hay canales para inyectar contexto sin hablar.</strong> La sesión acepta agregados en tiempo real: contexto silencioso (<code>session.thinking.append</code>), contenido verificado para decir en voz alta (<code>session.commentary.append</code>) e instrucciones adicionales (<code>session.instructions.append</code>), con un límite de 500 tokens por agregado. Son la forma de que el sistema le pase datos confiables a la voz sin depender de que el modelo los recuerde.</li><li><strong>El modelo de backend queda desacoplado.</strong> Puede cambiarse por uno más capaz o más barato sin tocar la experiencia de voz, y viceversa. Eso habilita probar backends distintos con la misma capa conversacional, algo difícil cuando un solo modelo hace todo.</li></ul>
+          
+        </section>
+        <section>
+          
+          <h2>Costos y operación</h2>
+          <p>El modelo de facturación refleja la misma división. La sesión de voz se cobra por duración, no por tokens: USD 0,05 por minuto activo y USD 0,02 por minuto en espera, una tarifa reducida que aplica a sesiones WebRTC mientras la inferencia está pausada. El uso del modelo de backend y de las herramientas, aclara la ficha, &quot;se factura por separado&quot;.</p><p>Para estimar el costo de un caso de uso hay que sumar, entonces, dos curvas distintas: una lineal en minutos de conversación y otra que depende de cuántas tareas se delegan, a qué modelo y con qué esfuerzo de razonamiento. Una llamada de diez minutos con una sola consulta simple y otra de cinco minutos con varias búsquedas y un modelo de backend de mayor capacidad pueden costar órdenes de magnitud distintos en la segunda curva, aunque la primera sea comparable.</p><p>En lo operativo, los límites de GPT-Live se expresan en sesiones concurrentes, no en tokens por minuto, y son independientes de los de <code>gpt-live-1</code>. Para conectarse, la documentación recomienda WebRTC en navegador, móvil y servidor; ofrece WebSocket como alternativa y SIP para telefonía, además de integraciones con proveedores como LiveKit, Twilio, Telnyx, Bandwidth y Daily/Pipecat. Un canal sideband por WebSocket permite al servidor supervisar o controlar una sesión abierta desde el cliente.</p>
+          
+          
+          
+          
+          
+        </section>
+        <section>
+          
+          <h2>Cuándo elegir cada camino</h2>
+          <p>GPT-Live no reemplaza a las otras dos opciones; resuelve un problema distinto. Una forma razonable de decidir es partir de dónde está la complejidad del caso de uso.</p>
+          
+          
+          
+          <figure class="article__table">
+            <figcaption>Criterios de elección entre los tres caminos (lectura propia a partir de la documentación)</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Criterios de elección entre los tres caminos (lectura propia a partir de la documentación)"><table>
+              <thead><tr><th scope="col">Si el caso de uso…</th><th scope="col">Camino sugerido</th><th scope="col">Motivo</th></tr></thead>
+              <tbody><tr><th scope="row">Es una conversación breve con poca lógica de negocio</th><td>Realtime API</td><td>Un solo modelo, una sola sesión y menos piezas que coordinar</td></tr><tr><th scope="row">Requiere auditar o transformar el texto en cada paso (cumplimiento, redacción de datos sensibles)</th><td>Cadena de voz</td><td>El texto intermedio queda disponible para inspeccionar y registrar</td></tr><tr><th scope="row">Combina una conversación natural, con interrupciones, y tareas que llevan segundos o usan sistemas internos</th><td>GPT-Live con delegación</td><td>La voz sigue fluida mientras el backend razona y consulta</td></tr><tr><th scope="row">Ya cuenta con un agente de texto en producción</th><td>GPT-Live con delegación al cliente</td><td>Se reutiliza el agente existente y se le agrega una capa de voz</td></tr></tbody>
+            </table></div>
+          </figure>
+          
+        </section>
+        <section>
+          
+          <h2>Cómo evaluar un agente con dos modelos</h2>
+          <p>La separación también obliga a evaluar en dos planos. En la capa de voz importan la latencia percibida, el manejo de interrupciones, la calidad de la transcripción y, sobre todo, la decisión de delegar: si delega cuando corresponde, si no delega de más y si espera el resultado antes de afirmar algo. En la capa de backend importan las métricas habituales de un agente: exactitud, uso correcto de herramientas, costo y tiempo por tarea.</p><p>Hay además una métrica que no pertenece a ninguna de las dos capas sino a su unión: la fidelidad entre lo que el backend devolvió y lo que la voz efectivamente dijo. Es el punto en el que un dato correcto puede llegar distorsionado al usuario, y por eso conviene registrarlo y revisarlo con la misma disciplina que se aplica a las <a href="/blog/agentes-ia-salidas-verificables/">salidas verificables de cualquier agente</a>.</p>
+          
+          
+          
+          
+          
+        </section>
+        <section>
+          
+          <h2>Lo que este análisis no puede afirmar</h2>
+          <p>Para mantener el estándar de este blog, conviene dejar claros los límites.</p>
+          
+          
+          
+          <ul class="article__list"><li>El análisis se basa en la ficha del modelo y en las guías de inicio, delegación, prompting y voice agents de la documentación oficial. No probé GPT-Live-1.1 en un proyecto propio ni medí su latencia o su calidad.</li><li>La guía de delegación fue leída de forma parcial; algunas descripciones de su tramo final no pudieron verificarse textualmente.</li><li>La documentación no explica las razones de diseño de la separación: las que se exponen acá son una inferencia a partir de sus consecuencias.</li><li>La ficha no informa si el modelo de voz tiene alguna capacidad de razonamiento propia, ni su ventana de contexto o fecha de corte.</li><li>Los precios y límites corresponden a la fecha de consulta y pueden cambiar.</li></ul>
+          
+        </section>
+        <section>
+          
+          <h2>Conclusión</h2>
+          <p>GPT-Live-1.1 formaliza una idea que los equipos que construyen agentes de voz venían aplicando con más o menos prolijidad: la parte que conversa y la parte que piensa tienen requisitos distintos y conviene tratarlas como componentes distintos. OpenAI la convierte en un contrato de API, con un endpoint propio, una tarifa por minuto para la voz y un backend que se elige y se factura por separado.</p><p>Para quienes diseñan estos sistemas, el cambio principal no es técnico sino de modelo mental. Un agente de voz deja de ser un modelo con un buen prompt y pasa a ser una pequeña arquitectura distribuida, con enrutamiento, concurrencia, dos capas de instrucciones y un punto de integración que hay que observar. Los equipos que ya trabajan con <a href="/blog/ingenieria-agentes-ia-empresa-arquitectura-controles/">arquitecturas de agentes con controles explícitos</a> tienen buena parte de ese camino recorrido.</p>
+          
+          
+          
+          
+          
+        </section>
+        <section>
+          
+          <h2>Referencias</h2>
+          
+          
+          
+          
+          <ul class="article__list"><li>OpenAI. <a href="https://developers.openai.com/api/docs/models/gpt-live-1.1" target="_blank" rel="noopener noreferrer">GPT-Live-1.1</a>. Ficha del modelo, consultada el 26 de noviembre de 2026.</li><li>OpenAI. <a href="https://developers.openai.com/api/docs/guides/live" target="_blank" rel="noopener noreferrer">GPT-Live: guía de inicio</a>. Consultada el 26 de noviembre de 2026.</li><li>OpenAI. <a href="https://developers.openai.com/api/docs/guides/live-delegation" target="_blank" rel="noopener noreferrer">Delegación en GPT-Live</a>. Consultada el 26 de noviembre de 2026.</li><li>OpenAI. <a href="https://developers.openai.com/api/docs/guides/live-prompting" target="_blank" rel="noopener noreferrer">Prompting para GPT-Live</a>. Consultada el 26 de noviembre de 2026.</li><li>OpenAI. <a href="https://developers.openai.com/api/docs/guides/voice-agents" target="_blank" rel="noopener noreferrer">Voice agents</a>. Consultada el 26 de noviembre de 2026.</li></ul>
+          
+        </section>
+      
+      <p class="article__takeaway">En síntesis: GPT-Live-1.1 es un modelo de voz full-duplex que conversa, escucha mientras habla y delega el razonamiento y las herramientas a un modelo de backend que el equipo elige y paga por separado. La separación permite combinar fluidez y profundidad, pero agrega trabajo de ingeniería: dos capas de instrucciones, reglas de delegación, manejo de concurrencia, dos curvas de costo y una evaluación que debe cubrir también la fidelidad entre lo que el backend resolvió y lo que la voz comunicó.</p>
+      
+      <aside class="article__linkedin" aria-labelledby="article-linkedin-title">
+      <svg class="article__linkedin-icon" aria-hidden="true" viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+      <div>
+        <p class="article__conversation-label">Sigamos en LinkedIn</p>
+        <h2 id="article-linkedin-title">¿Te sirvió este artículo? Conectemos en LinkedIn</h2>
+        <p>Ahí comparto cada artículo nuevo, notas cortas sobre arquitectura, IA aplicada y liderazgo de equipos, y las conversaciones que surgen a partir de ellos.</p>
+        <a class="btn btn--primary js-track-linkedin" href="https://www.linkedin.com/in/juliancardozoviggiano/" target="_blank" rel="noopener noreferrer">Seguir en LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </aside>
+      <aside class="article__conversation">
+      <p class="article__conversation-label">Continuemos la conversación</p>
+      <h2>¿Tu equipo está evaluando IA aplicada? Me interesa conocer el problema que están intentando resolver.</h2>
+      <p>Si este tema se relaciona con tu producto, equipo o investigación, escribime. Respondo personalmente y sin compromiso comercial.</p>
+      <a class="btn btn--primary js-track-conversation" href="mailto:julian.cardozo.viggiano@gmail.com?subject=Conversaci%C3%B3n%20sobre%3A%20GPT-Live-1.1%3A%20la%20voz%20y%20el%20razonamiento%20pasan%20a%20ser%20dos%20modelos%20distintos&amp;body=%C2%BFTu%20equipo%20est%C3%A1%20evaluando%20IA%20aplicada%3F%20Me%20interesa%20conocer%20el%20problema%20que%20est%C3%A1n%20intentando%20resolver.%0A%0ALlegu%C3%A9%20desde%20el%20art%C3%ADculo%3A%20GPT-Live-1.1%3A%20la%20voz%20y%20el%20razonamiento%20pasan%20a%20ser%20dos%20modelos%20distintos%0Ahttps%3A%2F%2Fjuliancardozo.github.io%2Fblog%2Fgpt-live-voz-razonamiento-separados-openai-api%2F">Escribirme sobre este tema</a>
+    </aside>
+    </div>
+  </div>
+  <section class="shell article__related" aria-labelledby="related-articles-title">
+    <p class="section__eyebrow">Seguir leyendo</p>
+    <h2 id="related-articles-title">Artículos relacionados</h2>
+    <ul>
+      <li data-cat="ia-agentes"><a href="/blog/ingenieria-agentes-ia-empresa-arquitectura-controles/" class="js-track-related-article">
+        <span class="cat-label" data-cat="ia-agentes">IA y agentes</span>
+        <strong>Ingeniería de agentes de IA en la empresa: de la demo al sistema en producción</strong>
+        <small>Una guía técnica para diseñar asistentes y arquitecturas agénticas que interactúan con sistemas empresariales: cuándo conviene un agente, una arquitectura de referencia, RAG, gestión de contexto, MCP, la elección entre LangGraph, Strands, LangChain, LlamaIndex o el SDK directo, un ejemplo verificado con Python y FastAPI, controles, testing, observabilidad, trabajo con otros equipos y un mapa de aprendizaje.</small>
+      </a></li><li data-cat="ia-agentes"><a href="/blog/agentes-ia-salidas-verificables/" class="js-track-related-article">
+        <span class="cat-label" data-cat="ia-agentes">IA y agentes</span>
+        <strong>IA para compliance: una respuesta sin evidencia es un riesgo operativo</strong>
+        <small>Diseño de agentes verificables para privacidad: evidencia rastreable, incertidumbre explícita y revisión humana.</small>
+      </a></li><li data-cat="modelos-ia"><a href="/blog/gpt-6-astra-openai-superinteligencia-especulaciones/" class="js-track-related-article">
+        <span class="cat-label" data-cat="modelos-ia">Modelos y tendencias de IA</span>
+        <strong>OpenAI lanza GPT-6 Astra: capacidad de frontera, presión competitiva y debate sobre superinteligencia</strong>
+        <small>Análisis técnico y estratégico del lanzamiento de GPT-6 Astra: capacidades declaradas, arquitectura de producto y qué sí (y qué no) significa hablar de superinteligencia.</small>
+      </a></li>
+    </ul>
+    <p class="article__related-more">
+      <a href="/blog/?categoria=ia-agentes#articulos" class="js-track-related-category">Más artículos de IA y agentes <span aria-hidden="true">→</span></a>
+      
+    </p>
+  </section>
+</article><script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs';
+  const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  mermaid.initialize({ startOnLoad: true, theme: dark ? 'dark' : 'neutral', securityLevel: 'strict', fontFamily: 'Helvetica, Arial, sans-serif', themeVariables: dark ? { fontSize: '15px', edgeLabelBackground: '#161a1f', textColor: '#e9eaed' } : { fontSize: '15px' }, flowchart: { padding: 16 } });
+</script>
+</main>
+<footer class="site-footer">
+  <div class="shell site-footer__inner">
+    <p class="site-footer__name">Julián Cardozo · 2026</p>
+    <p class="site-footer__note">Sitio estático sin frameworks ni dependencias: HTML, CSS y un generador propio en Node.</p>
+    <ul class="site-footer__links">
+      <li><a href="/portfolio/">Portfolio</a></li>
+      <li><a href="/newsletter/">Newsletter</a></li>
+      <li><a href="/privacidad/">Privacidad</a></li>
+      <li><a href="https://github.com/juliancardozo" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li><a class="js-track-linkedin" href="https://www.linkedin.com/in/juliancardozoviggiano/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="mailto:julian.cardozo.viggiano@gmail.com">Email</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>
