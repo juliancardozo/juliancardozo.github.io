@@ -254,32 +254,49 @@ export const en = {
       gainedLabel: 'Capability gained',
       stages: [
         {
-          period: 'Foundations',
-          title: 'Computer science and software engineering',
-          body: "Algorithms, data structures, databases and design patterns. The part that doesn't expire: when a system goes down at three in the morning, what helps is understanding what's happening underneath.",
-          gained: 'Judgment to reason about systems, not just use them.',
-        },
-        {
           period: 'Early years',
           title: 'Java developer',
+          roles: [
+            { org: 'ST Consultores', role: 'Java Developer', dates: '2011 – 2015' },
+            { org: 'Atos', role: 'Backend Java Engineer / Business Analyst · financial clients', dates: '2015 – 2019' },
+          ],
           body: "Backend, REST APIs, Spring, persistence, message queues. Enterprise systems where an error isn't a cosmetic bug: it's a transaction that never happened.",
           gained: 'Solid backend skills and respect for data consistency.',
         },
         {
-          period: 'Banking and payments',
-          title: 'Transactions, security and regulation',
-          body: 'I worked where money actually moves: reconciliation, payment states, auditing, access control and regulatory requirements that are not negotiable.',
+          period: 'Foundations',
+          title: 'Computer science and software engineering',
+          roles: [
+            { org: 'Universidad Católica del Uruguay', role: 'BSc in Computer Science', dates: '2023' },
+          ],
+          body: "My degree in Computer Science gave me the professional foundation that still underpins my technical decisions: algorithms and data structures, software engineering, networking, security, functional programming and several languages, plus accounting for a business perspective. Also teamwork and leadership. I studied before generative AI arrived, and I value that: I learned the fundamentals of systems engineering from the ground up, and that is what lets me judge what an AI produces today.",
+          gained: 'Judgment to reason about systems, not just use them.',
+        },
+        {
+          period: 'Digital banking',
+          title: 'Microservices on top of the core banking system',
+          roles: [
+            { org: 'F1RST by Santander', role: 'Backend Software Engineer', dates: '2022 – 2023' },
+            { org: 'F1RST by Santander', role: 'Technical Product Manager · digital banking and cross-border', dates: '2023 – 2024' },
+          ],
+          body: 'I built the first microservices that talked to the core banking system in the re-engineering of Santander Uruguay’s digital banking. Later, as Technical Product Manager, I coordinated multiple backend, frontend and mobile teams.',
           gained: 'Understanding a payment as an auditable state machine, not an HTTP call.',
         },
         {
-          period: 'Fintech',
+          period: 'Regional platform',
           title: 'Scale, integration and speed',
+          roles: [
+            { org: 'Scanntech', role: 'Platform Technical Lead · Club de Promociones', dates: '2024 – 2025' },
+          ],
           body: 'Volume, third-party integrations, webhooks, observability and short delivery cycles without lowering the security bar.',
           gained: "Designing for integration: every real system lives alongside others you don't control.",
         },
         {
           period: 'Agency and clients',
           title: 'Product, design and communication',
+          roles: [
+            { org: 'Pambú', role: 'Co-founder · technology lead', dates: '2012 – 2022' },
+          ],
           body: 'I founded and worked in a development and digital marketing agency: websites, e-commerce, branding and complete deliveries for real clients, with a budget and a deadline.',
           gained: 'Selling, designing and communicating a solution, not just building it.',
         },
@@ -293,6 +310,9 @@ export const en = {
         {
           period: 'Today',
           title: 'Engineering Manager',
+          roles: [
+            { org: 'itti', role: 'Engineering Manager, Platform · 10 people across 3 teams', dates: '2025 – 2026' },
+          ],
           body: 'I lead cross-functional teams: architecture, platform, priorities and the conversation with the business. Less of my own code and more decisions that enable other people’s code.',
           gained: 'Technical strategy, mentoring and translating between engineering and business.',
         },

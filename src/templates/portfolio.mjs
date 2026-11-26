@@ -111,6 +111,7 @@ const showcaseItem = ({ project, index, group, t, articles, email, labels }) => 
         ${isPrivate(project) ? '' : codeLinks(project, t, labels, email)}
         ${hasCaseStudy(project) ? `<a class="link link--strong" href="${projectHref(project, t)}">${esc(labels.caseStudy)}<span class="link__arrow" aria-hidden="true">→</span></a>` : ''}
       </div>
+      ${project.demoNote ? `<p class="demo-note">${esc(project.demoNote)}</p>` : ''}
       ${isPrivate(project) ? codeLinks(project, t, labels, email) : ''}
       ${articleList(articles, t, labels)}
     </div>

@@ -277,32 +277,49 @@ export const content = {
         gainedLabel: 'Capacidad que sumó',
         stages: [
           {
-            period: 'Fundamentos',
-            title: 'Informática e ingeniería de software',
-            body: 'Algoritmos, estructuras de datos, bases de datos y patrones de diseño. La parte que no caduca: cuando un sistema se cae a las tres de la mañana, lo que sirve es entender qué está pasando por debajo.',
-            gained: 'Criterio para razonar sobre sistemas, no solo para usarlos.',
-          },
-          {
             period: 'Primeros años',
             title: 'Desarrollador Java',
+            roles: [
+              { org: 'ST Consultores', role: 'Java Developer', dates: '2011 – 2015' },
+              { org: 'Atos', role: 'Backend Java Engineer / Business Analyst · clientes financieros', dates: '2015 – 2019' },
+            ],
             body: 'Backend, APIs REST, Spring, persistencia, colas de mensajes. Sistemas empresariales donde un error no es un bug estético: es una transacción que no ocurrió.',
             gained: 'Solidez en backend y respeto por la consistencia de los datos.',
           },
           {
-            period: 'Banca y medios de pago',
-            title: 'Transacciones, seguridad y normativa',
-            body: 'Trabajé donde el dinero se mueve de verdad: conciliación, estados de pago, auditoría, control de acceso y requisitos regulatorios que no son negociables.',
+            period: 'Fundamentos',
+            title: 'Informática e ingeniería de software',
+            roles: [
+              { org: 'Universidad Católica del Uruguay', role: 'Licenciatura en Informática', dates: '2023' },
+            ],
+            body: 'La Licenciatura en Informática me dio la base profesional que sigue sosteniendo mis decisiones técnicas: algoritmos y estructuras de datos, ingeniería de software, redes, seguridad, programación funcional y varios lenguajes, además de contabilidad para la mirada de negocio. También trabajo en equipo y liderazgo. La cursé antes de la llegada de la IA generativa y lo valoro: aprendí los fundamentos de la ingeniería en sistemas desde la base, y eso es lo que hoy me permite evaluar con criterio lo que produce una IA.',
+            gained: 'Criterio para razonar sobre sistemas, no solo para usarlos.',
+          },
+          {
+            period: 'Banca digital',
+            title: 'Microservicios sobre el core bancario',
+            roles: [
+              { org: 'F1RST by Santander', role: 'Backend Software Engineer', dates: '2022 – 2023' },
+              { org: 'F1RST by Santander', role: 'Technical Product Manager · banca digital y cross-border', dates: '2023 – 2024' },
+            ],
+            body: 'Desarrollé los primeros microservicios que se comunicaban con el core bancario en la reingeniería de la banca digital de Santander Uruguay. Después, como Technical Product Manager, coordiné múltiples equipos de backend, frontend y mobile.',
             gained: 'Entender un pago como una máquina de estados auditable, no como una llamada HTTP.',
           },
           {
-            period: 'Fintech',
+            period: 'Plataforma regional',
             title: 'Escala, integración y velocidad',
+            roles: [
+              { org: 'Scanntech', role: 'Platform Technical Lead · Club de Promociones', dates: '2024 – 2025' },
+            ],
             body: 'Volumen, integraciones con terceros, webhooks, observabilidad y ciclos de entrega cortos sin bajar la vara de seguridad.',
             gained: 'Diseñar para la integración: todo sistema real convive con otros que no controlás.',
           },
           {
             period: 'Agencia y clientes',
             title: 'Producto, diseño y comunicación',
+            roles: [
+              { org: 'Pambú', role: 'Cofundador · a cargo de tecnología', dates: '2012 – 2022' },
+            ],
             body: 'Fundé y participé en una agencia de desarrollo y marketing digital: sitios, e-commerce, branding y entregas completas para clientes reales, con presupuesto y fecha.',
             gained: 'Vender, diseñar y comunicar una solución, no solo construirla.',
           },
@@ -317,6 +334,9 @@ export const content = {
           {
             period: 'Hoy',
             title: 'Engineering Manager',
+            roles: [
+              { org: 'itti', role: 'Engineering Manager, Plataforma · 10 personas en 3 equipos', dates: '2025 – 2026' },
+            ],
             body: 'Lidero equipos multidisciplinarios: arquitectura, plataforma, prioridades y la conversación con negocio. Menos código propio y más decisiones que habilitan el código de otros.',
             gained: 'Estrategia técnica, mentoring y traducción entre ingeniería y negocio.',
           },

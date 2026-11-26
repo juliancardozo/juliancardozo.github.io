@@ -22,6 +22,7 @@ const featuredCard = (project, t, index, wide = false) => `
       ${project.demoUrl ? externalLink(project.demoUrl, project.demoLabel || t.ui.viewDemo) : ''}
       ${project.repositoryUrl ? externalLink(project.repositoryUrl, t.ui.viewRepo) : ''}
     </div>
+    ${project.demoNote ? `<p class="demo-note">${esc(project.demoNote)}</p>` : ''}
   </div>
 </article>`;
 
@@ -120,6 +121,12 @@ export const home = ({ t, featured, pillars }) => {
       <h2 class="section__title" id="recorrido-title">${esc(s.recorrido.title)}</h2>
       <p class="section__lead">${esc(s.recorrido.lead)}</p>
     </header>
+    <aside class="about__future about__future--top" data-reveal>
+      <p class="about__future-label">${esc(s.acerca.future.label)}</p>
+      <h3>${esc(s.acerca.future.title)}</h3>
+      <p>${esc(s.acerca.future.body)}</p>
+      ${s.acerca.future.cta ? cvButton(s.acerca.future.cta, 'primary', 'about__future-cta') : ''}
+    </aside>
     <ol class="path">
       ${[...s.recorrido.stages]
         .reverse()
@@ -128,18 +135,22 @@ export const home = ({ t, featured, pillars }) => {
         <div class="path__marker" aria-hidden="true"></div>
         <p class="path__period">${esc(stage.period)}</p>
         <h3 class="path__title">${esc(stage.title)}</h3>
+        ${
+          stage.roles?.length
+            ? `<ul class="path__roles">${stage.roles
+                .map(
+                  (r) =>
+                    `<li><strong class="path__org">${esc(r.org)}</strong><span class="path__role">${esc(r.role)}</span><span class="path__dates">${esc(r.dates)}</span></li>`,
+                )
+                .join('')}</ul>`
+            : ''
+        }
         <p class="path__body">${esc(stage.body)}</p>
         <p class="path__gained"><span>${esc(s.recorrido.gainedLabel)}</span>${esc(stage.gained)}</p>
       </li>`,
         )
         .join('')}
     </ol>
-    <aside class="about__future" data-reveal>
-      <p class="about__future-label">${esc(s.acerca.future.label)}</p>
-      <h3>${esc(s.acerca.future.title)}</h3>
-      <p>${esc(s.acerca.future.body)}</p>
-      ${s.acerca.future.cta ? cvButton(s.acerca.future.cta, 'primary', 'about__future-cta') : ''}
-    </aside>
   </div>
 </section>
 

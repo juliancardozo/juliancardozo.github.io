@@ -34,6 +34,7 @@ export const projectPage = ({ t, project, others, articles = [] }) => {
       ${project.demoUrl ? externalLink(project.demoUrl, project.demoLabel || u.viewDemo, 'btn btn--primary') : ''}
       ${project.repositoryUrl ? externalLink(project.repositoryUrl, u.viewRepo, 'btn btn--ghost') : ''}
     </div>
+    ${project.demoNote ? `<p class="demo-note">${esc(project.demoNote)}</p>` : ''}
   </div>
 
   <div class="shell case__hero">${cover(project, t, { eager: true })}</div>

@@ -327,6 +327,9 @@ export const projects = {
   },
 
   'neuro-candombe': {
+    demoLabel: 'Try the app',
+    demoNote:
+      "Warming up the drumheads: the first generation can take up to a minute. The backend runs on Render's free plan and falls asleep when nobody is playing; like the drums before heading down Isla de Flores, it needs its fire to tune up.",
     tagline: 'A Transformer that plays chico, repique and piano drums.',
     categoryLabel: 'AI and music',
     audience: 'Musicians, teachers and researchers who want to listen to, study or reuse candombe patterns.',

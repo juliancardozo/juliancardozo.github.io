@@ -464,7 +464,10 @@ export const projects = [
       'Reemplazar los golpes sintetizados por un banco de muestras grabadas.',
     ],
     repositoryUrl: 'https://github.com/juliancardozo/Neuro-Candombe-engine',
-    demoUrl: '',
+    demoUrl: 'https://ai-candombe.netlify.app/',
+    demoLabel: 'Probar la app',
+    demoNote:
+      'Calentando las lonjas: la primera generación puede tardar hasta un minuto. El backend corre en el plan gratuito de Render y se duerme cuando nadie toca; como los tambores antes de salir por Isla de Flores, necesita su fuego para templar.',
   },
 
   {
