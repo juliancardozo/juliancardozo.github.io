@@ -6,6 +6,180 @@ import { categories } from './categories.js';
 
 const articleEntries = [
   {
+    slug: 'pagos-transfronterizos-2027-agentes-ia-engineering-management',
+    seoTitle: 'Pagos transfronterizos hacia 2027: agentes de IA, metas del G20 y adopción en equipos fintech',
+    seoDescription: 'Una lectura desde engineering management del mercado de pagos transfronterizos hacia 2027: qué se mostró en el Singapore FinTech Festival 2026, qué dicen el FMI, el FSB, el BIS y la investigación sobre AP2, y cómo pueden adoptar agentes de IA los managers, VPs y heads of product.',
+    title: 'Pagos transfronterizos hacia 2027: los agentes de IA llegan antes que las reglas',
+    description: 'En el Singapore FinTech Festival 2026 los agentes de IA aparecieron como el nuevo actor de los pagos transfronterizos. Al mismo tiempo, el FSB reconoce que las metas del G20 para 2027 avanzan de forma lenta y desigual. Este artículo cruza la cobertura del evento con trabajos del FMI, el BIS y la investigación reciente sobre seguridad de protocolos de pago agéntico, y propone criterios de adopción para managers de ingeniería, VPs y heads of product.',
+    category: 'Fintech y pagos',
+    tags: ['Fintech', 'Pagos', 'Agentes', 'Liderazgo'],
+    date: '2026-12-03',
+    readingTime: '10 min de lectura',
+    projectSlug: '',
+    relatedSlugs: ['open-finance-argentina-arquitectura-apis-consentimiento', 'webhooks-pagos-maquinas-de-estado', 'ingenieria-agentes-ia-empresa-arquitectura-controles'],
+    contextLabel: 'Análisis · Singapore FinTech Festival 2026, FMI, FSB, BIS y papers de arXiv',
+    sourceUrl: 'https://www.fintechfutures.com/ai-in-fintech/sff-2026-ai-agents-enter-the-cross-border-payments-market',
+    sourceLabel: 'SFF 2026: AI agents enter the cross-border payments market (FinTech Futures)',
+    lead: 'Los pagos transfronterizos llevan años con el mismo diagnóstico: son caros, lentos y poco transparentes. El G20 se propuso corregirlo con metas a fines de 2027, y el propio Consejo de Estabilidad Financiera (FSB) admite que no se van a cumplir a escala global. En ese contexto, el Singapore FinTech Festival de noviembre de 2026 instaló un actor nuevo en la conversación: agentes de IA que eligen la ruta, convierten la moneda, completan los controles de cumplimiento y ejecutan el pago. Para quienes dirigen equipos de ingeniería y producto en fintech, la pregunta ya no es si esto va a llegar, sino qué parte del sistema conviene dejar en manos de un agente y qué parte no.',
+    sections: [
+      {
+        title: 'Qué se mostró en Singapur',
+        paragraphs: [
+          'FinTech Futures publicó el 19 de noviembre de 2026 una crónica del festival con un argumento central: los pagos agénticos, que hasta ahora se ensayaban sobre todo en el comercio doméstico, empiezan a extenderse al comercio transfronterizo. La nota también señala un límite: la infraestructura para pagos agénticos entre empresas (B2B) de un país a otro está todavía en una etapa temprana. Entre los ejemplos menciona a LianLian y su plataforma XWorker, que organiza agentes especializados para convertir objetivos de negocio en tareas ejecutadas.',
+          'El regulador marcó el tono. Según la cobertura de DigitalToday, el viceprimer ministro Gan Kim Yong, presidente de la Autoridad Monetaria de Singapur (MAS), presentó tres misiones nacionales de IA para el sector financiero; una de ellas apunta a crear un entorno seguro para que los agentes de IA participen en transacciones. Ravi Menon, presidente de GFTN, habló de Project Nexus, la iniciativa para conectar los sistemas nacionales de pagos inmediatos, y sostuvo que los agentes pueden encargarse de la conversión de monedas, de los formatos de mensaje y de los procedimientos de cumplimiento entre sistemas distintos. Agregó una condición: hacen falta estándares comunes de verificación de identidad y de autorización de transacciones para que un agente opere con seguridad entre países.',
+          'Del lado de la industria hubo anuncios y demostraciones, como un memorando entre NETS y Ant International para que usuarios autoricen a agentes a pagar en comercios de Singapur, o la presentación de Tencent sobre pagos con agentes y remesas. Conviene leerlos como lo que son: planes y prototipos, en su mayoría comunicados por las propias empresas, y no volumen comercial probado.',
+        ],
+      },
+      {
+        title: 'El punto de partida: las metas de 2027',
+        paragraphs: [
+          'En 2021 el G20 aprobó metas cuantitativas para los pagos transfronterizos, la mayoría con vencimiento a fines de 2027. Entre ellas: que el costo promedio de un pago minorista no supere el 1 %, que el de una remesa no supere el 3 % y que la mayoría de los pagos se acrediten en menos de una hora. El informe de progreso del FSB de octubre de 2025 fue directo: "es improbable que se logren mejoras satisfactorias a nivel global en línea con el calendario de 2027". Los indicadores de 2025 mostraban solo una leve mejora respecto de 2023, con el costo de las remesas descrito como "persistente".',
+          'El informe de noviembre de 2026 confirma la tendencia. El trabajo de política internacional está "en gran medida completado", pero el avance en costo, velocidad, acceso y transparencia para el usuario final "sigue siendo gradual y desigual" entre segmentos y jurisdicciones. Las tres prioridades que fija el FSB son la interoperabilidad de los sistemas de pago, los marcos legales y de supervisión, y el intercambio de datos y estándares de mensajería.',
+          'Leído desde la ingeniería, esa lista explica por qué los agentes entran por este mercado. Buena parte de la fricción transfronteriza no está en el movimiento del dinero sino en el trabajo alrededor: elegir el corredor, traducir formatos de mensaje, validar datos de beneficiarios, resolver excepciones de cumplimiento y conciliar. Es trabajo de coordinación con reglas complejas y documentación dispersa, el tipo de tarea en la que un modelo de lenguaje aporta valor.',
+        ],
+      },
+      {
+        title: 'Lo que dicen las instituciones: separar lo probabilístico de lo determinístico',
+        paragraphs: [
+          'La nota del FMI "Agentic AI and Payment Systems" (Davidovic y Tourpe, abril de 2026) ofrece el marco más útil para un equipo técnico. Describe el paso del "click-to-pay" al "decide-to-pay" y plantea el problema central: conciliar la toma de decisiones probabilística y adaptativa de un agente con los requisitos determinísticos de la infraestructura de pagos. Propone pensar el sistema en tres capas.',
+        ],
+        blocks: [
+          {
+            type: 'mermaid',
+            caption: 'Las tres capas del pago agéntico, según la nota del FMI (adaptación propia)',
+            description: 'La capa de intención y orquestación, donde opera el agente, es probabilística. La capa de control y autorización aplica límites, mandatos e identidad del agente de forma determinística. La capa de liquidación entrega la firmeza legal del pago. Solo las instrucciones que pasan el control llegan a la liquidación; las excepciones vuelven a una persona.',
+            text: `flowchart TB
+  I["1 · Intención y orquestación<br/>agente: ruta, moneda, cumplimiento<br/>(probabilístico)"] -->|"instrucción propuesta"| C["2 · Control y autorización<br/>límites, mandatos, know-your-agent<br/>(determinístico)"]
+  C -->|"aprobada"| S["3 · Liquidación<br/>firmeza legal, conciliación<br/>(determinístico)"]
+  C -->|"excepción"| H["Revisión humana"]
+  H -->|"aprobada"| S`,
+          },
+          {
+            type: 'p',
+            text: 'Las recomendaciones de la nota se traducen casi directamente en decisiones de arquitectura: separar el razonamiento del agente de la ejecución del pago, invertir en trazabilidad de cada autorización, desarrollar marcos de identidad de agentes ("Know-Your-Agent") y prever mecanismos de contención como un interruptor de apagado. También advierte que la supervisión humana "no es suficiente por sí sola", en especial cuando los tiempos de decisión se comprimen.',
+          },
+          {
+            type: 'p',
+            text: 'El Banco de Pagos Internacionales (BIS) aporta evidencia desde el lado mayorista. En el Working Paper 1310, Aldasoro y Desai probaron un modelo de razonamiento como asistente de gestión de liquidez intradía en un sistema de liquidación bruta en tiempo real. El agente "replica de cerca las prácticas prudenciales" de gestión de caja y, en modo operador, escala a revisión humana las instrucciones atípicas o potencialmente fraudulentas. Los autores insisten en la gobernanza con una persona en el circuito, la transparencia y el riesgo de proveedores. El BIS continúa esa línea con Project Agenti, junto al Banco de Canadá y el Banco Nacional Suizo, que construye un simulador de pagos con agentes para estudiar liquidez y propagación de shocks.',
+          },
+        ],
+      },
+      {
+        title: 'Lo que dice la investigación: el protocolo no alcanza',
+        paragraphs: [
+          'Los protocolos de pago agéntico, como el Agent Payments Protocol (AP2) de Google, definen mandatos firmados que expresan qué puede pagar un agente en nombre de una persona. La investigación de 2026 muestra que un protocolo bien diseñado no garantiza una implementación segura.',
+        ],
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              '**"Whispers of Wealth"** (Debi, Zhu y Sen Gupta, enero de 2026). Construyen un agente de compras sobre AP2 y demuestran dos ataques por inyección de instrucciones: uno manipula el ranking de productos y otro extrae datos sensibles del usuario. Concluyen que "prompts adversariales simples pueden subvertir de forma confiable el comportamiento del agente".',
+              '**"Zero-Trust Runtime Verification for Agentic Payment Protocols"** (Lan, Kaul, Jones y Westrum, febrero de 2026). Encuentran brechas entre la especificación de AP2 y su comportamiento en ejecución, con reintentos, concurrencia y orquestación como fuentes de ataques de repetición. Proponen vincular cada mandato a su contexto y consumirlo una sola vez mediante nonces con vencimiento; en simulación, la verificación agrega unos 3,8 ms con hasta 10.000 transacciones por segundo.',
+            ],
+          },
+          {
+            type: 'p',
+            text: 'La lección para un equipo de pagos es conocida: idempotencia, consumo único y vinculación al contexto son las mismas propiedades que ya se exigen a un webhook o a una orden de pago. Con agentes, dejan de ser buenas prácticas y pasan a ser la frontera de seguridad.',
+          },
+        ],
+      },
+      {
+        title: 'Un modelo de adopción por niveles de riesgo',
+        paragraphs: [
+          'La propuesta que sigue es un modelo propio, no una norma. Ordena los casos de uso según cuánto pueden mover dinero sin intervención humana, y sugiere empezar por los niveles bajos aunque los altos sean los que se ven en las demostraciones.',
+        ],
+        blocks: [
+          {
+            type: 'table',
+            caption: 'Niveles de adopción de agentes en pagos transfronterizos (modelo propio)',
+            head: ['Nivel', 'Qué hace el agente', 'Ejemplos', 'Control mínimo'],
+            rows: [
+              ['0 · Asistencia interna', 'Lee y resume; no actúa sobre pagos', 'Explicar rechazos de un corredor, redactar respuestas de soporte, documentar formatos ISO 20022', 'Revisión de calidad por muestreo'],
+              ['1 · Recomendación', 'Propone; una persona decide', 'Elegir ruta o proveedor de FX, priorizar alertas de cumplimiento, sugerir conciliaciones', 'Registro de cada sugerencia y de la decisión final'],
+              ['2 · Ejecución acotada', 'Ejecuta dentro de límites determinísticos', 'Reintentos, reparación de datos de beneficiario, pagos recurrentes bajo un mandato', 'Mandatos de consumo único, límites por monto y corredor, interruptor de apagado'],
+              ['3 · Autonomía delegada', 'Decide y paga por cuenta de un cliente', 'Tesorería B2B que cubre facturas en varias monedas', 'Identidad del agente, sandbox regulatorio, responsabilidad legal acordada'],
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Recomendaciones para managers de ingeniería',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              '**Separar razonamiento y ejecución en el código, no solo en el diagrama.** El agente produce una instrucción propuesta; un servicio determinístico, con sus propias pruebas, la valida y la ejecuta. Ninguna credencial de pago debería estar al alcance del agente.',
+              '**Tratar cada mandato como una orden de pago.** Idempotencia, consumo único, vencimiento y vinculación al contexto, con pruebas de concurrencia y de reintentos. Los papers sobre AP2 muestran que ahí aparecen las fallas.',
+              '**Incorporar la inyección de instrucciones al modelo de amenazas.** Cualquier texto externo que lee el agente, desde una factura hasta la descripción de un comercio, es entrada no confiable. Conviene sumar ejercicios de red teaming a la revisión de seguridad habitual.',
+              '**Medir con datos de producción, no con demostraciones.** Tasa de excepciones escaladas, tiempo de resolución, errores evitados y errores introducidos por el agente, comparados con la línea de base manual.',
+              '**Cuidar la formación del equipo.** Las personas que hoy resuelven excepciones de cumplimiento son las que mejor saben dónde se equivoca un agente. Sumarlas al diseño de evaluaciones rinde más que reemplazarlas.',
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Recomendaciones para VPs y líderes de ingeniería',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              '**Definir la política de autonomía antes que la herramienta.** Qué nivel de la tabla se permite en cada línea de negocio, quién lo aprueba y con qué evidencia se sube de nivel.',
+              '**Hacer que la trazabilidad sea un requisito de plataforma.** Cada decisión del agente debe poder reconstruirse: entrada, modelo y versión, herramientas usadas, regla que la autorizó. Es lo que pedirá un auditor y lo que pide el FMI.',
+              '**Gestionar el riesgo de proveedores de modelos.** Tanto el BIS como el FMI señalan la concentración en pocos proveedores y la ciberresiliencia. Conviene poder cambiar de modelo sin rehacer los controles.',
+              '**Seguir de cerca los sandboxes regulatorios.** Singapur anunció uno para agentes que mueven dinero. Participar temprano permite influir en los estándares de identidad de agentes en lugar de adaptarse después.',
+              '**Presupuestar la adopción como un programa, no como una prueba de concepto.** La parte costosa no es el agente, sino los controles, la evaluación continua y el cambio de procesos.',
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Recomendaciones para heads of product',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              '**Empezar por el dolor que el FSB ya midió.** Costo, velocidad, acceso y transparencia son las cuatro dimensiones en las que los usuarios siguen sin ver mejoras. Un agente que reduce el tiempo de resolución de un pago retenido tiene un valor más claro que uno que inicia pagos por su cuenta.',
+              '**Diseñar el consentimiento como parte del producto.** Qué puede hacer el agente, hasta qué monto, en qué corredores y por cuánto tiempo. Es la misma lógica de consentimiento que exige Open Finance, aplicada a un nuevo tipo de actor.',
+              '**Mostrar al usuario lo que el agente hizo y por qué.** La transparencia es una de las metas del G20 y también una condición de confianza. Tencent planteó en Singapur un esquema de autorización progresiva; es un buen patrón de producto.',
+              '**Priorizar B2B con cautela.** Es donde está el volumen y donde la crónica de FinTech Futures ubica la infraestructura menos madura. Conviene empezar con clientes que ya tengan procesos de aprobación internos sólidos.',
+              '**Separar el anuncio de la métrica.** Muchas novedades del festival son memorandos y prototipos. La hoja de ruta debería apoyarse en datos propios de uso y no en la intensidad del ciclo de noticias.',
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Hacia 2027',
+        paragraphs: [
+          'Las metas del G20 vencen a fines de 2027 y el FSB ya anticipa que no se cumplirán a escala global. Los agentes de IA no van a resolver la falta de interoperabilidad entre sistemas ni los marcos legales pendientes, que son el núcleo del problema. Sí pueden reducir el trabajo manual que rodea cada pago y hacer más visible lo que hoy es opaco. Para que eso ocurra sin agregar riesgos nuevos, la arquitectura tiene que dejar al agente en la capa de intención y mantener la autorización y la liquidación bajo reglas determinísticas, auditables y probadas. Es una decisión de ingeniería, pero también de liderazgo: define qué se automatiza, a qué ritmo y con qué evidencia.',
+        ],
+      },
+      {
+        title: 'Referencias',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              'FinTech Futures. [SFF 2026: AI agents enter the cross-border payments market](https://www.fintechfutures.com/ai-in-fintech/sff-2026-ai-agents-enter-the-cross-border-payments-market). 19 de noviembre de 2026.',
+              'Lee, J. [Singapore FinTech Festival 2026 opens with AI finance innovation, reshaping global payments in focus](https://www.digitaltoday.co.kr/en/view/127610/singapore-fintech-festival-2026-opens-ai-finance-innovation-international-payments-interoperability-in-focus). DigitalToday, 18 de noviembre de 2026.',
+              'Davidovic, S. y Tourpe, H. [Agentic AI and Payment Systems](https://www.imf.org/en/Publications/imf-notes/Issues/2026/04/22/how-agentic-ai-will-reshape-payments-575560). IMF Note 2026/004, Fondo Monetario Internacional, abril de 2026.',
+              'Financial Stability Board. [G20 Roadmap for Enhancing Cross-border Payments: Consolidated progress report for 2026](https://www.fsb.org/2026/11/g20-roadmap-for-enhancing-cross-border-payments-consolidated-progress-report-for-2026/). 16 de noviembre de 2026.',
+              'Financial Stability Board. [G20 Roadmap for Cross-border Payments: Consolidated progress report for 2025](https://www.fsb.org/2025/10/g20-roadmap-for-cross-border-payments-consolidated-progress-report-for-2025/). 9 de octubre de 2025.',
+              'Aldasoro, I. y Desai, A. [AI agents for cash management in payment systems](https://www.bis.org/publ/work1310.pdf). BIS Working Papers 1310, noviembre de 2025.',
+              'BIS Innovation Hub. [Project Agenti: exploring agentic AI in wholesale payment systems](https://www.bis.org/node/87745). Actualizado el 14 de octubre de 2026.',
+              'Debi, T., Zhu, W. y Sen Gupta, P. [Whispers of Wealth: Red-Teaming Google’s Agent Payments Protocol via Prompt Injection](https://arxiv.org/abs/2601.22569). arXiv, enero de 2026 (IMNS 2026).',
+              'Lan, Q., Kaul, A., Jones, S. y Westrum, S. [Zero-Trust Runtime Verification for Agentic Payment Protocols: Mitigating Replay and Context-Binding Failures in AP2](https://arxiv.org/abs/2602.06345). arXiv, febrero de 2026.',
+            ],
+          },
+        ],
+      },
+    ],
+    takeaway: 'En síntesis: los agentes de IA entran al mercado de pagos transfronterizos por el trabajo que rodea al pago (ruteo, formatos, cumplimiento y conciliación), justo cuando el FSB reconoce que las metas del G20 para 2027 no se alcanzarán a escala global. El FMI, el BIS y la investigación sobre AP2 coinciden en una regla de diseño: el agente propone y un sistema determinístico autoriza y liquida. La adopción conviene planificarla por niveles de riesgo, con trazabilidad, mandatos de consumo único y métricas de producción.',
+  },
+  {
     slug: 'openai-agents-api-arquitectura-harness-skills',
     seoTitle: 'OpenAI Agents API: la arquitectura del harness explicada en lo básico',
     seoDescription: 'Una introducción breve a la arquitectura de la Agents API de OpenAI: qué es el harness, qué hace el entorno, qué queda en manos de la aplicación, cómo se cargan las skills y qué dicen los papers y repositorios recientes.',
