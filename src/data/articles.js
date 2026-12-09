@@ -6,6 +6,231 @@ import { categories } from './categories.js';
 
 const articleEntries = [
   {
+    slug: 'arquitectura-orientada-eventos-kafka-spring-boot-aws',
+    seoTitle: 'Arquitectura orientada a eventos con Kafka, Spring Boot y AWS: decisiones para producción',
+    seoDescription: 'Guía de arquitectura orientada a eventos en producción con Apache Kafka, Java y Spring Boot: idempotencia, outbox, reintentos, consistencia eventual, escalabilidad y observabilidad, y cuándo usar SQS, SNS, EventBridge o MSK.',
+    title: 'Arquitectura orientada a eventos en producción: lo que hay que decidir antes de publicar el primer mensaje',
+    description: 'Publicar un evento en Kafka es sencillo; sostener en producción un sistema que depende de él, no tanto. Este artículo recorre las decisiones que más pesan con Java, Spring Boot y AWS (idempotencia, reintentos, consistencia eventual, particiones, observabilidad) y los estándares que un Technical Lead o Engineering Manager puede acordar con sus equipos.',
+    category: 'Arquitectura y plataforma',
+    tags: ['Arquitectura', 'Infraestructura', 'Liderazgo'],
+    date: '2026-12-09',
+    readingTime: '9 min de lectura',
+    projectSlug: '',
+    relatedSlugs: ['webhooks-pagos-maquinas-de-estado', 'quarkus-java-cloud-native-equipos-spring', 'saas-multitenant-iac-resiliencia'],
+    contextLabel: 'Experiencia como Technical Lead y Engineering Manager · Kafka, Java, Spring Boot y AWS',
+    sourceUrl: '',
+    lead: 'En una llamada HTTP, quien llama se entera en el momento de que algo falló. En un sistema orientado a eventos, el productor publica y sigue adelante: si un consumidor falla, procesa dos veces o se atrasa una hora, nadie recibe un error. Esa independencia es la ventaja del modelo y también su costo. Trabajo con Apache Kafka en microservicios Java y Spring Boot, primero como Technical Lead y después como Engineering Manager, y las decisiones que más pesan suelen ser las que conviene tomar antes de publicar el primer mensaje.',
+    sections: [
+      {
+        title: 'Cuándo conviene un evento y cuándo no',
+        paragraphs: [
+          'Un evento comunica un hecho que ya ocurrió: "pago confirmado". Un comando pide que algo ocurra: "confirmar pago". La diferencia define el acoplamiento. Quien publica un hecho no necesita saber quién lo escucha; quien envía un comando depende de que alguien lo cumpla. Un tópico llamado `enviar-email` suele ser una llamada remota disfrazada.',
+          'La comunicación asíncrona se justifica cuando varios servicios reaccionan al mismo hecho, cuando los picos de carga deben absorberse o cuando un consumidor caído no debería detener al productor. Si la persona usuaria espera la respuesta en pantalla y hay un solo destinatario, una llamada síncrona con un timeout bien definido es más simple de operar. Desacoplar tampoco elimina las dependencias: las traslada al contrato del evento.',
+        ],
+      },
+      {
+        title: 'Publicar sin perder eventos: el patrón outbox',
+        paragraphs: [
+          'El primer problema aparece al guardar en la base de datos y publicar en Kafka dentro de la misma operación. Son dos sistemas sin una transacción común: si el proceso se cae entre ambos pasos, queda un pago sin evento o un evento sin pago. El patrón transactional outbox lo resuelve guardando el evento en una tabla de la misma base, en la misma transacción. Un proceso aparte, como Debezium, lo lee y lo publica.',
+        ],
+        blocks: [
+          {
+            type: 'mermaid',
+            caption: 'Recorrido de un evento con outbox, consumidor idempotente y cola de errores',
+            description: 'El servicio de pagos guarda el pago y el evento en una misma transacción. Un relay lee la tabla outbox y publica en Kafka. El consumidor procesa el evento y descarta duplicados; si los reintentos se agotan, el mensaje pasa a un dead letter topic para su análisis y reproceso.',
+            text: `flowchart LR
+  P["Servicio de pagos"] -->|"una transacción"| D[("Base de datos<br/>pago + outbox")]
+  D --> R["Relay<br/>(p. ej. Debezium)"]
+  R --> K["Tópico Kafka<br/>clave: pagoId"]
+  K --> C["Consumidor idempotente"]
+  C -->|"reintentos agotados"| L["Dead letter topic"]
+  L -.->|"reproceso"| K`,
+          },
+        ],
+      },
+      {
+        title: 'Idempotencia: asumir que todo llega dos veces',
+        paragraphs: [
+          'En la configuración habitual, Kafka entrega cada mensaje al menos una vez. Un reinicio o un rebalanceo en el momento equivocado alcanza para que un evento se procese de nuevo. El productor idempotente evita los duplicados que genera el propio envío a Kafka, y las transacciones cubren los flujos que leen y escriben dentro de Kafka. Ninguno protege un cobro en una base de datos o un correo enviado a un cliente: esa protección queda del lado del consumidor.',
+          'Una solución directa es registrar el identificador del evento en la misma transacción que el cambio de negocio. Si ya existe, el mensaje se descarta.',
+        ],
+        blocks: [
+          {
+            type: 'code',
+            caption: 'Consumidor idempotente con Spring Boot (ejemplo simplificado)',
+            lang: 'java',
+            text: `@KafkaListener(topics = "pagos.pago-confirmado", groupId = "conciliacion")
+@Transactional
+public void alConfirmarPago(PagoConfirmado evento) {
+    // INSERT ... ON CONFLICT DO NOTHING: devuelve false si el evento ya existía
+    if (!eventosProcesados.registrar(evento.eventId())) {
+        return;
+    }
+    conciliacion.aplicar(evento);
+}`,
+          },
+          {
+            type: 'p',
+            text: 'La transacción cubre la base de datos, no lo que está afuera. Si el consumidor llama a un proveedor externo, hace falta enviarle una clave de idempotencia o volver a pasar por un outbox.',
+          },
+        ],
+      },
+      {
+        title: 'Reintentos: distinguir lo transitorio de lo permanente',
+        paragraphs: [
+          'Reintentar sirve ante un timeout o una base saturada. Ante un mensaje mal formado, solo demora el problema, y en Kafka lo agrava: mientras un registro se reintenta en el lugar, los siguientes de su partición esperan. Por eso conviene clasificar los errores, espaciar los reintentos y enviar lo que no tiene arreglo a un dead letter topic (DLT).',
+        ],
+        blocks: [
+          {
+            type: 'code',
+            caption: 'Reintentos con espera creciente y DLT en Spring Kafka',
+            lang: 'java',
+            text: `@Bean
+DefaultErrorHandler errorHandler(KafkaTemplate<Object, Object> template) {
+    var espera = new ExponentialBackOff(500L, 2.0);
+    espera.setMaxAttempts(4);
+
+    var handler = new DefaultErrorHandler(
+        new DeadLetterPublishingRecoverer(template), espera);
+    // Un evento inválido no mejora con el tiempo: va directo al DLT
+    handler.addNotRetryableExceptions(EventoInvalidoException.class);
+    return handler;
+}`,
+          },
+          {
+            type: 'p',
+            text: 'Spring Kafka también ofrece reintentos no bloqueantes con `@RetryableTopic`, que mueve el mensaje a tópicos intermedios. La partición sigue avanzando, pero se pierde el orden. Si los eventos de una misma cuenta deben aplicarse en secuencia, esa opción no es neutra, y enviar un mensaje al DLT tampoco. Por último, un DLT sin responsable ni alerta es una forma lenta de perder datos.',
+          },
+        ],
+      },
+      {
+        title: 'Consistencia eventual: una decisión de producto',
+        paragraphs: [
+          'Con eventos, hay un intervalo en el que el pago está confirmado y el saldo todavía no lo refleja. Pueden ser milisegundos o, con un consumidor atrasado, minutos. Qué ve la persona usuaria durante ese tiempo no debería resolverlo quien programa el consumidor: conviene acordarlo con producto y modelar estados explícitos, como "en proceso".',
+          'Cuando una operación atraviesa varios servicios, no hay un rollback global. Una saga define qué acción compensa a cada paso; por ejemplo, un reembolso si falla la reserva. Si el flujo tiene muchos pasos, un orquestador facilita saber en qué punto quedó. Lo desarrollé para el caso de los cobros en [un artículo sobre máquinas de estado](/blog/webhooks-pagos-maquinas-de-estado/).',
+        ],
+      },
+      {
+        title: 'Escalabilidad: la clave y las particiones mandan',
+        paragraphs: [
+          'En un grupo de consumidores clásico, cada partición la lee un solo consumidor. Con doce particiones, el consumidor número trece no tiene trabajo. La clave del mensaje decide a qué partición va y, por lo tanto, qué eventos conservan el orden entre sí.',
+        ],
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              '**Elegir la clave según el orden que necesita el negocio.** Usar `pagoId` ordena los eventos de un pago y reparte bien la carga; usar `paisId` puede concentrarla en una sola partición.',
+              '**Planificar las particiones con margen.** Agregarlas después cambia la asignación de las claves y rompe el orden entre los eventos anteriores y los nuevos.',
+              '**Buscar el cuello de botella real.** Sumar consumidores no ayuda si todos esperan a la misma base de datos.',
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Observabilidad: ver lo que no da error',
+        paragraphs: [
+          'Un consumidor detenido no genera errores HTTP ni respuestas lentas. Los tableros habituales pueden estar en verde mientras el negocio está parado. Cuatro señales cubren la mayor parte de los casos:',
+        ],
+        blocks: [
+          {
+            type: 'table',
+            caption: 'Señales mínimas para operar un flujo de eventos',
+            head: ['Señal', 'Qué responde', 'Cuándo alertar'],
+            rows: [
+              ['Lag del consumidor', '¿Se está quedando atrás?', 'Cuando crece de forma sostenida, más que por un valor fijo'],
+              ['Antigüedad del evento', '¿Cuánto tarda desde que ocurre hasta que se procesa?', 'Cuando supera lo acordado con producto'],
+              ['Mensajes en el DLT', '¿Qué no se pudo procesar?', 'Desde el primero, en flujos críticos'],
+              ['Outbox pendiente', '¿Hay hechos sin publicar?', 'Cuando el registro más antiguo supera el umbral'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'A eso se suma la trazabilidad: un identificador de correlación en los headers, propagado con OpenTelemetry y presente en cada log, permite reconstruir el recorrido de una operación entre servicios.',
+          },
+        ],
+      },
+      {
+        title: 'SQS, SNS, EventBridge o MSK',
+        paragraphs: [
+          'En AWS, los cuatro servicios resuelven problemas distintos y es frecuente combinarlos. La pregunta que más ordena la elección es si hace falta releer la historia de los eventos o solo entregar trabajo.',
+        ],
+        blocks: [
+          {
+            type: 'table',
+            caption: 'Criterios de elección en AWS',
+            head: ['Servicio', 'Encaja cuando', 'A tener en cuenta'],
+            rows: [
+              ['SQS', 'Hay trabajo para distribuir entre workers', 'Al consumirse, el mensaje se elimina. El orden requiere colas FIFO. La cola de errores es configurable'],
+              ['SNS', 'Un mensaje debe llegar a varios destinos', 'Suele combinarse con una cola SQS por suscriptor para no perder mensajes si uno se cae'],
+              ['EventBridge', 'Se enrutan eventos por contenido, entre cuentas o con servicios de AWS y SaaS', 'No garantiza el orden. Permite archivar y reproducir eventos'],
+              ['MSK', 'Se necesita alto volumen, orden por clave, retención y relectura', 'Es Kafka administrado: particiones, consumidores y costos siguen siendo tarea del equipo'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Para un equipo chico con pocos flujos, SNS con SQS cubre mucho terreno con poca operación. MSK se justifica cuando el registro de eventos es en sí mismo un activo: varios consumidores lo leen a su ritmo, se reconstruyen vistas o se incorpora un servicio que necesita la historia.',
+          },
+        ],
+      },
+      {
+        title: 'Lo que le toca al liderazgo técnico',
+        paragraphs: [
+          'Estos problemas no se resuelven una sola vez. Si cada equipo elige su política de reintentos y su formato de evento, la organización termina operando tantas arquitecturas como equipos tiene. Como Technical Lead, el foco está en que una solución funcione; como Engineering Manager, en que la siguiente no dependa de que esté la misma persona. Un conjunto corto de acuerdos ayuda en ambos casos:',
+        ],
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              '**Cada tópico y cada DLT tienen un equipo responsable**, con nombre y canal de contacto.',
+              '**Los contratos se versionan.** Un schema registry con reglas de compatibilidad, verificadas en el pipeline, impide publicar un cambio que rompa a otros equipos.',
+              '**El camino correcto es el más fácil.** Una librería o plantilla de Spring Boot con idempotencia, reintentos, DLT y métricas rinde más que un documento de buenas prácticas.',
+              '**La idempotencia se prueba.** Un test de integración con Testcontainers que entrega dos veces el mismo evento detecta el error antes que un cliente.',
+              '**El reproceso se ensaya.** Un runbook para vaciar el DLT que nadie ejecutó es una hipótesis.',
+              '**Las decisiones quedan escritas.** Un ADR breve explica por qué un flujo es asíncrono, qué orden necesita y qué demora tolera.',
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Preguntas para una revisión de diseño',
+        paragraphs: [
+          'Antes de aprobar un flujo nuevo, estas preguntas suelen mostrar lo que falta:',
+        ],
+        blocks: [
+          {
+            type: 'ol',
+            items: [
+              '¿Qué pasa si este evento llega dos veces? ¿Y si llega fuera de orden?',
+              '¿Qué pasa si el consumidor está caído durante cuatro horas?',
+              '¿Qué ve la persona usuaria mientras tanto?',
+              '¿Quién se entera de que falló, y cómo lo reprocesa?',
+              '¿Quién se ve afectado si mañana cambia el formato?',
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Referencias',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              'Apache Kafka. [Documentation](https://kafka.apache.org/documentation/).',
+              'Spring. [Spring for Apache Kafka](https://docs.spring.io/spring-kafka/reference/) y [Non-Blocking Retries](https://docs.spring.io/spring-kafka/reference/retrytopic.html).',
+              'Richardson, C. [Pattern: Transactional outbox](https://microservices.io/patterns/data/transactional-outbox.html). microservices.io.',
+              'Debezium. [Outbox Event Router](https://debezium.io/documentation/reference/stable/transformations/outbox-event-router.html).',
+              'Fowler, M. [What do you mean by “Event-Driven”?](https://martinfowler.com/articles/201701-event-driven.html) 2017.',
+              'Confluent. [Schema Evolution and Compatibility](https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html).',
+              'AWS. [Dead-letter queues en Amazon SQS](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html), [archivo y reproducción en EventBridge](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-archive.html) y [Amazon MSK](https://docs.aws.amazon.com/msk/latest/developerguide/what-is-msk.html).',
+            ],
+          },
+        ],
+      },
+    ],
+    takeaway: 'En síntesis: una arquitectura orientada a eventos cambia errores visibles por demoras y duplicados silenciosos. Se sostiene en producción con consumidores idempotentes, reintentos que distinguen lo transitorio de lo permanente, estados intermedios acordados con producto y métricas sobre el atraso. El aporte del liderazgo técnico es convertir esas decisiones en el punto de partida de todos los equipos.',
+  },
+  {
     slug: 'pagos-transfronterizos-2027-agentes-ia-engineering-management',
     seoTitle: 'Pagos transfronterizos hacia 2027: agentes de IA, metas del G20 y adopción en equipos fintech',
     seoDescription: 'Una lectura desde engineering management del mercado de pagos transfronterizos hacia 2027: qué se mostró en el Singapore FinTech Festival 2026, qué dicen el FMI, el FSB, el BIS y la investigación sobre AP2, y cómo pueden adoptar agentes de IA los managers, VPs y heads of product.',

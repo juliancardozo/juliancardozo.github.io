@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Arquitectura orientada a eventos con Kafka, Spring Boot y AWS: decisiones para producción | Julián Cardozo</title>
+<meta name="description" content="Guía de arquitectura orientada a eventos en producción con Apache Kafka, Java y Spring Boot: idempotencia, outbox, reintentos, consistencia eventual, escalabilidad y observabilidad, y cuándo usar SQS, SNS, EventBridge o MSK." />
+<meta name="author" content="Julián Cardozo" />
+<meta name="keywords" content="Engineering Manager, Technical Leadership, Software Engineering, Product Builder, Java, Spring Boot, Fintech, Payment Platforms, APIs, Cloud, DevSecOps, AI-assisted development, Spec-driven development, Uruguay, LATAM" />
+<meta name="robots" content="index, follow" />
+<meta name="google-site-verification" content="_9BYvf-62uRivZ6uGYEifB2Gs6wYawZ0DcW4PvrZpRo" />
+<link rel="canonical" href="https://juliancardozo.github.io/blog/arquitectura-orientada-eventos-kafka-spring-boot-aws/" />
+<link rel="alternate" hreflang="es" href="https://juliancardozo.github.io/blog/arquitectura-orientada-eventos-kafka-spring-boot-aws/" />
+<link rel="alternate" hreflang="en" href="https://juliancardozo.github.io/en/blog/arquitectura-orientada-eventos-kafka-spring-boot-aws/" />
+<link rel="alternate" hreflang="x-default" href="https://juliancardozo.github.io/blog/arquitectura-orientada-eventos-kafka-spring-boot-aws/" />
+<meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Julián Cardozo" />
+<meta property="og:locale" content="es_UY" />
+<meta property="og:title" content="Arquitectura orientada a eventos con Kafka, Spring Boot y AWS: decisiones para producción | Julián Cardozo" />
+<meta property="og:description" content="Guía de arquitectura orientada a eventos en producción con Apache Kafka, Java y Spring Boot: idempotencia, outbox, reintentos, consistencia eventual, escalabilidad y observabilidad, y cuándo usar SQS, SNS, EventBridge o MSK." />
+<meta property="og:url" content="https://juliancardozo.github.io/blog/arquitectura-orientada-eventos-kafka-spring-boot-aws/" />
+<meta property="og:image" content="https://juliancardozo.github.io/assets/img/og-cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Arquitectura orientada a eventos con Kafka, Spring Boot y AWS: decisiones para producción | Julián Cardozo" />
+<meta name="twitter:description" content="Guía de arquitectura orientada a eventos en producción con Apache Kafka, Java y Spring Boot: idempotencia, outbox, reintentos, consistencia eventual, escalabilidad y observabilidad, y cuándo usar SQS, SNS, EventBridge o MSK." />
+<meta name="twitter:image" content="https://juliancardozo.github.io/assets/img/og-cover.png" />
+<link rel="alternate" type="application/rss+xml" title="Blog de Julián Cardozo" href="/feed.xml" />
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/assets/css/main.css" />
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KJ49CP7L');</script>
+<!-- End Google Tag Manager -->
+<!-- OpenAI Ads Measurement Pixel -->
+<script>
+(function (w, d, s, u) {
+  if (w.oaiq) return;
+  var q = function () { q.q.push(arguments); };
+  q.q = [];
+  w.oaiq = q;
+  var js = d.createElement(s); js.async = true; js.src = u;
+  var f = d.getElementsByTagName(s)[0]; f.parentNode.insertBefore(js, f);
+})(window, document, "script", "https://bzrcdn.openai.com/sdk/oaiq.min.js");
+oaiq("init", { pixelId: "N3bjU59DcWbZMaWFgpKk4j" });
+oaiq("measure", "page_viewed", { type: "contents", contents: [{ id: location.pathname, name: document.title, content_type: "page" }] });
+</script>
+<!-- End OpenAI Ads Measurement Pixel -->
+<script>/* Habilita las animaciones de entrada solo si hay JS. Si main.js no llega a correr, todo se muestra igual. */
+if('IntersectionObserver' in window){document.documentElement.classList.add('js');window.__revealFallback=setTimeout(function(){document.documentElement.classList.remove('js')},2500)}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://juliancardozo.github.io/blog/arquitectura-orientada-eventos-kafka-spring-boot-aws/#article","headline":"Arquitectura orientada a eventos en producción: lo que hay que decidir antes de publicar el primer mensaje","description":"Publicar un evento en Kafka es sencillo; sostener en producción un sistema que depende de él, no tanto. Este artículo recorre las decisiones que más pesan con Java, Spring Boot y AWS (idempotencia, reintentos, consistencia eventual, particiones, observabilidad) y los estándares que un Technical Lead o Engineering Manager puede acordar con sus equipos.","datePublished":"2026-12-09","dateModified":"2026-12-09","inLanguage":"es","url":"https://juliancardozo.github.io/blog/arquitectura-orientada-eventos-kafka-spring-boot-aws/","mainEntityOfPage":"https://juliancardozo.github.io/blog/arquitectura-orientada-eventos-kafka-spring-boot-aws/","articleSection":"Arquitectura y plataforma","keywords":"Arquitectura, Infraestructura, Liderazgo","isPartOf":{"@type":"Blog","@id":"https://juliancardozo.github.io/blog/#blog"},"author":{"@id":"https://juliancardozo.github.io/#person","name":"Julián Cardozo","url":"https://juliancardozo.github.io"},"publisher":{"@id":"https://juliancardozo.github.io/#person","name":"Julián Cardozo","url":"https://juliancardozo.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Julián Cardozo","item":"https://juliancardozo.github.io/"},{"@type":"ListItem","position":2,"name":"Blog de tecnología y producto","item":"https://juliancardozo.github.io/blog/"},{"@type":"ListItem","position":3,"name":"Arquitectura orientada a eventos en producción: lo que hay que decidir antes de publicar el primer mensaje","item":"https://juliancardozo.github.io/blog/arquitectura-orientada-eventos-kafka-spring-boot-aws/"}]}]}</script>
+</head>
+<body class="page-article">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KJ49CP7L"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip-link" href="#main">Ir al contenido</a>
+<header class="site-header">
+  <div class="shell site-header__inner">
+    <a class="site-header__brand" href="/">
+      <span class="site-header__mark" aria-hidden="true">JC</span>
+      <span class="site-header__name">Julián Cardozo</span>
+    </a>
+    <nav class="site-nav" aria-label="Secciones del sitio">
+      <ul>
+        <li><a href="/#fortalezas">Fortalezas</a></li><li><a href="/#recorrido">Trayectoria</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/blog/">Blog</a></li><li><a class="site-nav__github" href="https://github.com/juliancardozo" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a></li><li><a href="/#contacto" class="site-nav__cta">Contacto</a></li>
+      </ul>
+    </nav>
+    <a class="site-lang" href="/en/blog/arquitectura-orientada-eventos-kafka-spring-boot-aws/" hreflang="en" lang="en" aria-label="Read this page in English">EN</a>
+  </div>
+</header>
+<main id="main">
+
+<article class="article">
+  <header class="shell article__head">
+    <a class="case__back" href="/blog/"><span aria-hidden="true">←</span> Volver al blog</a>
+    <p class="article__meta"><a class="cat-label" data-cat="arquitectura-plataforma" href="/blog/?categoria=arquitectura-plataforma#articulos">Arquitectura y plataforma</a><time datetime="2026-12-09">9 de diciembre de 2026</time><span>9 min de lectura</span></p>
+    <h1 class="article__title">Arquitectura orientada a eventos en producción: lo que hay que decidir antes de publicar el primer mensaje</h1>
+    <p class="article__lead">En una llamada HTTP, quien llama se entera en el momento de que algo falló. En un sistema orientado a eventos, el productor publica y sigue adelante: si un consumidor falla, procesa dos veces o se atrasa una hora, nadie recibe un error. Esa independencia es la ventaja del modelo y también su costo. Trabajo con Apache Kafka en microservicios Java y Spring Boot, primero como Technical Lead y después como Engineering Manager, y las decisiones que más pesan suelen ser las que conviene tomar antes de publicar el primer mensaje.</p>
+  </header>
+  <div class="shell article__layout">
+    <aside class="article__aside">
+      
+      <div><p>Contexto</p>
+      <span>Experiencia como Technical Lead y Engineering Manager · Kafka, Java, Spring Boot y AWS</span>
+      </div>
+    </aside>
+    <div class="article__content">
+      
+      
+      
+        <section>
+          
+          <h2>Cuándo conviene un evento y cuándo no</h2>
+          <p>Un evento comunica un hecho que ya ocurrió: &quot;pago confirmado&quot;. Un comando pide que algo ocurra: &quot;confirmar pago&quot;. La diferencia define el acoplamiento. Quien publica un hecho no necesita saber quién lo escucha; quien envía un comando depende de que alguien lo cumpla. Un tópico llamado <code>enviar-email</code> suele ser una llamada remota disfrazada.</p><p>La comunicación asíncrona se justifica cuando varios servicios reaccionan al mismo hecho, cuando los picos de carga deben absorberse o cuando un consumidor caído no debería detener al productor. Si la persona usuaria espera la respuesta en pantalla y hay un solo destinatario, una llamada síncrona con un timeout bien definido es más simple de operar. Desacoplar tampoco elimina las dependencias: las traslada al contrato del evento.</p>
+          
+          
+          
+          
+          
+        </section>
+        <section>
+          
+          <h2>Publicar sin perder eventos: el patrón outbox</h2>
+          <p>El primer problema aparece al guardar en la base de datos y publicar en Kafka dentro de la misma operación. Son dos sistemas sin una transacción común: si el proceso se cae entre ambos pasos, queda un pago sin evento o un evento sin pago. El patrón transactional outbox lo resuelve guardando el evento en una tabla de la misma base, en la misma transacción. Un proceso aparte, como Debezium, lo lee y lo publica.</p>
+          
+          
+          
+          <figure class="article__mermaid">
+            <figcaption>Recorrido de un evento con outbox, consumidor idempotente y cola de errores</figcaption>
+            <pre class="mermaid" aria-label="El servicio de pagos guarda el pago y el evento en una misma transacción. Un relay lee la tabla outbox y publica en Kafka. El consumidor procesa el evento y descarta duplicados; si los reintentos se agotan, el mensaje pasa a un dead letter topic para su análisis y reproceso.">flowchart LR
+  P[&quot;Servicio de pagos&quot;] --&gt;|&quot;una transacción&quot;| D[(&quot;Base de datos&lt;br/&gt;pago + outbox&quot;)]
+  D --&gt; R[&quot;Relay&lt;br/&gt;(p. ej. Debezium)&quot;]
+  R --&gt; K[&quot;Tópico Kafka&lt;br/&gt;clave: pagoId&quot;]
+  K --&gt; C[&quot;Consumidor idempotente&quot;]
+  C --&gt;|&quot;reintentos agotados&quot;| L[&quot;Dead letter topic&quot;]
+  L -.-&gt;|&quot;reproceso&quot;| K</pre>
+            <p class="architecture__description">El servicio de pagos guarda el pago y el evento en una misma transacción. Un relay lee la tabla outbox y publica en Kafka. El consumidor procesa el evento y descarta duplicados; si los reintentos se agotan, el mensaje pasa a un dead letter topic para su análisis y reproceso.</p>
+          </figure>
+          
+        </section>
+        <section>
+          
+          <h2>Idempotencia: asumir que todo llega dos veces</h2>
+          <p>En la configuración habitual, Kafka entrega cada mensaje al menos una vez. Un reinicio o un rebalanceo en el momento equivocado alcanza para que un evento se procese de nuevo. El productor idempotente evita los duplicados que genera el propio envío a Kafka, y las transacciones cubren los flujos que leen y escriben dentro de Kafka. Ninguno protege un cobro en una base de datos o un correo enviado a un cliente: esa protección queda del lado del consumidor.</p><p>Una solución directa es registrar el identificador del evento en la misma transacción que el cambio de negocio. Si ya existe, el mensaje se descarta.</p>
+          
+          
+          
+          <figure class="article__code">
+            <figcaption>Consumidor idempotente con Spring Boot (ejemplo simplificado)</figcaption>
+            <pre tabindex="0"><code class="language-java">@KafkaListener(topics = &quot;pagos.pago-confirmado&quot;, groupId = &quot;conciliacion&quot;)
+@Transactional
+public void alConfirmarPago(PagoConfirmado evento) {
+    // INSERT ... ON CONFLICT DO NOTHING: devuelve false si el evento ya existía
+    if (!eventosProcesados.registrar(evento.eventId())) {
+        return;
+    }
+    conciliacion.aplicar(evento);
+}</code></pre>
+          </figure><p>La transacción cubre la base de datos, no lo que está afuera. Si el consumidor llama a un proveedor externo, hace falta enviarle una clave de idempotencia o volver a pasar por un outbox.</p>
+          
+        </section>
+        <section>
+          
+          <h2>Reintentos: distinguir lo transitorio de lo permanente</h2>
+          <p>Reintentar sirve ante un timeout o una base saturada. Ante un mensaje mal formado, solo demora el problema, y en Kafka lo agrava: mientras un registro se reintenta en el lugar, los siguientes de su partición esperan. Por eso conviene clasificar los errores, espaciar los reintentos y enviar lo que no tiene arreglo a un dead letter topic (DLT).</p>
+          
+          
+          
+          <figure class="article__code">
+            <figcaption>Reintentos con espera creciente y DLT en Spring Kafka</figcaption>
+            <pre tabindex="0"><code class="language-java">@Bean
+DefaultErrorHandler errorHandler(KafkaTemplate&lt;Object, Object&gt; template) {
+    var espera = new ExponentialBackOff(500L, 2.0);
+    espera.setMaxAttempts(4);
+
+    var handler = new DefaultErrorHandler(
+        new DeadLetterPublishingRecoverer(template), espera);
+    // Un evento inválido no mejora con el tiempo: va directo al DLT
+    handler.addNotRetryableExceptions(EventoInvalidoException.class);
+    return handler;
+}</code></pre>
+          </figure><p>Spring Kafka también ofrece reintentos no bloqueantes con <code>@RetryableTopic</code>, que mueve el mensaje a tópicos intermedios. La partición sigue avanzando, pero se pierde el orden. Si los eventos de una misma cuenta deben aplicarse en secuencia, esa opción no es neutra, y enviar un mensaje al DLT tampoco. Por último, un DLT sin responsable ni alerta es una forma lenta de perder datos.</p>
+          
+        </section>
+        <section>
+          
+          <h2>Consistencia eventual: una decisión de producto</h2>
+          <p>Con eventos, hay un intervalo en el que el pago está confirmado y el saldo todavía no lo refleja. Pueden ser milisegundos o, con un consumidor atrasado, minutos. Qué ve la persona usuaria durante ese tiempo no debería resolverlo quien programa el consumidor: conviene acordarlo con producto y modelar estados explícitos, como &quot;en proceso&quot;.</p><p>Cuando una operación atraviesa varios servicios, no hay un rollback global. Una saga define qué acción compensa a cada paso; por ejemplo, un reembolso si falla la reserva. Si el flujo tiene muchos pasos, un orquestador facilita saber en qué punto quedó. Lo desarrollé para el caso de los cobros en <a href="/blog/webhooks-pagos-maquinas-de-estado/">un artículo sobre máquinas de estado</a>.</p>
+          
+          
+          
+          
+          
+        </section>
+        <section>
+          
+          <h2>Escalabilidad: la clave y las particiones mandan</h2>
+          <p>En un grupo de consumidores clásico, cada partición la lee un solo consumidor. Con doce particiones, el consumidor número trece no tiene trabajo. La clave del mensaje decide a qué partición va y, por lo tanto, qué eventos conservan el orden entre sí.</p>
+          
+          
+          
+          <ul class="article__list"><li><strong>Elegir la clave según el orden que necesita el negocio.</strong> Usar <code>pagoId</code> ordena los eventos de un pago y reparte bien la carga; usar <code>paisId</code> puede concentrarla en una sola partición.</li><li><strong>Planificar las particiones con margen.</strong> Agregarlas después cambia la asignación de las claves y rompe el orden entre los eventos anteriores y los nuevos.</li><li><strong>Buscar el cuello de botella real.</strong> Sumar consumidores no ayuda si todos esperan a la misma base de datos.</li></ul>
+          
+        </section>
+        <section>
+          
+          <h2>Observabilidad: ver lo que no da error</h2>
+          <p>Un consumidor detenido no genera errores HTTP ni respuestas lentas. Los tableros habituales pueden estar en verde mientras el negocio está parado. Cuatro señales cubren la mayor parte de los casos:</p>
+          
+          
+          
+          <figure class="article__table">
+            <figcaption>Señales mínimas para operar un flujo de eventos</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Señales mínimas para operar un flujo de eventos"><table>
+              <thead><tr><th scope="col">Señal</th><th scope="col">Qué responde</th><th scope="col">Cuándo alertar</th></tr></thead>
+              <tbody><tr><th scope="row">Lag del consumidor</th><td>¿Se está quedando atrás?</td><td>Cuando crece de forma sostenida, más que por un valor fijo</td></tr><tr><th scope="row">Antigüedad del evento</th><td>¿Cuánto tarda desde que ocurre hasta que se procesa?</td><td>Cuando supera lo acordado con producto</td></tr><tr><th scope="row">Mensajes en el DLT</th><td>¿Qué no se pudo procesar?</td><td>Desde el primero, en flujos críticos</td></tr><tr><th scope="row">Outbox pendiente</th><td>¿Hay hechos sin publicar?</td><td>Cuando el registro más antiguo supera el umbral</td></tr></tbody>
+            </table></div>
+          </figure><p>A eso se suma la trazabilidad: un identificador de correlación en los headers, propagado con OpenTelemetry y presente en cada log, permite reconstruir el recorrido de una operación entre servicios.</p>
+          
+        </section>
+        <section>
+          
+          <h2>SQS, SNS, EventBridge o MSK</h2>
+          <p>En AWS, los cuatro servicios resuelven problemas distintos y es frecuente combinarlos. La pregunta que más ordena la elección es si hace falta releer la historia de los eventos o solo entregar trabajo.</p>
+          
+          
+          
+          <figure class="article__table">
+            <figcaption>Criterios de elección en AWS</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Criterios de elección en AWS"><table>
+              <thead><tr><th scope="col">Servicio</th><th scope="col">Encaja cuando</th><th scope="col">A tener en cuenta</th></tr></thead>
+              <tbody><tr><th scope="row">SQS</th><td>Hay trabajo para distribuir entre workers</td><td>Al consumirse, el mensaje se elimina. El orden requiere colas FIFO. La cola de errores es configurable</td></tr><tr><th scope="row">SNS</th><td>Un mensaje debe llegar a varios destinos</td><td>Suele combinarse con una cola SQS por suscriptor para no perder mensajes si uno se cae</td></tr><tr><th scope="row">EventBridge</th><td>Se enrutan eventos por contenido, entre cuentas o con servicios de AWS y SaaS</td><td>No garantiza el orden. Permite archivar y reproducir eventos</td></tr><tr><th scope="row">MSK</th><td>Se necesita alto volumen, orden por clave, retención y relectura</td><td>Es Kafka administrado: particiones, consumidores y costos siguen siendo tarea del equipo</td></tr></tbody>
+            </table></div>
+          </figure><p>Para un equipo chico con pocos flujos, SNS con SQS cubre mucho terreno con poca operación. MSK se justifica cuando el registro de eventos es en sí mismo un activo: varios consumidores lo leen a su ritmo, se reconstruyen vistas o se incorpora un servicio que necesita la historia.</p>
+          
+        </section>
+        <section>
+          
+          <h2>Lo que le toca al liderazgo técnico</h2>
+          <p>Estos problemas no se resuelven una sola vez. Si cada equipo elige su política de reintentos y su formato de evento, la organización termina operando tantas arquitecturas como equipos tiene. Como Technical Lead, el foco está en que una solución funcione; como Engineering Manager, en que la siguiente no dependa de que esté la misma persona. Un conjunto corto de acuerdos ayuda en ambos casos:</p>
+          
+          
+          
+          <ul class="article__list"><li><strong>Cada tópico y cada DLT tienen un equipo responsable</strong>, con nombre y canal de contacto.</li><li><strong>Los contratos se versionan.</strong> Un schema registry con reglas de compatibilidad, verificadas en el pipeline, impide publicar un cambio que rompa a otros equipos.</li><li><strong>El camino correcto es el más fácil.</strong> Una librería o plantilla de Spring Boot con idempotencia, reintentos, DLT y métricas rinde más que un documento de buenas prácticas.</li><li><strong>La idempotencia se prueba.</strong> Un test de integración con Testcontainers que entrega dos veces el mismo evento detecta el error antes que un cliente.</li><li><strong>El reproceso se ensaya.</strong> Un runbook para vaciar el DLT que nadie ejecutó es una hipótesis.</li><li><strong>Las decisiones quedan escritas.</strong> Un ADR breve explica por qué un flujo es asíncrono, qué orden necesita y qué demora tolera.</li></ul>
+          
+        </section>
+        <section>
+          
+          <h2>Preguntas para una revisión de diseño</h2>
+          <p>Antes de aprobar un flujo nuevo, estas preguntas suelen mostrar lo que falta:</p>
+          
+          
+          
+          <ol class="article__list"><li>¿Qué pasa si este evento llega dos veces? ¿Y si llega fuera de orden?</li><li>¿Qué pasa si el consumidor está caído durante cuatro horas?</li><li>¿Qué ve la persona usuaria mientras tanto?</li><li>¿Quién se entera de que falló, y cómo lo reprocesa?</li><li>¿Quién se ve afectado si mañana cambia el formato?</li></ol>
+          
+        </section>
+        <section>
+          
+          <h2>Referencias</h2>
+          
+          
+          
+          
+          <ul class="article__list"><li>Apache Kafka. <a href="https://kafka.apache.org/documentation/" target="_blank" rel="noopener noreferrer">Documentation</a>.</li><li>Spring. <a href="https://docs.spring.io/spring-kafka/reference/" target="_blank" rel="noopener noreferrer">Spring for Apache Kafka</a> y <a href="https://docs.spring.io/spring-kafka/reference/retrytopic.html" target="_blank" rel="noopener noreferrer">Non-Blocking Retries</a>.</li><li>Richardson, C. <a href="https://microservices.io/patterns/data/transactional-outbox.html" target="_blank" rel="noopener noreferrer">Pattern: Transactional outbox</a>. microservices.io.</li><li>Debezium. <a href="https://debezium.io/documentation/reference/stable/transformations/outbox-event-router.html" target="_blank" rel="noopener noreferrer">Outbox Event Router</a>.</li><li>Fowler, M. <a href="https://martinfowler.com/articles/201701-event-driven.html" target="_blank" rel="noopener noreferrer">What do you mean by “Event-Driven”?</a> 2017.</li><li>Confluent. <a href="https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html" target="_blank" rel="noopener noreferrer">Schema Evolution and Compatibility</a>.</li><li>AWS. <a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html" target="_blank" rel="noopener noreferrer">Dead-letter queues en Amazon SQS</a>, <a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-archive.html" target="_blank" rel="noopener noreferrer">archivo y reproducción en EventBridge</a> y <a href="https://docs.aws.amazon.com/msk/latest/developerguide/what-is-msk.html" target="_blank" rel="noopener noreferrer">Amazon MSK</a>.</li></ul>
+          
+        </section>
+      
+      <p class="article__takeaway">En síntesis: una arquitectura orientada a eventos cambia errores visibles por demoras y duplicados silenciosos. Se sostiene en producción con consumidores idempotentes, reintentos que distinguen lo transitorio de lo permanente, estados intermedios acordados con producto y métricas sobre el atraso. El aporte del liderazgo técnico es convertir esas decisiones en el punto de partida de todos los equipos.</p>
+      
+      <aside class="article__linkedin" aria-labelledby="article-linkedin-title">
+      <svg class="article__linkedin-icon" aria-hidden="true" viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+      <div>
+        <p class="article__conversation-label">Sigamos en LinkedIn</p>
+        <h2 id="article-linkedin-title">¿Te sirvió este artículo? Conectemos en LinkedIn</h2>
+        <p>Ahí comparto cada artículo nuevo, notas cortas sobre arquitectura, IA aplicada y liderazgo de equipos, y las conversaciones que surgen a partir de ellos.</p>
+        <a class="btn btn--primary js-track-linkedin" href="https://www.linkedin.com/in/juliancardozoviggiano/" target="_blank" rel="noopener noreferrer">Seguir en LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </aside>
+      <aside class="article__conversation">
+      <p class="article__conversation-label">Continuemos la conversación</p>
+      <h2>¿Estás diseñando una arquitectura parecida? Podemos contrastar decisiones y trade-offs.</h2>
+      <p>Si este tema se relaciona con tu producto, equipo o investigación, escribime. Respondo personalmente y sin compromiso comercial.</p>
+      <a class="btn btn--primary js-track-conversation" href="mailto:julian.cardozo.viggiano@gmail.com?subject=Conversaci%C3%B3n%20sobre%3A%20Arquitectura%20orientada%20a%20eventos%20en%20producci%C3%B3n%3A%20lo%20que%20hay%20que%20decidir%20antes%20de%20publicar%20el%20primer%20mensaje&amp;body=%C2%BFEst%C3%A1s%20dise%C3%B1ando%20una%20arquitectura%20parecida%3F%20Podemos%20contrastar%20decisiones%20y%20trade-offs.%0A%0ALlegu%C3%A9%20desde%20el%20art%C3%ADculo%3A%20Arquitectura%20orientada%20a%20eventos%20en%20producci%C3%B3n%3A%20lo%20que%20hay%20que%20decidir%20antes%20de%20publicar%20el%20primer%20mensaje%0Ahttps%3A%2F%2Fjuliancardozo.github.io%2Fblog%2Farquitectura-orientada-eventos-kafka-spring-boot-aws%2F">Escribirme sobre este tema</a>
+    </aside>
+    </div>
+  </div>
+  <section class="shell article__related" aria-labelledby="related-articles-title">
+    <p class="section__eyebrow">Seguir leyendo</p>
+    <h2 id="related-articles-title">Artículos relacionados</h2>
+    <ul>
+      <li data-cat="arquitectura-plataforma"><a href="/blog/quarkus-java-cloud-native-equipos-spring/" class="js-track-related-article">
+        <span class="cat-label" data-cat="arquitectura-plataforma">Arquitectura y plataforma</span>
+        <strong>Quarkus para equipos Java: qué cambia cuando el framework arranca en el build</strong>
+        <small>Una lectura técnica de la documentación de Quarkus 3.40 pensada para equipos que vienen de Spring: el modelo de arranque en tiempo de compilación, la comparación oficial entre JVM, caché AOT y ejecutable nativo, Dev Services y testing continuo, la capa de compatibilidad con Spring y sus límites, y un plan para evaluarlo sin reescribir un sistema.</small>
+      </a></li><li data-cat="arquitectura-plataforma"><a href="/blog/saas-multitenant-iac-resiliencia/" class="js-track-related-article">
+        <span class="cat-label" data-cat="arquitectura-plataforma">Arquitectura y plataforma</span>
+        <strong>SaaS multitenant: diseñar para escalar, automatizar para operar y replicar para sobrevivir</strong>
+        <small>Aislamiento entre tenants, Infrastructure as Code y recuperación ante desastres como un único problema de diseño: modelos pool, silo y bridge, IaC con drift detection, RTO/RPO validados y una arquitectura de referencia cloud-agnostic.</small>
+      </a></li><li data-cat="fintech-pagos"><a href="/blog/webhooks-pagos-maquinas-de-estado/" class="js-track-related-article">
+        <span class="cat-label" data-cat="fintech-pagos">Fintech y pagos</span>
+        <strong>Arquitectura de pagos: por qué un cobro no es una llamada HTTP</strong>
+        <small>Patrones de integración, idempotencia y trazabilidad para modelar pagos como procesos de negocio auditables.</small>
+      </a></li>
+    </ul>
+    <p class="article__related-more">
+      <a href="/blog/?categoria=arquitectura-plataforma#articulos" class="js-track-related-category">Más artículos de Arquitectura y plataforma <span aria-hidden="true">→</span></a>
+      
+    </p>
+  </section>
+</article><script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs';
+  const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  mermaid.initialize({ startOnLoad: true, theme: dark ? 'dark' : 'neutral', securityLevel: 'strict', fontFamily: 'Helvetica, Arial, sans-serif', themeVariables: dark ? { fontSize: '15px', edgeLabelBackground: '#161a1f', textColor: '#e9eaed' } : { fontSize: '15px' }, flowchart: { padding: 16 } });
+</script>
+</main>
+<footer class="site-footer">
+  <div class="shell site-footer__inner">
+    <p class="site-footer__name">Julián Cardozo · 2026</p>
+    <p class="site-footer__note">Sitio estático sin frameworks ni dependencias: HTML, CSS y un generador propio en Node.</p>
+    <ul class="site-footer__links">
+      <li><a href="/portfolio/">Portfolio</a></li>
+      <li><a href="/newsletter/">Newsletter</a></li>
+      <li><a href="/privacidad/">Privacidad</a></li>
+      <li><a href="https://github.com/juliancardozo" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li><a class="js-track-linkedin" href="https://www.linkedin.com/in/juliancardozoviggiano/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="mailto:julian.cardozo.viggiano@gmail.com">Email</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>
