@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Plataforma para agentes de IA: las 7 capas que la sostienen | Julián Cardozo</title>
+<meta name="description" content="Las 7 capas de una plataforma para agentes de IA: qué ofrece cada una, qué límite no se negocia, cómo se mide y por dónde empezar en 90 días." />
+<meta name="author" content="Julián Cardozo" />
+<meta name="keywords" content="Engineering Manager, Technical Leadership, Software Engineering, Product Builder, Java, Spring Boot, Fintech, Payment Platforms, APIs, Cloud, DevSecOps, AI-assisted development, Spec-driven development, Uruguay, LATAM" />
+<meta name="robots" content="index, follow" />
+<meta name="google-site-verification" content="_9BYvf-62uRivZ6uGYEifB2Gs6wYawZ0DcW4PvrZpRo" />
+<link rel="canonical" href="https://juliancardozo.github.io/en/blog/plataforma-para-agentes-de-ia-7-capas/" />
+<link rel="alternate" hreflang="es" href="https://juliancardozo.github.io/blog/plataforma-para-agentes-de-ia-7-capas/" />
+<link rel="alternate" hreflang="en" href="https://juliancardozo.github.io/en/blog/plataforma-para-agentes-de-ia-7-capas/" />
+<link rel="alternate" hreflang="x-default" href="https://juliancardozo.github.io/blog/plataforma-para-agentes-de-ia-7-capas/" />
+<meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Julián Cardozo" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Plataforma para agentes de IA: las 7 capas que la sostienen | Julián Cardozo" />
+<meta property="og:description" content="Las 7 capas de una plataforma para agentes de IA: qué ofrece cada una, qué límite no se negocia, cómo se mide y por dónde empezar en 90 días." />
+<meta property="og:url" content="https://juliancardozo.github.io/en/blog/plataforma-para-agentes-de-ia-7-capas/" />
+<meta property="og:image" content="https://juliancardozo.github.io/assets/img/og-cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Plataforma para agentes de IA: las 7 capas que la sostienen | Julián Cardozo" />
+<meta name="twitter:description" content="Las 7 capas de una plataforma para agentes de IA: qué ofrece cada una, qué límite no se negocia, cómo se mide y por dónde empezar en 90 días." />
+<meta name="twitter:image" content="https://juliancardozo.github.io/assets/img/og-cover.png" />
+<link rel="alternate" type="application/rss+xml" title="Blog de Julián Cardozo" href="/feed.xml" />
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/assets/css/main.css" />
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KJ49CP7L');</script>
+<!-- End Google Tag Manager -->
+<!-- OpenAI Ads Measurement Pixel -->
+<script>
+(function (w, d, s, u) {
+  if (w.oaiq) return;
+  var q = function () { q.q.push(arguments); };
+  q.q = [];
+  w.oaiq = q;
+  var js = d.createElement(s); js.async = true; js.src = u;
+  var f = d.getElementsByTagName(s)[0]; f.parentNode.insertBefore(js, f);
+})(window, document, "script", "https://bzrcdn.openai.com/sdk/oaiq.min.js");
+oaiq("init", { pixelId: "N3bjU59DcWbZMaWFgpKk4j" });
+oaiq("measure", "page_viewed", { type: "contents", contents: [{ id: location.pathname, name: document.title, content_type: "page" }] });
+</script>
+<!-- End OpenAI Ads Measurement Pixel -->
+<script>/* Habilita las animaciones de entrada solo si hay JS. Si main.js no llega a correr, todo se muestra igual. */
+if('IntersectionObserver' in window){document.documentElement.classList.add('js');window.__revealFallback=setTimeout(function(){document.documentElement.classList.remove('js')},2500)}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://juliancardozo.github.io/en/blog/plataforma-para-agentes-de-ia-7-capas/#article","headline":"Plataforma para agentes de IA: las 7 capas que la sostienen","description":"La autonomía de los agentes de IA es una capacidad de plataforma. Un recorrido por siete capas, de los permisos a la observabilidad: qué ofrece Plataforma, qué límite no se negocia, cómo se mide y qué síntoma aparece cuando falta, con un plan de 90 días y un autodiagnóstico.","datePublished":"2026-12-09","dateModified":"2026-12-09","inLanguage":"en","url":"https://juliancardozo.github.io/en/blog/plataforma-para-agentes-de-ia-7-capas/","mainEntityOfPage":"https://juliancardozo.github.io/en/blog/plataforma-para-agentes-de-ia-7-capas/","articleSection":"AI and agents","keywords":"AI, Agents, Platform Engineering, Leadership","isPartOf":{"@type":"Blog","@id":"https://juliancardozo.github.io/en/blog/#blog"},"author":{"@id":"https://juliancardozo.github.io/#person","name":"Julián Cardozo","url":"https://juliancardozo.github.io"},"publisher":{"@id":"https://juliancardozo.github.io/#person","name":"Julián Cardozo","url":"https://juliancardozo.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Julián Cardozo","item":"https://juliancardozo.github.io/en/"},{"@type":"ListItem","position":2,"name":"Technology and product blog","item":"https://juliancardozo.github.io/en/blog/"},{"@type":"ListItem","position":3,"name":"Plataforma para agentes de IA: las 7 capas que la sostienen","item":"https://juliancardozo.github.io/en/blog/plataforma-para-agentes-de-ia-7-capas/"}]}]}</script>
+</head>
+<body class="page-article">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KJ49CP7L"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell site-header__inner">
+    <a class="site-header__brand" href="/en/">
+      <span class="site-header__mark" aria-hidden="true">JC</span>
+      <span class="site-header__name">Julián Cardozo</span>
+    </a>
+    <nav class="site-nav" aria-label="Site sections">
+      <ul>
+        <li><a href="/en/#fortalezas">Strengths</a></li><li><a href="/en/#recorrido">Career</a></li><li><a href="/en/portfolio/">Portfolio</a></li><li><a href="/en/blog/">Blog</a></li><li><a class="site-nav__github" href="https://github.com/juliancardozo" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a></li><li><a href="/en/#contacto" class="site-nav__cta">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="site-lang" href="/blog/plataforma-para-agentes-de-ia-7-capas/" hreflang="es" lang="es" aria-label="Leer esta página en español">ES</a>
+  </div>
+</header>
+<main id="main">
+
+<article class="article">
+  <header class="shell article__head">
+    <a class="case__back" href="/en/blog/"><span aria-hidden="true">←</span> Back to the blog</a>
+    <p class="article__meta"><a class="cat-label" data-cat="ia-agentes" href="/en/blog/?categoria=ia-agentes#articulos">AI and agents</a><time datetime="2026-12-09">December 9, 2026</time><span>8 min de lectura</span></p>
+    <h1 class="article__title">Plataforma para agentes de IA: las 7 capas que la sostienen</h1>
+    <p class="article__lead">Un equipo tiene un agente que abre pull requests. Otro pega código en un chat. Un tercero conectó un asistente a su base de datos y nadie más lo sabe. Todos van más rápido y ninguno puede decir cuánto cuesta, qué permisos dio o si la calidad mejoró. Es velocidad local y caos global. Un modelo más potente no corrige eso. La autonomía depende de los permisos, las pruebas, el contexto y los controles que rodean al modelo. Construir una plataforma para agentes de IA es ofrecer todo eso como un producto a los equipos de desarrollo.</p>
+  </header>
+  <div class="shell article__layout">
+    <aside class="article__aside">
+      
+      <div><p>Context</p>
+      <span>Experiencia liderando Plataforma · diez equipos internos</span>
+      </div>
+    </aside>
+    <div class="article__content">
+      
+      
+      
+        <section>
+          
+          <h2>De &quot;fábrica&quot; a &quot;plataforma&quot;</h2>
+          <p>Parto de las &quot;7 capas base de una fábrica autónoma de software&quot;, una infografía de Gabriel González. La lectura desde Plataforma es mía.</p><p>Una fábrica funciona porque sus procesos se repiten, cada rol es claro, la calidad se controla y cada pieza se puede rastrear. Una fábrica de software con IA necesita lo mismo.</p><p>Un equipo de Plataforma ya trabaja así. Cuando convierte una buena práctica en una plantilla de servicio o en un pipeline listo para usar, otros equipos pueden aplicarla sin pedir permiso ni reinventarla. Eso es un <strong>golden path</strong>: el camino correcto resulta también el más fácil, y se puede salir de él con una razón.</p><p>Con los agentes cambia el usuario. El camino lo recorren personas y también programas que actúan por ellas, más rápido y con menos criterio. Por eso, en platform engineering e IA, los límites tienen que estar en el sistema. Un agente no recuerda lo que se acordó en una reunión.</p>
+          
+          
+          
+          
+          
+        </section>
+        <section>
+          
+          <h2>Las 7 capas de una plataforma para agentes de IA</h2>
+          
+          
+          
+          
+          <h3>1. Agent Definitions: qué puede hacer cada agente</h3><ul class="article__list"><li><strong>Qué es:</strong> La ficha de cada agente: su rol, sus permisos y los criterios con los que su trabajo se da por bueno.</li><li><strong>Qué ofrece Plataforma:</strong> Plantillas por tipo de tarea, como revisar código o actualizar dependencias. Viven en un repositorio y se cambian por pull request.</li><li><strong>Guardrail clave:</strong> Permisos mínimos por entorno. Un agente de desarrollo no tiene credenciales de producción.</li><li><strong>Cómo se mide:</strong> Porcentaje de agentes creados desde una plantilla y tiempo hasta tener uno funcionando.</li><li><strong>Si falta:</strong> Los agentes usan el token personal de quien los configuró.</li></ul><h3>2. Agentic Loops: planificar, ejecutar, verificar y corregir</h3><ul class="article__list"><li><strong>Qué es:</strong> El ciclo con el que un agente intenta una tarea, revisa el resultado y vuelve a probar.</li><li><strong>Qué ofrece Plataforma:</strong> Un ciclo conectado al CI/CD existente. El agente recibe las mismas pruebas y análisis que cualquier persona del equipo.</li><li><strong>Guardrail clave:</strong> Un máximo de iteraciones y de gasto por tarea. Al alcanzarlo, el agente se detiene y pide ayuda.</li><li><strong>Cómo se mide:</strong> Tareas terminadas sin intervención e iteraciones promedio por tarea.</li><li><strong>Si falta:</strong> Un agente pasa la noche corrigiendo el mismo test, y alguien se entera por la factura.</li></ul><h3>3. Agentic Memory: lo que se conserva entre sesiones</h3><ul class="article__list"><li><strong>Qué es:</strong> Las decisiones, convenciones y reglas de negocio que el agente puede consultar sin que nadie se las repita.</li><li><strong>Qué ofrece Plataforma:</strong> Una fuente de verdad compartida, escrita para personas y agentes, donde cada documento tiene dueño y fecha de revisión.</li><li><strong>Guardrail clave:</strong> Lo que el agente aprende no entra en la memoria común sin revisión. Un error guardado se repite en todos los equipos.</li><li><strong>Cómo se mide:</strong> Porcentaje de documentos revisados en plazo y correcciones repetidas sobre un mismo tema.</li><li><strong>Si falta:</strong> Cada sesión empieza explicando otra vez la arquitectura.</li></ul><h3>4. Skill Garden: capacidades que se reutilizan</h3><ul class="article__list"><li><strong>Qué es:</strong> Un catálogo de instrucciones y conexiones listas para usar. Incluye servidores <strong>MCP</strong> (Model Context Protocol), el estándar que conecta agentes con sistemas externos.</li><li><strong>Qué ofrece Plataforma:</strong> Un catálogo curado y versionado. En nuestro caso, los MCP llevaron la integración de semanas a horas.</li><li><strong>Guardrail clave:</strong> Nada entra sin revisión de seguridad. Un skill de terceros es código ajeno con acceso a sistemas propios.</li><li><strong>Cómo se mide:</strong> Equipos que reutilizan cada skill y tiempo para integrar un sistema nuevo.</li><li><strong>Si falta:</strong> Cinco equipos mantienen cinco conectores al mismo gestor de tickets.</li></ul><h3>5. Model Garden: el modelo adecuado para cada tarea</h3><ul class="article__list"><li><strong>Qué es:</strong> Los modelos disponibles y las reglas para elegir entre ellos según calidad, costo y sensibilidad de los datos.</li><li><strong>Qué ofrece Plataforma:</strong> Un <strong>gateway</strong>, es decir, una entrada única que autentica, dirige cada tarea a un modelo y muestra el gasto por equipo.</li><li><strong>Guardrail clave:</strong> Un presupuesto por equipo y una lista de datos que no pueden salir de la organización.</li><li><strong>Cómo se mide:</strong> Costo por tarea completada y porcentaje del tráfico que pasa por el gateway.</li><li><strong>Si falta:</strong> Se usa el modelo más caro para todo y nadie sabe quién gasta qué.</li></ul><h3>6. Agentic QA: evidencia antes del merge</h3><ul class="article__list"><li><strong>Qué es:</strong> La verificación del trabajo del agente en un entorno aislado.</li><li><strong>Qué ofrece Plataforma:</strong> Entornos efímeros, que se crean para cada cambio y se destruyen después, y quality gates integrados al pipeline.</li><li><strong>Guardrail clave:</strong> Sin evidencia no hay merge. &quot;Funciona&quot;, dicho por un agente, no cuenta: hacen falta pruebas ejecutadas y resultados que se puedan revisar.</li><li><strong>Cómo se mide:</strong> Defectos que llegan a producción y cambios de agentes rechazados en revisión.</li><li><strong>Si falta:</strong> Los pull requests se acumulan porque revisar lleva más tiempo que generar.</li></ul><h3>7. Deployment &amp; Observability: ver qué hizo el agente</h3><ul class="article__list"><li><strong>Qué es:</strong> El despliegue de los cambios y el seguimiento de los agentes que los produjeron.</li><li><strong>Qué ofrece Plataforma:</strong> Trazas, costos y errores de cada agente en los tableros que los equipos ya usan.</li><li><strong>Guardrail clave:</strong> Toda acción queda registrada y todo despliegue se puede revertir.</li><li><strong>Cómo se mide:</strong> Porcentaje de ejecuciones con traza completa y tiempo para detectar una falla.</li><li><strong>Si falta:</strong> Ante un incidente, nadie puede reconstruir qué hizo el agente.</li></ul><h3>Cómo se conectan</h3><p>Las definiciones fijan los límites. Los loops trabajan dentro de ellos con memoria, skills y modelos. QA comprueba el resultado, y la observabilidad muestra qué corregir en la memoria y en los skills.</p><p>Por eso una capa aislada rinde poco. Un catálogo de skills sin definiciones reparte accesos sin control. Un loop sin QA produce errores más rápido. Y la observabilidad sin memoria registra la misma falla todas las semanas.</p>
+          
+        </section>
+        <section>
+          
+          <h2>Mi experiencia: diez equipos y siete capas desparejas</h2>
+          <p>Lidero un equipo de Arquitectura y SaaS que trabaja para diez equipos internos. Tenemos las siete capas, con madurez dispar. Agent Definitions, Skill Garden y Model Garden están más avanzadas. Loops, memoria, QA y observabilidad tienen más camino por delante.</p><p>La división dice algo. Avanzamos más en lo que les permite actuar a los agentes que en lo que comprueba su trabajo. Mientras esa distancia exista, ampliar la autonomía sería un error.</p><p>El avance más visible fue con los MCP. Conectamos APIs internas, repositorios, CI/CD, tickets, documentación y datos de observabilidad. Integrar un sistema pasó de semanas a horas.</p><p>La resistencia tuvo cuatro formas: desconfianza en la calidad, preocupación por los datos, temor a perder autonomía y falta de tiempo. Las cuatro eran razonables. Respondimos con guardrails visibles desde el principio, adopción voluntaria y acompañamiento a los equipos.</p><p>Medimos adopción, tiempos de delivery y calidad. Las tres juntas, porque por separado engañan: un equipo puede usar mucho los agentes, entregar antes y sumar defectos.</p><p>Cuatro decisiones siguen en manos de una persona:</p>
+          
+          
+          
+          <ul class="article__list"><li><strong>El merge</strong>, porque alguien del equipo va a mantener ese código.</li><li><strong>El pase a producción</strong>, porque alguien responde si falla.</li><li><strong>Los permisos y los datos</strong>, porque un acceso de más no siempre se puede deshacer.</li><li><strong>La arquitectura y las prioridades</strong>, porque dependen de un contexto de negocio que el agente no tiene.</li></ul>
+          
+        </section>
+        <section>
+          
+          <h2>Cómo empezar: los primeros 90 días</h2>
+          <p><strong>Días 1 a 30: escuchar.</strong> Hablar con los equipos y hacer un inventario: qué agentes usan, con qué permisos y en qué pierden tiempo. Registrar también los tiempos de delivery y los defectos actuales. Sin esa línea de base, después no hay con qué comparar.</p><p><strong>Días 31 a 60: pavimentar.</strong> Elegir una o dos capas, las de mayor fricción, y lanzar un solo golden path con un equipo piloto. Por ejemplo, una plantilla de agente para actualizar dependencias, con permisos mínimos y pruebas obligatorias. Los golden paths para agentes se validan igual que cualquier producto: con alguien que los use.</p><p><strong>Días 61 a 90: medir.</strong> Comparar adopción, tiempos y calidad con la línea de base. Si el equipo piloto vuelve a su método anterior, el problema suele estar en el camino. Corregirlo antes de sumar al segundo equipo.</p><p>Para ordenar el resto de las herramientas, escribí sobre <a href="/blog/tooling-equipos-alto-desempeno-sistemas-ingenieria-ia/">tooling en equipos de alto desempeño</a>.</p>
+          
+          
+          
+          
+          
+        </section>
+        <section>
+          
+          <h2>Autodiagnóstico: siete preguntas</h2>
+          
+          
+          
+          
+          <ol class="article__list"><li><strong>Agent Definitions:</strong> ¿Un equipo nuevo puede crear un agente con los permisos correctos sin pedirle nada a nadie?</li><li><strong>Agentic Loops:</strong> ¿Un agente que no logra su tarea se detiene solo antes de agotar el presupuesto?</li><li><strong>Agentic Memory:</strong> ¿Una decisión de arquitectura tomada hoy llega mañana a los agentes de todos los equipos?</li><li><strong>Skill Garden:</strong> ¿Un equipo puede encontrar y reutilizar una integración que hizo otro?</li><li><strong>Model Garden:</strong> ¿Se puede saber cuánto gastó cada equipo en modelos este mes?</li><li><strong>Agentic QA:</strong> ¿Cada cambio de un agente llega a revisión con pruebas ejecutadas en un entorno aislado?</li><li><strong>Deployment &amp; Observability:</strong> ¿Se puede reconstruir qué hizo un agente el martes pasado y por qué?</li></ol><ul class="article__list"><li><strong>De 0 a 2:</strong> hay agentes, todavía sin plataforma. Conviene empezar por las definiciones y los permisos.</li><li><strong>De 3 a 5:</strong> la base existe. La prioridad es la capa que hoy frena a las demás, a menudo QA.</li><li><strong>De 6 a 7:</strong> se puede ampliar la autonomía, de a una tarea por vez y con métricas.</li></ul>
+          
+        </section>
+        <section>
+          
+          <h2>La plataforma pone el límite</h2>
+          <p>La autonomía de los agentes es tan buena como la plataforma que la sostiene. También lo es la developer experience con IA: un equipo delega con tranquilidad cuando sabe qué puede pasar y cómo revertirlo.</p><p>Qué construir y quién responde por ello siguen siendo decisiones humanas. Las capas sirven para que esas decisiones se tomen a tiempo y con información.</p><p>¿Qué capa le cuesta más a tu equipo? Me interesa leerlo en <a href="https://www.linkedin.com/in/juliancardozoviggiano/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
+          
+          
+          
+          
+          
+        </section>
+      
+      <p class="article__takeaway">En síntesis: una plataforma para agentes de IA se diseña por capas, y cada una necesita un servicio, un límite y una métrica. Conviene empezar por la de mayor fricción, con un equipo piloto, y ampliar la autonomía solo cuando se puede comprobar el trabajo de los agentes.</p>
+      
+      <aside class="article__linkedin" aria-labelledby="article-linkedin-title">
+      <svg class="article__linkedin-icon" aria-hidden="true" viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+      <div>
+        <p class="article__conversation-label">Let's connect on LinkedIn</p>
+        <h2 id="article-linkedin-title">Found this useful? Connect with me on LinkedIn</h2>
+        <p>I share every new article there, along with short notes on architecture, applied AI and engineering leadership, and the conversations they spark.</p>
+        <a class="btn btn--primary js-track-linkedin" href="https://www.linkedin.com/in/juliancardozoviggiano/" target="_blank" rel="noopener noreferrer">Follow me on LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </aside>
+      <aside class="article__conversation">
+      <p class="article__conversation-label">Let's keep the conversation going</p>
+      <h2>Is your team evaluating applied AI? I'd like to hear about the problem you're trying to solve.</h2>
+      <p>If this topic relates to your product, team or research, write to me. I reply personally and with no sales pitch.</p>
+      <a class="btn btn--primary js-track-conversation" href="mailto:julian.cardozo.viggiano@gmail.com?subject=Conversation%20about%3A%20Plataforma%20para%20agentes%20de%20IA%3A%20las%207%20capas%20que%20la%20sostienen&amp;body=Is%20your%20team%20evaluating%20applied%20AI%3F%20I'd%20like%20to%20hear%20about%20the%20problem%20you're%20trying%20to%20solve.%0A%0AI%20came%20from%20the%20article%3A%20Plataforma%20para%20agentes%20de%20IA%3A%20las%207%20capas%20que%20la%20sostienen%0Ahttps%3A%2F%2Fjuliancardozo.github.io%2Fen%2Fblog%2Fplataforma-para-agentes-de-ia-7-capas%2F">Write to me about this</a>
+    </aside>
+    </div>
+  </div>
+  <section class="shell article__related" aria-labelledby="related-articles-title">
+    <p class="section__eyebrow">Keep reading</p>
+    <h2 id="related-articles-title">Related articles</h2>
+    <ul>
+      <li data-cat="ia-agentes"><a href="/en/blog/harness-engineering-agentes-codigo-guias-sensores/" class="js-track-related-article">
+        <span class="cat-label" data-cat="ia-agentes">AI and agents</span>
+        <strong>Harness engineering: cómo dar confianza al trabajo de un agente de código</strong>
+        <small>Una lectura técnica del modelo que Birgitta Böckeler publicó en martinfowler.com para quienes usan agentes de código: guías y sensores, controles computacionales e inferenciales, el momento en que conviene ejecutar cada uno, las tres dimensiones que un harness puede regular y sus límites. Incluye la aplicación del modelo a Website Factory, un sistema multiagente propio, y lo que ese ejercicio deja ver.</small>
+      </a></li><li data-cat="liderazgo-producto"><a href="/en/blog/tooling-equipos-alto-desempeno-sistemas-ingenieria-ia/" class="js-track-related-article">
+        <span class="cat-label" data-cat="liderazgo-producto">Leadership and product</span>
+        <strong>Tooling para equipos de alto desempeño: de herramientas aisladas a sistemas de ingeniería aumentados por IA</strong>
+        <small>Un análisis desde Engineering Management sobre cómo diseñar el sistema de trabajo de un equipo de ingeniería: un modelo de seis capas, el plugin de ingeniería de Anthropic como caso de estudio, la diferencia entre tools, skills, MCP, workflows, agentes y harness, un caso práctico de extremo a extremo, métricas de impacto, riesgos y una hoja de ruta de adopción de 90 días.</small>
+      </a></li><li data-cat="liderazgo-producto"><a href="/en/blog/developer-experience-ia-friccion-plataforma/" class="js-track-related-article">
+        <span class="cat-label" data-cat="liderazgo-producto">Leadership and product</span>
+        <strong>Escribimos código más rápido. ¿Desarrollamos mejor software? DevEx, IA y Platform Engineering</strong>
+        <small>El State of Developer Experience 2026 de Atlassian muestra una brecha entre velocidad y fricción. Qué dicen los datos, qué no dicen, y cómo una plataforma interna gestionada como producto, ahora también para agentes, puede cerrarla. Con las novedades de noviembre de 2026.</small>
+      </a></li>
+    </ul>
+    <p class="article__related-more">
+      <a href="/en/blog/?categoria=ia-agentes#articulos" class="js-track-related-category">More in AI and agents <span aria-hidden="true">→</span></a>
+      
+    </p>
+  </section>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="shell site-footer__inner">
+    <p class="site-footer__name">Julián Cardozo · 2026</p>
+    <p class="site-footer__note">Static site with no frameworks or dependencies: HTML, CSS and a homemade Node generator.</p>
+    <ul class="site-footer__links">
+      <li><a href="/en/portfolio/">Portfolio</a></li>
+      <li><a href="/en/newsletter/">Newsletter</a></li>
+      <li><a href="/en/privacy/">Privacy</a></li>
+      <li><a href="https://github.com/juliancardozo" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li><a class="js-track-linkedin" href="https://www.linkedin.com/in/juliancardozoviggiano/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="mailto:julian.cardozo.viggiano@gmail.com">Email</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>
