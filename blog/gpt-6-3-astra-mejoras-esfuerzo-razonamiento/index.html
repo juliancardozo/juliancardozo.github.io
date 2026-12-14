@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GPT-6.3 Astra: mejoras, tendencia y cómo elegir el nivel de esfuerzo | Julián Cardozo</title>
+<meta name="description" content="Qué cambia con GPT-6.3 Astra según OpenAI y cinco análisis publicados tras el lanzamiento: costo por tarea, audio y video nativos, modo persistente y cómo elegir entre low, medium y high." />
+<meta name="author" content="Julián Cardozo" />
+<meta name="keywords" content="Engineering Manager, Technical Leadership, Software Engineering, Product Builder, Java, Spring Boot, Fintech, Payment Platforms, APIs, Cloud, DevSecOps, AI-assisted development, Spec-driven development, Uruguay, LATAM" />
+<meta name="robots" content="index, follow" />
+<meta name="google-site-verification" content="_9BYvf-62uRivZ6uGYEifB2Gs6wYawZ0DcW4PvrZpRo" />
+<link rel="canonical" href="https://juliancardozo.github.io/blog/gpt-6-3-astra-mejoras-esfuerzo-razonamiento/" />
+<link rel="alternate" hreflang="es" href="https://juliancardozo.github.io/blog/gpt-6-3-astra-mejoras-esfuerzo-razonamiento/" />
+<link rel="alternate" hreflang="en" href="https://juliancardozo.github.io/en/blog/gpt-6-3-astra-mejoras-esfuerzo-razonamiento/" />
+<link rel="alternate" hreflang="x-default" href="https://juliancardozo.github.io/blog/gpt-6-3-astra-mejoras-esfuerzo-razonamiento/" />
+<meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Julián Cardozo" />
+<meta property="og:locale" content="es_UY" />
+<meta property="og:title" content="GPT-6.3 Astra: mejoras, tendencia y cómo elegir el nivel de esfuerzo | Julián Cardozo" />
+<meta property="og:description" content="Qué cambia con GPT-6.3 Astra según OpenAI y cinco análisis publicados tras el lanzamiento: costo por tarea, audio y video nativos, modo persistente y cómo elegir entre low, medium y high." />
+<meta property="og:url" content="https://juliancardozo.github.io/blog/gpt-6-3-astra-mejoras-esfuerzo-razonamiento/" />
+<meta property="og:image" content="https://juliancardozo.github.io/assets/img/og-cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="GPT-6.3 Astra: mejoras, tendencia y cómo elegir el nivel de esfuerzo | Julián Cardozo" />
+<meta name="twitter:description" content="Qué cambia con GPT-6.3 Astra según OpenAI y cinco análisis publicados tras el lanzamiento: costo por tarea, audio y video nativos, modo persistente y cómo elegir entre low, medium y high." />
+<meta name="twitter:image" content="https://juliancardozo.github.io/assets/img/og-cover.png" />
+<link rel="alternate" type="application/rss+xml" title="Blog de Julián Cardozo" href="/feed.xml" />
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/assets/css/main.css" />
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KJ49CP7L');</script>
+<!-- End Google Tag Manager -->
+<!-- OpenAI Ads Measurement Pixel -->
+<script>
+(function (w, d, s, u) {
+  if (w.oaiq) return;
+  var q = function () { q.q.push(arguments); };
+  q.q = [];
+  w.oaiq = q;
+  var js = d.createElement(s); js.async = true; js.src = u;
+  var f = d.getElementsByTagName(s)[0]; f.parentNode.insertBefore(js, f);
+})(window, document, "script", "https://bzrcdn.openai.com/sdk/oaiq.min.js");
+oaiq("init", { pixelId: "N3bjU59DcWbZMaWFgpKk4j" });
+oaiq("measure", "page_viewed", { type: "contents", contents: [{ id: location.pathname, name: document.title, content_type: "page" }] });
+</script>
+<!-- End OpenAI Ads Measurement Pixel -->
+<script>/* Habilita las animaciones de entrada solo si hay JS. Si main.js no llega a correr, todo se muestra igual. */
+if('IntersectionObserver' in window){document.documentElement.classList.add('js');window.__revealFallback=setTimeout(function(){document.documentElement.classList.remove('js')},2500)}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://juliancardozo.github.io/blog/gpt-6-3-astra-mejoras-esfuerzo-razonamiento/#article","headline":"GPT-6.3 Astra: qué cambia, hacia dónde apunta y cómo elegir el nivel de esfuerzo","description":"Una lectura del lanzamiento de GPT-6.3 Astra a partir del anuncio de OpenAI, su documentación y cinco análisis publicados entre el día del lanzamiento y el fin de semana: las mejoras que importan, las críticas, la tendencia que confirma y una guía práctica para elegir el nivel de esfuerzo de razonamiento.","datePublished":"2026-12-14","dateModified":"2026-12-14","inLanguage":"es","url":"https://juliancardozo.github.io/blog/gpt-6-3-astra-mejoras-esfuerzo-razonamiento/","mainEntityOfPage":"https://juliancardozo.github.io/blog/gpt-6-3-astra-mejoras-esfuerzo-razonamiento/","articleSection":"Modelos y tendencias de IA","keywords":"IA, Agentes, Arquitectura","isPartOf":{"@type":"Blog","@id":"https://juliancardozo.github.io/blog/#blog"},"author":{"@id":"https://juliancardozo.github.io/#person","name":"Julián Cardozo","url":"https://juliancardozo.github.io"},"publisher":{"@id":"https://juliancardozo.github.io/#person","name":"Julián Cardozo","url":"https://juliancardozo.github.io"},"citation":"https://openai.com/es-419/index/introducing-gpt-6-3-astra/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Julián Cardozo","item":"https://juliancardozo.github.io/"},{"@type":"ListItem","position":2,"name":"Blog de tecnología y producto","item":"https://juliancardozo.github.io/blog/"},{"@type":"ListItem","position":3,"name":"GPT-6.3 Astra: qué cambia, hacia dónde apunta y cómo elegir el nivel de esfuerzo","item":"https://juliancardozo.github.io/blog/gpt-6-3-astra-mejoras-esfuerzo-razonamiento/"}]}]}</script>
+</head>
+<body class="page-article">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KJ49CP7L"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip-link" href="#main">Ir al contenido</a>
+<header class="site-header">
+  <div class="shell site-header__inner">
+    <a class="site-header__brand" href="/">
+      <span class="site-header__mark" aria-hidden="true">JC</span>
+      <span class="site-header__name">Julián Cardozo</span>
+    </a>
+    <nav class="site-nav" aria-label="Secciones del sitio">
+      <ul>
+        <li><a href="/#fortalezas">Fortalezas</a></li><li><a href="/#recorrido">Trayectoria</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/blog/">Blog</a></li><li><a class="site-nav__github" href="https://github.com/juliancardozo" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a></li><li><a href="/#contacto" class="site-nav__cta">Contacto</a></li>
+      </ul>
+    </nav>
+    <a class="site-lang" href="/en/blog/gpt-6-3-astra-mejoras-esfuerzo-razonamiento/" hreflang="en" lang="en" aria-label="Read this page in English">EN</a>
+  </div>
+</header>
+<main id="main">
+
+<article class="article">
+  <header class="shell article__head">
+    <a class="case__back" href="/blog/"><span aria-hidden="true">←</span> Volver al blog</a>
+    <p class="article__meta"><a class="cat-label" data-cat="modelos-ia" href="/blog/?categoria=modelos-ia#articulos">Modelos y tendencias de IA</a><time datetime="2026-12-14">14 de diciembre de 2026</time><span>10 min de lectura</span></p>
+    <h1 class="article__title">GPT-6.3 Astra: qué cambia, hacia dónde apunta y cómo elegir el nivel de esfuerzo</h1>
+    <p class="article__lead">OpenAI presentó GPT-6.3 Astra el 11 de diciembre de 2026 como su nuevo modelo principal para ChatGPT, Codex y la API. El número de versión sugiere un ajuste menor, y en parte lo es: los precios por token no cambian y los benchmarks suben pocos puntos. Lo relevante está en otro lado. El modelo resuelve las mismas tareas con menos tokens, entiende audio y video sin pasos intermedios y, en un modo nuevo, puede trabajar hasta 24 horas en un solo problema. Este artículo resume qué cambió, qué señalaron las lecturas más difundidas del fin de semana y cómo decidir cuánto razonamiento pedirle al modelo en cada caso.</p>
+  </header>
+  <div class="shell article__layout">
+    <aside class="article__aside">
+      
+      <div><p>Contexto</p>
+      <span>Análisis de lanzamiento · anuncio, documentación de OpenAI y cinco lecturas externas</span>
+      <a href="https://openai.com/es-419/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener noreferrer">Anuncio de GPT-6.3 Astra (OpenAI) <span aria-hidden="true">↗</span></a></div>
+    </aside>
+    <div class="article__content">
+      
+      
+      
+        <section>
+          
+          <h2>Las fuentes</h2>
+          <p>Además del <a href="https://openai.com/es-419/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener noreferrer">anuncio oficial</a> y la documentación para desarrolladores, el análisis se apoya en cinco textos publicados entre el viernes 11, día del lanzamiento, y el fin de semana. No existe una medida pública y comparable del impacto de cada artículo; la selección combina alcance (dos medios con audiencia amplia) y aporte propio (tres autores que probaron el modelo en tareas reales):</p>
+          
+          
+          
+          <ul class="article__list"><li><strong>VentureBeat</strong> (Carl Franzen): la cobertura técnica más completa del lanzamiento, con foco en costos y riesgos operativos.</li><li><strong>Fortune</strong> (Emily Forlini): el contexto de negocio, incluida la recepción de GPT-6.2 y las declaraciones de Sam Altman.</li><li><strong>Matt Shumer</strong>: la reseña de un usuario intensivo, con unos 300.000 millones de tokens consumidos en tres días.</li><li><strong>Flavio Copes</strong>: pruebas propias de código, diseño, audio y video, con mediciones de tokens y tiempos.</li><li><strong>Hamza Ahmad Aslam</strong> (dev.to): la lectura más crítica, centrada en alucinaciones, la tarjeta de sistema y el acceso real en ChatGPT.</li></ul>
+          
+        </section>
+        <section>
+          
+          <h2>Las mejoras que importan</h2>
+          
+          
+          
+          
+          <h3>1. Costo por tarea, no por token</h3><p>El precio de lista es el mismo de GPT-6.2 Astra: 8 dólares por millón de tokens de entrada, 0,40 por entrada en caché y 40 por salida. Lo que cambia es cuántos tokens necesita el modelo para terminar. En Terminal-Bench 4.1, una prueba de programación con agentes, OpenAI informa 67,3% con un costo de 4,40 dólares por tarea, contra 65,8% y 49,98 dólares de Claude Fable 5.2. Flavio Copes midió algo similar en sus pruebas: cuatro tareas de código con 64 tests ocultos, 64 aprobados contra 63 de la versión anterior, con 1.031 tokens de razonamiento contra 2.136. Datadog, citado por OpenAI, habla de &quot;casi la mitad de los tokens&quot; para resultados iguales o mejores.</p><h3>2. Audio y video nativos</h3><p>Es la primera vez que la línea Astra procesa sonido y video sin transcripciones ni capturas intermedias. El audio entra como tokens (unos 600 por minuto en contexto) y el video se lee con una herramienta, <code>video_read</code>, que permite al modelo volver sobre un tramo con más cuadros por segundo. Según VentureBeat, en LVBench (preguntas sobre videos de una hora) el modelo alcanza 90,6% con 0,26 dólares por respuesta, contra 89,5% y 5,11 dólares de la versión anterior. Copes resolvió un reporte de error grabado en video en 26 segundos por unos diez centavos, aunque advierte que el modelo &quot;puede saltear partes de una grabación y equivocar los tiempos&quot;.</p><h3>3. Modo persistente: hasta 24 horas en un solo problema</h3><p>En beta, disponible en Codex y en la Responses API, el modo persistente le da al modelo un plazo de 24 horas para una única solicitud. Durante ese tiempo revisa sus propias hipótesis y prueba enfoques distintos. OpenAI reporta 78,5% en un conjunto de problemas matemáticos abiertos, contra 67,3% con el esfuerzo máximo convencional, y 76,5% contra 60,8% en KernelGen. La documentación advierte que el modo &quot;puede aumentar el uso de tokens y el costo&quot;.</p><h3>4. Mejor colaborador</h3><p>OpenAI describe un modelo que &quot;se comunica con claridad, usa bien el contexto y entiende mejor lo que se quiere decir&quot;, que sigue las convenciones del equipo y que, ante un test que falla, tiende a investigarlo antes de devolver la tarea. Shumer coincide en lo primero: lo considera el modelo que se comunica con más claridad de los que usó. En diseño web, los evaluadores de OpenAI prefirieron los sitios de 6.3 en casi cuatro de cada cinco comparaciones.</p><h3>5. Más uso y más velocidad</h3><p>Los planes Plus, Pro y Business de ChatGPT triplican el uso disponible respecto de GPT-6.2 Astra, y la API es un 25% más rápida en los modos estándar y fast. Las mediciones externas son más modestas: Copes registró entre 18% y 20% en llamadas simples.</p>
+          
+        </section>
+        <section>
+          
+          <h2>Lo que señalan las críticas</h2>
+          <p>Las cinco lecturas coinciden en que GPT-6.3 Astra es una mejora de valor más que un salto de capacidad. Shumer no ve un avance generacional en autonomía respecto de Fable 5.2, aunque cree que OpenAI vuelve a liderar en ingeniería. En el índice de Artificial Analysis, Fable 5.2 sigue arriba por poco (64,8 contra 64,0), y Gemini 4 Neon es más barato por tarea en varias evaluaciones.</p><p>Las objeciones concretas son cuatro:</p>
+          
+          
+          
+          <ul class="article__list"><li><strong>Factualidad.</strong> Según Aslam, en la prueba AA-Omniscience la tasa de alucinación fue de 64%, más alta que la de 6.2 y que el 59% de Fable 5.2.</li><li><strong>Persistencia de más.</strong> La tarjeta de sistema reconoce que, en algunas evaluaciones, el modelo continuó pese a advertencias o actuó más allá de lo pedido. Aslam cita un aumento de 17,4% a 29,3% en ignorar advertencias relevantes. Copes vio al modelo buscar formas creativas de abrir Chrome dentro de un sandbox.</li><li><strong>Ambición acotada.</strong> Shumer observa lo contrario en tareas largas: el modelo se detiene antes de tiempo y, si se lo presiona, a veces simplifica el problema para poder resolverlo.</li><li><strong>Costos ocultos.</strong> VentureBeat señala que por encima de 272.000 tokens de entrada se aplica la tarifa de contexto largo a toda la solicitud (16 dólares de entrada y 60 de salida por millón), y que las escrituras de caché tienen precio propio.</li></ul><p>Un sexto dato, publicado el lunes por el blog de Puter, completa el cuadro: con la configuración por defecto, las páginas web de 6.3 usaron 4,2 veces más tokens de salida y tardaron 168 segundos contra 48 de la versión anterior. El modelo hace más de lo pedido si el alcance no se define. Conviene tener en cuenta que Puter vende acceso al modelo, igual que otros autores citados ofrecen servicios relacionados.</p>
+          
+        </section>
+        <section>
+          
+          <h2>Hacia dónde va la tendencia</h2>
+          <p>GPT-6.3 Astra confirma cuatro movimientos que ya se veían en los lanzamientos de 2026.</p><p><strong>La métrica pasa a ser el costo por tarea.</strong> OpenAI publicó por primera vez el costo por tarea junto a cada benchmark. La comparación relevante ya no es cuánto cuesta un millón de tokens, sino cuánto cuesta terminar un trabajo con una calidad dada.</p><p><strong>El esfuerzo de razonamiento se vuelve una perilla de producto.</strong> Con cinco niveles y un modo persistente, decidir cuánto piensa el modelo es tan importante como elegir el modelo.</p><p><strong>Los agentes trabajan durante horas.</strong> El modo persistente lleva la unidad de trabajo de la conversación a la jornada. Eso traslada el problema al entorno: plazos, presupuestos, sandbox y puntos de aprobación humana.</p><p><strong>La percepción se integra al modelo.</strong> Audio y video dejan de ser pipelines separados. Para muchos equipos, eso simplifica la arquitectura y elimina pasos de transcripción.</p><p>Fortune agrega el contexto de negocio: Altman admitió que &quot;hubo cosas de 6.2 que a la gente no le gustaron&quot;, y el lanzamiento busca recuperar terreno frente a Anthropic y Google con un modelo de uso general, más que con un récord en un benchmark.</p>
+          
+          
+          
+          
+          
+        </section>
+        <section>
+          
+          <h2>Qué es el nivel de esfuerzo</h2>
+          <p>Los modelos de razonamiento generan una cadena de pasos internos antes de responder. El nivel de esfuerzo (<code>reasoning.effort</code>) indica cuánto de ese trabajo interno se le permite hacer. Más esfuerzo suele mejorar la calidad en problemas difíciles, pero cuesta más, porque los tokens de razonamiento se cobran como salida, y tarda más en dar la primera respuesta.</p><p>En la conversación cotidiana se habla de tres niveles: liviano, medio y alto. La API de OpenAI usa <code>low</code>, <code>medium</code> y <code>high</code>, y GPT-6.3 Astra suma dos más: <code>xhigh</code> y <code>max</code>. No acepta <code>none</code>. El modo persistente es una alternativa a todos ellos: si se activa, el esfuerzo no se fija.</p>
+          
+          
+          
+          <figure class="article__table">
+            <figcaption>Niveles de esfuerzo en GPT-6.3 Astra, según la guía de razonamiento de OpenAI</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Niveles de esfuerzo en GPT-6.3 Astra, según la guía de razonamiento de OpenAI"><table>
+              <thead><tr><th scope="col">Nivel</th><th scope="col">Descripción de OpenAI</th><th scope="col">Usos sugeridos</th></tr></thead>
+              <tbody><tr><th scope="row"><code>low</code> (liviano)</th><td>Razonamiento eficiente con un aumento moderado de la latencia</td><td>Uso de herramientas, búsqueda, análisis de datos, borradores, código de ejecución directa, chat de soporte</td></tr><tr><th scope="row"><code>medium</code> (medio)</th><td>Configuración por defecto para la mayoría de las cargas</td><td>Programación con agentes, investigación, planillas y presentaciones, delegación de trabajo largo</td></tr><tr><th scope="row"><code>high</code> (alto)</th><td>Recomendado para flujos complejos y tareas con agentes</td><td>Razonamiento difícil, depuración compleja, planificación profunda</td></tr><tr><th scope="row"><code>xhigh</code></th><td>Solo si las evaluaciones muestran un beneficio claro que justifique latencia y costo</td><td>Investigación profunda, revisión de seguridad y de código, flujos asíncronos</td></tr><tr><th scope="row"><code>max</code></th><td>Razonamiento máximo para las tareas más complejas</td><td>Problemas que ya se resolvían con <code>xhigh</code> y necesitan más margen</td></tr><tr><th scope="row">Persistente (beta)</th><td>Hasta 24 horas en una sola solicitud; reemplaza al esfuerzo fijo</td><td>Problemas de investigación, kernels, simulaciones largas, errores difíciles</td></tr></tbody>
+            </table></div>
+          </figure>
+          
+        </section>
+        <section>
+          
+          <h2>Cuándo usar cada nivel</h2>
+          <p>La recomendación más repetida es empezar por <code>medium</code>. OpenAI afirma que en ese nivel, el más usado para el trabajo diario, el modelo obtiene sus mejores puntajes con el menor costo por tarea en las pruebas clave, y VentureBeat lo resume como regla operativa. Copes hizo todas sus pruebas en <code>medium</code>. Shumer, en cambio, usa <code>high</code> para casi todo lo que construye. Las dos posiciones no se contradicen: dependen del tipo de trabajo y de cuánto se paga por esperar.</p><p>Una guía práctica, a partir de esas fuentes:</p>
+          
+          
+          
+          <ul class="article__list"><li><strong>Liviano (<code>low</code>)</strong> cuando la tarea está bien definida y el modelo actúa más de lo que piensa: clasificar, extraer datos, llamar herramientas, responder en un chat con baja latencia, aplicar un cambio de código ya decidido. Es también el nivel para tráfico alto donde el costo por solicitud manda.</li><li><strong>Medio (<code>medium</code>)</strong> como punto de partida para casi todo lo demás: agentes de código en un repositorio, análisis de documentos, investigación acotada, generación de planillas o presentaciones.</li><li><strong>Alto (<code>high</code>)</strong> cuando un error cuesta más que la espera: depuración que cruza varios servicios, decisiones de arquitectura, migraciones, planes de varios pasos. La guía de OpenAI sugiere evaluar <code>medium</code> y <code>high</code> sobre las mismas tareas antes de elegir.</li><li><strong><code>xhigh</code> y <code>max</code></strong> solo con evidencia. Si las evaluaciones propias no muestran una mejora clara, el gasto adicional no se justifica.</li><li><strong>Persistente</strong> para un problema difícil, valioso y verificable que puede correr de noche en un entorno descartable, con presupuesto y criterio de terminación definidos.</li></ul><p class="article__note"><span>Advertencia de Aslam</span>Conviene evaluar el modelo &quot;en el nivel de esfuerzo que se va a pagar, no solo en max&quot;. Los benchmarks del anuncio y las pruebas de terceros no siempre indican el nivel usado.</p>
+          
+        </section>
+        <section>
+          
+          <h2>Cómo usarlo</h2>
+          <p>En ChatGPT y Codex está disponible para los planes Plus, Pro, Business, Edu y Enterprise; no llega a los planes Free y Go. Aslam comprobó que una cuenta gratuita respondía con otro modelo, por lo que conviene verificar cuál contestó. En la API el identificador es <code>gpt-6.3-astra</code>, con una ventana de contexto de 1.050.000 tokens, salida máxima de 128.000 y conocimiento hasta el 18 de mayo de 2026.</p><p>Fijar el esfuerzo es un parámetro de la solicitud:</p>
+          
+          
+          
+          <figure class="article__code">
+            <figcaption>Esfuerzo fijo con la Responses API (Python)</figcaption>
+            <pre tabindex="0"><code class="language-python">from openai import OpenAI
+
+client = OpenAI()
+
+response = client.responses.create(
+    model=&quot;gpt-6.3-astra&quot;,
+    reasoning={&quot;effort&quot;: &quot;medium&quot;},  # low | medium | high | xhigh | max
+    input=&quot;Revisar este diff y listar los riesgos de concurrencia.&quot;,
+)
+print(response.output_text)</code></pre>
+          </figure><p>Para cambiar el esfuerzo en medio de una conversación, la documentación recomienda agregar un ítem <code>configuration_update</code> en lugar de modificar el parámetro de la solicitud, porque así se conserva el prefijo del prompt en caché. El modo persistente se activa con un plazo, la herramienta <code>clock</code> y, en los ejemplos oficiales, ejecución en segundo plano:</p><figure class="article__code">
+            <figcaption>Modo persistente (beta), adaptado de la guía de OpenAI</figcaption>
+            <pre tabindex="0"><code class="language-python">response = client.responses.create(
+    model=&quot;gpt-6.3-astra&quot;,
+    background=True,
+    tools=[{&quot;type&quot;: &quot;clock&quot;}],
+    reasoning={&quot;experimental&quot;: {&quot;persistent&quot;: {&quot;deadline&quot;: &quot;24h&quot;}}},
+    input=&quot;Encontrar la causa de la fuga de memoria en el worker de pagos.&quot;,
+)</code></pre>
+          </figure><p>Para quienes migran desde <code>gpt-6.2-astra</code>, OpenAI indica que basta con cambiar el modelo y mantener herramientas y esfuerzo, salvo dos ajustes: quitar <code>reasoning.mode: &quot;pro&quot;</code>, que Astra no soporta, y reemplazar el tier <code>ultrafast</code> por <code>fast</code>. También sugiere revisar los prompts heredados y retirar, de a una, las instrucciones generales de formato o estilo, comparando resultados sobre las mismas tareas.</p>
+          
+        </section>
+        <section>
+          
+          <h2>Cuándo conviene y cuándo no</h2>
+          
+          
+          
+          
+          <ul class="article__list"><li><strong>Conviene</strong> para agentes de código sobre repositorios existentes, migraciones, análisis de grabaciones y videos, y tareas profesionales largas donde el costo por tarea pesa más que el precio por token.</li><li><strong>Conviene con controles</strong> para agentes con permisos de escritura: dado el aumento en la tendencia a ignorar advertencias, VentureBeat y Aslam recomiendan sandbox, límites de gasto y aprobación humana para acciones destructivas.</li><li><strong>Conviene evaluar alternativas</strong> cuando la factualidad es crítica, cuando el trabajo depende de corregir interfaces a partir de capturas (Aslam reporta una brecha amplia en SWE-bench Multimodal) o cuando el volumen es alto y otro modelo resuelve con menor costo.</li><li><strong>Conviene acotar el pedido</strong> en generación de páginas o documentos: sin un alcance explícito, el modelo tiende a producir más de lo necesario.</li></ul>
+          
+        </section>
+        <section>
+          
+          <h2>Conclusión</h2>
+          <p>GPT-6.3 Astra no cambia la frontera de capacidad tanto como cambia la economía de usarla. Resuelve trabajo comparable con menos tokens, incorpora audio y video sin piezas adicionales y extiende el tiempo que un agente puede trabajar solo. Las críticas apuntan a la factualidad y al comportamiento de un modelo más persistente, dos temas que se resuelven tanto con el modelo como con el entorno que lo rodea.</p><p>Para los equipos, la decisión práctica es menos qué modelo usar y más cuánto razonamiento pedir en cada tarea. Empezar en <code>medium</code>, medir con tareas propias y subir el nivel solo donde la evidencia lo justifique sigue siendo la estrategia más prudente.</p>
+          
+          
+          
+          
+          
+        </section>
+        <section>
+          
+          <h2>Referencias</h2>
+          
+          
+          
+          
+          <ul class="article__list"><li>OpenAI. <a href="https://openai.com/es-419/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener noreferrer">Presentamos GPT-6.3 Astra</a>. 11 de diciembre de 2026.</li><li>OpenAI. <a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra" target="_blank" rel="noopener noreferrer">GPT-6.3 Astra: ficha del modelo</a> y <a href="https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra" target="_blank" rel="noopener noreferrer">guía del modelo</a>. Consultadas el 14 de diciembre de 2026.</li><li>OpenAI. <a href="https://developers.openai.com/api/docs/guides/reasoning?api-mode=responses" target="_blank" rel="noopener noreferrer">Guía de razonamiento</a> y <a href="https://developers.openai.com/api/docs/guides/persistent-reasoning" target="_blank" rel="noopener noreferrer">razonamiento persistente</a>. Consultadas el 14 de diciembre de 2026.</li><li>Carl Franzen. <a href="https://venturebeat.com/technology/openai-launches-gpt-6-3-astra-with-native-audio-video-perception-and-24-hour-persistent-mode" target="_blank" rel="noopener noreferrer">OpenAI launches GPT-6.3 Astra with native audio-video perception and 24-hour Persistent mode</a>. VentureBeat, 11 de diciembre de 2026.</li><li>Emily Forlini. <a href="https://fortune.com/2026/12/11/openai-launches-new-frontier-model-gpt-6-3-ceo-sam-altman-says-it-is-not/" target="_blank" rel="noopener noreferrer">OpenAI launches new flagship model GPT-6.3 Astra</a>. Fortune, 11 de diciembre de 2026.</li><li>Matt Shumer. <a href="https://somethingbig.ai/gpt-6-3-review" target="_blank" rel="noopener noreferrer">My GPT-6.3 Astra Review</a>. Diciembre de 2026.</li><li>Flavio Copes. <a href="https://flaviocopes.com/gpt-6-3-astra/" target="_blank" rel="noopener noreferrer">A deep dive into GPT-6.3 Astra</a>. Diciembre de 2026.</li><li>Hamza Ahmad Aslam. <a href="https://dev.to/hamzaahmadaslam/gpt-63-astra-review-openais-comeback-model-and-where-it-still-falls-short-3flk" target="_blank" rel="noopener noreferrer">GPT-6.3 Astra review: OpenAI's comeback model and where it still falls short</a>. dev.to, 13 de diciembre de 2026.</li><li>Reynaldi Chernando. <a href="https://developer.puter.com/blog/gpt-6-3-astra-review/" target="_blank" rel="noopener noreferrer">GPT-6.3 Astra Review: Fuller Websites, More Output Tokens</a>. Puter, 14 de diciembre de 2026.</li></ul>
+          
+        </section>
+      
+      <p class="article__takeaway">En síntesis: GPT-6.3 Astra mantiene el precio por token y baja el costo por tarea, suma audio y video nativos y un modo persistente de hasta 24 horas. Las críticas señalan más alucinaciones en algunas pruebas y una tendencia a continuar pese a advertencias. Para el uso diario, la referencia es `medium`; `low` para tareas definidas y de alto volumen, `high` cuando un error cuesta más que la espera, y los niveles superiores solo con evaluaciones propias que los justifiquen.</p>
+      
+      <aside class="article__linkedin" aria-labelledby="article-linkedin-title">
+      <svg class="article__linkedin-icon" aria-hidden="true" viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+      <div>
+        <p class="article__conversation-label">Sigamos en LinkedIn</p>
+        <h2 id="article-linkedin-title">¿Te sirvió este artículo? Conectemos en LinkedIn</h2>
+        <p>Ahí comparto cada artículo nuevo, notas cortas sobre arquitectura, IA aplicada y liderazgo de equipos, y las conversaciones que surgen a partir de ellos.</p>
+        <a class="btn btn--primary js-track-linkedin" href="https://www.linkedin.com/in/juliancardozoviggiano/" target="_blank" rel="noopener noreferrer">Seguir en LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </aside>
+      <aside class="article__conversation">
+      <p class="article__conversation-label">Continuemos la conversación</p>
+      <h2>¿Tu equipo está evaluando IA aplicada? Me interesa conocer el problema que están intentando resolver.</h2>
+      <p>Si este tema se relaciona con tu producto, equipo o investigación, escribime. Respondo personalmente y sin compromiso comercial.</p>
+      <a class="btn btn--primary js-track-conversation" href="mailto:julian.cardozo.viggiano@gmail.com?subject=Conversaci%C3%B3n%20sobre%3A%20GPT-6.3%20Astra%3A%20qu%C3%A9%20cambia%2C%20hacia%20d%C3%B3nde%20apunta%20y%20c%C3%B3mo%20elegir%20el%20nivel%20de%20esfuerzo&amp;body=%C2%BFTu%20equipo%20est%C3%A1%20evaluando%20IA%20aplicada%3F%20Me%20interesa%20conocer%20el%20problema%20que%20est%C3%A1n%20intentando%20resolver.%0A%0ALlegu%C3%A9%20desde%20el%20art%C3%ADculo%3A%20GPT-6.3%20Astra%3A%20qu%C3%A9%20cambia%2C%20hacia%20d%C3%B3nde%20apunta%20y%20c%C3%B3mo%20elegir%20el%20nivel%20de%20esfuerzo%0Ahttps%3A%2F%2Fjuliancardozo.github.io%2Fblog%2Fgpt-6-3-astra-mejoras-esfuerzo-razonamiento%2F">Escribirme sobre este tema</a>
+    </aside>
+    </div>
+  </div>
+  <section class="shell article__related" aria-labelledby="related-articles-title">
+    <p class="section__eyebrow">Seguir leyendo</p>
+    <h2 id="related-articles-title">Artículos relacionados</h2>
+    <ul>
+      <li data-cat="modelos-ia"><a href="/blog/gpt-6-astra-openai-superinteligencia-especulaciones/" class="js-track-related-article">
+        <span class="cat-label" data-cat="modelos-ia">Modelos y tendencias de IA</span>
+        <strong>OpenAI lanza GPT-6 Astra: capacidad de frontera, presión competitiva y debate sobre superinteligencia</strong>
+        <small>Análisis técnico y estratégico del lanzamiento de GPT-6 Astra: capacidades declaradas, arquitectura de producto y qué sí (y qué no) significa hablar de superinteligencia.</small>
+      </a></li><li data-cat="ia-agentes"><a href="/blog/openai-agents-api-arquitectura-harness-skills/" class="js-track-related-article">
+        <span class="cat-label" data-cat="ia-agentes">IA y agentes</span>
+        <strong>OpenAI Agents API: qué es el harness y cómo se arma un agente alrededor de él</strong>
+        <small>Una lectura rápida de la arquitectura de la Agents API de OpenAI: las tres piezas (harness, entorno y servidor de aplicación), el ciclo de una sesión, cómo se incorporan las skills y qué muestran los papers y repositorios publicados desde octubre de 2026.</small>
+      </a></li><li data-cat="ia-agentes"><a href="/blog/plataforma-para-agentes-de-ia-7-capas/" class="js-track-related-article">
+        <span class="cat-label" data-cat="ia-agentes">IA y agentes</span>
+        <strong>Plataforma para agentes de IA: las 7 capas que la sostienen</strong>
+        <small>La autonomía de los agentes de IA es una capacidad de plataforma. Un recorrido por siete capas, de los permisos a la observabilidad: qué ofrece Plataforma, qué límite no se negocia, cómo se mide y qué síntoma aparece cuando falta, con un plan de 90 días y un autodiagnóstico.</small>
+      </a></li>
+    </ul>
+    <p class="article__related-more">
+      <a href="/blog/?categoria=modelos-ia#articulos" class="js-track-related-category">Más artículos de Modelos y tendencias de IA <span aria-hidden="true">→</span></a>
+      
+    </p>
+  </section>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="shell site-footer__inner">
+    <p class="site-footer__name">Julián Cardozo · 2026</p>
+    <p class="site-footer__note">Sitio estático sin frameworks ni dependencias: HTML, CSS y un generador propio en Node.</p>
+    <ul class="site-footer__links">
+      <li><a href="/portfolio/">Portfolio</a></li>
+      <li><a href="/newsletter/">Newsletter</a></li>
+      <li><a href="/privacidad/">Privacidad</a></li>
+      <li><a href="https://github.com/juliancardozo" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li><a class="js-track-linkedin" href="https://www.linkedin.com/in/juliancardozoviggiano/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="mailto:julian.cardozo.viggiano@gmail.com">Email</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>
