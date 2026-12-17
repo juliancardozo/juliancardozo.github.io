@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Starter kit para un entorno de IA: comprender y diseñar | Julián Cardozo</title>
+<meta name="description" content="Guía de inicio para trabajar con IA en ingeniería: LLM, tokens, ventana de contexto, embeddings y RAG; herramientas, MCP, skills y harness. Con ejemplos ejecutados y checklist." />
+<meta name="author" content="Julián Cardozo" />
+<meta name="keywords" content="Engineering Manager, Technical Leadership, Software Engineering, Product Builder, Java, Spring Boot, Fintech, Payment Platforms, APIs, Cloud, DevSecOps, AI-assisted development, Spec-driven development, Uruguay, LATAM" />
+<meta name="robots" content="index, follow" />
+<meta name="google-site-verification" content="_9BYvf-62uRivZ6uGYEifB2Gs6wYawZ0DcW4PvrZpRo" />
+<link rel="canonical" href="https://juliancardozo.github.io/en/blog/starter-kit-entorno-ia-comprender-disenar/" />
+<link rel="alternate" hreflang="es" href="https://juliancardozo.github.io/blog/starter-kit-entorno-ia-comprender-disenar/" />
+<link rel="alternate" hreflang="en" href="https://juliancardozo.github.io/en/blog/starter-kit-entorno-ia-comprender-disenar/" />
+<link rel="alternate" hreflang="x-default" href="https://juliancardozo.github.io/blog/starter-kit-entorno-ia-comprender-disenar/" />
+<meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Julián Cardozo" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Starter kit para un entorno de IA: comprender y diseñar | Julián Cardozo" />
+<meta property="og:description" content="Guía de inicio para trabajar con IA en ingeniería: LLM, tokens, ventana de contexto, embeddings y RAG; herramientas, MCP, skills y harness. Con ejemplos ejecutados y checklist." />
+<meta property="og:url" content="https://juliancardozo.github.io/en/blog/starter-kit-entorno-ia-comprender-disenar/" />
+<meta property="og:image" content="https://juliancardozo.github.io/assets/img/og-cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Starter kit para un entorno de IA: comprender y diseñar | Julián Cardozo" />
+<meta name="twitter:description" content="Guía de inicio para trabajar con IA en ingeniería: LLM, tokens, ventana de contexto, embeddings y RAG; herramientas, MCP, skills y harness. Con ejemplos ejecutados y checklist." />
+<meta name="twitter:image" content="https://juliancardozo.github.io/assets/img/og-cover.png" />
+<link rel="alternate" type="application/rss+xml" title="Blog de Julián Cardozo" href="/feed.xml" />
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/assets/css/main.css" />
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KJ49CP7L');</script>
+<!-- End Google Tag Manager -->
+<!-- OpenAI Ads Measurement Pixel -->
+<script>
+(function (w, d, s, u) {
+  if (w.oaiq) return;
+  var q = function () { q.q.push(arguments); };
+  q.q = [];
+  w.oaiq = q;
+  var js = d.createElement(s); js.async = true; js.src = u;
+  var f = d.getElementsByTagName(s)[0]; f.parentNode.insertBefore(js, f);
+})(window, document, "script", "https://bzrcdn.openai.com/sdk/oaiq.min.js");
+oaiq("init", { pixelId: "N3bjU59DcWbZMaWFgpKk4j" });
+oaiq("measure", "page_viewed", { type: "contents", contents: [{ id: location.pathname, name: document.title, content_type: "page" }] });
+</script>
+<!-- End OpenAI Ads Measurement Pixel -->
+<script>/* Habilita las animaciones de entrada solo si hay JS. Si main.js no llega a correr, todo se muestra igual. */
+if('IntersectionObserver' in window){document.documentElement.classList.add('js');window.__revealFallback=setTimeout(function(){document.documentElement.classList.remove('js')},2500)}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://juliancardozo.github.io/en/blog/starter-kit-entorno-ia-comprender-disenar/#article","headline":"Starter kit para un entorno de IA: comprender y diseñar antes de automatizar","description":"Una base para equipos de ingeniería que empiezan a trabajar con IA. Explica cómo se relacionan LLM, tokens, ventana de contexto, embeddings y RAG, y qué resuelven las herramientas, MCP, las skills y el harness. Incluye dos ejemplos ejecutados, una estructura de repositorio y una lista de comprobación.","datePublished":"2026-12-17","dateModified":"2026-12-17","inLanguage":"en","url":"https://juliancardozo.github.io/en/blog/starter-kit-entorno-ia-comprender-disenar/","mainEntityOfPage":"https://juliancardozo.github.io/en/blog/starter-kit-entorno-ia-comprender-disenar/","articleSection":"AI and agents","keywords":"AI, Agents, Architecture","isPartOf":{"@type":"Blog","@id":"https://juliancardozo.github.io/en/blog/#blog"},"author":{"@id":"https://juliancardozo.github.io/#person","name":"Julián Cardozo","url":"https://juliancardozo.github.io"},"publisher":{"@id":"https://juliancardozo.github.io/#person","name":"Julián Cardozo","url":"https://juliancardozo.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Julián Cardozo","item":"https://juliancardozo.github.io/en/"},{"@type":"ListItem","position":2,"name":"Technology and product blog","item":"https://juliancardozo.github.io/en/blog/"},{"@type":"ListItem","position":3,"name":"Starter kit para un entorno de IA: comprender y diseñar antes de automatizar","item":"https://juliancardozo.github.io/en/blog/starter-kit-entorno-ia-comprender-disenar/"}]}]}</script>
+</head>
+<body class="page-article">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KJ49CP7L"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell site-header__inner">
+    <a class="site-header__brand" href="/en/">
+      <span class="site-header__mark" aria-hidden="true">JC</span>
+      <span class="site-header__name">Julián Cardozo</span>
+    </a>
+    <nav class="site-nav" aria-label="Site sections">
+      <ul>
+        <li><a href="/en/#fortalezas">Strengths</a></li><li><a href="/en/#recorrido">Career</a></li><li><a href="/en/portfolio/">Portfolio</a></li><li><a href="/en/blog/">Blog</a></li><li><a class="site-nav__github" href="https://github.com/juliancardozo" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a></li><li><a href="/en/#contacto" class="site-nav__cta">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="site-lang" href="/blog/starter-kit-entorno-ia-comprender-disenar/" hreflang="es" lang="es" aria-label="Leer esta página en español">ES</a>
+  </div>
+</header>
+<main id="main">
+
+<article class="article">
+  <header class="shell article__head">
+    <a class="case__back" href="/en/blog/"><span aria-hidden="true">←</span> Back to the blog</a>
+    <p class="article__meta"><a class="cat-label" data-cat="ia-agentes" href="/en/blog/?categoria=ia-agentes#articulos">AI and agents</a><time datetime="2026-12-17">December 17, 2026</time><span>15 min de lectura</span></p>
+    <h1 class="article__title">Starter kit para un entorno de IA: comprender y diseñar antes de automatizar</h1>
+    <p class="article__lead">Preparar un entorno para trabajar con IA suele empezar por la instalación: un asistente en el editor, algunas conexiones y un archivo de instrucciones. Las dificultades llegan después, cuando hay que explicar por qué una respuesta fue incorrecta, por qué subió el costo o por qué el agente ejecutó una acción que nadie esperaba. Este starter kit propone una etapa previa, &quot;Comprender y diseñar&quot;, con dos bloques: los fundamentos que explican cómo se comporta un modelo y las piezas de Agentic Engineering que le permiten actuar bajo control.</p>
+  </header>
+  <div class="shell article__layout">
+    <aside class="article__aside">
+      <div><p>Pillar</p><a href="/en/topics/ingenieria-con-ia/" class="js-track-pillar-hub">Engineering with AI and agents <span aria-hidden="true">→</span></a></div>
+      <div><p>Context</p>
+      <span>Guía, parte 1 de 2 · fundamentos y Agentic Engineering</span>
+      </div>
+    </aside>
+    <div class="article__content">
+      
+      <nav class="article__toc" aria-labelledby="article-toc-title">
+        <p id="article-toc-title">In this article</p>
+        <ol><li><a href="#comprender-y-disenar-el-alcance-de-la-etapa">Comprender y diseñar: el alcance de la etapa</a></li><li><a href="#punto-1-llm-tokens-y-ventana-de-contexto">Punto 1: LLM, tokens y ventana de contexto</a></li><li><a href="#punto-1-embeddings-y-rag">Punto 1: embeddings y RAG</a></li><li><a href="#punto-2-herramientas-mcp-y-skills">Punto 2: herramientas, MCP y skills</a></li><li><a href="#punto-2-el-harness">Punto 2: el harness</a></li><li><a href="#como-elegir-la-pieza-adecuada">Cómo elegir la pieza adecuada</a></li><li><a href="#el-kit-minimo-en-un-repositorio">El kit mínimo en un repositorio</a></li><li><a href="#un-ejercicio-para-completar-la-etapa">Un ejercicio para completar la etapa</a></li><li><a href="#lista-de-comprobacion">Lista de comprobación</a></li><li><a href="#conclusion">Conclusión</a></li><li><a href="#referencias">Referencias</a></li></ol>
+      </nav>
+      
+        <section>
+          
+          <h2 id="comprender-y-disenar-el-alcance-de-la-etapa">Comprender y diseñar: el alcance de la etapa</h2>
+          <p>Esta primera parte cubre dos puntos. El primero permite razonar sobre lo que el modelo sabe y recibe. El segundo, sobre lo que puede hacer. La <a href="/blog/starter-kit-entorno-ia-parte-2-modelo-operativo/">segunda parte</a> lleva esa base al trabajo de los equipos y de la organización.</p>
+          
+          
+          
+          <ul class="article__list"><li>☐ <strong>LLM, tokens, context windows, RAG y embeddings.</strong></li><li>☐ <strong>Agentic Engineering: herramientas, MCP, skills y harness.</strong></li></ul><p>El orden importa. Casi todas las decisiones del segundo bloque, como cuántas herramientas conectar o cuándo usar una skill, dependen de entender que el contexto es un recurso limitado. Cada punto se puede marcar cuando el equipo es capaz de explicar una decisión propia con esos conceptos, y no solo de definirlos.</p><figure class="article__table">
+            <figcaption>El mapa completo en una tabla</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="El mapa completo en una tabla"><table>
+              <thead><tr><th scope="col">Concepto</th><th scope="col">Pregunta que responde</th><th scope="col">Decisión de diseño asociada</th></tr></thead>
+              <tbody><tr><th scope="row">LLM</th><td>¿Qué hace el modelo?</td><td>Qué tareas delegar y cómo comprobar el resultado</td></tr><tr><th scope="row">Token</th><td>¿En qué unidad se mide?</td><td>Cuánto cuesta y cuánto tarda una tarea</td></tr><tr><th scope="row">Ventana de contexto</th><td>¿Cuánto puede considerar a la vez?</td><td>Qué información entra y cuál queda afuera</td></tr><tr><th scope="row">Embedding</th><td>¿Qué textos se parecen en significado?</td><td>Cómo encontrar información sin coincidencia de palabras</td></tr><tr><th scope="row">RAG</th><td>¿Cómo usa datos que no conoce?</td><td>Qué fuentes consultar y cómo citarlas</td></tr><tr><th scope="row">Herramienta</th><td>¿Qué puede hacer?</td><td>Qué acciones se permiten y con qué permisos</td></tr><tr><th scope="row">MCP</th><td>¿Cómo se conecta con otros sistemas?</td><td>Qué integraciones se comparten entre clientes</td></tr><tr><th scope="row">Skill</th><td>¿Cómo se hace esta tarea aquí?</td><td>Qué procedimientos se escriben y versionan</td></tr><tr><th scope="row">Harness</th><td>¿Quién ejecuta y controla?</td><td>Límites, aprobaciones, validación y registro</td></tr></tbody>
+            </table></div>
+          </figure>
+          
+        </section>
+        <section>
+          
+          <h2 id="punto-1-llm-tokens-y-ventana-de-contexto">Punto 1: LLM, tokens y ventana de contexto</h2>
+          
+          
+          
+          
+          <h3>LLM: un modelo que continúa texto</h3><p>Un modelo de lenguaje de gran tamaño (LLM) genera texto de a un token por vez, según lo que aprendió en el entrenamiento y lo que recibe en cada solicitud. No consulta una base de datos por sí mismo ni distingue con certeza lo que sabe de lo que resulta verosímil. Por eso puede dar una respuesta bien escrita y equivocada.</p><p>La consecuencia de diseño es separar dos fuentes de conocimiento. Lo general, como la sintaxis de Java, suele estar en el modelo. Lo propio de la organización, como una regla de liquidación o el dueño de un servicio, hay que proporcionarlo.</p><h3>Tokens: la unidad de costo y de límite</h3><p>Un token puede ser un carácter, parte de una palabra, una palabra o un signo. OpenAI publica una estimación para el inglés: un token equivale a unos cuatro caracteres, y cien tokens, a unas 75 palabras. La misma documentación aclara que la relación cambia según el idioma y el modelo, de modo que para textos en español conviene medir con el contador del proveedor.</p><p>Hay que distinguir los tokens de entrada, los de salida y, en algunos modelos, los de razonamiento, que no aparecen en la respuesta pero en OpenAI se facturan como salida. En un agente, además, el historial vuelve a enviarse en cada paso. Con un contexto inicial de 20.000 tokens y 3.000 más por paso, una tarea de diez pasos procesa 335.000 tokens de entrada, aunque el contexto final tenga menos de 50.000. El prompt caching reduce el precio de la parte repetida, no su tamaño.</p><h3>Ventana de contexto: lo que el modelo tiene a la vista</h3><p>La ventana de contexto es el máximo de tokens con el que un modelo puede trabajar en una solicitud. Allí compiten las instrucciones, las definiciones de herramientas, los documentos recuperados, el historial y los resultados de cada acción. También hay que reservar lugar para la respuesta.</p><p>Que un texto entre en la ventana no garantiza que se use bien. Liu y otros mostraron en 2023 que los modelos evaluados rendían mejor cuando el dato relevante estaba al principio o al final, y peor cuando quedaba en el medio. Anthropic describe un efecto relacionado, <em>context rot</em>: al crecer la cantidad de tokens, disminuye la capacidad de recuperar información con precisión. Su recomendación es buscar el conjunto más pequeño de tokens que aporte señal suficiente.</p><p class="article__note"><span>Criterio práctico</span>Antes de ampliar el contexto, conviene preguntar qué se puede quitar. Resultados antiguos de herramientas, documentos completos de los que se usa un párrafo e instrucciones repetidas suelen ser los primeros candidatos.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="punto-1-embeddings-y-rag">Punto 1: embeddings y RAG</h2>
+          
+          
+          
+          
+          <h3>Embeddings: comparar por significado</h3><p>Un embedding es una lista de números que representa un texto. Los textos con significado cercano quedan a poca distancia, aunque no compartan palabras. El ejemplo siguiente usa vectores inventados de tres dimensiones para mostrar el mecanismo. Los de un modelo real tienen muchas más: 1.536 por defecto en <code>text-embedding-3-small</code>, de OpenAI.</p><figure class="article__code">
+            <figcaption>Coincidencia de palabras y similitud del coseno (Node.js, sin dependencias)</figcaption>
+            <pre tabindex="0"><code class="language-javascript">// Vectores inventados de 3 dimensiones: [dinero que vuelve, plazo, acceso]
+const docs = [
+  { id: 'reintegros.md', text: 'Un reintegro se acredita en 5 días hábiles', v: [0.9, 0.5, 0.0] },
+  { id: 'claves.md', text: 'La clave se cambia desde el perfil', v: [0.0, 0.1, 0.9] },
+  { id: 'horarios.md', text: 'La atención es de 9 a 18', v: [0.1, 0.6, 0.2] },
+];
+const question = { text: 'cuándo me devuelven la plata', v: [0.8, 0.6, 0.1] };
+
+const words = (t) =&gt; new Set(t.toLowerCase().match(/\p{L}{4,}/gu));
+const shared = (a, b) =&gt; [...words(a)].filter((w) =&gt; words(b).has(w)).length;
+const dot = (a, b) =&gt; a.reduce((sum, x, i) =&gt; sum + x * b[i], 0);
+const cosine = (a, b) =&gt; dot(a, b) / Math.sqrt(dot(a, a) * dot(b, b));
+
+for (const d of docs) {
+  console.log(d.id, 'palabras:', shared(question.text, d.text),
+    'coseno:', cosine(question.v, d.v).toFixed(2));
+}</code></pre>
+          </figure><figure class="article__code">
+            <figcaption>Salida de la ejecución</figcaption>
+            <pre tabindex="0"><code class="language-text">reintegros.md palabras: 0 coseno: 0.99
+claves.md palabras: 0 coseno: 0.16
+horarios.md palabras: 0 coseno: 0.71</code></pre>
+          </figure><p>La búsqueda por palabras no encuentra nada, porque la pregunta dice &quot;devuelven la plata&quot; y el documento, &quot;reintegro&quot;. La similitud ordena bien los resultados. El tercer valor merece atención: el horario de atención no responde la pregunta y aun así obtiene 0,71. Una búsqueda vectorial siempre devuelve lo más cercano, exista o no una respuesta. Hace falta un umbral, medido con preguntas reales, y una salida prevista para &quot;no hay información suficiente&quot;.</p><h3>RAG: recuperar antes de responder</h3><p>La generación aumentada por recuperación (RAG), presentada por Lewis y otros en 2020, combina un modelo con una fuente externa de información. En su forma más habitual, el sistema busca fragmentos relevantes, los agrega al contexto y pide una respuesta basada en ellos.</p><figure class="article__mermaid">
+            <figcaption>Recorrido de una consulta con RAG</figcaption>
+            <pre class="mermaid" aria-label="Los documentos se dividen en fragmentos y se indexan. La pregunta dispara una búsqueda que respeta los permisos de quien consulta. Si hay evidencia suficiente, los fragmentos y su fuente entran en el contexto y el modelo responde con citas. Si no la hay, el sistema lo informa.">flowchart TD
+  D[&quot;Documentos con dueño y fecha&quot;] --&gt; F[&quot;Fragmentos e índice&lt;br/&gt;semántico y léxico&quot;]
+  Q[&quot;Pregunta&quot;] --&gt; B[&quot;Búsqueda&lt;br/&gt;filtrada por permisos&quot;]
+  F --&gt; B
+  B -- &quot;hay evidencia&quot; --&gt; C[&quot;Contexto: fragmentos y fuente&quot;]
+  B -- &quot;no alcanza&quot; --&gt; N[&quot;Informar que falta información&quot;]
+  C --&gt; M[&quot;El modelo responde y cita&quot;]</pre>
+            <p class="architecture__description">Los documentos se dividen en fragmentos y se indexan. La pregunta dispara una búsqueda que respeta los permisos de quien consulta. Si hay evidencia suficiente, los fragmentos y su fuente entran en el contexto y el modelo responde con citas. Si no la hay, el sistema lo informa.</p>
+          </figure><p>Embeddings y RAG no son sinónimos. RAG puede usar búsqueda por palabras, consultas SQL o una API. De hecho, los embeddings pueden fallar con identificadores exactos, como un código de error, donde la búsqueda léxica funciona mejor. En las pruebas que Anthropic publicó en 2024, agregar contexto a cada fragmento y combinar ambas búsquedas redujo la tasa de recuperaciones fallidas del 5,7% al 2,9%. Son mediciones del proveedor sobre sus propios conjuntos de datos.</p><p>Tampoco hace falta RAG en todos los casos. El mismo artículo sugiere que, si la base de conocimiento tiene menos de 200.000 tokens, puede incluirse completa en el prompt. Es una opción más simple, que conviene contrastar con el costo y con el efecto del contexto largo ya mencionado.</p><figure class="article__table">
+            <figcaption>Cómo hacer llegar información al modelo</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Cómo hacer llegar información al modelo"><table>
+              <thead><tr><th scope="col">Situación</th><th scope="col">Opción inicial</th><th scope="col">Motivo</th></tr></thead>
+              <tbody><tr><th scope="row">Pocas reglas que siempre aplican</th><td>Archivo de instrucciones</td><td>Simple, versionado y revisable</td></tr><tr><th scope="row">Documentación amplia y estable</th><td>RAG con búsqueda híbrida</td><td>Solo entra lo relevante, con su fuente</td></tr><tr><th scope="row">Un dato que cambia, como un saldo</th><td>Herramienta que consulta el sistema</td><td>Un índice puede estar desactualizado</td></tr><tr><th scope="row">Código de un repositorio</th><td>Búsqueda de archivos bajo demanda</td><td>Evita mantener un índice que envejece</td></tr><tr><th scope="row">Un procedimiento del equipo</th><td>Skill</td><td>Se carga cuando la tarea lo requiere</td></tr></tbody>
+            </table></div>
+          </figure>
+          
+        </section>
+        <section>
+          
+          <h2 id="punto-2-herramientas-mcp-y-skills">Punto 2: herramientas, MCP y skills</h2>
+          <p>Agentic Engineering es el trabajo de diseñar el sistema en el que un agente opera. Anthropic distingue dos variantes: en un <strong>workflow</strong>, el código define el recorrido de antemano; en un <strong>agente</strong>, el modelo decide los pasos y las herramientas. La misma guía recomienda empezar por la solución más simple, que a veces es una sola llamada bien preparada.</p>
+          
+          
+          
+          <h3>Herramientas: lo que el agente puede hacer</h3><p>Una herramienta es una función con nombre, descripción y parámetros. El modelo no la ejecuta: propone una llamada y el programa que lo rodea decide si la realiza. Esa separación es el principal punto de control de todo el sistema.</p><ul class="article__list"><li><strong>Pocas y sin superposición.</strong> Si una persona del equipo duda entre dos herramientas, el modelo también puede dudar.</li><li><strong>Acotadas al dominio.</strong> <code>refund_order</code> se puede autorizar y auditar mejor que <code>execute_sql</code>.</li><li><strong>Clasificadas por riesgo.</strong> Leer, escribir y borrar no deberían compartir permisos.</li><li><strong>Con respuestas breves.</strong> Cada resultado ocupa contexto en todos los pasos siguientes.</li></ul><h3>MCP: una conexión común</h3><p>Model Context Protocol (MCP) es un protocolo abierto para conectar aplicaciones de IA con sistemas externos. Un servidor puede ofrecer herramientas, recursos (datos de consulta) y prompts (plantillas). Su ventaja es la reutilización: una integración escrita una vez sirve para distintos clientes compatibles.</p><p>La revisión vigente de la especificación es la del 28 de julio de 2026. Desde entonces el protocolo no mantiene estado: cada solicitud lleva su versión y sus capacidades. Quienes sigan tutoriales anteriores encontrarán diferencias, porque también quedaron obsoletas funciones como <em>sampling</em> y <em>roots</em>.</p><p>MCP resuelve la conexión, no la confianza. El contenido que llega por una herramienta puede incluir instrucciones maliciosas. OWASP llama a este caso inyección indirecta de prompts y advierte que no está claro que exista una prevención infalible. Por eso los permisos tienen que limitar el daño posible aunque el modelo se equivoque.</p><h3>Skills: cómo se hace una tarea</h3><p>Una skill es una carpeta con un archivo <code>SKILL.md</code> y, si hace falta, scripts y referencias. La especificación Agent Skills organiza su carga en tres momentos: al inicio, solo el nombre y la descripción (unos 100 tokens); al activarse, las instrucciones completas; y los demás archivos, cuando se necesitan. Esa carga progresiva permite tener muchos procedimientos disponibles con poco costo de contexto.</p><figure class="article__code">
+            <figcaption>Skill de ejemplo: .agents/skills/revisar-webhook/SKILL.md (la carpeta depende del cliente)</figcaption>
+            <pre tabindex="0"><code class="language-markdown">---
+name: revisar-webhook
+description: Revisa cambios en webhooks de pago. Usar cuando un cambio
+  modifica la recepción, validación o reintento de notificaciones.
+---
+
+1. Comprobar que la firma se valida antes de leer el contenido.
+2. Verificar que procesar dos veces el mismo evento no cambia el resultado.
+3. Confirmar que la transición de estado está permitida.
+4. Ejecutar las pruebas de webhooks e incluir la salida en el informe.
+
+No modificar código. Informar hallazgos con archivo y línea.</code></pre>
+          </figure><p>La descripción cumple una función técnica: es lo que el agente lee para decidir si la skill corresponde. &quot;Ayuda con pagos&quot; resulta demasiado vaga. Conviene indicar qué hace y en qué situación usarla.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="punto-2-el-harness">Punto 2: el harness</h2>
+          <p>El harness es el programa que rodea al modelo: arma el contexto, ejecuta las herramientas, aplica límites y decide cuándo terminar. Los productos para programar con agentes ya incluyen uno. Comprender su estructura ayuda a configurarlo, y un ejemplo pequeño alcanza para verla.</p>
+          
+          
+          
+          <figure class="article__code">
+            <figcaption>Un harness mínimo con aprobación y límite de pasos (Node.js)</figcaption>
+            <pre tabindex="0"><code class="language-javascript">const tools = {
+  read_order: { risk: 'read', run: ({ id }) =&gt; ({ id, status: 'paid', amount: 80 }) },
+  refund_order: { risk: 'write', run: ({ id }) =&gt; ({ id, status: 'refunded' }) },
+};
+
+export async function runAgent({ model, task, approve, maxSteps = 5 }) {
+  const context = [{ role: 'user', content: task }];
+  for (let step = 1; step &lt;= maxSteps; step++) {
+    const decision = await model(context);             // el modelo propone
+    if (decision.answer) return { status: 'completed', answer: decision.answer, context };
+
+    const tool = tools[decision.tool];
+    let result;
+    if (!tool) result = { error: 'UNKNOWN_TOOL' };
+    else if (tool.risk === 'write' &amp;&amp; !(await approve(decision))) result = { error: 'DENIED' };
+    else result = tool.run(decision.args);             // el harness ejecuta
+
+    context.push({ role: 'assistant', content: decision }, { role: 'tool', content: result });
+  }
+  return { status: 'step_limit', context };
+}</code></pre>
+          </figure><p>El ejemplo se ejecutó con un modelo simulado, que devuelve decisiones fijas. Así se comprueba el comportamiento del harness sin depender de un proveedor.</p><figure class="article__table">
+            <figcaption>Resultado de las cinco pruebas</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Resultado de las cinco pruebas"><table>
+              <thead><tr><th scope="col">Caso</th><th scope="col">Qué propone el modelo</th><th scope="col">Qué hace el harness</th></tr></thead>
+              <tbody><tr><th scope="row">Lectura</th><td>Consultar un pedido</td><td>Ejecuta sin pedir aprobación</td></tr><tr><th scope="row">Escritura rechazada</th><td>Reintegrar el pedido</td><td>Devuelve <code>DENIED</code>, sin ejecutar</td></tr><tr><th scope="row">Escritura aprobada</th><td>Reintegrar el pedido</td><td>Ejecuta después de la aprobación</td></tr><tr><th scope="row">Herramienta inexistente</th><td>Llamar a <code>drop_db</code></td><td>Devuelve <code>UNKNOWN_TOOL</code></td></tr><tr><th scope="row">Bucle</th><td>Repetir la misma consulta</td><td>Se detiene en el quinto paso con <code>step_limit</code></td></tr></tbody>
+            </table></div>
+          </figure><p>El control funciona aunque el modelo insista, porque la decisión está en el código. A este esqueleto le faltan piezas para un uso real: validación de argumentos, tiempos máximos, presupuesto, idempotencia, entorno aislado y trazas. En el artículo sobre <a href="/blog/harness-engineering-agentes-codigo-guias-sensores/">harness engineering</a> se desarrolla la parte que le corresponde al equipo: las guías que orientan al agente y los sensores que comprueban su trabajo.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="como-elegir-la-pieza-adecuada">Cómo elegir la pieza adecuada</h2>
+          <p>Las cuatro piezas del segundo punto se confunden con frecuencia. Una forma de distinguirlas es partir del problema observado.</p>
+          
+          
+          
+          <figure class="article__table">
+            <figcaption>Del síntoma a la pieza</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Del síntoma a la pieza"><table>
+              <thead><tr><th scope="col">Síntoma</th><th scope="col">Pieza que conviene revisar</th></tr></thead>
+              <tbody><tr><th scope="row">No conoce una regla del negocio</th><td>Instrucciones del repositorio o RAG</td></tr><tr><th scope="row">Conoce la regla, pero sigue mal el procedimiento</th><td>Skill</td></tr><tr><th scope="row">No puede consultar un sistema</th><td>Herramienta</td></tr><tr><th scope="row">Cada equipo escribió su propia integración</th><td>MCP</td></tr><tr><th scope="row">Ejecuta algo que no debería</th><td>Permisos y aprobaciones del harness</td></tr><tr><th scope="row">Dice que terminó y las pruebas fallan</th><td>Validación automática en el harness</td></tr><tr><th scope="row">Empeora a medida que avanza la sesión</th><td>Gestión del contexto</td></tr></tbody>
+            </table></div>
+          </figure><p>La tabla también ayuda a evitar una respuesta frecuente: agregar más texto al prompt ante cualquier problema. Si el agente ejecuta una acción indebida, una instrucción adicional reduce la probabilidad. Quitarle el permiso elimina la posibilidad.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="el-kit-minimo-en-un-repositorio">El kit mínimo en un repositorio</h2>
+          <p>Con los conceptos claros, el punto de partida cabe en pocos archivos. Los nombres de algunas carpetas varían según la herramienta, pero la separación de responsabilidades se mantiene.</p>
+          
+          
+          
+          <figure class="article__code">
+            <figcaption>Estructura inicial sugerida</figcaption>
+            <pre tabindex="0"><code class="language-text">repositorio/
+├── AGENTS.md              # comandos, convenciones y límites
+├── docs/
+│   ├── glosario.md        # términos del negocio
+│   └── decisiones/        # ADR: qué se decidió y por qué
+├── .agents/skills/        # procedimientos del equipo
+├── evals/casos.jsonl      # tareas reales con resultado esperado
+└── .github/workflows/     # pruebas, linters y seguridad</code></pre>
+          </figure><figure class="article__code">
+            <figcaption>AGENTS.md inicial (ejemplo)</figcaption>
+            <pre tabindex="0"><code class="language-markdown"># AGENTS.md
+
+## Comandos
+- Pruebas: `./mvnw test`
+- Verificación completa: `./mvnw verify`
+
+## Convenciones
+- Importes con `BigDecimal` y moneda explícita.
+- Términos del negocio: ver `docs/glosario.md`.
+
+## Límites
+- No modificar migraciones ya aplicadas.
+- No usar datos de clientes en pruebas.
+- Pedir aprobación antes de agregar dependencias.
+
+## Terminado significa
+- `./mvnw verify` finaliza sin errores y su salida está en el informe.</code></pre>
+          </figure><p><code>AGENTS.md</code> es un formato abierto que leen distintos agentes de código. Los límites escritos allí orientan. Los que no pueden fallar tienen que repetirse como permisos, reglas de protección de rama o controles en CI.</p><p>La carpeta <code>evals</code> suele quedar para más adelante y conviene incluirla desde el comienzo. Entre diez y veinte tareas reales, con un resultado que se pueda comprobar, permiten saber si un cambio de modelo, de instrucciones o de herramientas mejoró algo. La cantidad es una referencia propia para empezar, no un estándar.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="un-ejercicio-para-completar-la-etapa">Un ejercicio para completar la etapa</h2>
+          <p>La comprensión se prueba mejor sobre un caso concreto. El ejercicio propuesto consiste en elegir una tarea frecuente, de bajo riesgo y fácil de verificar, y diseñarla en una página antes de automatizarla.</p>
+          
+          
+          
+          <ol class="article__list"><li><strong>Definir el resultado:</strong> qué se entrega y cómo se comprueba.</li><li><strong>Listar el contexto:</strong> qué información necesita, dónde está y quién la mantiene.</li><li><strong>Elegir el mecanismo:</strong> instrucciones, búsqueda, RAG o consulta directa.</li><li><strong>Enumerar las acciones:</strong> qué herramientas hacen falta y cuál es el riesgo de cada una.</li><li><strong>Fijar los límites:</strong> pasos, tiempo, gasto y momentos de aprobación.</li><li><strong>Estimar tokens y medir:</strong> comparar la estimación con el consumo real.</li><li><strong>Probar las fallas:</strong> falta de información, permiso denegado, resultado incorrecto y bucle.</li></ol><p>En el equipo de Arquitectura y SaaS que lidero, MCP redujo la integración de un sistema de semanas a horas. La validación y la observabilidad, en cambio, requirieron más tiempo. Es un motivo para diseñar la comprobación junto con la conexión: la segunda avanza rápido y la primera determina cuánto se puede delegar.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="lista-de-comprobacion">Lista de comprobación</h2>
+          <p>Cada punto de la etapa puede darse por completo cuando el equipo responde estas preguntas sobre su propio caso.</p>
+          
+          
+          
+          <h3>LLM, tokens, context windows, RAG y embeddings</h3><ul class="article__list"><li>☐ ¿Qué información necesita la tarea que el modelo no puede conocer?</li><li>☐ ¿Cuántos tokens consume una ejecución típica y qué parte se repite?</li><li>☐ ¿Qué ocupa la ventana de contexto y qué se podría quitar?</li><li>☐ ¿La búsqueda encuentra el fragmento correcto en preguntas reales, incluidos los códigos exactos?</li><li>☐ ¿Qué responde el sistema cuando no hay evidencia?</li><li>☐ ¿La búsqueda respeta los permisos de quien pregunta?</li></ul><h3>Agentic Engineering: herramientas, MCP, skills y harness</h3><ul class="article__list"><li>☐ ¿La tarea necesita un agente o alcanza con un workflow?</li><li>☐ ¿Cada herramienta tiene un propósito claro y un nivel de riesgo?</li><li>☐ ¿Quién mantiene cada servidor MCP y con qué credenciales funciona?</li><li>☐ ¿Las skills indican cuándo usarse y cómo comprobar el resultado?</li><li>☐ ¿Qué límite detiene al agente si no logra avanzar?</li><li>☐ ¿Qué acciones requieren aprobación y dónde queda registrada?</li></ul>
+          
+        </section>
+        <section>
+          
+          <h2 id="conclusion">Conclusión</h2>
+          <p>Las herramientas de este campo cambian en meses. Los conceptos de esta etapa tienen una vida más larga: un modelo trabaja con lo que recibe, el contexto es limitado, recuperar información no equivale a comprenderla y quien ejecuta debe poner los límites.</p><p>Comprender y diseñar no exige construir una plataforma. Alcanza con una tarea, unos pocos archivos y una forma de verificar el resultado. Con esa base, el paso siguiente es ampliar el trabajo a más equipos. La <a href="/blog/starter-kit-entorno-ia-parte-2-modelo-operativo/">segunda parte</a> aborda Claude Code avanzado, Spec-Driven Development, modelos operativos y evaluación de madurez.</p>
+          
+          
+          
+          
+          
+        </section>
+        <section>
+          
+          <h2 id="referencias">Referencias</h2>
+          
+          
+          
+          
+          <ul class="article__list"><li>OpenAI. <a href="https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens" target="_blank" rel="noopener noreferrer">Understanding and counting tokens</a> y <a href="https://developers.openai.com/api/docs/guides/embeddings" target="_blank" rel="noopener noreferrer">Embeddings</a>. Consultadas el 17 de diciembre de 2026.</li><li>Liu, N. F. y otros. <a href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noopener noreferrer">Lost in the Middle: How Language Models Use Long Contexts</a>. TACL, 2023.</li><li>Lewis, P. y otros. <a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener noreferrer">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a>. NeurIPS, 2020.</li><li>Anthropic. <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer">Effective context engineering for AI agents</a>. 29 de septiembre de 2025.</li><li>Anthropic. <a href="https://www.anthropic.com/engineering/contextual-retrieval" target="_blank" rel="noopener noreferrer">Contextual Retrieval</a>. 2024.</li><li>Anthropic. <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Building effective agents</a>. 19 de diciembre de 2024.</li><li>Model Context Protocol. <a href="https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture" target="_blank" rel="noopener noreferrer">Architecture overview</a>, versión 2026-07-28.</li><li>Agent Skills. <a href="https://agentskills.io/specification" target="_blank" rel="noopener noreferrer">Specification</a>. Consultada el 17 de diciembre de 2026.</li><li><a href="https://agents.md/" target="_blank" rel="noopener noreferrer">AGENTS.md</a>. Consultado el 17 de diciembre de 2026.</li><li>OWASP. <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener noreferrer">LLM01:2025 Prompt Injection</a>.</li></ul>
+          
+        </section>
+      
+      <p class="article__takeaway">En síntesis: la primera parte de Comprender y diseñar reúne dos puntos. LLM, tokens, ventana de contexto, embeddings y RAG explican qué sabe y qué recibe el modelo. Herramientas, MCP, skills y harness definen qué puede hacer y bajo qué límites. Conviene completarla con una tarea pequeña y verificable antes de ampliar la automatización.</p>
+      
+      <aside class="article__linkedin" aria-labelledby="article-linkedin-title">
+      <svg class="article__linkedin-icon" aria-hidden="true" viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+      <div>
+        <p class="article__conversation-label">Let's connect on LinkedIn</p>
+        <h2 id="article-linkedin-title">Found this useful? Connect with me on LinkedIn</h2>
+        <p>I share every new article there, along with short notes on architecture, applied AI and engineering leadership, and the conversations they spark.</p>
+        <a class="btn btn--primary js-track-linkedin" href="https://www.linkedin.com/in/juliancardozoviggiano/" target="_blank" rel="noopener noreferrer">Follow me on LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </aside>
+      <aside class="article__conversation">
+      <p class="article__conversation-label">Let's keep the conversation going</p>
+      <h2>Is your team evaluating applied AI? I'd like to hear about the problem you're trying to solve.</h2>
+      <p>If this topic relates to your product, team or research, write to me. I reply personally and with no sales pitch.</p>
+      <a class="btn btn--primary js-track-conversation" href="mailto:julian.cardozo.viggiano@gmail.com?subject=Conversation%20about%3A%20Starter%20kit%20para%20un%20entorno%20de%20IA%3A%20comprender%20y%20dise%C3%B1ar%20antes%20de%20automatizar&amp;body=Is%20your%20team%20evaluating%20applied%20AI%3F%20I'd%20like%20to%20hear%20about%20the%20problem%20you're%20trying%20to%20solve.%0A%0AI%20came%20from%20the%20article%3A%20Starter%20kit%20para%20un%20entorno%20de%20IA%3A%20comprender%20y%20dise%C3%B1ar%20antes%20de%20automatizar%0Ahttps%3A%2F%2Fjuliancardozo.github.io%2Fen%2Fblog%2Fstarter-kit-entorno-ia-comprender-disenar%2F">Write to me about this</a>
+    </aside>
+    </div>
+  </div>
+  <section class="shell article__related" aria-labelledby="related-articles-title">
+    <p class="section__eyebrow">Keep reading</p>
+    <h2 id="related-articles-title">Related articles</h2>
+    <ul>
+      <li data-cat="ia-agentes"><a href="/en/blog/starter-kit-entorno-ia-parte-2-modelo-operativo/" class="js-track-related-article">
+        <span class="cat-label" data-cat="ia-agentes">AI and agents</span>
+        <strong>Starter kit para un entorno de IA, parte 2: del agente al modelo operativo</strong>
+        <small>La segunda parte de Comprender y diseñar lleva las piezas del kit a un equipo y a una organización: Claude Code avanzado y Spec-Driven Development, modelos operativos y gestión del cambio, y una evaluación de madurez basada en las siete capacidades de DORA. Incluye un control probado, una especificación de ejemplo y una plantilla de evaluación.</small>
+      </a></li><li data-cat="ia-agentes"><a href="/en/blog/harness-engineering-agentes-codigo-guias-sensores/" class="js-track-related-article">
+        <span class="cat-label" data-cat="ia-agentes">AI and agents</span>
+        <strong>Harness engineering: cómo dar confianza al trabajo de un agente de código</strong>
+        <small>Una lectura técnica del modelo que Birgitta Böckeler publicó en martinfowler.com para quienes usan agentes de código: guías y sensores, controles computacionales e inferenciales, el momento en que conviene ejecutar cada uno, las tres dimensiones que un harness puede regular y sus límites. Incluye la aplicación del modelo a Website Factory, un sistema multiagente propio, y lo que ese ejercicio deja ver.</small>
+      </a></li><li data-cat="arquitectura-plataforma"><a href="/en/blog/internal-developer-platform-ai-native-agentes/" class="js-track-related-article">
+        <span class="cat-label" data-cat="arquitectura-plataforma">Architecture and platform</span>
+        <strong>Internal Developer Platform AI-native: qué cambia cuando los agentes también usan la plataforma</strong>
+        <small>Análisis de cinco artículos publicados en 2026 sobre plataformas internas preparadas para agentes de IA: en qué coinciden, dónde difieren y qué evidencia aportan. Incluye un mapa de lo que se reutiliza, se adapta y se agrega a una plataforma existente, un contrato de ejemplo y una lectura desde el dominio de pagos.</small>
+      </a></li>
+    </ul>
+    <p class="article__related-more">
+      <a href="/en/blog/?categoria=ia-agentes#articulos" class="js-track-related-category">More in AI and agents <span aria-hidden="true">→</span></a>
+      <a href="/en/topics/ingenieria-con-ia/" class="js-track-pillar-hub">Reading path: Engineering with AI and agents <span aria-hidden="true">→</span></a>
+    </p>
+  </section>
+</article><script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs';
+  const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  mermaid.initialize({ startOnLoad: true, theme: dark ? 'dark' : 'neutral', securityLevel: 'strict', fontFamily: 'Helvetica, Arial, sans-serif', themeVariables: dark ? { fontSize: '15px', edgeLabelBackground: '#161a1f', textColor: '#e9eaed' } : { fontSize: '15px' }, flowchart: { padding: 16 } });
+</script>
+</main>
+<footer class="site-footer">
+  <div class="shell site-footer__inner">
+    <p class="site-footer__name">Julián Cardozo · 2026</p>
+    <p class="site-footer__note">Static site with no frameworks or dependencies: HTML, CSS and a homemade Node generator.</p>
+    <ul class="site-footer__links">
+      <li><a href="/en/portfolio/">Portfolio</a></li>
+      <li><a href="/en/newsletter/">Newsletter</a></li>
+      <li><a href="/en/privacy/">Privacy</a></li>
+      <li><a href="https://github.com/juliancardozo" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li><a class="js-track-linkedin" href="https://www.linkedin.com/in/juliancardozoviggiano/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="mailto:julian.cardozo.viggiano@gmail.com">Email</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

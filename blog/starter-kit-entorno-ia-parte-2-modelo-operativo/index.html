@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Starter kit de IA, parte 2: Claude Code, SDD y madurez DORA | Julián Cardozo</title>
+<meta name="description" content="Segunda parte del starter kit de IA: Claude Code avanzado y Spec-Driven Development, modelos operativos y gestión del cambio, y evaluación de madurez con el DORA AI Capabilities Model." />
+<meta name="author" content="Julián Cardozo" />
+<meta name="keywords" content="Engineering Manager, Technical Leadership, Software Engineering, Product Builder, Java, Spring Boot, Fintech, Payment Platforms, APIs, Cloud, DevSecOps, AI-assisted development, Spec-driven development, Uruguay, LATAM" />
+<meta name="robots" content="index, follow" />
+<meta name="google-site-verification" content="_9BYvf-62uRivZ6uGYEifB2Gs6wYawZ0DcW4PvrZpRo" />
+<link rel="canonical" href="https://juliancardozo.github.io/blog/starter-kit-entorno-ia-parte-2-modelo-operativo/" />
+<link rel="alternate" hreflang="es" href="https://juliancardozo.github.io/blog/starter-kit-entorno-ia-parte-2-modelo-operativo/" />
+<link rel="alternate" hreflang="en" href="https://juliancardozo.github.io/en/blog/starter-kit-entorno-ia-parte-2-modelo-operativo/" />
+<link rel="alternate" hreflang="x-default" href="https://juliancardozo.github.io/blog/starter-kit-entorno-ia-parte-2-modelo-operativo/" />
+<meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Julián Cardozo" />
+<meta property="og:locale" content="es_UY" />
+<meta property="og:title" content="Starter kit de IA, parte 2: Claude Code, SDD y madurez DORA | Julián Cardozo" />
+<meta property="og:description" content="Segunda parte del starter kit de IA: Claude Code avanzado y Spec-Driven Development, modelos operativos y gestión del cambio, y evaluación de madurez con el DORA AI Capabilities Model." />
+<meta property="og:url" content="https://juliancardozo.github.io/blog/starter-kit-entorno-ia-parte-2-modelo-operativo/" />
+<meta property="og:image" content="https://juliancardozo.github.io/assets/img/og-cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Starter kit de IA, parte 2: Claude Code, SDD y madurez DORA | Julián Cardozo" />
+<meta name="twitter:description" content="Segunda parte del starter kit de IA: Claude Code avanzado y Spec-Driven Development, modelos operativos y gestión del cambio, y evaluación de madurez con el DORA AI Capabilities Model." />
+<meta name="twitter:image" content="https://juliancardozo.github.io/assets/img/og-cover.png" />
+<link rel="alternate" type="application/rss+xml" title="Blog de Julián Cardozo" href="/feed.xml" />
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/assets/css/main.css" />
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KJ49CP7L');</script>
+<!-- End Google Tag Manager -->
+<!-- OpenAI Ads Measurement Pixel -->
+<script>
+(function (w, d, s, u) {
+  if (w.oaiq) return;
+  var q = function () { q.q.push(arguments); };
+  q.q = [];
+  w.oaiq = q;
+  var js = d.createElement(s); js.async = true; js.src = u;
+  var f = d.getElementsByTagName(s)[0]; f.parentNode.insertBefore(js, f);
+})(window, document, "script", "https://bzrcdn.openai.com/sdk/oaiq.min.js");
+oaiq("init", { pixelId: "N3bjU59DcWbZMaWFgpKk4j" });
+oaiq("measure", "page_viewed", { type: "contents", contents: [{ id: location.pathname, name: document.title, content_type: "page" }] });
+</script>
+<!-- End OpenAI Ads Measurement Pixel -->
+<script>/* Habilita las animaciones de entrada solo si hay JS. Si main.js no llega a correr, todo se muestra igual. */
+if('IntersectionObserver' in window){document.documentElement.classList.add('js');window.__revealFallback=setTimeout(function(){document.documentElement.classList.remove('js')},2500)}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://juliancardozo.github.io/blog/starter-kit-entorno-ia-parte-2-modelo-operativo/#article","headline":"Starter kit para un entorno de IA, parte 2: del agente al modelo operativo","description":"La segunda parte de Comprender y diseñar lleva las piezas del kit a un equipo y a una organización: Claude Code avanzado y Spec-Driven Development, modelos operativos y gestión del cambio, y una evaluación de madurez basada en las siete capacidades de DORA. Incluye un control probado, una especificación de ejemplo y una plantilla de evaluación.","datePublished":"2026-12-17","dateModified":"2026-12-17","inLanguage":"es","url":"https://juliancardozo.github.io/blog/starter-kit-entorno-ia-parte-2-modelo-operativo/","mainEntityOfPage":"https://juliancardozo.github.io/blog/starter-kit-entorno-ia-parte-2-modelo-operativo/","articleSection":"IA y agentes","keywords":"IA, Agentes, Liderazgo, Platform Engineering","isPartOf":{"@type":"Blog","@id":"https://juliancardozo.github.io/blog/#blog"},"author":{"@id":"https://juliancardozo.github.io/#person","name":"Julián Cardozo","url":"https://juliancardozo.github.io"},"publisher":{"@id":"https://juliancardozo.github.io/#person","name":"Julián Cardozo","url":"https://juliancardozo.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Julián Cardozo","item":"https://juliancardozo.github.io/"},{"@type":"ListItem","position":2,"name":"Blog de tecnología y producto","item":"https://juliancardozo.github.io/blog/"},{"@type":"ListItem","position":3,"name":"Starter kit para un entorno de IA, parte 2: del agente al modelo operativo","item":"https://juliancardozo.github.io/blog/starter-kit-entorno-ia-parte-2-modelo-operativo/"}]}]}</script>
+</head>
+<body class="page-article">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KJ49CP7L"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip-link" href="#main">Ir al contenido</a>
+<header class="site-header">
+  <div class="shell site-header__inner">
+    <a class="site-header__brand" href="/">
+      <span class="site-header__mark" aria-hidden="true">JC</span>
+      <span class="site-header__name">Julián Cardozo</span>
+    </a>
+    <nav class="site-nav" aria-label="Secciones del sitio">
+      <ul>
+        <li><a href="/#fortalezas">Fortalezas</a></li><li><a href="/#recorrido">Trayectoria</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/blog/">Blog</a></li><li><a class="site-nav__github" href="https://github.com/juliancardozo" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a></li><li><a href="/#contacto" class="site-nav__cta">Contacto</a></li>
+      </ul>
+    </nav>
+    <a class="site-lang" href="/en/blog/starter-kit-entorno-ia-parte-2-modelo-operativo/" hreflang="en" lang="en" aria-label="Read this page in English">EN</a>
+  </div>
+</header>
+<main id="main">
+
+<article class="article">
+  <header class="shell article__head">
+    <a class="case__back" href="/blog/"><span aria-hidden="true">←</span> Volver al blog</a>
+    <p class="article__meta"><a class="cat-label" data-cat="ia-agentes" href="/blog/?categoria=ia-agentes#articulos">IA y agentes</a><time datetime="2026-12-17">17 de diciembre de 2026</time><span>16 min de lectura</span></p>
+    <h1 class="article__title">Starter kit para un entorno de IA, parte 2: del agente al modelo operativo</h1>
+    <p class="article__lead">La primera parte de este starter kit explicó cómo se comporta un modelo y qué piezas le permiten actuar. Con esa base, una persona puede trabajar bien con un agente. Que lo haga un equipo, y después una organización, plantea otras preguntas: qué reglas se comparten, quién decide, cómo se acompaña a las personas y cómo se sabe si algo mejoró. Esta segunda parte completa &quot;Comprender y diseñar&quot; con tres puntos que van del repositorio al modelo operativo.</p>
+  </header>
+  <div class="shell article__layout">
+    <aside class="article__aside">
+      <div><p>Pilar</p><a href="/temas/ingenieria-con-ia/" class="js-track-pillar-hub">Ingeniería con IA y agentes <span aria-hidden="true">→</span></a></div>
+      <div><p>Contexto</p>
+      <span>Guía, parte 2 de 2 · Claude Code, operating model y DORA</span>
+      </div>
+    </aside>
+    <div class="article__content">
+      
+      <nav class="article__toc" aria-labelledby="article-toc-title">
+        <p id="article-toc-title">En este artículo</p>
+        <ol><li><a href="#comprender-y-disenar-segunda-parte">Comprender y diseñar, segunda parte</a></li><li><a href="#punto-1-claude-code-avanzado">Punto 1: Claude Code avanzado</a></li><li><a href="#punto-1-spec-driven-development">Punto 1: Spec-Driven Development</a></li><li><a href="#punto-2-ai-operating-models">Punto 2: AI Operating Models</a></li><li><a href="#punto-2-gestion-del-cambio">Punto 2: gestión del cambio</a></li><li><a href="#punto-3-dora-ai-capabilities-model">Punto 3: DORA AI Capabilities Model</a></li><li><a href="#punto-3-evaluar-la-madurez-sin-reducirla-a-un-numero">Punto 3: evaluar la madurez sin reducirla a un número</a></li><li><a href="#como-se-conectan-los-tres-puntos">Cómo se conectan los tres puntos</a></li><li><a href="#lista-de-comprobacion">Lista de comprobación</a></li><li><a href="#conclusion">Conclusión</a></li><li><a href="#referencias">Referencias</a></li></ol>
+      </nav>
+      
+        <section>
+          
+          <h2 id="comprender-y-disenar-segunda-parte">Comprender y diseñar, segunda parte</h2>
+          <p>La <a href="/blog/starter-kit-entorno-ia-comprender-disenar/">primera parte</a> cubrió los fundamentos de los modelos y de Agentic Engineering. Los puntos que siguen amplían el alcance en cada paso:</p>
+          
+          
+          
+          <ul class="article__list"><li>☐ <strong>Claude Code avanzado y Spec-Driven Development.</strong> Cómo trabaja un equipo en un repositorio.</li><li>☐ <strong>AI Operating Models y gestión del cambio.</strong> Cómo se organizan varios equipos.</li><li>☐ <strong>DORA AI Capabilities Model y evaluación de madurez.</strong> Cómo se decide en qué invertir.</li></ul><p>Los tres se conectan. Una regla configurada en el repositorio expresa una decisión del modelo operativo, y la evaluación muestra si esa decisión llegó al trabajo diario.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="punto-1-claude-code-avanzado">Punto 1: Claude Code avanzado</h2>
+          <p>Claude Code es el agente de programación de Anthropic. Se toma aquí como caso concreto, y las ideas sirven para otras herramientas. El uso avanzado no consiste en escribir prompts más largos. Consiste en decidir qué queda a criterio del modelo y qué se aplica siempre.</p>
+          
+          
+          
+          <h3>Orientar y obligar son cosas distintas</h3><p>La documentación de Anthropic separa dos tipos de instrucciones. Las no determinísticas, como un prompt, <code>CLAUDE.md</code> o una skill, las lee el modelo y suele seguirlas, sin garantía. Las determinísticas, como un hook, una regla de denegación o una configuración administrada, las ejecuta el harness sin importar lo que decida el modelo.</p><figure class="article__table">
+            <figcaption>Dónde ubicar cada regla (adaptado de la documentación de Claude Code)</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Dónde ubicar cada regla (adaptado de la documentación de Claude Code)"><table>
+              <thead><tr><th scope="col">Necesidad</th><th scope="col">Orienta</th><th scope="col">Obliga</th></tr></thead>
+              <tbody><tr><th scope="row">Convenciones y comandos</th><td><code>CLAUDE.md</code> o <code>AGENTS.md</code></td><td>Formateador en un hook</td></tr><tr><th scope="row">Procedimientos del equipo</th><td>Skill</td><td>Skill que solo inicia una persona</td></tr><tr><th scope="row">Acceso a archivos y comandos</th><td>Instrucción escrita</td><td>Regla <code>deny</code>, sandbox</td></tr><tr><th scope="row">Trabajo terminado</th><td>Pedir evidencia</td><td>Pruebas, hook <code>Stop</code>, CI</td></tr><tr><th scope="row">Gasto</th><td>Nivel de esfuerzo</td><td>Límite de turnos o de presupuesto</td></tr><tr><th scope="row">Última palabra</th><td>Resumen del agente</td><td>Protección de rama y aprobación humana</td></tr></tbody>
+            </table></div>
+          </figure><p>La recomendación de Anthropic es mantener pequeño el conjunto obligatorio. Cada control puede activarse cuando no corresponde y alguien tiene que mantenerlo. Las preferencias quedan como orientación y los hooks se reservan para reglas sin excepciones.</p><h3>Un ejemplo: proteger las migraciones aplicadas</h3><p>En la primera parte, <code>AGENTS.md</code> incluía el límite &quot;no modificar migraciones ya aplicadas&quot;. Como instrucción, se cumple casi siempre. Este hook la convierte en un control que actúa antes de cada edición.</p><figure class="article__code">
+            <figcaption>.claude/hooks/proteger-migraciones.sh (requiere jq)</figcaption>
+            <pre tabindex="0"><code class="language-bash">#!/bin/bash
+# Bloquea cambios en migraciones existentes. Permite crear migraciones nuevas.
+archivo=$(jq -er '.tool_input.file_path // &quot;&quot;') || {
+  echo &quot;Bloqueado: no se pudo leer la entrada del hook&quot; &gt;&amp;2
+  exit 2
+}
+
+if [[ &quot;$archivo&quot; == *&quot;/db/migration/&quot;* &amp;&amp; -e &quot;$archivo&quot; ]]; then
+  echo &quot;Bloqueado: $archivo ya existe. Crear una migración nueva.&quot; &gt;&amp;2
+  exit 2
+fi
+exit 0</code></pre>
+          </figure><figure class="article__code">
+            <figcaption>.claude/settings.json, compartido en el repositorio</figcaption>
+            <pre tabindex="0"><code class="language-json">{
+  &quot;permissions&quot;: {
+    &quot;ask&quot;: [&quot;Bash(git push *)&quot;],
+    &quot;deny&quot;: [&quot;Read(./.env)&quot;, &quot;Read(./secrets/**)&quot;]
+  },
+  &quot;hooks&quot;: {
+    &quot;PreToolUse&quot;: [
+      {
+        &quot;matcher&quot;: &quot;Edit|Write&quot;,
+        &quot;hooks&quot;: [
+          {
+            &quot;type&quot;: &quot;command&quot;,
+            &quot;command&quot;: &quot;\&quot;$CLAUDE_PROJECT_DIR\&quot;/.claude/hooks/proteger-migraciones.sh&quot;
+          }
+        ]
+      }
+    ]
+  }
+}</code></pre>
+          </figure><p>El script se probó de forma aislada, con entradas en el formato que documenta Claude Code. Rechazó el cambio en una migración existente, permitió crear una nueva, ignoró un archivo Java y bloqueó una entrada ilegible. El código de salida 2 detiene la acción y devuelve el mensaje al agente, que puede corregir el rumbo.</p><p class="article__note"><span>Límite del ejemplo</span>El hook cubre las herramientas de edición, no un comando de shell que modifique el archivo. También impide corregir una migración recién creada. Por eso conviene repetir la regla en CI, comparando con la rama principal.</p><h3>Subagentes y ejecuciones sin supervisión</h3><p>Un subagente trabaja en su propia ventana de contexto y devuelve un resumen. Resulta útil para búsquedas extensas y para revisiones independientes: si solo recibe herramientas de lectura, no puede modificar lo que revisa. Tiene un costo, porque consume tokens propios y vuelve a reunir contexto.</p><p>Para una tarea sin supervisión, la documentación propone cinco preguntas que sirven con cualquier agente: si sabe qué significa terminar, si puede comprobar su trabajo, qué puede tocar, qué lo detiene y quién aprueba el resultado. Si una queda sin respuesta, la tarea todavía necesita a alguien presente.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="punto-1-spec-driven-development">Punto 1: Spec-Driven Development</h2>
+          <p>Spec-Driven Development (SDD) propone escribir una especificación antes del código y usarla como referencia para personas y agentes. El término todavía no tiene una definición única. Birgitta Böckeler, de Thoughtworks, distingue tres niveles.</p>
+          
+          
+          
+          <figure class="article__table">
+            <figcaption>Niveles de SDD según Böckeler, con una lectura propia sobre su uso</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Niveles de SDD según Böckeler, con una lectura propia sobre su uso"><table>
+              <thead><tr><th scope="col">Nivel</th><th scope="col">Qué ocurre con la especificación</th><th scope="col">Cuándo considerarlo (criterio propio)</th></tr></thead>
+              <tbody><tr><th scope="row">Spec-first</th><td>Se escribe antes y se usa para una tarea</td><td>Punto de partida para la mayoría de los equipos</td></tr><tr><th scope="row">Spec-anchored</th><td>Se conserva para mantener la funcionalidad</td><td>Reglas de negocio estables, auditadas o reguladas</td></tr><tr><th scope="row">Spec-as-source</th><td>Es lo único que edita una persona</td><td>Exploración acotada, con generación repetible</td></tr></tbody>
+            </table></div>
+          </figure><p>El mismo análisis, de octubre de 2025, contiene una advertencia útil. Al probar dos herramientas, el proceso resultó excesivo para cambios pequeños: un error menor se transformó en cuatro historias con 16 criterios de aceptación. También observó agentes que no seguían todo lo escrito. Una especificación extensa puede dar una falsa sensación de control.</p><p>Las herramientas cambiaron desde entonces. Spec Kit, de GitHub, ofrece hoy procesos separados para construir una funcionalidad, corregir un error y evaluar una idea. El criterio de fondo se mantiene: el detalle debe ser proporcional al riesgo.</p><figure class="article__table">
+            <figcaption>Cuánta especificación necesita un cambio (propuesta propia)</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Cuánta especificación necesita un cambio (propuesta propia)"><table>
+              <thead><tr><th scope="col">Cambio</th><th scope="col">Especificación</th><th scope="col">Comprobación</th></tr></thead>
+              <tbody><tr><th scope="row">Texto o ajuste visual</th><td>Una frase en el pedido</td><td>Revisión visual</td></tr><tr><th scope="row">Corrección de un error</th><td>Síntoma, causa esperada y caso que lo reproduce</td><td>Prueba que falla antes y pasa después</td></tr><tr><th scope="row">Funcionalidad acotada</th><td>Una página con alcance, reglas y exclusiones</td><td>Una prueba por cada regla</td></tr><tr><th scope="row">Cambio de dinero, datos o permisos</th><td>Lo anterior, más fallas, migración y reversión</td><td>Pruebas, revisión especializada y aprobación registrada</td></tr></tbody>
+            </table></div>
+          </figure><figure class="article__code">
+            <figcaption>SPEC.md de una funcionalidad acotada (ejemplo)</figcaption>
+            <pre tabindex="0"><code class="language-markdown"># Recepción de webhooks de pago
+
+## Problema
+El proveedor puede enviar la misma notificación más de una vez.
+Hoy un reintento puede registrar dos veces el mismo cobro.
+
+## Reglas
+- R1. Una notificación con firma inválida se rechaza y no cambia el estado.
+- R2. Procesar dos veces el mismo evento deja el mismo resultado.
+- R3. Un pago finalizado no vuelve a un estado pendiente.
+
+## Fuera de alcance
+- Conciliación con el extracto bancario.
+
+## Terminado significa
+- R1, R2 y R3 tienen una prueba que menciona su identificador.
+- La verificación completa finaliza sin errores.</code></pre>
+          </figure><p>Con Claude Code, el recorrido puede ser simple. Se le pide al agente que haga preguntas hasta poder escribir <code>SPEC.md</code>. Una persona revisa el documento. La implementación empieza en una sesión nueva, con el contexto limpio, y al final un subagente compara el cambio con cada regla. Los identificadores permiten saber qué prueba respalda qué requisito.</p><p>DORA vincula esta práctica con el foco en el usuario: la especificación traslada al agente una necesidad concreta. Su valor depende de que el problema esté bien planteado. Una especificación correcta de algo que nadie necesita solo acelera el desvío.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="punto-2-ai-operating-models">Punto 2: AI Operating Models</h2>
+          <p>Un modelo operativo define cómo una organización convierte una capacidad en resultados: quién decide, quién provee, quién responde y cómo se mide. Para la IA, la pregunta aparece cuando cada equipo ya eligió sus herramientas y nadie puede explicar el costo, los accesos o el efecto conjunto.</p>
+          
+          
+          
+          <figure class="article__table">
+            <figcaption>Tres formas de organizarse (caracterización propia)</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Tres formas de organizarse (caracterización propia)"><table>
+              <thead><tr><th scope="col">Modelo</th><th scope="col">Cómo funciona</th><th scope="col">Favorece</th><th scope="col">Riesgo</th></tr></thead>
+              <tbody><tr><th scope="row">Centralizado</th><td>Un equipo define, construye y aprueba</td><td>Consistencia y control al comenzar</td><td>Se vuelve un cuello de botella</td></tr><tr><th scope="row">Federado</th><td>Cada área decide con principios comunes</td><td>Cercanía con el problema</td><td>Duplicación y controles desparejos</td></tr><tr><th scope="row">Plataforma y equipos</th><td>Plataforma ofrece caminos seguros y cada equipo decide su uso</td><td>Autonomía con una base compartida</td><td>Exige gestionar la plataforma como producto</td></tr></tbody>
+            </table></div>
+          </figure><p>En la búsqueda para este artículo no encontré estudios que comparen resultados entre estos modelos. La elección depende del tamaño, la regulación y la madurez de cada organización. Mi preferencia es el tercero, por la experiencia de liderar un equipo que trabaja para diez equipos internos: las capacidades comunes se construyen una vez, y quien conoce el producto decide dónde usarlas.</p><figure class="article__table">
+            <figcaption>Quién decide qué en un modelo de plataforma y equipos (propuesta propia)</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Quién decide qué en un modelo de plataforma y equipos (propuesta propia)"><table>
+              <thead><tr><th scope="col">Decisión</th><th scope="col">Responde</th><th scope="col">Participa</th></tr></thead>
+              <tbody><tr><th scope="row">Posición sobre el uso de IA</th><td>Dirección de ingeniería</td><td>Legal, seguridad, producto y equipos</td></tr><tr><th scope="row">Herramientas y modelos permitidos</th><td>Plataforma</td><td>Seguridad, compras y equipos usuarios</td></tr><tr><th scope="row">Datos que se pueden compartir</th><td>Dueño del dato</td><td>Seguridad y legal</td></tr><tr><th scope="row">Reglas del repositorio y especificaciones</th><td>Equipo de producto</td><td>Plataforma, con plantillas</td></tr><tr><th scope="row">Aprobar y desplegar un cambio</th><td>Equipo dueño del servicio</td><td>Revisión especializada según el riesgo</td></tr><tr><th scope="row">Operar lo desplegado</th><td>Equipo dueño del servicio</td><td>Plataforma y SRE</td></tr></tbody>
+            </table></div>
+          </figure><p>La última fila suele quedar afuera. En una encuesta de Bain a 293 líderes, de abril de 2026, la resiliencia operativa fue la métrica con menor mejora esperada, y casi dos tercios señalaron como palanca principal aplicar IA al desarrollo. Bain advierte que construir más rápido puede encarecer la operación si no se rediseñan ambas partes. La firma ofrece consultoría en este tema, un dato a considerar al leer sus conclusiones.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="punto-2-gestion-del-cambio">Punto 2: gestión del cambio</h2>
+          <p>Un modelo operativo describe cómo debería funcionar el trabajo. La gestión del cambio se ocupa de que las personas puedan y quieran trabajar así. ADKAR, de Prosci, es un modelo conocido que divide el cambio individual en cinco elementos y ayuda a ubicar dónde se detuvo.</p>
+          
+          
+          
+          <figure class="article__table">
+            <figcaption>ADKAR aplicado a la adopción de IA (los ejemplos son propios)</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="ADKAR aplicado a la adopción de IA (los ejemplos son propios)"><table>
+              <thead><tr><th scope="col">Elemento</th><th scope="col">Señal de que falta</th><th scope="col">Respuesta posible</th></tr></thead>
+              <tbody><tr><th scope="row">Conciencia</th><td>&quot;No entiendo para qué hacemos esto&quot;</td><td>Explicar el problema con datos del equipo</td></tr><tr><th scope="row">Deseo</th><td>&quot;Va a empeorar mi trabajo&quot;</td><td>Hablar del rol y de la calidad, y permitir una adopción gradual</td></tr><tr><th scope="row">Conocimiento</th><td>&quot;No sé cómo usarlo en nuestro código&quot;</td><td>Trabajar en pares sobre tareas reales</td></tr><tr><th scope="row">Habilidad</th><td>&quot;Lo intenté y perdí tiempo&quot;</td><td>Reservar tiempo y mejorar contexto, pruebas y herramientas</td></tr><tr><th scope="row">Refuerzo</th><td>Se usa un mes y se abandona</td><td>Revisar resultados y corregir el camino recomendado</td></tr></tbody>
+            </table></div>
+          </figure><p>En mi experiencia, la resistencia tuvo cuatro formas: desconfianza en la calidad, preocupación por los datos, temor a perder autonomía y falta de tiempo. Las cuatro eran razonables. La respuesta combinó controles visibles desde el comienzo, adopción voluntaria y acompañamiento a los equipos. Escuchar la objeción ayuda a distinguir si falta información, confianza o tiempo, tres problemas con soluciones distintas.</p><h3>Una posición clara sobre el uso de IA</h3><p>DORA recomienda que la posición de la organización sea comprensible, conocida y aplicable a cada rol. Sugiere redactarla con ingeniería, legal, seguridad y producto, y ordenar los usos en tres grupos. El siguiente ejemplo adapta esa idea a un equipo de pagos.</p><ul class="article__list"><li><strong>Permitido:</strong> generar pruebas con datos sintéticos, explicar código o preparar documentación con herramientas aprobadas.</li><li><strong>Permitido con controles:</strong> modificar lógica de pagos, con especificación, pruebas y revisión de otra persona.</li><li><strong>Prohibido:</strong> incluir datos de clientes o credenciales en un prompt, o entregar a un agente acceso directo a producción.</li></ul><p>También conviene decir qué no se va a medir. Si la cantidad de prompts o de líneas generadas se usa para evaluar a las personas, aumentará el uso, y no necesariamente el valor.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="punto-3-dora-ai-capabilities-model">Punto 3: DORA AI Capabilities Model</h2>
+          <p>DORA presentó este modelo en septiembre de 2025. Partió de 78 entrevistas y evaluó un conjunto de capacidades con una encuesta de casi 5.000 respuestas. Identificó siete que amplifican los beneficios de la IA. Solo una trata sobre la IA como política; las demás son, en buena medida, prácticas de ingeniería y de producto conocidas.</p>
+          
+          
+          
+          <figure class="article__table">
+            <figcaption>Las siete capacidades y el efecto de la IA que amplifican, según DORA</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Las siete capacidades y el efecto de la IA que amplifican, según DORA"><table>
+              <thead><tr><th scope="col">Capacidad</th><th scope="col">Efecto que amplifica</th><th scope="col">Pieza del kit relacionada (lectura propia)</th></tr></thead>
+              <tbody><tr><th scope="row">Posición clara y comunicada sobre IA</th><td>Efectividad individual y desempeño de la organización</td><td>Política de uso y permisos</td></tr><tr><th scope="row">Ecosistema de datos saludable</th><td>Desempeño de la organización</td><td>Catálogo, dueños y calidad de datos</td></tr><tr><th scope="row">Datos internos accesibles para la IA</th><td>Efectividad individual y calidad del código</td><td>RAG, MCP y documentación</td></tr><tr><th scope="row">Control de versiones sólido</th><td>Efectividad individual y desempeño del equipo</td><td>Commits frecuentes y reversión</td></tr><tr><th scope="row">Trabajo en lotes pequeños</th><td>Desempeño del producto, con menos fricción</td><td>Especificaciones y tareas acotadas</td></tr><tr><th scope="row">Foco en el usuario</th><td>Desempeño del equipo</td><td>Problema definido en la especificación</td></tr><tr><th scope="row">Plataforma interna de calidad</th><td>Desempeño de la organización</td><td>Golden paths, skills y controles comunes</td></tr></tbody>
+            </table></div>
+          </figure><p>El resultado sobre el foco en el usuario merece atención. DORA encontró que, cuando falta, la adopción de IA puede tener un efecto negativo en el desempeño del equipo. Más velocidad no compensa una dirección equivocada.</p><p>Dos precauciones ayudan a leer el modelo. Se apoya sobre todo en encuestas, que muestran asociaciones y percepciones. Y el propio equipo aclara que evaluó un subconjunto de las capacidades candidatas, de modo que la lista no agota lo que puede influir.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="punto-3-evaluar-la-madurez-sin-reducirla-a-un-numero">Punto 3: evaluar la madurez sin reducirla a un número</h2>
+          <p>Las páginas de DORA consultadas ofrecen prácticas, preguntas y métricas, y no una escala de niveles por capacidad. La que sigue es una propuesta propia, pensada para conversar dentro de un equipo. No sirve para compararse con otras empresas.</p>
+          
+          
+          
+          <figure class="article__table">
+            <figcaption>Escala de evidencia (propuesta propia)</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Escala de evidencia (propuesta propia)"><table>
+              <thead><tr><th scope="col">Nivel</th><th scope="col">Descripción</th><th scope="col">Evidencia mínima</th></tr></thead>
+              <tbody><tr><th scope="row">0. Ausente</th><td>No existe o nadie la conoce</td><td>Ninguna</td></tr><tr><th scope="row">1. Individual</th><td>Depende de algunas personas</td><td>Ejemplos aislados</td></tr><tr><th scope="row">2. Compartida</th><td>El equipo la usa de forma habitual</td><td>Práctica documentada y casos recientes</td></tr><tr><th scope="row">3. Verificada</th><td>Se mide y se corrige</td><td>Datos de varios meses y una mejora realizada</td></tr></tbody>
+            </table></div>
+          </figure><figure class="article__table">
+            <figcaption>Plantilla de evaluación por capacidad (preguntas adaptadas de DORA y propias)</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Plantilla de evaluación por capacidad (preguntas adaptadas de DORA y propias)"><table>
+              <thead><tr><th scope="col">Capacidad</th><th scope="col">Pregunta para el equipo</th><th scope="col">Evidencia a buscar</th></tr></thead>
+              <tbody><tr><th scope="row">Posición sobre IA</th><td>¿Es claro qué herramientas se pueden usar y con qué datos?</td><td>Respuestas coincidentes entre personas, no solo un documento</td></tr><tr><th scope="row">Datos saludables</th><td>¿Se obtiene una respuesta confiable en menos de una hora?</td><td>Tiempo de acceso, dueños y fecha de actualización</td></tr><tr><th scope="row">Datos accesibles para la IA</th><td>¿El agente encuentra la fuente correcta con los permisos de quien pregunta?</td><td>Consultas exitosas, fallidas y denegadas</td></tr><tr><th scope="row">Control de versiones</th><td>¿Se puede revertir un cambio sin improvisar?</td><td>Frecuencia de commits y última reversión probada</td></tr><tr><th scope="row">Lotes pequeños</th><td>¿Un cambio se completa en horas o pocos días?</td><td>Tamaño de los cambios y espera en revisión</td></tr><tr><th scope="row">Foco en el usuario</th><td>¿El equipo puede explicar qué problema resuelve el cambio?</td><td>Prioridades modificadas por comentarios de usuarios</td></tr><tr><th scope="row">Plataforma interna</th><td>¿El camino recomendado resuelve una tarea completa?</td><td>Adopción voluntaria, satisfacción y tareas completadas</td></tr></tbody>
+            </table></div>
+          </figure><h3>Cómo realizar la evaluación</h3><ol class="article__list"><li><strong>Responder por separado.</strong> Cada integrante asigna un nivel y una evidencia antes de conversar.</li><li><strong>Discutir las diferencias.</strong> Si una persona marca 3 y otra 1, la distancia aporta más que el promedio.</li><li><strong>Elegir una restricción.</strong> Identificar la capacidad que hoy limita el trabajo, sin intentar mejorar las siete a la vez.</li><li><strong>Definir un experimento</strong> de seis a ocho semanas, con un cambio concreto, una métrica y una fecha de revisión.</li><li><strong>Contrastar con los resultados de entrega</strong>, incluidas la estabilidad y la experiencia de quienes desarrollan y operan.</li></ol><p>Conviene evitar el promedio. Un equipo con plataforma en nivel 3 y lotes pequeños en 0 obtiene una cifra aceptable y, aun así, acumula cambios enormes que nadie puede revisar. Publicar un ranking de equipos genera otro problema: incentiva a mejorar la respuesta y no la práctica.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="como-se-conectan-los-tres-puntos">Cómo se conectan los tres puntos</h2>
+          <p>Un caso ficticio muestra el recorrido completo. Un equipo de pagos adopta un agente y produce más cambios, pero la espera en revisión se duplica.</p>
+          
+          
+          
+          <figure class="article__mermaid">
+            <figcaption>Ciclo entre evaluación, decisión y trabajo diario</figcaption>
+            <pre class="mermaid" aria-label="La evaluación identifica una restricción, en este caso lotes demasiado grandes. A partir de ella se ajustan tres frentes: el modelo operativo define quién decide, el repositorio incorpora especificaciones acotadas y un control, y la gestión del cambio acompaña a las personas. La medición alimenta la siguiente evaluación.">flowchart TD
+  E[&quot;Evaluar capacidades&quot;] --&gt; R[&quot;Elegir una restricción&lt;br/&gt;lotes demasiado grandes&quot;]
+  R --&gt; O[&quot;Modelo operativo&lt;br/&gt;quién decide&quot;]
+  R --&gt; T[&quot;Repositorio&lt;br/&gt;spec y control&quot;]
+  R --&gt; C[&quot;Gestión del cambio&lt;br/&gt;trabajo en pares&quot;]
+  O --&gt; M[&quot;Medir espera, estabilidad y experiencia&quot;]
+  T --&gt; M
+  C --&gt; M
+  M -- &quot;siguiente ciclo&quot; --&gt; E</pre>
+            <p class="architecture__description">La evaluación identifica una restricción, en este caso lotes demasiado grandes. A partir de ella se ajustan tres frentes: el modelo operativo define quién decide, el repositorio incorpora especificaciones acotadas y un control, y la gestión del cambio acompaña a las personas. La medición alimenta la siguiente evaluación.</p>
+          </figure><ul class="article__list"><li><strong>La evaluación</strong> muestra que los lotes pequeños están en nivel 1. El agente entrega funcionalidades completas en un solo cambio.</li><li><strong>El modelo operativo</strong> asigna la decisión: el equipo acuerda un tamaño máximo orientativo y Plataforma prepara una plantilla de especificación.</li><li><strong>El repositorio</strong> incorpora el acuerdo. La especificación se divide en reglas, cada tarea cubre una o dos y CI avisa cuando un cambio supera el tamaño previsto.</li><li><strong>La gestión del cambio</strong> incluye dos semanas de trabajo en pares y una revisión abierta de los casos en que la regla no funcionó.</li><li><strong>La medición</strong> compara la espera, las reversiones y la opinión del equipo con la situación anterior.</li></ul><p>La solución no fue otra herramienta. El agente ya escribía código a buen ritmo; faltaba un acuerdo sobre cómo dividir el trabajo.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="lista-de-comprobacion">Lista de comprobación</h2>
+          <p>Como en la primera parte, cada punto se completa cuando el equipo puede responder con ejemplos propios.</p>
+          
+          
+          
+          <h3>Claude Code avanzado y Spec-Driven Development</h3><ul class="article__list"><li>☐ ¿Qué reglas orientan al agente y cuáles se aplican siempre?</li><li>☐ ¿Cada control obligatorio fue probado y tiene una persona responsable?</li><li>☐ ¿El nivel de especificación cambia según el riesgo?</li><li>☐ ¿Cada requisito importante se puede vincular con una prueba?</li></ul><h3>AI Operating Models y gestión del cambio</h3><ul class="article__list"><li>☐ ¿Está claro quién decide sobre herramientas, datos y despliegues?</li><li>☐ ¿El diseño incluye la operación de lo que se construye?</li><li>☐ ¿Las personas conocen la posición sobre IA y saben dónde preguntar?</li><li>☐ ¿Se reservó tiempo para aprender sobre tareas reales?</li></ul><h3>DORA AI Capabilities Model y evaluación de madurez</h3><ul class="article__list"><li>☐ ¿Cada nivel asignado tiene una evidencia?</li><li>☐ ¿Se eligió una sola restricción para el próximo período?</li><li>☐ ¿Se mide la estabilidad además de la velocidad?</li><li>☐ ¿Hay una fecha para revisar el experimento y decidir si continúa?</li></ul>
+          
+        </section>
+        <section>
+          
+          <h2 id="conclusion">Conclusión</h2>
+          <p>Las dos partes del kit recorren una misma idea en escalas distintas. Un modelo necesita contexto y límites. Un equipo necesita especificaciones y controles. Una organización necesita decisiones claras, personas acompañadas y una forma honesta de medir.</p><p>No hace falta completar todo para empezar. Un repositorio, una especificación breve, un control probado y una conversación sobre las siete capacidades ofrecen un punto de partida razonable. Lo que se aprenda ahí debería decidir el paso siguiente.</p>
+          
+          
+          
+          
+          
+        </section>
+        <section>
+          
+          <h2 id="referencias">Referencias</h2>
+          
+          
+          
+          
+          <ul class="article__list"><li>Anthropic. Documentación de Claude Code: <a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener noreferrer">Best practices</a>, <a href="https://code.claude.com/docs/en/hooks-guide" target="_blank" rel="noopener noreferrer">Hooks</a>, <a href="https://code.claude.com/docs/en/permissions" target="_blank" rel="noopener noreferrer">Permissions</a> y <a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener noreferrer">Subagents</a>. Consultada el 17 de diciembre de 2026.</li><li>Böckeler, B. <a href="https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html" target="_blank" rel="noopener noreferrer">Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl</a>. martinfowler.com, 15 de octubre de 2025.</li><li>GitHub. <a href="https://github.com/github/spec-kit" target="_blank" rel="noopener noreferrer">Spec Kit</a>. Consultado el 17 de diciembre de 2026.</li><li>Storer, K. M. y DeBellis, D. <a href="https://cloud.google.com/blog/products/ai-machine-learning/introducing-doras-inaugural-ai-capabilities-model" target="_blank" rel="noopener noreferrer">Introducing the DORA AI Capabilities Model</a>. Google Cloud, 23 de septiembre de 2025.</li><li>DORA. <a href="https://dora.dev/capabilities/clear-and-communicated-ai-stance/" target="_blank" rel="noopener noreferrer">Clear and communicated AI stance</a>, <a href="https://dora.dev/capabilities/healthy-data-ecosystems/" target="_blank" rel="noopener noreferrer">Healthy data ecosystems</a>, <a href="https://dora.dev/capabilities/ai-accessible-internal-data/" target="_blank" rel="noopener noreferrer">AI-accessible internal data</a>, <a href="https://dora.dev/capabilities/user-centric-focus/" target="_blank" rel="noopener noreferrer">User-centric focus</a> y <a href="https://dora.dev/capabilities/platform-engineering/" target="_blank" rel="noopener noreferrer">Platform engineering</a>.</li><li>DORA. <a href="https://dora.dev/ai/capabilities-model/report/" target="_blank" rel="noopener noreferrer">DORA AI Capabilities Model report</a>.</li><li>Doddapaneni, P. y otros. <a href="https://www.bain.com/insights/ai-in-software-engineering-the-reliability-paradox/" target="_blank" rel="noopener noreferrer">AI in Software Engineering: The Reliability Paradox</a>. Bain &amp; Company, 19 de octubre de 2026.</li><li>Prosci. <a href="https://www.prosci.com/methodology/adkar" target="_blank" rel="noopener noreferrer">The ADKAR Model</a>.</li></ul>
+          
+        </section>
+      
+      <p class="article__takeaway">En síntesis: la segunda parte de Comprender y diseñar lleva el trabajo con IA del repositorio a la organización. Claude Code y SDD definen qué se orienta, qué se obliga y cómo se comprueba. El modelo operativo y la gestión del cambio aclaran quién decide y cómo se acompaña a las personas. Las siete capacidades de DORA ayudan a elegir una sola mejora por vez, con evidencia.</p>
+      
+      <aside class="article__linkedin" aria-labelledby="article-linkedin-title">
+      <svg class="article__linkedin-icon" aria-hidden="true" viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+      <div>
+        <p class="article__conversation-label">Sigamos en LinkedIn</p>
+        <h2 id="article-linkedin-title">¿Te sirvió este artículo? Conectemos en LinkedIn</h2>
+        <p>Ahí comparto cada artículo nuevo, notas cortas sobre arquitectura, IA aplicada y liderazgo de equipos, y las conversaciones que surgen a partir de ellos.</p>
+        <a class="btn btn--primary js-track-linkedin" href="https://www.linkedin.com/in/juliancardozoviggiano/" target="_blank" rel="noopener noreferrer">Seguir en LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </aside>
+      <aside class="article__conversation">
+      <p class="article__conversation-label">Continuemos la conversación</p>
+      <h2>¿Tu equipo está evaluando IA aplicada? Me interesa conocer el problema que están intentando resolver.</h2>
+      <p>Si este tema se relaciona con tu producto, equipo o investigación, escribime. Respondo personalmente y sin compromiso comercial.</p>
+      <a class="btn btn--primary js-track-conversation" href="mailto:julian.cardozo.viggiano@gmail.com?subject=Conversaci%C3%B3n%20sobre%3A%20Starter%20kit%20para%20un%20entorno%20de%20IA%2C%20parte%202%3A%20del%20agente%20al%20modelo%20operativo&amp;body=%C2%BFTu%20equipo%20est%C3%A1%20evaluando%20IA%20aplicada%3F%20Me%20interesa%20conocer%20el%20problema%20que%20est%C3%A1n%20intentando%20resolver.%0A%0ALlegu%C3%A9%20desde%20el%20art%C3%ADculo%3A%20Starter%20kit%20para%20un%20entorno%20de%20IA%2C%20parte%202%3A%20del%20agente%20al%20modelo%20operativo%0Ahttps%3A%2F%2Fjuliancardozo.github.io%2Fblog%2Fstarter-kit-entorno-ia-parte-2-modelo-operativo%2F">Escribirme sobre este tema</a>
+    </aside>
+    </div>
+  </div>
+  <section class="shell article__related" aria-labelledby="related-articles-title">
+    <p class="section__eyebrow">Seguir leyendo</p>
+    <h2 id="related-articles-title">Artículos relacionados</h2>
+    <ul>
+      <li data-cat="ia-agentes"><a href="/blog/starter-kit-entorno-ia-comprender-disenar/" class="js-track-related-article">
+        <span class="cat-label" data-cat="ia-agentes">IA y agentes</span>
+        <strong>Starter kit para un entorno de IA: comprender y diseñar antes de automatizar</strong>
+        <small>Una base para equipos de ingeniería que empiezan a trabajar con IA. Explica cómo se relacionan LLM, tokens, ventana de contexto, embeddings y RAG, y qué resuelven las herramientas, MCP, las skills y el harness. Incluye dos ejemplos ejecutados, una estructura de repositorio y una lista de comprobación.</small>
+      </a></li><li data-cat="ia-agentes"><a href="/blog/plataforma-para-agentes-de-ia-7-capas/" class="js-track-related-article">
+        <span class="cat-label" data-cat="ia-agentes">IA y agentes</span>
+        <strong>Plataforma para agentes de IA: las 7 capas que la sostienen</strong>
+        <small>La autonomía de los agentes de IA es una capacidad de plataforma. Un recorrido por siete capas, de los permisos a la observabilidad: qué ofrece Plataforma, qué límite no se negocia, cómo se mide y qué síntoma aparece cuando falta, con un plan de 90 días y un autodiagnóstico.</small>
+      </a></li><li data-cat="ia-agentes"><a href="/blog/spec-kit-1-especificaciones-agentes-adopcion/" class="js-track-related-article">
+        <span class="cat-label" data-cat="ia-agentes">IA y agentes</span>
+        <strong>Spec Kit 1.0: la especificación se consolida como interfaz para agentes</strong>
+        <small>GitHub publicó Spec Kit 1.0 y 1.0.1, con guías de adopción, quickstarts y extensiones: impacto en desarrollo spec-driven y automatización con agentes.</small>
+      </a></li>
+    </ul>
+    <p class="article__related-more">
+      <a href="/blog/?categoria=ia-agentes#articulos" class="js-track-related-category">Más artículos de IA y agentes <span aria-hidden="true">→</span></a>
+      <a href="/temas/ingenieria-con-ia/" class="js-track-pillar-hub">Ruta de lectura: Ingeniería con IA y agentes <span aria-hidden="true">→</span></a>
+    </p>
+  </section>
+</article><script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs';
+  const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  mermaid.initialize({ startOnLoad: true, theme: dark ? 'dark' : 'neutral', securityLevel: 'strict', fontFamily: 'Helvetica, Arial, sans-serif', themeVariables: dark ? { fontSize: '15px', edgeLabelBackground: '#161a1f', textColor: '#e9eaed' } : { fontSize: '15px' }, flowchart: { padding: 16 } });
+</script>
+</main>
+<footer class="site-footer">
+  <div class="shell site-footer__inner">
+    <p class="site-footer__name">Julián Cardozo · 2026</p>
+    <p class="site-footer__note">Sitio estático sin frameworks ni dependencias: HTML, CSS y un generador propio en Node.</p>
+    <ul class="site-footer__links">
+      <li><a href="/portfolio/">Portfolio</a></li>
+      <li><a href="/newsletter/">Newsletter</a></li>
+      <li><a href="/privacidad/">Privacidad</a></li>
+      <li><a href="https://github.com/juliancardozo" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li><a class="js-track-linkedin" href="https://www.linkedin.com/in/juliancardozoviggiano/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="mailto:julian.cardozo.viggiano@gmail.com">Email</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

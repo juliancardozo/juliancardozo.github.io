@@ -14,6 +14,8 @@ export const pillars = [
       '¿Qué controles necesita cada tarea según su riesgo, y en qué decisiones no se delega?',
     ],
     articleSlugs: [
+      'starter-kit-entorno-ia-comprender-disenar',
+      'starter-kit-entorno-ia-parte-2-modelo-operativo',
       'internal-developer-platform-ai-native-agentes',
       'ingenieria-agentes-ia-empresa-arquitectura-controles',
       'harness-engineering-agentes-codigo-guias-sensores',
@@ -47,6 +49,7 @@ export const pillars = [
       '¿Cómo conectar producto, delivery y criterio técnico sin microgestión?',
     ],
     articleSlugs: [
+      'starter-kit-entorno-ia-parte-2-modelo-operativo',
       'knowledge-centric-delivery-despues-de-agile-equipos-ia',
       'opensandbox-agentes-ia-engineering-management',
       'documentacion-viva-repositorios-archify-engineering-management',

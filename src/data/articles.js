@@ -6,6 +6,924 @@ import { categories } from './categories.js';
 
 const articleEntries = [
   {
+    slug: 'starter-kit-entorno-ia-parte-2-modelo-operativo',
+    seoTitle: 'Starter kit de IA, parte 2: Claude Code, SDD y madurez DORA',
+    seoDescription: 'Segunda parte del starter kit de IA: Claude Code avanzado y Spec-Driven Development, modelos operativos y gestión del cambio, y evaluación de madurez con el DORA AI Capabilities Model.',
+    title: 'Starter kit para un entorno de IA, parte 2: del agente al modelo operativo',
+    description: 'La segunda parte de Comprender y diseñar lleva las piezas del kit a un equipo y a una organización: Claude Code avanzado y Spec-Driven Development, modelos operativos y gestión del cambio, y una evaluación de madurez basada en las siete capacidades de DORA. Incluye un control probado, una especificación de ejemplo y una plantilla de evaluación.',
+    category: 'IA y agentes',
+    tags: ['IA', 'Agentes', 'Liderazgo', 'Platform Engineering'],
+    date: '2026-12-17',
+    readingTime: '16 min de lectura',
+    projectSlug: '',
+    relatedSlugs: [
+      'starter-kit-entorno-ia-comprender-disenar',
+      'plataforma-para-agentes-de-ia-7-capas',
+      'spec-kit-1-especificaciones-agentes-adopcion',
+    ],
+    contextLabel: 'Guía, parte 2 de 2 · Claude Code, operating model y DORA',
+    sourceUrl: '',
+    toc: true,
+    lead: 'La primera parte de este starter kit explicó cómo se comporta un modelo y qué piezas le permiten actuar. Con esa base, una persona puede trabajar bien con un agente. Que lo haga un equipo, y después una organización, plantea otras preguntas: qué reglas se comparten, quién decide, cómo se acompaña a las personas y cómo se sabe si algo mejoró. Esta segunda parte completa "Comprender y diseñar" con tres puntos que van del repositorio al modelo operativo.',
+    sections: [
+      {
+        title: 'Comprender y diseñar, segunda parte',
+        paragraphs: [
+          'La [primera parte](/blog/starter-kit-entorno-ia-comprender-disenar/) cubrió los fundamentos de los modelos y de Agentic Engineering. Los puntos que siguen amplían el alcance en cada paso:',
+        ],
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              '☐ **Claude Code avanzado y Spec-Driven Development.** Cómo trabaja un equipo en un repositorio.',
+              '☐ **AI Operating Models y gestión del cambio.** Cómo se organizan varios equipos.',
+              '☐ **DORA AI Capabilities Model y evaluación de madurez.** Cómo se decide en qué invertir.',
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Los tres se conectan. Una regla configurada en el repositorio expresa una decisión del modelo operativo, y la evaluación muestra si esa decisión llegó al trabajo diario.',
+          },
+        ],
+      },
+      {
+        title: 'Punto 1: Claude Code avanzado',
+        paragraphs: [
+          'Claude Code es el agente de programación de Anthropic. Se toma aquí como caso concreto, y las ideas sirven para otras herramientas. El uso avanzado no consiste en escribir prompts más largos. Consiste en decidir qué queda a criterio del modelo y qué se aplica siempre.',
+        ],
+        blocks: [
+          { type: 'h3', text: 'Orientar y obligar son cosas distintas' },
+          {
+            type: 'p',
+            text: 'La documentación de Anthropic separa dos tipos de instrucciones. Las no determinísticas, como un prompt, `CLAUDE.md` o una skill, las lee el modelo y suele seguirlas, sin garantía. Las determinísticas, como un hook, una regla de denegación o una configuración administrada, las ejecuta el harness sin importar lo que decida el modelo.',
+          },
+          {
+            type: 'table',
+            caption: 'Dónde ubicar cada regla (adaptado de la documentación de Claude Code)',
+            head: ['Necesidad', 'Orienta', 'Obliga'],
+            rows: [
+              ['Convenciones y comandos', '`CLAUDE.md` o `AGENTS.md`', 'Formateador en un hook'],
+              ['Procedimientos del equipo', 'Skill', 'Skill que solo inicia una persona'],
+              ['Acceso a archivos y comandos', 'Instrucción escrita', 'Regla `deny`, sandbox'],
+              ['Trabajo terminado', 'Pedir evidencia', 'Pruebas, hook `Stop`, CI'],
+              ['Gasto', 'Nivel de esfuerzo', 'Límite de turnos o de presupuesto'],
+              ['Última palabra', 'Resumen del agente', 'Protección de rama y aprobación humana'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'La recomendación de Anthropic es mantener pequeño el conjunto obligatorio. Cada control puede activarse cuando no corresponde y alguien tiene que mantenerlo. Las preferencias quedan como orientación y los hooks se reservan para reglas sin excepciones.',
+          },
+          { type: 'h3', text: 'Un ejemplo: proteger las migraciones aplicadas' },
+          {
+            type: 'p',
+            text: 'En la primera parte, `AGENTS.md` incluía el límite "no modificar migraciones ya aplicadas". Como instrucción, se cumple casi siempre. Este hook la convierte en un control que actúa antes de cada edición.',
+          },
+          {
+            type: 'code',
+            caption: '.claude/hooks/proteger-migraciones.sh (requiere jq)',
+            lang: 'bash',
+            text: `#!/bin/bash
+# Bloquea cambios en migraciones existentes. Permite crear migraciones nuevas.
+archivo=$(jq -er '.tool_input.file_path // ""') || {
+  echo "Bloqueado: no se pudo leer la entrada del hook" >&2
+  exit 2
+}
+
+if [[ "$archivo" == *"/db/migration/"* && -e "$archivo" ]]; then
+  echo "Bloqueado: $archivo ya existe. Crear una migración nueva." >&2
+  exit 2
+fi
+exit 0`,
+          },
+          {
+            type: 'code',
+            caption: '.claude/settings.json, compartido en el repositorio',
+            lang: 'json',
+            text: `{
+  "permissions": {
+    "ask": ["Bash(git push *)"],
+    "deny": ["Read(./.env)", "Read(./secrets/**)"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\\"$CLAUDE_PROJECT_DIR\\"/.claude/hooks/proteger-migraciones.sh"
+          }
+        ]
+      }
+    ]
+  }
+}`,
+          },
+          {
+            type: 'p',
+            text: 'El script se probó de forma aislada, con entradas en el formato que documenta Claude Code. Rechazó el cambio en una migración existente, permitió crear una nueva, ignoró un archivo Java y bloqueó una entrada ilegible. El código de salida 2 detiene la acción y devuelve el mensaje al agente, que puede corregir el rumbo.',
+          },
+          {
+            type: 'note',
+            label: 'Límite del ejemplo',
+            text: 'El hook cubre las herramientas de edición, no un comando de shell que modifique el archivo. También impide corregir una migración recién creada. Por eso conviene repetir la regla en CI, comparando con la rama principal.',
+          },
+          { type: 'h3', text: 'Subagentes y ejecuciones sin supervisión' },
+          {
+            type: 'p',
+            text: 'Un subagente trabaja en su propia ventana de contexto y devuelve un resumen. Resulta útil para búsquedas extensas y para revisiones independientes: si solo recibe herramientas de lectura, no puede modificar lo que revisa. Tiene un costo, porque consume tokens propios y vuelve a reunir contexto.',
+          },
+          {
+            type: 'p',
+            text: 'Para una tarea sin supervisión, la documentación propone cinco preguntas que sirven con cualquier agente: si sabe qué significa terminar, si puede comprobar su trabajo, qué puede tocar, qué lo detiene y quién aprueba el resultado. Si una queda sin respuesta, la tarea todavía necesita a alguien presente.',
+          },
+        ],
+      },
+      {
+        title: 'Punto 1: Spec-Driven Development',
+        paragraphs: [
+          'Spec-Driven Development (SDD) propone escribir una especificación antes del código y usarla como referencia para personas y agentes. El término todavía no tiene una definición única. Birgitta Böckeler, de Thoughtworks, distingue tres niveles.',
+        ],
+        blocks: [
+          {
+            type: 'table',
+            caption: 'Niveles de SDD según Böckeler, con una lectura propia sobre su uso',
+            head: ['Nivel', 'Qué ocurre con la especificación', 'Cuándo considerarlo (criterio propio)'],
+            rows: [
+              ['Spec-first', 'Se escribe antes y se usa para una tarea', 'Punto de partida para la mayoría de los equipos'],
+              ['Spec-anchored', 'Se conserva para mantener la funcionalidad', 'Reglas de negocio estables, auditadas o reguladas'],
+              ['Spec-as-source', 'Es lo único que edita una persona', 'Exploración acotada, con generación repetible'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'El mismo análisis, de octubre de 2025, contiene una advertencia útil. Al probar dos herramientas, el proceso resultó excesivo para cambios pequeños: un error menor se transformó en cuatro historias con 16 criterios de aceptación. También observó agentes que no seguían todo lo escrito. Una especificación extensa puede dar una falsa sensación de control.',
+          },
+          {
+            type: 'p',
+            text: 'Las herramientas cambiaron desde entonces. Spec Kit, de GitHub, ofrece hoy procesos separados para construir una funcionalidad, corregir un error y evaluar una idea. El criterio de fondo se mantiene: el detalle debe ser proporcional al riesgo.',
+          },
+          {
+            type: 'table',
+            caption: 'Cuánta especificación necesita un cambio (propuesta propia)',
+            head: ['Cambio', 'Especificación', 'Comprobación'],
+            rows: [
+              ['Texto o ajuste visual', 'Una frase en el pedido', 'Revisión visual'],
+              ['Corrección de un error', 'Síntoma, causa esperada y caso que lo reproduce', 'Prueba que falla antes y pasa después'],
+              ['Funcionalidad acotada', 'Una página con alcance, reglas y exclusiones', 'Una prueba por cada regla'],
+              ['Cambio de dinero, datos o permisos', 'Lo anterior, más fallas, migración y reversión', 'Pruebas, revisión especializada y aprobación registrada'],
+            ],
+          },
+          {
+            type: 'code',
+            caption: 'SPEC.md de una funcionalidad acotada (ejemplo)',
+            lang: 'markdown',
+            text: `# Recepción de webhooks de pago
+
+## Problema
+El proveedor puede enviar la misma notificación más de una vez.
+Hoy un reintento puede registrar dos veces el mismo cobro.
+
+## Reglas
+- R1. Una notificación con firma inválida se rechaza y no cambia el estado.
+- R2. Procesar dos veces el mismo evento deja el mismo resultado.
+- R3. Un pago finalizado no vuelve a un estado pendiente.
+
+## Fuera de alcance
+- Conciliación con el extracto bancario.
+
+## Terminado significa
+- R1, R2 y R3 tienen una prueba que menciona su identificador.
+- La verificación completa finaliza sin errores.`,
+          },
+          {
+            type: 'p',
+            text: 'Con Claude Code, el recorrido puede ser simple. Se le pide al agente que haga preguntas hasta poder escribir `SPEC.md`. Una persona revisa el documento. La implementación empieza en una sesión nueva, con el contexto limpio, y al final un subagente compara el cambio con cada regla. Los identificadores permiten saber qué prueba respalda qué requisito.',
+          },
+          {
+            type: 'p',
+            text: 'DORA vincula esta práctica con el foco en el usuario: la especificación traslada al agente una necesidad concreta. Su valor depende de que el problema esté bien planteado. Una especificación correcta de algo que nadie necesita solo acelera el desvío.',
+          },
+        ],
+      },
+      {
+        title: 'Punto 2: AI Operating Models',
+        paragraphs: [
+          'Un modelo operativo define cómo una organización convierte una capacidad en resultados: quién decide, quién provee, quién responde y cómo se mide. Para la IA, la pregunta aparece cuando cada equipo ya eligió sus herramientas y nadie puede explicar el costo, los accesos o el efecto conjunto.',
+        ],
+        blocks: [
+          {
+            type: 'table',
+            caption: 'Tres formas de organizarse (caracterización propia)',
+            head: ['Modelo', 'Cómo funciona', 'Favorece', 'Riesgo'],
+            rows: [
+              ['Centralizado', 'Un equipo define, construye y aprueba', 'Consistencia y control al comenzar', 'Se vuelve un cuello de botella'],
+              ['Federado', 'Cada área decide con principios comunes', 'Cercanía con el problema', 'Duplicación y controles desparejos'],
+              ['Plataforma y equipos', 'Plataforma ofrece caminos seguros y cada equipo decide su uso', 'Autonomía con una base compartida', 'Exige gestionar la plataforma como producto'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'En la búsqueda para este artículo no encontré estudios que comparen resultados entre estos modelos. La elección depende del tamaño, la regulación y la madurez de cada organización. Mi preferencia es el tercero, por la experiencia de liderar un equipo que trabaja para diez equipos internos: las capacidades comunes se construyen una vez, y quien conoce el producto decide dónde usarlas.',
+          },
+          {
+            type: 'table',
+            caption: 'Quién decide qué en un modelo de plataforma y equipos (propuesta propia)',
+            head: ['Decisión', 'Responde', 'Participa'],
+            rows: [
+              ['Posición sobre el uso de IA', 'Dirección de ingeniería', 'Legal, seguridad, producto y equipos'],
+              ['Herramientas y modelos permitidos', 'Plataforma', 'Seguridad, compras y equipos usuarios'],
+              ['Datos que se pueden compartir', 'Dueño del dato', 'Seguridad y legal'],
+              ['Reglas del repositorio y especificaciones', 'Equipo de producto', 'Plataforma, con plantillas'],
+              ['Aprobar y desplegar un cambio', 'Equipo dueño del servicio', 'Revisión especializada según el riesgo'],
+              ['Operar lo desplegado', 'Equipo dueño del servicio', 'Plataforma y SRE'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'La última fila suele quedar afuera. En una encuesta de Bain a 293 líderes, de abril de 2026, la resiliencia operativa fue la métrica con menor mejora esperada, y casi dos tercios señalaron como palanca principal aplicar IA al desarrollo. Bain advierte que construir más rápido puede encarecer la operación si no se rediseñan ambas partes. La firma ofrece consultoría en este tema, un dato a considerar al leer sus conclusiones.',
+          },
+        ],
+      },
+      {
+        title: 'Punto 2: gestión del cambio',
+        paragraphs: [
+          'Un modelo operativo describe cómo debería funcionar el trabajo. La gestión del cambio se ocupa de que las personas puedan y quieran trabajar así. ADKAR, de Prosci, es un modelo conocido que divide el cambio individual en cinco elementos y ayuda a ubicar dónde se detuvo.',
+        ],
+        blocks: [
+          {
+            type: 'table',
+            caption: 'ADKAR aplicado a la adopción de IA (los ejemplos son propios)',
+            head: ['Elemento', 'Señal de que falta', 'Respuesta posible'],
+            rows: [
+              ['Conciencia', '"No entiendo para qué hacemos esto"', 'Explicar el problema con datos del equipo'],
+              ['Deseo', '"Va a empeorar mi trabajo"', 'Hablar del rol y de la calidad, y permitir una adopción gradual'],
+              ['Conocimiento', '"No sé cómo usarlo en nuestro código"', 'Trabajar en pares sobre tareas reales'],
+              ['Habilidad', '"Lo intenté y perdí tiempo"', 'Reservar tiempo y mejorar contexto, pruebas y herramientas'],
+              ['Refuerzo', 'Se usa un mes y se abandona', 'Revisar resultados y corregir el camino recomendado'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'En mi experiencia, la resistencia tuvo cuatro formas: desconfianza en la calidad, preocupación por los datos, temor a perder autonomía y falta de tiempo. Las cuatro eran razonables. La respuesta combinó controles visibles desde el comienzo, adopción voluntaria y acompañamiento a los equipos. Escuchar la objeción ayuda a distinguir si falta información, confianza o tiempo, tres problemas con soluciones distintas.',
+          },
+          { type: 'h3', text: 'Una posición clara sobre el uso de IA' },
+          {
+            type: 'p',
+            text: 'DORA recomienda que la posición de la organización sea comprensible, conocida y aplicable a cada rol. Sugiere redactarla con ingeniería, legal, seguridad y producto, y ordenar los usos en tres grupos. El siguiente ejemplo adapta esa idea a un equipo de pagos.',
+          },
+          {
+            type: 'ul',
+            items: [
+              '**Permitido:** generar pruebas con datos sintéticos, explicar código o preparar documentación con herramientas aprobadas.',
+              '**Permitido con controles:** modificar lógica de pagos, con especificación, pruebas y revisión de otra persona.',
+              '**Prohibido:** incluir datos de clientes o credenciales en un prompt, o entregar a un agente acceso directo a producción.',
+            ],
+          },
+          {
+            type: 'p',
+            text: 'También conviene decir qué no se va a medir. Si la cantidad de prompts o de líneas generadas se usa para evaluar a las personas, aumentará el uso, y no necesariamente el valor.',
+          },
+        ],
+      },
+      {
+        title: 'Punto 3: DORA AI Capabilities Model',
+        paragraphs: [
+          'DORA presentó este modelo en septiembre de 2025. Partió de 78 entrevistas y evaluó un conjunto de capacidades con una encuesta de casi 5.000 respuestas. Identificó siete que amplifican los beneficios de la IA. Solo una trata sobre la IA como política; las demás son, en buena medida, prácticas de ingeniería y de producto conocidas.',
+        ],
+        blocks: [
+          {
+            type: 'table',
+            caption: 'Las siete capacidades y el efecto de la IA que amplifican, según DORA',
+            head: ['Capacidad', 'Efecto que amplifica', 'Pieza del kit relacionada (lectura propia)'],
+            rows: [
+              ['Posición clara y comunicada sobre IA', 'Efectividad individual y desempeño de la organización', 'Política de uso y permisos'],
+              ['Ecosistema de datos saludable', 'Desempeño de la organización', 'Catálogo, dueños y calidad de datos'],
+              ['Datos internos accesibles para la IA', 'Efectividad individual y calidad del código', 'RAG, MCP y documentación'],
+              ['Control de versiones sólido', 'Efectividad individual y desempeño del equipo', 'Commits frecuentes y reversión'],
+              ['Trabajo en lotes pequeños', 'Desempeño del producto, con menos fricción', 'Especificaciones y tareas acotadas'],
+              ['Foco en el usuario', 'Desempeño del equipo', 'Problema definido en la especificación'],
+              ['Plataforma interna de calidad', 'Desempeño de la organización', 'Golden paths, skills y controles comunes'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'El resultado sobre el foco en el usuario merece atención. DORA encontró que, cuando falta, la adopción de IA puede tener un efecto negativo en el desempeño del equipo. Más velocidad no compensa una dirección equivocada.',
+          },
+          {
+            type: 'p',
+            text: 'Dos precauciones ayudan a leer el modelo. Se apoya sobre todo en encuestas, que muestran asociaciones y percepciones. Y el propio equipo aclara que evaluó un subconjunto de las capacidades candidatas, de modo que la lista no agota lo que puede influir.',
+          },
+        ],
+      },
+      {
+        title: 'Punto 3: evaluar la madurez sin reducirla a un número',
+        paragraphs: [
+          'Las páginas de DORA consultadas ofrecen prácticas, preguntas y métricas, y no una escala de niveles por capacidad. La que sigue es una propuesta propia, pensada para conversar dentro de un equipo. No sirve para compararse con otras empresas.',
+        ],
+        blocks: [
+          {
+            type: 'table',
+            caption: 'Escala de evidencia (propuesta propia)',
+            head: ['Nivel', 'Descripción', 'Evidencia mínima'],
+            rows: [
+              ['0. Ausente', 'No existe o nadie la conoce', 'Ninguna'],
+              ['1. Individual', 'Depende de algunas personas', 'Ejemplos aislados'],
+              ['2. Compartida', 'El equipo la usa de forma habitual', 'Práctica documentada y casos recientes'],
+              ['3. Verificada', 'Se mide y se corrige', 'Datos de varios meses y una mejora realizada'],
+            ],
+          },
+          {
+            type: 'table',
+            caption: 'Plantilla de evaluación por capacidad (preguntas adaptadas de DORA y propias)',
+            head: ['Capacidad', 'Pregunta para el equipo', 'Evidencia a buscar'],
+            rows: [
+              ['Posición sobre IA', '¿Es claro qué herramientas se pueden usar y con qué datos?', 'Respuestas coincidentes entre personas, no solo un documento'],
+              ['Datos saludables', '¿Se obtiene una respuesta confiable en menos de una hora?', 'Tiempo de acceso, dueños y fecha de actualización'],
+              ['Datos accesibles para la IA', '¿El agente encuentra la fuente correcta con los permisos de quien pregunta?', 'Consultas exitosas, fallidas y denegadas'],
+              ['Control de versiones', '¿Se puede revertir un cambio sin improvisar?', 'Frecuencia de commits y última reversión probada'],
+              ['Lotes pequeños', '¿Un cambio se completa en horas o pocos días?', 'Tamaño de los cambios y espera en revisión'],
+              ['Foco en el usuario', '¿El equipo puede explicar qué problema resuelve el cambio?', 'Prioridades modificadas por comentarios de usuarios'],
+              ['Plataforma interna', '¿El camino recomendado resuelve una tarea completa?', 'Adopción voluntaria, satisfacción y tareas completadas'],
+            ],
+          },
+          { type: 'h3', text: 'Cómo realizar la evaluación' },
+          {
+            type: 'ol',
+            items: [
+              '**Responder por separado.** Cada integrante asigna un nivel y una evidencia antes de conversar.',
+              '**Discutir las diferencias.** Si una persona marca 3 y otra 1, la distancia aporta más que el promedio.',
+              '**Elegir una restricción.** Identificar la capacidad que hoy limita el trabajo, sin intentar mejorar las siete a la vez.',
+              '**Definir un experimento** de seis a ocho semanas, con un cambio concreto, una métrica y una fecha de revisión.',
+              '**Contrastar con los resultados de entrega**, incluidas la estabilidad y la experiencia de quienes desarrollan y operan.',
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Conviene evitar el promedio. Un equipo con plataforma en nivel 3 y lotes pequeños en 0 obtiene una cifra aceptable y, aun así, acumula cambios enormes que nadie puede revisar. Publicar un ranking de equipos genera otro problema: incentiva a mejorar la respuesta y no la práctica.',
+          },
+        ],
+      },
+      {
+        title: 'Cómo se conectan los tres puntos',
+        paragraphs: [
+          'Un caso ficticio muestra el recorrido completo. Un equipo de pagos adopta un agente y produce más cambios, pero la espera en revisión se duplica.',
+        ],
+        blocks: [
+          {
+            type: 'mermaid',
+            caption: 'Ciclo entre evaluación, decisión y trabajo diario',
+            text: `flowchart TD
+  E["Evaluar capacidades"] --> R["Elegir una restricción<br/>lotes demasiado grandes"]
+  R --> O["Modelo operativo<br/>quién decide"]
+  R --> T["Repositorio<br/>spec y control"]
+  R --> C["Gestión del cambio<br/>trabajo en pares"]
+  O --> M["Medir espera, estabilidad y experiencia"]
+  T --> M
+  C --> M
+  M -- "siguiente ciclo" --> E`,
+            description: 'La evaluación identifica una restricción, en este caso lotes demasiado grandes. A partir de ella se ajustan tres frentes: el modelo operativo define quién decide, el repositorio incorpora especificaciones acotadas y un control, y la gestión del cambio acompaña a las personas. La medición alimenta la siguiente evaluación.',
+          },
+          {
+            type: 'ul',
+            items: [
+              '**La evaluación** muestra que los lotes pequeños están en nivel 1. El agente entrega funcionalidades completas en un solo cambio.',
+              '**El modelo operativo** asigna la decisión: el equipo acuerda un tamaño máximo orientativo y Plataforma prepara una plantilla de especificación.',
+              '**El repositorio** incorpora el acuerdo. La especificación se divide en reglas, cada tarea cubre una o dos y CI avisa cuando un cambio supera el tamaño previsto.',
+              '**La gestión del cambio** incluye dos semanas de trabajo en pares y una revisión abierta de los casos en que la regla no funcionó.',
+              '**La medición** compara la espera, las reversiones y la opinión del equipo con la situación anterior.',
+            ],
+          },
+          {
+            type: 'p',
+            text: 'La solución no fue otra herramienta. El agente ya escribía código a buen ritmo; faltaba un acuerdo sobre cómo dividir el trabajo.',
+          },
+        ],
+      },
+      {
+        title: 'Lista de comprobación',
+        paragraphs: [
+          'Como en la primera parte, cada punto se completa cuando el equipo puede responder con ejemplos propios.',
+        ],
+        blocks: [
+          { type: 'h3', text: 'Claude Code avanzado y Spec-Driven Development' },
+          {
+            type: 'ul',
+            items: [
+              '☐ ¿Qué reglas orientan al agente y cuáles se aplican siempre?',
+              '☐ ¿Cada control obligatorio fue probado y tiene una persona responsable?',
+              '☐ ¿El nivel de especificación cambia según el riesgo?',
+              '☐ ¿Cada requisito importante se puede vincular con una prueba?',
+            ],
+          },
+          { type: 'h3', text: 'AI Operating Models y gestión del cambio' },
+          {
+            type: 'ul',
+            items: [
+              '☐ ¿Está claro quién decide sobre herramientas, datos y despliegues?',
+              '☐ ¿El diseño incluye la operación de lo que se construye?',
+              '☐ ¿Las personas conocen la posición sobre IA y saben dónde preguntar?',
+              '☐ ¿Se reservó tiempo para aprender sobre tareas reales?',
+            ],
+          },
+          { type: 'h3', text: 'DORA AI Capabilities Model y evaluación de madurez' },
+          {
+            type: 'ul',
+            items: [
+              '☐ ¿Cada nivel asignado tiene una evidencia?',
+              '☐ ¿Se eligió una sola restricción para el próximo período?',
+              '☐ ¿Se mide la estabilidad además de la velocidad?',
+              '☐ ¿Hay una fecha para revisar el experimento y decidir si continúa?',
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Conclusión',
+        paragraphs: [
+          'Las dos partes del kit recorren una misma idea en escalas distintas. Un modelo necesita contexto y límites. Un equipo necesita especificaciones y controles. Una organización necesita decisiones claras, personas acompañadas y una forma honesta de medir.',
+          'No hace falta completar todo para empezar. Un repositorio, una especificación breve, un control probado y una conversación sobre las siete capacidades ofrecen un punto de partida razonable. Lo que se aprenda ahí debería decidir el paso siguiente.',
+        ],
+      },
+      {
+        title: 'Referencias',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              'Anthropic. Documentación de Claude Code: [Best practices](https://code.claude.com/docs/en/best-practices), [Hooks](https://code.claude.com/docs/en/hooks-guide), [Permissions](https://code.claude.com/docs/en/permissions) y [Subagents](https://code.claude.com/docs/en/sub-agents). Consultada el 17 de diciembre de 2026.',
+              'Böckeler, B. [Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl](https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html). martinfowler.com, 15 de octubre de 2025.',
+              'GitHub. [Spec Kit](https://github.com/github/spec-kit). Consultado el 17 de diciembre de 2026.',
+              'Storer, K. M. y DeBellis, D. [Introducing the DORA AI Capabilities Model](https://cloud.google.com/blog/products/ai-machine-learning/introducing-doras-inaugural-ai-capabilities-model). Google Cloud, 23 de septiembre de 2025.',
+              'DORA. [Clear and communicated AI stance](https://dora.dev/capabilities/clear-and-communicated-ai-stance/), [Healthy data ecosystems](https://dora.dev/capabilities/healthy-data-ecosystems/), [AI-accessible internal data](https://dora.dev/capabilities/ai-accessible-internal-data/), [User-centric focus](https://dora.dev/capabilities/user-centric-focus/) y [Platform engineering](https://dora.dev/capabilities/platform-engineering/).',
+              'DORA. [DORA AI Capabilities Model report](https://dora.dev/ai/capabilities-model/report/).',
+              'Doddapaneni, P. y otros. [AI in Software Engineering: The Reliability Paradox](https://www.bain.com/insights/ai-in-software-engineering-the-reliability-paradox/). Bain & Company, 19 de octubre de 2026.',
+              'Prosci. [The ADKAR Model](https://www.prosci.com/methodology/adkar).',
+            ],
+          },
+        ],
+      },
+    ],
+    takeaway: 'En síntesis: la segunda parte de Comprender y diseñar lleva el trabajo con IA del repositorio a la organización. Claude Code y SDD definen qué se orienta, qué se obliga y cómo se comprueba. El modelo operativo y la gestión del cambio aclaran quién decide y cómo se acompaña a las personas. Las siete capacidades de DORA ayudan a elegir una sola mejora por vez, con evidencia.',
+  },
+  {
+    slug: 'starter-kit-entorno-ia-comprender-disenar',
+    seoTitle: 'Starter kit para un entorno de IA: comprender y diseñar',
+    seoDescription: 'Guía de inicio para trabajar con IA en ingeniería: LLM, tokens, ventana de contexto, embeddings y RAG; herramientas, MCP, skills y harness. Con ejemplos ejecutados y checklist.',
+    title: 'Starter kit para un entorno de IA: comprender y diseñar antes de automatizar',
+    description: 'Una base para equipos de ingeniería que empiezan a trabajar con IA. Explica cómo se relacionan LLM, tokens, ventana de contexto, embeddings y RAG, y qué resuelven las herramientas, MCP, las skills y el harness. Incluye dos ejemplos ejecutados, una estructura de repositorio y una lista de comprobación.',
+    category: 'IA y agentes',
+    tags: ['IA', 'Agentes', 'Arquitectura'],
+    date: '2026-12-17',
+    readingTime: '15 min de lectura',
+    projectSlug: '',
+    relatedSlugs: [
+      'starter-kit-entorno-ia-parte-2-modelo-operativo',
+      'harness-engineering-agentes-codigo-guias-sensores',
+      'internal-developer-platform-ai-native-agentes',
+    ],
+    contextLabel: 'Guía, parte 1 de 2 · fundamentos y Agentic Engineering',
+    sourceUrl: '',
+    toc: true,
+    lead: 'Preparar un entorno para trabajar con IA suele empezar por la instalación: un asistente en el editor, algunas conexiones y un archivo de instrucciones. Las dificultades llegan después, cuando hay que explicar por qué una respuesta fue incorrecta, por qué subió el costo o por qué el agente ejecutó una acción que nadie esperaba. Este starter kit propone una etapa previa, "Comprender y diseñar", con dos bloques: los fundamentos que explican cómo se comporta un modelo y las piezas de Agentic Engineering que le permiten actuar bajo control.',
+    sections: [
+      {
+        title: 'Comprender y diseñar: el alcance de la etapa',
+        paragraphs: [
+          'Esta primera parte cubre dos puntos. El primero permite razonar sobre lo que el modelo sabe y recibe. El segundo, sobre lo que puede hacer. La [segunda parte](/blog/starter-kit-entorno-ia-parte-2-modelo-operativo/) lleva esa base al trabajo de los equipos y de la organización.',
+        ],
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              '☐ **LLM, tokens, context windows, RAG y embeddings.**',
+              '☐ **Agentic Engineering: herramientas, MCP, skills y harness.**',
+            ],
+          },
+          {
+            type: 'p',
+            text: 'El orden importa. Casi todas las decisiones del segundo bloque, como cuántas herramientas conectar o cuándo usar una skill, dependen de entender que el contexto es un recurso limitado. Cada punto se puede marcar cuando el equipo es capaz de explicar una decisión propia con esos conceptos, y no solo de definirlos.',
+          },
+          {
+            type: 'table',
+            caption: 'El mapa completo en una tabla',
+            head: ['Concepto', 'Pregunta que responde', 'Decisión de diseño asociada'],
+            rows: [
+              ['LLM', '¿Qué hace el modelo?', 'Qué tareas delegar y cómo comprobar el resultado'],
+              ['Token', '¿En qué unidad se mide?', 'Cuánto cuesta y cuánto tarda una tarea'],
+              ['Ventana de contexto', '¿Cuánto puede considerar a la vez?', 'Qué información entra y cuál queda afuera'],
+              ['Embedding', '¿Qué textos se parecen en significado?', 'Cómo encontrar información sin coincidencia de palabras'],
+              ['RAG', '¿Cómo usa datos que no conoce?', 'Qué fuentes consultar y cómo citarlas'],
+              ['Herramienta', '¿Qué puede hacer?', 'Qué acciones se permiten y con qué permisos'],
+              ['MCP', '¿Cómo se conecta con otros sistemas?', 'Qué integraciones se comparten entre clientes'],
+              ['Skill', '¿Cómo se hace esta tarea aquí?', 'Qué procedimientos se escriben y versionan'],
+              ['Harness', '¿Quién ejecuta y controla?', 'Límites, aprobaciones, validación y registro'],
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Punto 1: LLM, tokens y ventana de contexto',
+        paragraphs: [],
+        blocks: [
+          { type: 'h3', text: 'LLM: un modelo que continúa texto' },
+          {
+            type: 'p',
+            text: 'Un modelo de lenguaje de gran tamaño (LLM) genera texto de a un token por vez, según lo que aprendió en el entrenamiento y lo que recibe en cada solicitud. No consulta una base de datos por sí mismo ni distingue con certeza lo que sabe de lo que resulta verosímil. Por eso puede dar una respuesta bien escrita y equivocada.',
+          },
+          {
+            type: 'p',
+            text: 'La consecuencia de diseño es separar dos fuentes de conocimiento. Lo general, como la sintaxis de Java, suele estar en el modelo. Lo propio de la organización, como una regla de liquidación o el dueño de un servicio, hay que proporcionarlo.',
+          },
+          { type: 'h3', text: 'Tokens: la unidad de costo y de límite' },
+          {
+            type: 'p',
+            text: 'Un token puede ser un carácter, parte de una palabra, una palabra o un signo. OpenAI publica una estimación para el inglés: un token equivale a unos cuatro caracteres, y cien tokens, a unas 75 palabras. La misma documentación aclara que la relación cambia según el idioma y el modelo, de modo que para textos en español conviene medir con el contador del proveedor.',
+          },
+          {
+            type: 'p',
+            text: 'Hay que distinguir los tokens de entrada, los de salida y, en algunos modelos, los de razonamiento, que no aparecen en la respuesta pero en OpenAI se facturan como salida. En un agente, además, el historial vuelve a enviarse en cada paso. Con un contexto inicial de 20.000 tokens y 3.000 más por paso, una tarea de diez pasos procesa 335.000 tokens de entrada, aunque el contexto final tenga menos de 50.000. El prompt caching reduce el precio de la parte repetida, no su tamaño.',
+          },
+          { type: 'h3', text: 'Ventana de contexto: lo que el modelo tiene a la vista' },
+          {
+            type: 'p',
+            text: 'La ventana de contexto es el máximo de tokens con el que un modelo puede trabajar en una solicitud. Allí compiten las instrucciones, las definiciones de herramientas, los documentos recuperados, el historial y los resultados de cada acción. También hay que reservar lugar para la respuesta.',
+          },
+          {
+            type: 'p',
+            text: 'Que un texto entre en la ventana no garantiza que se use bien. Liu y otros mostraron en 2023 que los modelos evaluados rendían mejor cuando el dato relevante estaba al principio o al final, y peor cuando quedaba en el medio. Anthropic describe un efecto relacionado, *context rot*: al crecer la cantidad de tokens, disminuye la capacidad de recuperar información con precisión. Su recomendación es buscar el conjunto más pequeño de tokens que aporte señal suficiente.',
+          },
+          {
+            type: 'note',
+            label: 'Criterio práctico',
+            text: 'Antes de ampliar el contexto, conviene preguntar qué se puede quitar. Resultados antiguos de herramientas, documentos completos de los que se usa un párrafo e instrucciones repetidas suelen ser los primeros candidatos.',
+          },
+        ],
+      },
+      {
+        title: 'Punto 1: embeddings y RAG',
+        paragraphs: [],
+        blocks: [
+          { type: 'h3', text: 'Embeddings: comparar por significado' },
+          {
+            type: 'p',
+            text: 'Un embedding es una lista de números que representa un texto. Los textos con significado cercano quedan a poca distancia, aunque no compartan palabras. El ejemplo siguiente usa vectores inventados de tres dimensiones para mostrar el mecanismo. Los de un modelo real tienen muchas más: 1.536 por defecto en `text-embedding-3-small`, de OpenAI.',
+          },
+          {
+            type: 'code',
+            caption: 'Coincidencia de palabras y similitud del coseno (Node.js, sin dependencias)',
+            lang: 'javascript',
+            text: `// Vectores inventados de 3 dimensiones: [dinero que vuelve, plazo, acceso]
+const docs = [
+  { id: 'reintegros.md', text: 'Un reintegro se acredita en 5 días hábiles', v: [0.9, 0.5, 0.0] },
+  { id: 'claves.md', text: 'La clave se cambia desde el perfil', v: [0.0, 0.1, 0.9] },
+  { id: 'horarios.md', text: 'La atención es de 9 a 18', v: [0.1, 0.6, 0.2] },
+];
+const question = { text: 'cuándo me devuelven la plata', v: [0.8, 0.6, 0.1] };
+
+const words = (t) => new Set(t.toLowerCase().match(/\\p{L}{4,}/gu));
+const shared = (a, b) => [...words(a)].filter((w) => words(b).has(w)).length;
+const dot = (a, b) => a.reduce((sum, x, i) => sum + x * b[i], 0);
+const cosine = (a, b) => dot(a, b) / Math.sqrt(dot(a, a) * dot(b, b));
+
+for (const d of docs) {
+  console.log(d.id, 'palabras:', shared(question.text, d.text),
+    'coseno:', cosine(question.v, d.v).toFixed(2));
+}`,
+          },
+          {
+            type: 'code',
+            caption: 'Salida de la ejecución',
+            lang: 'text',
+            text: `reintegros.md palabras: 0 coseno: 0.99
+claves.md palabras: 0 coseno: 0.16
+horarios.md palabras: 0 coseno: 0.71`,
+          },
+          {
+            type: 'p',
+            text: 'La búsqueda por palabras no encuentra nada, porque la pregunta dice "devuelven la plata" y el documento, "reintegro". La similitud ordena bien los resultados. El tercer valor merece atención: el horario de atención no responde la pregunta y aun así obtiene 0,71. Una búsqueda vectorial siempre devuelve lo más cercano, exista o no una respuesta. Hace falta un umbral, medido con preguntas reales, y una salida prevista para "no hay información suficiente".',
+          },
+          { type: 'h3', text: 'RAG: recuperar antes de responder' },
+          {
+            type: 'p',
+            text: 'La generación aumentada por recuperación (RAG), presentada por Lewis y otros en 2020, combina un modelo con una fuente externa de información. En su forma más habitual, el sistema busca fragmentos relevantes, los agrega al contexto y pide una respuesta basada en ellos.',
+          },
+          {
+            type: 'mermaid',
+            caption: 'Recorrido de una consulta con RAG',
+            text: `flowchart TD
+  D["Documentos con dueño y fecha"] --> F["Fragmentos e índice<br/>semántico y léxico"]
+  Q["Pregunta"] --> B["Búsqueda<br/>filtrada por permisos"]
+  F --> B
+  B -- "hay evidencia" --> C["Contexto: fragmentos y fuente"]
+  B -- "no alcanza" --> N["Informar que falta información"]
+  C --> M["El modelo responde y cita"]`,
+            description: 'Los documentos se dividen en fragmentos y se indexan. La pregunta dispara una búsqueda que respeta los permisos de quien consulta. Si hay evidencia suficiente, los fragmentos y su fuente entran en el contexto y el modelo responde con citas. Si no la hay, el sistema lo informa.',
+          },
+          {
+            type: 'p',
+            text: 'Embeddings y RAG no son sinónimos. RAG puede usar búsqueda por palabras, consultas SQL o una API. De hecho, los embeddings pueden fallar con identificadores exactos, como un código de error, donde la búsqueda léxica funciona mejor. En las pruebas que Anthropic publicó en 2024, agregar contexto a cada fragmento y combinar ambas búsquedas redujo la tasa de recuperaciones fallidas del 5,7% al 2,9%. Son mediciones del proveedor sobre sus propios conjuntos de datos.',
+          },
+          {
+            type: 'p',
+            text: 'Tampoco hace falta RAG en todos los casos. El mismo artículo sugiere que, si la base de conocimiento tiene menos de 200.000 tokens, puede incluirse completa en el prompt. Es una opción más simple, que conviene contrastar con el costo y con el efecto del contexto largo ya mencionado.',
+          },
+          {
+            type: 'table',
+            caption: 'Cómo hacer llegar información al modelo',
+            head: ['Situación', 'Opción inicial', 'Motivo'],
+            rows: [
+              ['Pocas reglas que siempre aplican', 'Archivo de instrucciones', 'Simple, versionado y revisable'],
+              ['Documentación amplia y estable', 'RAG con búsqueda híbrida', 'Solo entra lo relevante, con su fuente'],
+              ['Un dato que cambia, como un saldo', 'Herramienta que consulta el sistema', 'Un índice puede estar desactualizado'],
+              ['Código de un repositorio', 'Búsqueda de archivos bajo demanda', 'Evita mantener un índice que envejece'],
+              ['Un procedimiento del equipo', 'Skill', 'Se carga cuando la tarea lo requiere'],
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Punto 2: herramientas, MCP y skills',
+        paragraphs: [
+          'Agentic Engineering es el trabajo de diseñar el sistema en el que un agente opera. Anthropic distingue dos variantes: en un **workflow**, el código define el recorrido de antemano; en un **agente**, el modelo decide los pasos y las herramientas. La misma guía recomienda empezar por la solución más simple, que a veces es una sola llamada bien preparada.',
+        ],
+        blocks: [
+          { type: 'h3', text: 'Herramientas: lo que el agente puede hacer' },
+          {
+            type: 'p',
+            text: 'Una herramienta es una función con nombre, descripción y parámetros. El modelo no la ejecuta: propone una llamada y el programa que lo rodea decide si la realiza. Esa separación es el principal punto de control de todo el sistema.',
+          },
+          {
+            type: 'ul',
+            items: [
+              '**Pocas y sin superposición.** Si una persona del equipo duda entre dos herramientas, el modelo también puede dudar.',
+              '**Acotadas al dominio.** `refund_order` se puede autorizar y auditar mejor que `execute_sql`.',
+              '**Clasificadas por riesgo.** Leer, escribir y borrar no deberían compartir permisos.',
+              '**Con respuestas breves.** Cada resultado ocupa contexto en todos los pasos siguientes.',
+            ],
+          },
+          { type: 'h3', text: 'MCP: una conexión común' },
+          {
+            type: 'p',
+            text: 'Model Context Protocol (MCP) es un protocolo abierto para conectar aplicaciones de IA con sistemas externos. Un servidor puede ofrecer herramientas, recursos (datos de consulta) y prompts (plantillas). Su ventaja es la reutilización: una integración escrita una vez sirve para distintos clientes compatibles.',
+          },
+          {
+            type: 'p',
+            text: 'La revisión vigente de la especificación es la del 28 de julio de 2026. Desde entonces el protocolo no mantiene estado: cada solicitud lleva su versión y sus capacidades. Quienes sigan tutoriales anteriores encontrarán diferencias, porque también quedaron obsoletas funciones como *sampling* y *roots*.',
+          },
+          {
+            type: 'p',
+            text: 'MCP resuelve la conexión, no la confianza. El contenido que llega por una herramienta puede incluir instrucciones maliciosas. OWASP llama a este caso inyección indirecta de prompts y advierte que no está claro que exista una prevención infalible. Por eso los permisos tienen que limitar el daño posible aunque el modelo se equivoque.',
+          },
+          { type: 'h3', text: 'Skills: cómo se hace una tarea' },
+          {
+            type: 'p',
+            text: 'Una skill es una carpeta con un archivo `SKILL.md` y, si hace falta, scripts y referencias. La especificación Agent Skills organiza su carga en tres momentos: al inicio, solo el nombre y la descripción (unos 100 tokens); al activarse, las instrucciones completas; y los demás archivos, cuando se necesitan. Esa carga progresiva permite tener muchos procedimientos disponibles con poco costo de contexto.',
+          },
+          {
+            type: 'code',
+            caption: 'Skill de ejemplo: .agents/skills/revisar-webhook/SKILL.md (la carpeta depende del cliente)',
+            lang: 'markdown',
+            text: `---
+name: revisar-webhook
+description: Revisa cambios en webhooks de pago. Usar cuando un cambio
+  modifica la recepción, validación o reintento de notificaciones.
+---
+
+1. Comprobar que la firma se valida antes de leer el contenido.
+2. Verificar que procesar dos veces el mismo evento no cambia el resultado.
+3. Confirmar que la transición de estado está permitida.
+4. Ejecutar las pruebas de webhooks e incluir la salida en el informe.
+
+No modificar código. Informar hallazgos con archivo y línea.`,
+          },
+          {
+            type: 'p',
+            text: 'La descripción cumple una función técnica: es lo que el agente lee para decidir si la skill corresponde. "Ayuda con pagos" resulta demasiado vaga. Conviene indicar qué hace y en qué situación usarla.',
+          },
+        ],
+      },
+      {
+        title: 'Punto 2: el harness',
+        paragraphs: [
+          'El harness es el programa que rodea al modelo: arma el contexto, ejecuta las herramientas, aplica límites y decide cuándo terminar. Los productos para programar con agentes ya incluyen uno. Comprender su estructura ayuda a configurarlo, y un ejemplo pequeño alcanza para verla.',
+        ],
+        blocks: [
+          {
+            type: 'code',
+            caption: 'Un harness mínimo con aprobación y límite de pasos (Node.js)',
+            lang: 'javascript',
+            text: `const tools = {
+  read_order: { risk: 'read', run: ({ id }) => ({ id, status: 'paid', amount: 80 }) },
+  refund_order: { risk: 'write', run: ({ id }) => ({ id, status: 'refunded' }) },
+};
+
+export async function runAgent({ model, task, approve, maxSteps = 5 }) {
+  const context = [{ role: 'user', content: task }];
+  for (let step = 1; step <= maxSteps; step++) {
+    const decision = await model(context);             // el modelo propone
+    if (decision.answer) return { status: 'completed', answer: decision.answer, context };
+
+    const tool = tools[decision.tool];
+    let result;
+    if (!tool) result = { error: 'UNKNOWN_TOOL' };
+    else if (tool.risk === 'write' && !(await approve(decision))) result = { error: 'DENIED' };
+    else result = tool.run(decision.args);             // el harness ejecuta
+
+    context.push({ role: 'assistant', content: decision }, { role: 'tool', content: result });
+  }
+  return { status: 'step_limit', context };
+}`,
+          },
+          {
+            type: 'p',
+            text: 'El ejemplo se ejecutó con un modelo simulado, que devuelve decisiones fijas. Así se comprueba el comportamiento del harness sin depender de un proveedor.',
+          },
+          {
+            type: 'table',
+            caption: 'Resultado de las cinco pruebas',
+            head: ['Caso', 'Qué propone el modelo', 'Qué hace el harness'],
+            rows: [
+              ['Lectura', 'Consultar un pedido', 'Ejecuta sin pedir aprobación'],
+              ['Escritura rechazada', 'Reintegrar el pedido', 'Devuelve `DENIED`, sin ejecutar'],
+              ['Escritura aprobada', 'Reintegrar el pedido', 'Ejecuta después de la aprobación'],
+              ['Herramienta inexistente', 'Llamar a `drop_db`', 'Devuelve `UNKNOWN_TOOL`'],
+              ['Bucle', 'Repetir la misma consulta', 'Se detiene en el quinto paso con `step_limit`'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'El control funciona aunque el modelo insista, porque la decisión está en el código. A este esqueleto le faltan piezas para un uso real: validación de argumentos, tiempos máximos, presupuesto, idempotencia, entorno aislado y trazas. En el artículo sobre [harness engineering](/blog/harness-engineering-agentes-codigo-guias-sensores/) se desarrolla la parte que le corresponde al equipo: las guías que orientan al agente y los sensores que comprueban su trabajo.',
+          },
+        ],
+      },
+      {
+        title: 'Cómo elegir la pieza adecuada',
+        paragraphs: [
+          'Las cuatro piezas del segundo punto se confunden con frecuencia. Una forma de distinguirlas es partir del problema observado.',
+        ],
+        blocks: [
+          {
+            type: 'table',
+            caption: 'Del síntoma a la pieza',
+            head: ['Síntoma', 'Pieza que conviene revisar'],
+            rows: [
+              ['No conoce una regla del negocio', 'Instrucciones del repositorio o RAG'],
+              ['Conoce la regla, pero sigue mal el procedimiento', 'Skill'],
+              ['No puede consultar un sistema', 'Herramienta'],
+              ['Cada equipo escribió su propia integración', 'MCP'],
+              ['Ejecuta algo que no debería', 'Permisos y aprobaciones del harness'],
+              ['Dice que terminó y las pruebas fallan', 'Validación automática en el harness'],
+              ['Empeora a medida que avanza la sesión', 'Gestión del contexto'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'La tabla también ayuda a evitar una respuesta frecuente: agregar más texto al prompt ante cualquier problema. Si el agente ejecuta una acción indebida, una instrucción adicional reduce la probabilidad. Quitarle el permiso elimina la posibilidad.',
+          },
+        ],
+      },
+      {
+        title: 'El kit mínimo en un repositorio',
+        paragraphs: [
+          'Con los conceptos claros, el punto de partida cabe en pocos archivos. Los nombres de algunas carpetas varían según la herramienta, pero la separación de responsabilidades se mantiene.',
+        ],
+        blocks: [
+          {
+            type: 'code',
+            caption: 'Estructura inicial sugerida',
+            lang: 'text',
+            text: `repositorio/
+├── AGENTS.md              # comandos, convenciones y límites
+├── docs/
+│   ├── glosario.md        # términos del negocio
+│   └── decisiones/        # ADR: qué se decidió y por qué
+├── .agents/skills/        # procedimientos del equipo
+├── evals/casos.jsonl      # tareas reales con resultado esperado
+└── .github/workflows/     # pruebas, linters y seguridad`,
+          },
+          {
+            type: 'code',
+            caption: 'AGENTS.md inicial (ejemplo)',
+            lang: 'markdown',
+            text: `# AGENTS.md
+
+## Comandos
+- Pruebas: \`./mvnw test\`
+- Verificación completa: \`./mvnw verify\`
+
+## Convenciones
+- Importes con \`BigDecimal\` y moneda explícita.
+- Términos del negocio: ver \`docs/glosario.md\`.
+
+## Límites
+- No modificar migraciones ya aplicadas.
+- No usar datos de clientes en pruebas.
+- Pedir aprobación antes de agregar dependencias.
+
+## Terminado significa
+- \`./mvnw verify\` finaliza sin errores y su salida está en el informe.`,
+          },
+          {
+            type: 'p',
+            text: '`AGENTS.md` es un formato abierto que leen distintos agentes de código. Los límites escritos allí orientan. Los que no pueden fallar tienen que repetirse como permisos, reglas de protección de rama o controles en CI.',
+          },
+          {
+            type: 'p',
+            text: 'La carpeta `evals` suele quedar para más adelante y conviene incluirla desde el comienzo. Entre diez y veinte tareas reales, con un resultado que se pueda comprobar, permiten saber si un cambio de modelo, de instrucciones o de herramientas mejoró algo. La cantidad es una referencia propia para empezar, no un estándar.',
+          },
+        ],
+      },
+      {
+        title: 'Un ejercicio para completar la etapa',
+        paragraphs: [
+          'La comprensión se prueba mejor sobre un caso concreto. El ejercicio propuesto consiste en elegir una tarea frecuente, de bajo riesgo y fácil de verificar, y diseñarla en una página antes de automatizarla.',
+        ],
+        blocks: [
+          {
+            type: 'ol',
+            items: [
+              '**Definir el resultado:** qué se entrega y cómo se comprueba.',
+              '**Listar el contexto:** qué información necesita, dónde está y quién la mantiene.',
+              '**Elegir el mecanismo:** instrucciones, búsqueda, RAG o consulta directa.',
+              '**Enumerar las acciones:** qué herramientas hacen falta y cuál es el riesgo de cada una.',
+              '**Fijar los límites:** pasos, tiempo, gasto y momentos de aprobación.',
+              '**Estimar tokens y medir:** comparar la estimación con el consumo real.',
+              '**Probar las fallas:** falta de información, permiso denegado, resultado incorrecto y bucle.',
+            ],
+          },
+          {
+            type: 'p',
+            text: 'En el equipo de Arquitectura y SaaS que lidero, MCP redujo la integración de un sistema de semanas a horas. La validación y la observabilidad, en cambio, requirieron más tiempo. Es un motivo para diseñar la comprobación junto con la conexión: la segunda avanza rápido y la primera determina cuánto se puede delegar.',
+          },
+        ],
+      },
+      {
+        title: 'Lista de comprobación',
+        paragraphs: [
+          'Cada punto de la etapa puede darse por completo cuando el equipo responde estas preguntas sobre su propio caso.',
+        ],
+        blocks: [
+          { type: 'h3', text: 'LLM, tokens, context windows, RAG y embeddings' },
+          {
+            type: 'ul',
+            items: [
+              '☐ ¿Qué información necesita la tarea que el modelo no puede conocer?',
+              '☐ ¿Cuántos tokens consume una ejecución típica y qué parte se repite?',
+              '☐ ¿Qué ocupa la ventana de contexto y qué se podría quitar?',
+              '☐ ¿La búsqueda encuentra el fragmento correcto en preguntas reales, incluidos los códigos exactos?',
+              '☐ ¿Qué responde el sistema cuando no hay evidencia?',
+              '☐ ¿La búsqueda respeta los permisos de quien pregunta?',
+            ],
+          },
+          { type: 'h3', text: 'Agentic Engineering: herramientas, MCP, skills y harness' },
+          {
+            type: 'ul',
+            items: [
+              '☐ ¿La tarea necesita un agente o alcanza con un workflow?',
+              '☐ ¿Cada herramienta tiene un propósito claro y un nivel de riesgo?',
+              '☐ ¿Quién mantiene cada servidor MCP y con qué credenciales funciona?',
+              '☐ ¿Las skills indican cuándo usarse y cómo comprobar el resultado?',
+              '☐ ¿Qué límite detiene al agente si no logra avanzar?',
+              '☐ ¿Qué acciones requieren aprobación y dónde queda registrada?',
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Conclusión',
+        paragraphs: [
+          'Las herramientas de este campo cambian en meses. Los conceptos de esta etapa tienen una vida más larga: un modelo trabaja con lo que recibe, el contexto es limitado, recuperar información no equivale a comprenderla y quien ejecuta debe poner los límites.',
+          'Comprender y diseñar no exige construir una plataforma. Alcanza con una tarea, unos pocos archivos y una forma de verificar el resultado. Con esa base, el paso siguiente es ampliar el trabajo a más equipos. La [segunda parte](/blog/starter-kit-entorno-ia-parte-2-modelo-operativo/) aborda Claude Code avanzado, Spec-Driven Development, modelos operativos y evaluación de madurez.',
+        ],
+      },
+      {
+        title: 'Referencias',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              'OpenAI. [Understanding and counting tokens](https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens) y [Embeddings](https://developers.openai.com/api/docs/guides/embeddings). Consultadas el 17 de diciembre de 2026.',
+              'Liu, N. F. y otros. [Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/abs/2307.03172). TACL, 2023.',
+              'Lewis, P. y otros. [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401). NeurIPS, 2020.',
+              'Anthropic. [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents). 29 de septiembre de 2025.',
+              'Anthropic. [Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval). 2024.',
+              'Anthropic. [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents). 19 de diciembre de 2024.',
+              'Model Context Protocol. [Architecture overview](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture), versión 2026-07-28.',
+              'Agent Skills. [Specification](https://agentskills.io/specification). Consultada el 17 de diciembre de 2026.',
+              '[AGENTS.md](https://agents.md/). Consultado el 17 de diciembre de 2026.',
+              'OWASP. [LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/).',
+            ],
+          },
+        ],
+      },
+    ],
+    takeaway: 'En síntesis: la primera parte de Comprender y diseñar reúne dos puntos. LLM, tokens, ventana de contexto, embeddings y RAG explican qué sabe y qué recibe el modelo. Herramientas, MCP, skills y harness definen qué puede hacer y bajo qué límites. Conviene completarla con una tarea pequeña y verificable antes de ampliar la automatización.',
+  },
+  {
     slug: 'internal-developer-platform-ai-native-agentes',
     seoTitle: 'Internal Developer Platform AI-native: qué cambia con los agentes',
     seoDescription: 'Qué es una Internal Developer Platform AI-native, qué se reutiliza de una IDP existente y qué hay que agregar. Análisis de cinco artículos de 2026 y lecciones del dominio de pagos.',
