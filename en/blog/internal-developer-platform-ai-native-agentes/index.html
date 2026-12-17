@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Internal Developer Platform AI-native: qué cambia con los agentes | Julián Cardozo</title>
+<meta name="description" content="Qué es una Internal Developer Platform AI-native, qué se reutiliza de una IDP existente y qué hay que agregar. Análisis de cinco artículos de 2026 y lecciones del dominio de pagos." />
+<meta name="author" content="Julián Cardozo" />
+<meta name="keywords" content="Engineering Manager, Technical Leadership, Software Engineering, Product Builder, Java, Spring Boot, Fintech, Payment Platforms, APIs, Cloud, DevSecOps, AI-assisted development, Spec-driven development, Uruguay, LATAM" />
+<meta name="robots" content="index, follow" />
+<meta name="google-site-verification" content="_9BYvf-62uRivZ6uGYEifB2Gs6wYawZ0DcW4PvrZpRo" />
+<link rel="canonical" href="https://juliancardozo.github.io/en/blog/internal-developer-platform-ai-native-agentes/" />
+<link rel="alternate" hreflang="es" href="https://juliancardozo.github.io/blog/internal-developer-platform-ai-native-agentes/" />
+<link rel="alternate" hreflang="en" href="https://juliancardozo.github.io/en/blog/internal-developer-platform-ai-native-agentes/" />
+<link rel="alternate" hreflang="x-default" href="https://juliancardozo.github.io/blog/internal-developer-platform-ai-native-agentes/" />
+<meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Julián Cardozo" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Internal Developer Platform AI-native: qué cambia con los agentes | Julián Cardozo" />
+<meta property="og:description" content="Qué es una Internal Developer Platform AI-native, qué se reutiliza de una IDP existente y qué hay que agregar. Análisis de cinco artículos de 2026 y lecciones del dominio de pagos." />
+<meta property="og:url" content="https://juliancardozo.github.io/en/blog/internal-developer-platform-ai-native-agentes/" />
+<meta property="og:image" content="https://juliancardozo.github.io/assets/img/og-cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Internal Developer Platform AI-native: qué cambia con los agentes | Julián Cardozo" />
+<meta name="twitter:description" content="Qué es una Internal Developer Platform AI-native, qué se reutiliza de una IDP existente y qué hay que agregar. Análisis de cinco artículos de 2026 y lecciones del dominio de pagos." />
+<meta name="twitter:image" content="https://juliancardozo.github.io/assets/img/og-cover.png" />
+<link rel="alternate" type="application/rss+xml" title="Blog de Julián Cardozo" href="/feed.xml" />
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/assets/css/main.css" />
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KJ49CP7L');</script>
+<!-- End Google Tag Manager -->
+<!-- OpenAI Ads Measurement Pixel -->
+<script>
+(function (w, d, s, u) {
+  if (w.oaiq) return;
+  var q = function () { q.q.push(arguments); };
+  q.q = [];
+  w.oaiq = q;
+  var js = d.createElement(s); js.async = true; js.src = u;
+  var f = d.getElementsByTagName(s)[0]; f.parentNode.insertBefore(js, f);
+})(window, document, "script", "https://bzrcdn.openai.com/sdk/oaiq.min.js");
+oaiq("init", { pixelId: "N3bjU59DcWbZMaWFgpKk4j" });
+oaiq("measure", "page_viewed", { type: "contents", contents: [{ id: location.pathname, name: document.title, content_type: "page" }] });
+</script>
+<!-- End OpenAI Ads Measurement Pixel -->
+<script>/* Habilita las animaciones de entrada solo si hay JS. Si main.js no llega a correr, todo se muestra igual. */
+if('IntersectionObserver' in window){document.documentElement.classList.add('js');window.__revealFallback=setTimeout(function(){document.documentElement.classList.remove('js')},2500)}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://juliancardozo.github.io/en/blog/internal-developer-platform-ai-native-agentes/#article","headline":"Internal Developer Platform AI-native: qué cambia cuando los agentes también usan la plataforma","description":"Análisis de cinco artículos publicados en 2026 sobre plataformas internas preparadas para agentes de IA: en qué coinciden, dónde difieren y qué evidencia aportan. Incluye un mapa de lo que se reutiliza, se adapta y se agrega a una plataforma existente, un contrato de ejemplo y una lectura desde el dominio de pagos.","datePublished":"2026-12-17","dateModified":"2026-12-17","inLanguage":"en","url":"https://juliancardozo.github.io/en/blog/internal-developer-platform-ai-native-agentes/","mainEntityOfPage":"https://juliancardozo.github.io/en/blog/internal-developer-platform-ai-native-agentes/","articleSection":"Architecture and platform","keywords":"Platform Engineering, AI, Agents, Architecture","isPartOf":{"@type":"Blog","@id":"https://juliancardozo.github.io/en/blog/#blog"},"author":{"@id":"https://juliancardozo.github.io/#person","name":"Julián Cardozo","url":"https://juliancardozo.github.io"},"publisher":{"@id":"https://juliancardozo.github.io/#person","name":"Julián Cardozo","url":"https://juliancardozo.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Julián Cardozo","item":"https://juliancardozo.github.io/en/"},{"@type":"ListItem","position":2,"name":"Technology and product blog","item":"https://juliancardozo.github.io/en/blog/"},{"@type":"ListItem","position":3,"name":"Internal Developer Platform AI-native: qué cambia cuando los agentes también usan la plataforma","item":"https://juliancardozo.github.io/en/blog/internal-developer-platform-ai-native-agentes/"}]}]}</script>
+</head>
+<body class="page-article">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KJ49CP7L"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell site-header__inner">
+    <a class="site-header__brand" href="/en/">
+      <span class="site-header__mark" aria-hidden="true">JC</span>
+      <span class="site-header__name">Julián Cardozo</span>
+    </a>
+    <nav class="site-nav" aria-label="Site sections">
+      <ul>
+        <li><a href="/en/#fortalezas">Strengths</a></li><li><a href="/en/#recorrido">Career</a></li><li><a href="/en/portfolio/">Portfolio</a></li><li><a href="/en/blog/">Blog</a></li><li><a class="site-nav__github" href="https://github.com/juliancardozo" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a></li><li><a href="/en/#contacto" class="site-nav__cta">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="site-lang" href="/blog/internal-developer-platform-ai-native-agentes/" hreflang="es" lang="es" aria-label="Leer esta página en español">ES</a>
+  </div>
+</header>
+<main id="main">
+
+<article class="article">
+  <header class="shell article__head">
+    <a class="case__back" href="/en/blog/"><span aria-hidden="true">←</span> Back to the blog</a>
+    <p class="article__meta"><a class="cat-label" data-cat="arquitectura-plataforma" href="/en/blog/?categoria=arquitectura-plataforma#articulos">Architecture and platform</a><time datetime="2026-12-17">December 17, 2026</time><span>15 min de lectura</span></p>
+    <h1 class="article__title">Internal Developer Platform AI-native: qué cambia cuando los agentes también usan la plataforma</h1>
+    <p class="article__lead">Una Internal Developer Platform (IDP) se diseñó para una persona que abre un portal, elige una plantilla y sigue un camino recomendado. Los agentes de IA piden lo mismo (ambientes, despliegues, permisos, información) por otra vía y a otro ritmo. Este artículo analiza cinco textos publicados en 2026 sobre plataformas AI-native, compara lo que proponen con lo que demuestran y suma una lectura propia: buena parte de los controles que hoy se discuten para agentes ya se resolvió, con otros nombres, en los sistemas de pago.</p>
+  </header>
+  <div class="shell article__layout">
+    <aside class="article__aside">
+      <div><p>Pillar</p><a href="/en/topics/ingenieria-con-ia/" class="js-track-pillar-hub">Engineering with AI and agents <span aria-hidden="true">→</span></a></div>
+      <div><p>Context</p>
+      <span>Análisis de cinco fuentes · experiencia en Plataforma y pagos</span>
+      </div>
+    </aside>
+    <div class="article__content">
+      
+      <nav class="article__toc" aria-labelledby="article-toc-title">
+        <p id="article-toc-title">In this article</p>
+        <ol><li><a href="#resumen">Resumen</a></li><li><a href="#las-cinco-fuentes">Las cinco fuentes</a></li><li><a href="#que-significa-ai-native-en-una-plataforma-interna">Qué significa &quot;AI-native&quot; en una plataforma interna</a></li><li><a href="#que-se-reutiliza-que-se-adapta-y-que-se-agrega">Qué se reutiliza, qué se adapta y qué se agrega</a></li><li><a href="#el-golden-path-como-contrato">El golden path como contrato</a></li><li><a href="#de-la-senal-al-cambio-el-despacho-de-una-tarea">De la señal al cambio: el despacho de una tarea</a></li><li><a href="#una-lectura-desde-los-sistemas-de-pago">Una lectura desde los sistemas de pago</a></li><li><a href="#que-muestra-el-caso-de-cloudflare">Qué muestra el caso de Cloudflare</a></li><li><a href="#cuanta-autonomia-y-con-que-condiciones">Cuánta autonomía y con qué condiciones</a></li><li><a href="#en-que-orden-construirla">En qué orden construirla</a></li><li><a href="#preguntas-para-evaluar-una-plataforma">Preguntas para evaluar una plataforma</a></li><li><a href="#conclusion">Conclusión</a></li><li><a href="#referencias">Referencias</a></li></ol>
+      </nav>
+      
+        <section>
+          
+          <h2 id="resumen">Resumen</h2>
+          
+          
+          
+          
+          <ul class="article__list"><li>Las cinco fuentes tratan a los agentes como usuarios de la plataforma, y ninguna propone construir una separada para ellos. Cuatro piden además una identidad propia para cada agente o tarea; el caso de Cloudflare describe atribución por usuario.</li><li>Una IDP madura ya tiene catálogo, pipelines, políticas y observabilidad. Lo que suele faltar son contratos legibles por máquinas, identidad por tarea y registro de quién actuó en nombre de quién.</li><li>Los controles tienen que aplicarse fuera del modelo. Una instrucción en un prompt orienta al agente, pero no le impide actuar.</li><li>La evidencia pública muestra adopción y volumen. Sobre calidad y estabilidad, las fuentes analizadas aportan pocos datos.</li></ul>
+          
+        </section>
+        <section>
+          
+          <h2 id="las-cinco-fuentes">Las cinco fuentes</h2>
+          <p>La selección busca puntos de vista distintos: una definición, un modelo conceptual, un modelo de madurez, una guía de diseño y un caso real. Cuatro de los cinco textos fueron escritos desde empresas que venden productos o servicios relacionados con el tema, un dato a tener en cuenta al leer sus conclusiones.</p>
+          
+          
+          
+          <figure class="article__table">
+            <figcaption>Qué aporta cada artículo y con qué cautela leerlo</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Qué aporta cada artículo y con qué cautela leerlo"><table>
+              <thead><tr><th scope="col">Fuente</th><th scope="col">Qué aporta</th><th scope="col">Cautela</th></tr></thead>
+              <tbody><tr><th scope="row">Johnbosco Ejiofor, Platform Engineering (agosto)</th><td>Una definición de IDP AI-native apoyada en identidad, guardrails y orquestación</td><td>Es una síntesis de prácticas y productos, sin un caso medido</td></tr><tr><th scope="row">Lakmal Warusawithana, blog de la CNCF (julio)</th><td>Un modelo en el que aplicaciones, recursos y agentes son entidades de primera clase, con el contexto como base</td><td>Publicación de un miembro (WSO2), que usa OpenChoreo como ejemplo</td></tr><tr><th scope="row">Kaspar von Grünberg, Weave Intelligence (septiembre)</th><td>Cuatro niveles de autonomía y tres tipos de camino: probabilístico, determinístico e híbrido</td><td>Propone una categoría nueva, sobre la que la firma publica investigación y guías</td></tr><tr><th scope="row">Shamieh, Benyaminov y Eastham, Datadog (agosto)</th><td>La guía de diseño más concreta: contratos, despacho de tareas, puntos de control y límites de reintento</td><td>Los ejemplos usan productos propios</td></tr><tr><th scope="row">Thakur, Roe-Meschke y Bhatia, Cloudflare (abril)</th><td>Un caso en producción, con arquitectura y cifras de uso</td><td>La plataforma funciona sobre los productos que la empresa vende</td></tr></tbody>
+            </table></div>
+          </figure>
+          
+        </section>
+        <section>
+          
+          <h2 id="que-significa-ai-native-en-una-plataforma-interna">Qué significa &quot;AI-native&quot; en una plataforma interna</h2>
+          <p>El término se usa con significados distintos. Agregar un asistente conversacional al portal mejora la búsqueda, pero la plataforma sigue pensada para una persona que lee la respuesta y actúa. Ejiofor propone un criterio más exigente: una IDP AI-native combina herramientas y plantillas accesibles por máquinas con identidades únicas, mínimo privilegio, políticas que se aplican de forma efectiva, orquestación, supervisión humana y observabilidad de punta a punta.</p><p>Una forma práctica de distinguirlas es preguntar quién puede completar una tarea. En una <strong>IDP con asistente</strong>, el agente explica cómo pedir un ambiente. En una <strong>IDP AI-native</strong>, el agente puede pedirlo con su propia identidad, dentro de un límite conocido, y el pedido queda registrado igual que el de cualquier integrante del equipo.</p><p>El artículo de la CNCF agrega un matiz relevante para la arquitectura: portal, línea de comandos, API y MCP (Model Context Protocol) son interfaces distintas sobre la misma plataforma. Cambia la puerta de entrada y se mantienen las reglas. Von Grünberg prefiere un nombre nuevo, Agentic Engineering Platform, aunque la presenta como evolución de la IDP y advierte que, sin una buena IDP, conviene no empezar por ahí.</p>
+          
+          
+          
+          
+          
+        </section>
+        <section>
+          
+          <h2 id="que-se-reutiliza-que-se-adapta-y-que-se-agrega">Qué se reutiliza, qué se adapta y qué se agrega</h2>
+          <p>Para un equipo de Plataforma con años de trabajo acumulado, la pregunta útil es cuánto de lo existente sirve. La siguiente tabla combina las propuestas de las cinco fuentes con un criterio propio de clasificación.</p>
+          
+          
+          
+          <figure class="article__table">
+            <figcaption>De una IDP existente a una AI-native (elaboración propia a partir de las fuentes)</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="De una IDP existente a una AI-native (elaboración propia a partir de las fuentes)"><table>
+              <thead><tr><th scope="col">Capacidad</th><th scope="col">Situación</th><th scope="col">Qué cambia con agentes</th></tr></thead>
+              <tbody><tr><th scope="row">CI/CD y quality gates</th><td>Se reutiliza</td><td>Pasan a ser el control principal sobre un resultado probabilístico</td></tr><tr><th scope="row">Políticas como código</th><td>Se reutiliza</td><td>Se evalúan también en cada llamada a una herramienta</td></tr><tr><th scope="row">Catálogo de servicios</th><td>Se adapta</td><td>De referencia para personas a dato que habilita o bloquea una acción</td></tr><tr><th scope="row">Golden paths</th><td>Se adapta</td><td>Del formulario al contrato: entradas tipadas, límites y errores interpretables</td></tr><tr><th scope="row">Observabilidad</th><td>Se adapta</td><td>Suma trazas de modelo y herramientas, costo por tarea y rechazos de políticas</td></tr><tr><th scope="row">Documentación</th><td>Se adapta</td><td>Convenciones breves y versionadas en cada repositorio, por ejemplo en <code>AGENTS.md</code></td></tr><tr><th scope="row">Identidad</th><td>Se agrega</td><td>Identidad propia por agente y credenciales que vencen con la tarea</td></tr><tr><th scope="row">Despacho de tareas</th><td>Se agrega</td><td>Un paso explícito entre la señal y la ejecución</td></tr><tr><th scope="row">Entorno aislado</th><td>Se agrega</td><td>Sandbox con red, archivos y tiempo restringidos</td></tr><tr><th scope="row">Gateway de modelos</th><td>Se agrega</td><td>Punto único para claves, ruteo, costos y retención de datos</td></tr></tbody>
+            </table></div>
+          </figure><p>El catálogo merece atención especial. Para una persona, un dueño desactualizado es una molestia: pregunta en un canal y sigue. Para un agente, según Datadog, ese mismo error puede enviar una aprobación al equipo equivocado o llevarlo a subestimar el impacto de un cambio. La recomendación es que, si el dato falta o es contradictorio, el camino limite al agente a operaciones de lectura, pida revisión humana o bloquee la acción.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="el-golden-path-como-contrato">El golden path como contrato</h2>
+          <p>Un formulario guía a una persona con textos de ayuda y opciones limitadas. Un agente necesita esa información en forma estructurada. Datadog enumera lo que debería declarar cada acción: descripción clara, entradas y salidas tipadas, esquemas versionados, límites y categorías de error legibles por máquinas, efectos secundarios, precondiciones y requisitos de aprobación.</p>
+          
+          
+          
+          <figure class="article__code">
+            <figcaption>Contrato ilustrativo para crear un ambiente efímero (ejemplo propio, sin relación con un producto)</figcaption>
+            <pre tabindex="0"><code class="language-yaml">name: create-ephemeral-environment
+version: 1.2.0
+description: Crea un ambiente temporal para validar un cambio de un servicio.
+input:
+  service: { type: string, source: catalog }   # debe existir y tener dueño
+  commit: { type: string }
+  ttl_hours: { type: integer, max: 24 }
+  idempotency_key: { type: string, required: true }
+preconditions:
+  - catalog.owner_verified
+  - task.scope_includes(service)
+side_effects: [creates_infrastructure, generates_cost]
+limits:
+  concurrent_per_task: 2
+  timeout_minutes: 15
+data_policy: synthetic_only        # sin copias de datos productivos
+approval: none                     # producción usa otro contrato
+errors:
+  INVALID_INPUT: { retryable: false, action: fix_input }
+  RATE_LIMITED: { retryable: true, action: wait }
+  POLICY_DENIED: { retryable: false, action: stop_and_escalate }</code></pre>
+          </figure><p>La lista de errores suele recibir menos atención de la que necesita. Un agente que recibe un &quot;500&quot; genérico tiende a probar de nuevo. Si la respuesta distingue entre un dato inválido, un límite temporal y una política que no se va a levantar, el paso siguiente deja de depender de la interpretación del modelo.</p><p>También conviene cuidar cuántas herramientas se exponen. Cloudflare cuenta que las 34 herramientas de su servidor MCP de GitLab consumían cerca de 15.000 tokens por solicitud, un 7,5% de una ventana de 200.000, antes de la primera pregunta. Lo resolvió en su portal de MCP, que reemplaza las definiciones individuales por dos herramientas: una para buscar y otra para ejecutar.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="de-la-senal-al-cambio-el-despacho-de-una-tarea">De la señal al cambio: el despacho de una tarea</h2>
+          <p>Una alerta, un ticket o un aviso de seguridad indican que puede haber trabajo. Datadog insiste en que esa señal no autoriza a ejecutarlo. Entre ambas cosas propone un paso de despacho que verifica el origen, reúne el contexto, asigna una identidad a la tarea y otorga solo las capacidades necesarias.</p>
+          
+          
+          
+          <figure class="article__mermaid">
+            <figcaption>Recorrido de una tarea delegada a un agente</figcaption>
+            <pre class="mermaid" aria-label="La señal pasa por un despacho que valida origen, alcance y duplicados. La tarea recibe una identidad y credenciales temporales. El agente propone un cambio en un entorno aislado y los controles automáticos deciden si avanza, reintenta o escala. Los cambios de mayor riesgo requieren aprobación humana antes de aplicarse.">flowchart TD
+  S[&quot;Señal&lt;br/&gt;alerta, ticket o pedido&quot;] --&gt; D[&quot;Despacho&lt;br/&gt;valida origen y alcance,&lt;br/&gt;asigna identidad y credencial temporal&quot;]
+  D --&gt; A[&quot;Agente en sandbox&lt;br/&gt;propone un cambio&quot;]
+  A --&gt; G([&quot;Controles&lt;br/&gt;pruebas, políticas, seguridad&quot;])
+  G -- &quot;falla y queda presupuesto&quot; --&gt; A
+  G -- &quot;límite alcanzado&quot; --&gt; E[&quot;Escalar a una persona&lt;br/&gt;con la evidencia&quot;]
+  G -- &quot;aprueba, riesgo alto&quot; --&gt; P[&quot;Aprobación humana&quot;]
+  G -- &quot;aprueba, riesgo bajo&quot; --&gt; R[&quot;Aplicar y registrar&quot;]
+  P --&gt; R</pre>
+            <p class="architecture__description">La señal pasa por un despacho que valida origen, alcance y duplicados. La tarea recibe una identidad y credenciales temporales. El agente propone un cambio en un entorno aislado y los controles automáticos deciden si avanza, reintenta o escala. Los cambios de mayor riesgo requieren aprobación humana antes de aplicarse.</p>
+          </figure><p>El diagrama separa dos tipos de paso. El agente interpreta, diagnostica y propone: es trabajo probabilístico. Las pruebas, las políticas y las aprobaciones deciden si el resultado avanza: son pasos determinísticos. El agente puede corregir lo que no pasó un control, pero no puede omitirlo ni declarar cumplida su propia condición de salida. Von Grünberg llama híbridos a estos caminos y ubica ahí las principales ganancias de productividad.</p><p>De esa separación se desprende una regla que Ejiofor resume así: los prompts no son controles de seguridad. Escribir &quot;no modificar producción&quot; influye en el comportamiento del modelo. No entregarle una credencial de producción lo impide.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="una-lectura-desde-los-sistemas-de-pago">Una lectura desde los sistemas de pago</h2>
+          <p>Al trabajar en banca y medios de pago se aprende pronto que una operación puede repetirse, quedar a mitad de camino o terminar sin que nadie reciba la respuesta. Las recomendaciones para agentes describen problemas muy parecidos. En <a href="/blog/webhooks-pagos-maquinas-de-estado/">MiCuota, un proyecto propio</a>, cada cobro se modeló como una máquina de estados con idempotencia y un registro de eventos. El paralelo con una tarea de agente es directo.</p>
+          
+          
+          
+          <figure class="article__table">
+            <figcaption>Controles equivalentes entre un pago y una tarea de agente (elaboración propia)</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Controles equivalentes entre un pago y una tarea de agente (elaboración propia)"><table>
+              <thead><tr><th scope="col">Problema</th><th scope="col">En un sistema de pagos</th><th scope="col">En una plataforma para agentes</th></tr></thead>
+              <tbody><tr><th scope="row">La solicitud se repite</th><td>Clave de idempotencia: el segundo intento devuelve el primer resultado</td><td>La misma clave en toda operación que modifica estado</td></tr><tr><th scope="row">No se sabe si se ejecutó</th><td>Consultar el estado antes de reintentar</td><td>Retomar desde el último punto de control, con la misma identidad de tarea</td></tr><tr><th scope="row">El proceso queda abierto</th><td>Estados finales explícitos: aprobado, rechazado, vencido</td><td>Completada, fallida, cancelada, vencida, escalada</td></tr><tr><th scope="row">Hay que explicar lo ocurrido</th><td>Ledger de eventos con origen y fecha</td><td>Auditoría con agente, recurso, política aplicada y resultado</td></tr><tr><th scope="row">Alguien actúa por otro</th><td>Consentimiento con alcance y vencimiento</td><td>Registro separado de quien actúa y quien delega</td></tr><tr><th scope="row">Quien inicia no debe aprobar</th><td>Segregación de funciones</td><td>El agente no aprueba su propio cambio</td></tr></tbody>
+            </table></div>
+          </figure><p>La comparación tiene un límite. Los estados de un pago se conocen de antemano, mientras que un agente elige su recorrido en cada ejecución. Por eso no alcanza con validar transiciones: también hay que acotar intentos, tiempo y gasto. Aun así, para equipos de fintech el punto de partida es favorable. Muchos de estos patrones ya están en sus servicios y pueden trasladarse a la plataforma interna.</p><p>El registro de la delegación es un buen ejemplo. Datadog cuenta que, cuando uno de sus agentes actúa a pedido de alguien, la auditoría guarda al agente como actor y a la persona como delegante. En un entorno regulado, esa diferencia permite responder quién hizo el cambio y con qué autoridad, dos preguntas que una clave compartida deja sin respuesta.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="que-muestra-el-caso-de-cloudflare">Qué muestra el caso de Cloudflare</h2>
+          <p>Cloudflare publicó en abril el resultado de once meses de trabajo. En los 30 días anteriores, 3.683 personas habían usado herramientas de programación con IA: el 60% de la empresa y el 93% de Investigación y Desarrollo. Su portal interno reunía 13 servidores MCP con más de 182 herramientas detrás de un único acceso.</p><p>Tres decisiones resultan trasladables a organizaciones de otro tamaño:</p>
+          
+          
+          
+          <ul class="article__list"><li><strong>Un punto de paso único desde el primer día.</strong> Las solicitudes a los modelos pasan por un proxy propio. Al comienzo era más simple conectar los clientes directamente, pero ese punto permitió agregar después atribución por usuario, catálogo de modelos y permisos sin tocar cada equipo. Además, no hay claves de API en las computadoras.</li><li><strong>El catálogo antes que las herramientas.</strong> El equipo explica que, para construir servidores MCP útiles, primero necesitó datos estructurados sobre servicios, dueños y dependencias. Los tenía en Backstage, con más de 2.000 servicios registrados.</li><li><strong>Contexto corto, revisado por sus dueños.</strong> Generaron archivos <code>AGENTS.md</code> para unos 3.900 repositorios y los enviaron como merge requests. También advierten que un archivo desactualizado puede ser peor que no tenerlo.</li></ul><p>La cifra más difundida es el aumento de merge requests: el promedio móvil de cuatro semanas pasó de unas 5.600 a más de 8.700 por semana. Es una medida de actividad. El artículo no informa la evolución de defectos, incidentes o reversiones, de modo que no permite concluir que el software haya mejorado en la misma proporción.</p><p>La distinción importa porque el informe DORA 2025, basado en casi 5.000 respuestas, encontró una relación positiva entre adopción de IA y throughput, y una negativa con la estabilidad de las entregas. El mismo informe señala una correlación directa entre la calidad de la plataforma interna y la capacidad de obtener valor de la IA. Es una correlación, no una prueba de causa, pero apunta en la misma dirección que las cinco fuentes.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="cuanta-autonomia-y-con-que-condiciones">Cuánta autonomía y con qué condiciones</h2>
+          <p>Von Grünberg distingue cuatro niveles según la participación humana y sostiene que la mayoría de las empresas está en el primero. La última columna es un agregado propio: la condición que debería cumplirse antes de avanzar.</p>
+          
+          
+          
+          <figure class="article__table">
+            <figcaption>Niveles de autonomía y condición para avanzar</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Niveles de autonomía y condición para avanzar"><table>
+              <thead><tr><th scope="col">Nivel</th><th scope="col">Qué hace la persona</th><th scope="col">Qué exige a la plataforma</th><th scope="col">Condición para avanzar (criterio propio)</th></tr></thead>
+              <tbody><tr><th scope="row">1. En el ciclo</th><td>Aprueba línea por línea</td><td>Conocimiento de la organización legible por máquinas</td><td>Pruebas confiables y catálogo con dueños verificados</td></tr><tr><th scope="row">2. Sobre el ciclo</th><td>Inicia la tarea y verifica el comportamiento</td><td>Identidad, sandbox, límites y ciclos de validación</td><td>Trazas completas y tasa de rechazo estable</td></tr><tr><th scope="row">3. Orquestación</th><td>Interviene por excepción</td><td>Ejecución en segundo plano, estado persistente, promoción por reglas</td><td>Reversión probada y clasificación de riesgo auditada</td></tr><tr><th scope="row">4. Autonomía plena</th><td>Define restricciones y escalamiento</td><td>Planificación y autocorrección dentro de límites</td><td>El autor lo presenta como proyección, sin evidencia amplia de campo</td></tr></tbody>
+            </table></div>
+          </figure><p>En un punto la lectura propia es más conservadora. En el nivel 2, von Grünberg plantea que la persona revise resultados agregados y no cada diferencia de código. Puede funcionar en actualizaciones de dependencias o cambios mecánicos con buena cobertura. En sistemas que mueven dinero o datos personales, la revisión del cambio sigue siendo parte del control, porque alguien tiene que poder explicarlo después.</p><p>Por eso resulta más práctico asignar el nivel <strong>por tipo de tarea</strong> que a toda la organización. Un mismo equipo puede estar en el nivel 2 para documentación y en el 1 para el cálculo de una liquidación.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="en-que-orden-construirla">En qué orden construirla</h2>
+          <p>El equipo de Arquitectura y SaaS que lidero trabaja para diez equipos internos. Allí los servidores MCP redujeron la integración de un sistema de semanas a horas, mientras que la memoria, la validación y la observabilidad avanzaron más despacio. Esa experiencia, que describí en <a href="/blog/plataforma-para-agentes-de-ia-7-capas/">las siete capas de una plataforma para agentes</a>, sugiere una advertencia: es más fácil conectar agentes que comprobar su trabajo. El orden propuesto busca compensar esa tendencia.</p>
+          
+          
+          
+          <ol class="article__list"><li><strong>Sanear el catálogo</strong> de los servicios que participarán del piloto: dueño, criticidad, dependencias y ambientes.</li><li><strong>Elegir un golden path existente</strong>, frecuente y reversible, y escribir su contrato. Crear un ambiente efímero o actualizar una dependencia son buenos candidatos.</li><li><strong>Dar identidad propia al agente</strong>, con credenciales temporales y sin reutilizar las de una persona.</li><li><strong>Conectar los controles actuales</strong> (pruebas, análisis de seguridad, políticas) como condición para avanzar, con un máximo de intentos y de gasto.</li><li><strong>Registrar cada ejecución</strong> de punta a punta: señal, contexto, acciones, decisiones de política y resultado.</li><li><strong>Exponer el camino por MCP</strong> recién entonces, y comparar los resultados con los del mismo camino recorrido por personas.</li></ol><figure class="article__table">
+            <figcaption>Indicadores para decidir si ampliar el alcance (propuesta propia)</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Indicadores para decidir si ampliar el alcance (propuesta propia)"><table>
+              <thead><tr><th scope="col">Pregunta</th><th scope="col">Indicador</th></tr></thead>
+              <tbody><tr><th scope="row">¿El camino funciona?</th><td>Tareas completadas sin intervención, por tipo de tarea</td></tr><tr><th scope="row">¿El resultado sirve?</th><td>Cambios revertidos o con defectos, comparados con los de origen humano</td></tr><tr><th scope="row">¿Los límites actúan?</th><td>Rechazos de política y tareas detenidas por presupuesto</td></tr><tr><th scope="row">¿La revisión da abasto?</th><td>Tiempo de espera y tamaño de los cambios en revisión</td></tr><tr><th scope="row">¿Vale lo que cuesta?</th><td>Costo por tarea aceptada, con modelos, cómputo y tiempo de revisión</td></tr></tbody>
+            </table></div>
+          </figure>
+          
+        </section>
+        <section>
+          
+          <h2 id="preguntas-para-evaluar-una-plataforma">Preguntas para evaluar una plataforma</h2>
+          
+          
+          
+          
+          <ol class="article__list"><li>¿Un agente puede descubrir qué ofrece la plataforma y con qué límites, sin conocimiento informal del equipo?</li><li>¿Cada acción muestra qué agente la hizo, para qué tarea y por delegación de quién?</li><li>¿Qué ocurre si la misma solicitud llega dos veces?</li><li>¿Qué control impediría un cambio en producción si el agente ignorara sus instrucciones?</li><li>¿Qué hace la plataforma cuando el catálogo no tiene un dueño válido?</li><li>¿Se puede revocar el acceso de un agente sin afectar a personas ni a otros agentes?</li><li>¿Las personas y los agentes pasan por las mismas políticas, aunque usen interfaces distintas?</li></ol>
+          
+        </section>
+        <section>
+          
+          <h2 id="conclusion">Conclusión</h2>
+          <p>Las cinco fuentes describen una continuidad más que una ruptura. El trabajo acumulado en catálogos, pipelines y políticas conserva su valor, y en muchos casos lo aumenta, porque es lo que permite delegar con control. Lo nuevo se concentra en la identidad, los contratos, el despacho y la trazabilidad de cada tarea.</p><p>Queda pendiente la evidencia. Hay arquitecturas detalladas y cifras de adopción, pero todavía pocos datos públicos sobre calidad, estabilidad y costo total. Hasta que existan, cada organización necesita su propia línea de base y una ampliación gradual, tarea por tarea.</p>
+          
+          
+          
+          
+          
+        </section>
+        <section>
+          
+          <h2 id="referencias">Referencias</h2>
+          
+          
+          
+          
+          <h3>Los cinco artículos analizados</h3><ul class="article__list"><li>Johnbosco Ejiofor. <a href="https://platformengineering.com/features/designing-internal-developer-platforms-for-ai-agents-identity-guardrails-and-autonomous-workflows/" target="_blank" rel="noopener noreferrer">Designing Internal Developer Platforms for AI Agents: Identity, Guardrails, and Autonomous Workflows</a>. Platform Engineering, 7 de agosto de 2026.</li><li>Lakmal Warusawithana. <a href="https://www.cncf.io/blog/2026/07/21/platform-engineering-for-the-agentic-enterprise-managing-applications-resources-and-ai-agents/" target="_blank" rel="noopener noreferrer">Platform engineering for the agentic enterprise: Managing applications, resources, and AI agents</a>. CNCF, 21 de julio de 2026.</li><li>Kaspar von Grünberg. <a href="https://platformengineering.org/blog/from-idp-to-aep" target="_blank" rel="noopener noreferrer">From IDP to AEP: Why platform engineers now build Agentic Engineering Platforms</a>. Weave Intelligence, 23 de septiembre de 2026, actualizado el 11 de diciembre.</li><li>Candace Shamieh, Shlomo Benyaminov y James Eastham. <a href="https://www.datadoghq.com/blog/golden-paths-for-ai-agents/" target="_blank" rel="noopener noreferrer">Golden Paths for AI agents: What changes when platform users aren't human?</a>. Datadog, 25 de agosto de 2026.</li><li>Ayush Thakur, Scott Roe-Meschke y Rajesh Bhatia. <a href="https://blog.cloudflare.com/internal-ai-engineering-stack/" target="_blank" rel="noopener noreferrer">The AI engineering stack we built internally — on the platform we ship</a>. Cloudflare, 20 de abril de 2026.</li></ul><h3>Dato complementario</h3><ul class="article__list"><li>Nathen Harvey y Derek DeBellis. <a href="https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report" target="_blank" rel="noopener noreferrer">Announcing the 2025 DORA Report: State of AI-Assisted Software Development</a>. Google Cloud, 23 de septiembre de 2025.</li></ul>
+          
+        </section>
+      
+      <p class="article__takeaway">En síntesis: una Internal Developer Platform AI-native extiende la plataforma existente para que personas y agentes usen las mismas capacidades bajo las mismas reglas. El trabajo nuevo está en los contratos, la identidad por tarea, los controles fuera del modelo y la trazabilidad. Conviene empezar por un camino frecuente y reversible, y ampliar la autonomía cuando los resultados se puedan comprobar.</p>
+      
+      <aside class="article__linkedin" aria-labelledby="article-linkedin-title">
+      <svg class="article__linkedin-icon" aria-hidden="true" viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+      <div>
+        <p class="article__conversation-label">Let's connect on LinkedIn</p>
+        <h2 id="article-linkedin-title">Found this useful? Connect with me on LinkedIn</h2>
+        <p>I share every new article there, along with short notes on architecture, applied AI and engineering leadership, and the conversations they spark.</p>
+        <a class="btn btn--primary js-track-linkedin" href="https://www.linkedin.com/in/juliancardozoviggiano/" target="_blank" rel="noopener noreferrer">Follow me on LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </aside>
+      <aside class="article__conversation">
+      <p class="article__conversation-label">Let's keep the conversation going</p>
+      <h2>Is your team evaluating applied AI? I'd like to hear about the problem you're trying to solve.</h2>
+      <p>If this topic relates to your product, team or research, write to me. I reply personally and with no sales pitch.</p>
+      <a class="btn btn--primary js-track-conversation" href="mailto:julian.cardozo.viggiano@gmail.com?subject=Conversation%20about%3A%20Internal%20Developer%20Platform%20AI-native%3A%20qu%C3%A9%20cambia%20cuando%20los%20agentes%20tambi%C3%A9n%20usan%20la%20plataforma&amp;body=Is%20your%20team%20evaluating%20applied%20AI%3F%20I'd%20like%20to%20hear%20about%20the%20problem%20you're%20trying%20to%20solve.%0A%0AI%20came%20from%20the%20article%3A%20Internal%20Developer%20Platform%20AI-native%3A%20qu%C3%A9%20cambia%20cuando%20los%20agentes%20tambi%C3%A9n%20usan%20la%20plataforma%0Ahttps%3A%2F%2Fjuliancardozo.github.io%2Fen%2Fblog%2Finternal-developer-platform-ai-native-agentes%2F">Write to me about this</a>
+    </aside>
+    </div>
+  </div>
+  <section class="shell article__related" aria-labelledby="related-articles-title">
+    <p class="section__eyebrow">Keep reading</p>
+    <h2 id="related-articles-title">Related articles</h2>
+    <ul>
+      <li data-cat="ia-agentes"><a href="/en/blog/plataforma-para-agentes-de-ia-7-capas/" class="js-track-related-article">
+        <span class="cat-label" data-cat="ia-agentes">AI and agents</span>
+        <strong>Plataforma para agentes de IA: las 7 capas que la sostienen</strong>
+        <small>La autonomía de los agentes de IA es una capacidad de plataforma. Un recorrido por siete capas, de los permisos a la observabilidad: qué ofrece Plataforma, qué límite no se negocia, cómo se mide y qué síntoma aparece cuando falta, con un plan de 90 días y un autodiagnóstico.</small>
+      </a></li><li data-cat="liderazgo-producto"><a href="/en/blog/developer-experience-ia-friccion-plataforma/" class="js-track-related-article">
+        <span class="cat-label" data-cat="liderazgo-producto">Leadership and product</span>
+        <strong>Escribimos código más rápido. ¿Desarrollamos mejor software? DevEx, IA y Platform Engineering</strong>
+        <small>El State of Developer Experience 2026 de Atlassian muestra una brecha entre velocidad y fricción. Qué dicen los datos, qué no dicen, y cómo una plataforma interna gestionada como producto, ahora también para agentes, puede cerrarla. Con las novedades de noviembre de 2026.</small>
+      </a></li><li data-cat="fintech-pagos"><a href="/en/blog/webhooks-pagos-maquinas-de-estado/" class="js-track-related-article">
+        <span class="cat-label" data-cat="fintech-pagos">Fintech and payments</span>
+        <strong>Payment architecture: why a charge isn't an HTTP call</strong>
+        <small>Integration patterns, idempotency and traceability for modeling payments as auditable business processes.</small>
+      </a></li>
+    </ul>
+    <p class="article__related-more">
+      <a href="/en/blog/?categoria=arquitectura-plataforma#articulos" class="js-track-related-category">More in Architecture and platform <span aria-hidden="true">→</span></a>
+      <a href="/en/topics/ingenieria-con-ia/" class="js-track-pillar-hub">Reading path: Engineering with AI and agents <span aria-hidden="true">→</span></a>
+    </p>
+  </section>
+</article><script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs';
+  const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  mermaid.initialize({ startOnLoad: true, theme: dark ? 'dark' : 'neutral', securityLevel: 'strict', fontFamily: 'Helvetica, Arial, sans-serif', themeVariables: dark ? { fontSize: '15px', edgeLabelBackground: '#161a1f', textColor: '#e9eaed' } : { fontSize: '15px' }, flowchart: { padding: 16 } });
+</script>
+</main>
+<footer class="site-footer">
+  <div class="shell site-footer__inner">
+    <p class="site-footer__name">Julián Cardozo · 2026</p>
+    <p class="site-footer__note">Static site with no frameworks or dependencies: HTML, CSS and a homemade Node generator.</p>
+    <ul class="site-footer__links">
+      <li><a href="/en/portfolio/">Portfolio</a></li>
+      <li><a href="/en/newsletter/">Newsletter</a></li>
+      <li><a href="/en/privacy/">Privacy</a></li>
+      <li><a href="https://github.com/juliancardozo" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li><a class="js-track-linkedin" href="https://www.linkedin.com/in/juliancardozoviggiano/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="mailto:julian.cardozo.viggiano@gmail.com">Email</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

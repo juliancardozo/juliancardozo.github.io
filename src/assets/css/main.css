@@ -1901,6 +1901,10 @@ a.cat-label:hover { text-decoration: underline; text-underline-offset: 3px; }
 ol.article__list { list-style: decimal; }
 .article__list li { padding-left: 0.2rem; }
 .article__list li::marker { color: var(--accent); font-weight: 600; }
+.article__toc { border: 1px solid var(--line); border-radius: 6px; padding: 1rem 1.1rem; background: var(--surface-2); }
+.article__toc p { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.6rem; }
+.article__toc ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.35rem; font-size: 0.95rem; line-height: 1.5; color: var(--ink-soft); }
+.article__toc a { color: var(--accent); }
 .article__note { border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 4px; padding: 0.85rem 1rem; background: var(--surface-2); font-size: 0.98rem !important; }
 .article__note span { display: block; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.3rem; }
 .article__table, .article__code, .article__mermaid { margin: 0; display: grid; gap: 0.6rem; min-width: 0; }

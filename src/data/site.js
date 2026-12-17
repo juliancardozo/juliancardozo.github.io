@@ -576,6 +576,7 @@ export const content = {
       defaultContext: 'Perfil profesional',
       viewRepo: 'Ver repositorio',
       architectureLabel: 'Arquitectura de referencia',
+      tocLabel: 'En este artículo',
       checkLabel: 'Para comprobar',
       followLinkedin: 'Seguir en LinkedIn',
       linkedin: {

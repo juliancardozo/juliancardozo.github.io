@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Garbage Collection en la JVM: funcionamiento, tuning y diagnóstico | Julián Cardozo</title>
+<meta name="description" content="Cómo administra la memoria la JVM: alcanzabilidad, G1, ZGC, fugas de memoria, contenedores y un caso de diagnóstico paso a paso en Kubernetes con Java 21." />
+<meta name="author" content="Julián Cardozo" />
+<meta name="keywords" content="Engineering Manager, Technical Leadership, Software Engineering, Product Builder, Java, Spring Boot, Fintech, Payment Platforms, APIs, Cloud, DevSecOps, AI-assisted development, Spec-driven development, Uruguay, LATAM" />
+<meta name="robots" content="index, follow" />
+<meta name="google-site-verification" content="_9BYvf-62uRivZ6uGYEifB2Gs6wYawZ0DcW4PvrZpRo" />
+<link rel="canonical" href="https://juliancardozo.github.io/blog/jvm-memoria-garbage-collection-tuning/" />
+<link rel="alternate" hreflang="es" href="https://juliancardozo.github.io/blog/jvm-memoria-garbage-collection-tuning/" />
+<link rel="alternate" hreflang="en" href="https://juliancardozo.github.io/en/blog/jvm-memoria-garbage-collection-tuning/" />
+<link rel="alternate" hreflang="x-default" href="https://juliancardozo.github.io/blog/jvm-memoria-garbage-collection-tuning/" />
+<meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Julián Cardozo" />
+<meta property="og:locale" content="es_UY" />
+<meta property="og:title" content="Garbage Collection en la JVM: funcionamiento, tuning y diagnóstico | Julián Cardozo" />
+<meta property="og:description" content="Cómo administra la memoria la JVM: alcanzabilidad, G1, ZGC, fugas de memoria, contenedores y un caso de diagnóstico paso a paso en Kubernetes con Java 21." />
+<meta property="og:url" content="https://juliancardozo.github.io/blog/jvm-memoria-garbage-collection-tuning/" />
+<meta property="og:image" content="https://juliancardozo.github.io/assets/img/og-cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Garbage Collection en la JVM: funcionamiento, tuning y diagnóstico | Julián Cardozo" />
+<meta name="twitter:description" content="Cómo administra la memoria la JVM: alcanzabilidad, G1, ZGC, fugas de memoria, contenedores y un caso de diagnóstico paso a paso en Kubernetes con Java 21." />
+<meta name="twitter:image" content="https://juliancardozo.github.io/assets/img/og-cover.png" />
+<link rel="alternate" type="application/rss+xml" title="Blog de Julián Cardozo" href="/feed.xml" />
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/assets/css/main.css" />
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KJ49CP7L');</script>
+<!-- End Google Tag Manager -->
+<!-- OpenAI Ads Measurement Pixel -->
+<script>
+(function (w, d, s, u) {
+  if (w.oaiq) return;
+  var q = function () { q.q.push(arguments); };
+  q.q = [];
+  w.oaiq = q;
+  var js = d.createElement(s); js.async = true; js.src = u;
+  var f = d.getElementsByTagName(s)[0]; f.parentNode.insertBefore(js, f);
+})(window, document, "script", "https://bzrcdn.openai.com/sdk/oaiq.min.js");
+oaiq("init", { pixelId: "N3bjU59DcWbZMaWFgpKk4j" });
+oaiq("measure", "page_viewed", { type: "contents", contents: [{ id: location.pathname, name: document.title, content_type: "page" }] });
+</script>
+<!-- End OpenAI Ads Measurement Pixel -->
+<script>/* Habilita las animaciones de entrada solo si hay JS. Si main.js no llega a correr, todo se muestra igual. */
+if('IntersectionObserver' in window){document.documentElement.classList.add('js');window.__revealFallback=setTimeout(function(){document.documentElement.classList.remove('js')},2500)}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://juliancardozo.github.io/blog/jvm-memoria-garbage-collection-tuning/#article","headline":"Memoria y Garbage Collection en la JVM: cómo funcionan y cómo diagnosticarlas en producción","description":"Cómo decide la JVM qué liberar, cómo trabaja G1, en qué se diferencian una pausa y una fuga de memoria, y por qué el heap no es toda la memoria de un contenedor. Con logs de ejecuciones reales y un caso de diagnóstico paso a paso.","datePublished":"2026-12-15","dateModified":"2026-12-15","inLanguage":"es","url":"https://juliancardozo.github.io/blog/jvm-memoria-garbage-collection-tuning/","mainEntityOfPage":"https://juliancardozo.github.io/blog/jvm-memoria-garbage-collection-tuning/","articleSection":"Arquitectura y plataforma","keywords":"Java, Arquitectura, Cloud","isPartOf":{"@type":"Blog","@id":"https://juliancardozo.github.io/blog/#blog"},"author":{"@id":"https://juliancardozo.github.io/#person","name":"Julián Cardozo","url":"https://juliancardozo.github.io"},"publisher":{"@id":"https://juliancardozo.github.io/#person","name":"Julián Cardozo","url":"https://juliancardozo.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Julián Cardozo","item":"https://juliancardozo.github.io/"},{"@type":"ListItem","position":2,"name":"Blog de tecnología y producto","item":"https://juliancardozo.github.io/blog/"},{"@type":"ListItem","position":3,"name":"Memoria y Garbage Collection en la JVM: cómo funcionan y cómo diagnosticarlas en producción","item":"https://juliancardozo.github.io/blog/jvm-memoria-garbage-collection-tuning/"}]}]}</script>
+</head>
+<body class="page-article">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KJ49CP7L"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip-link" href="#main">Ir al contenido</a>
+<header class="site-header">
+  <div class="shell site-header__inner">
+    <a class="site-header__brand" href="/">
+      <span class="site-header__mark" aria-hidden="true">JC</span>
+      <span class="site-header__name">Julián Cardozo</span>
+    </a>
+    <nav class="site-nav" aria-label="Secciones del sitio">
+      <ul>
+        <li><a href="/#fortalezas">Fortalezas</a></li><li><a href="/#recorrido">Trayectoria</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/blog/">Blog</a></li><li><a class="site-nav__github" href="https://github.com/juliancardozo" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a></li><li><a href="/#contacto" class="site-nav__cta">Contacto</a></li>
+      </ul>
+    </nav>
+    <a class="site-lang" href="/en/blog/jvm-memoria-garbage-collection-tuning/" hreflang="en" lang="en" aria-label="Read this page in English">EN</a>
+  </div>
+</header>
+<main id="main">
+
+<article class="article">
+  <header class="shell article__head">
+    <a class="case__back" href="/blog/"><span aria-hidden="true">←</span> Volver al blog</a>
+    <p class="article__meta"><a class="cat-label" data-cat="arquitectura-plataforma" href="/blog/?categoria=arquitectura-plataforma#articulos">Arquitectura y plataforma</a><time datetime="2026-12-15">15 de diciembre de 2026</time><span>22 min de lectura</span></p>
+    <h1 class="article__title">Memoria y Garbage Collection en la JVM: cómo funcionan y cómo diagnosticarlas en producción</h1>
+    <p class="article__lead">Un servicio de pagos responde bien durante horas y después empieza a demorarse. El consumo de memoria crece, las pausas del Garbage Collector se vuelven frecuentes y, cada tanto, Kubernetes reinicia un pod. Aumentar la memoria parece razonable y a veces oculta el problema por unos días. Este capítulo explica desde el comienzo cómo administra la memoria la JVM, qué hace un recolector y cómo llegar de los síntomas a una causa demostrable antes de modificar un parámetro.</p>
+  </header>
+  <div class="shell article__layout">
+    <aside class="article__aside">
+      <div><p>Pilar</p><a href="/temas/plataforma-arquitectura/" class="js-track-pillar-hub">Platform Engineering y arquitectura <span aria-hidden="true">→</span></a></div>
+      <div><p>Contexto</p>
+      <span>Guía técnica · HotSpot, Java 21 y Kubernetes</span>
+      </div>
+    </aside>
+    <div class="article__content">
+      
+      <nav class="article__toc" aria-labelledby="article-toc-title">
+        <p id="article-toc-title">En este artículo</p>
+        <ol><li><a href="#resumen">Resumen</a></li><li><a href="#que-ejecuta-la-jvm">Qué ejecuta la JVM</a></li><li><a href="#donde-vive-cada-cosa">Dónde vive cada cosa</a></li><li><a href="#como-decide-la-jvm-que-puede-recolectar">Cómo decide la JVM qué puede recolectar</a></li><li><a href="#el-modelo-generacional">El modelo generacional</a></li><li><a href="#g1-por-dentro">G1 por dentro</a></li><li><a href="#que-recolector-elegir">Qué recolector elegir</a></li><li><a href="#pausa-de-gc-y-fuga-de-memoria-dos-problemas-distintos">Pausa de GC y fuga de memoria: dos problemas distintos</a></li><li><a href="#el-heap-no-es-toda-la-memoria-del-proceso">El heap no es toda la memoria del proceso</a></li><li><a href="#herramientas-que-pregunta-responde-cada-una">Herramientas: qué pregunta responde cada una</a></li><li><a href="#caso-practico-latencia-p99-memoria-en-aumento-y-reinicios">Caso práctico: latencia P99, memoria en aumento y reinicios</a></li><li><a href="#parametros-que-se-puede-decir-sin-medir">Parámetros: qué se puede decir sin medir</a></li><li><a href="#como-trasladarlo-al-equipo">Cómo trasladarlo al equipo</a></li><li><a href="#preguntas-para-una-entrevista-o-una-revision-tecnica">Preguntas para una entrevista o una revisión técnica</a></li><li><a href="#ejercicio-de-consolidacion">Ejercicio de consolidación</a></li><li><a href="#glosario">Glosario</a></li><li><a href="#referencias">Referencias</a></li></ol>
+      </nav>
+      
+        <section>
+          
+          <h2 id="resumen">Resumen</h2>
+          
+          
+          
+          
+          <ul class="article__list"><li>Un objeto es recolectable cuando ningún hilo vivo puede llegar a él. Eso no implica que se libere de inmediato.</li><li>Una fuga de memoria en Java es retención: objetos que ya no sirven y siguen siendo alcanzables. Cambiar de recolector no la corrige.</li><li>La señal más útil de un log de GC es cuánta memoria queda ocupada después de cada recolección, más que la duración de las pausas.</li><li>El heap es solo una parte de la memoria del proceso. Un contenedor puede ser terminado por falta de memoria sin que haya un <code>OutOfMemoryError</code>.</li><li>En Java 21, un contenedor con una sola CPU o menos de 1.792 MB puede recibir Serial GC por defecto, aunque el equipo suponga que usa G1.</li><li>El tuning empieza por una hipótesis y una medición. Los parámetros vienen después.</li></ul><p class="article__note"><span>Qué se ejecutó</span>Los logs, histogramas y valores de este artículo se obtuvieron con Temurin 21.0.13 sobre macOS (arm64), con un heap deliberadamente pequeño. Muestran comportamientos y no son benchmarks. La configuración de Kubernetes y los comandos dentro de un pod son ilustrativos.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="que-ejecuta-la-jvm">Qué ejecuta la JVM</h2>
+          
+          
+          
+          
+          <p>El compilador <code>javac</code> traduce el código fuente a bytecode, un conjunto de instrucciones para una máquina abstracta definida por la Java Virtual Machine Specification. HotSpot, la implementación de OpenJDK, comienza interpretando ese bytecode y compila a código nativo los métodos que se ejecutan con frecuencia. Es la compilación <em>just-in-time</em> (JIT).</p><p>Dos consecuencias importan para el diagnóstico. La primera es que una aplicación recién iniciada es más lenta que una en régimen, por lo que medir latencia durante el arranque lleva a conclusiones equivocadas. La segunda es que el código que se ejecuta puede diferir del que se escribió. El compilador JIT puede determinar que un objeto no sale de un método y evitar su asignación en el heap, reemplazándolo por sus campos. Por eso la frase &quot;los objetos siempre se guardan en el heap&quot; describe bien el modelo y no necesariamente lo que sucede en cada caso.</p><p>La especificación define áreas de datos en tiempo de ejecución, entre ellas los stacks, el heap y el área de métodos, y deja libertad sobre cómo implementarlas. Conceptos como Eden, regiones o Metaspace pertenecen a HotSpot o a un recolector en particular.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="donde-vive-cada-cosa">Dónde vive cada cosa</h2>
+          
+          
+          
+          
+          <p>Cada hilo tiene su propio stack. Cada llamada a un método agrega un frame con sus variables locales, y al terminar ese frame se elimina. El heap, en cambio, es compartido por todos los hilos y contiene los objetos. Metaspace guarda los metadatos de las clases en memoria nativa, fuera del heap.</p><figure class="article__mermaid">
+            <figcaption>Stack, heap y referencias</figcaption>
+            <pre class="mermaid" aria-label="El stack del hilo contiene frames con variables locales. Esas variables guardan referencias a objetos del heap, que a su vez se referencian entre sí. Los metadatos de las clases están en Metaspace.">flowchart LR
+  subgraph STACK[&quot;Stack del hilo http-1&quot;]
+    F1[&quot;frame create()&lt;br/&gt;request, payment&quot;]
+    F2[&quot;frame validate()&lt;br/&gt;amount&quot;]
+  end
+  subgraph HEAP[&quot;Heap compartido&quot;]
+    P[&quot;Payment&quot;]
+    M[&quot;Money&quot;]
+    R[&quot;PaymentRequest&quot;]
+  end
+  subgraph META[&quot;Metaspace&quot;]
+    K[&quot;Metadatos de Payment.class&quot;]
+  end
+  F1 --&gt;|&quot;payment&quot;| P
+  F1 --&gt;|&quot;request&quot;| R
+  F2 --&gt;|&quot;amount&quot;| M
+  P --&gt;|&quot;money&quot;| M
+  P -.-&gt;|&quot;clase&quot;| K</pre>
+            <p class="architecture__description">El stack del hilo contiene frames con variables locales. Esas variables guardan referencias a objetos del heap, que a su vez se referencian entre sí. Los metadatos de las clases están en Metaspace.</p>
+          </figure><p>Con este modelo se responden varias preguntas frecuentes:</p><ul class="article__list"><li><strong>¿Qué sucede cuando termina un método?</strong> Desaparece su frame y, con él, sus referencias. Los objetos continúan en el heap hasta que el recolector decida liberarlos.</li><li><strong>¿Qué sucede al asignar <code>null</code>?</strong> Se elimina una referencia. Si era la última, el objeto pasa a ser recolectable. Con variables locales rara vez hace falta hacerlo a mano.</li><li><strong>¿Java pasa objetos por referencia?</strong> Pasa todo por valor. En el caso de un objeto, el valor copiado es la referencia.</li></ul><p>Las dos áreas se agotan de maneras distintas. Un <code>StackOverflowError</code> indica que un hilo necesitó más stack del permitido, casi siempre por una recursión sin fin. Un <code>OutOfMemoryError</code> indica que la JVM no pudo obtener memoria en alguna de sus áreas, y el mensaje que lo acompaña (<code>Java heap space</code>, <code>Metaspace</code>, <code>unable to create native thread</code>) señala cuál. Leer ese mensaje completo evita investigar el lugar equivocado.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="como-decide-la-jvm-que-puede-recolectar">Cómo decide la JVM qué puede recolectar</h2>
+          
+          
+          
+          
+          <p>El recolector no busca basura. Busca lo que está vivo y considera libre el resto.</p><p>Parte de un conjunto de raíces, los <em>GC Roots</em>: variables locales y parámetros de los hilos activos, campos estáticos de clases cargadas, referencias desde código nativo y algunas estructuras internas. Desde allí recorre las referencias, y todo objeto al que llega es alcanzable.</p><figure class="article__mermaid">
+            <figcaption>Objetos alcanzables y no alcanzables</figcaption>
+            <pre class="mermaid" aria-label="Payment y Money son alcanzables desde una variable local. Una respuesta antigua sigue viva porque un mapa estático la referencia. X e Y se apuntan entre sí, pero ninguna raíz llega a ellos: son recolectables.">flowchart LR
+  ROOT1[&quot;GC Root&lt;br/&gt;variable local&quot;] --&gt; A[&quot;Payment&quot;]
+  A --&gt; B[&quot;Money&quot;]
+  ROOT2[&quot;GC Root&lt;br/&gt;campo estático&quot;] --&gt; C[&quot;Map de respuestas&quot;]
+  C --&gt; D[&quot;Respuesta de hace 3 días&quot;]
+  E[&quot;Objeto X&quot;] --&gt; F[&quot;Objeto Y&quot;]
+  F --&gt; E
+  style E stroke-dasharray: 5 5
+  style F stroke-dasharray: 5 5
+  style D stroke-width:3px</pre>
+            <p class="architecture__description">Payment y Money son alcanzables desde una variable local. Una respuesta antigua sigue viva porque un mapa estático la referencia. X e Y se apuntan entre sí, pero ninguna raíz llega a ellos: son recolectables.</p>
+          </figure><p>El diagrama contiene los dos casos que más importan. X e Y forman un ciclo y, sin embargo, son basura, porque HotSpot no cuenta referencias sino que analiza alcanzabilidad. La respuesta de hace tres días, en cambio, ya no le sirve a nadie y se conserva, porque un campo estático conduce a ella.</p><p>Que un ciclo sea recolectable se puede observar con una referencia débil:</p><figure class="article__code">
+            <figcaption>Un ciclo sin raíces es recolectable</figcaption>
+            <pre tabindex="0"><code class="language-java">static class Node { Node other; byte[] payload = new byte[1_000_000]; }
+
+Node a = new Node(), b = new Node();
+a.other = b;
+b.other = a;
+var ref = new WeakReference&lt;&gt;(a);
+
+System.out.println(&quot;before: &quot; + (ref.get() != null));   // before: true
+a = null;
+b = null;
+System.gc();
+Thread.sleep(200);
+System.out.println(&quot;after: &quot; + (ref.get() != null));    // after: false</code></pre>
+          </figure><p>El ejemplo usa <code>System.gc()</code> con fines didácticos. Según su documentación, el método <em>sugiere</em> a la JVM que haga el esfuerzo de reciclar objetos, sin garantizar un resultado. Con G1 provoca por defecto una recolección completa con pausa, razón suficiente para no incluirlo en código de producción.</p><h3>Tipos de referencia</h3><figure class="article__table">
+            <figcaption>Fortaleza de las referencias en java.lang.ref</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Fortaleza de las referencias en java.lang.ref"><table>
+              <thead><tr><th scope="col">Referencia</th><th scope="col">Cuándo puede liberarse el objeto</th><th scope="col">Uso habitual</th></tr></thead>
+              <tbody><tr><th scope="row">Fuerte</th><td>Nunca mientras sea alcanzable</td><td>Cualquier variable o campo</td></tr><tr><th scope="row"><code>SoftReference</code></th><td>Cuando la JVM necesita memoria, y siempre antes de un <code>OutOfMemoryError</code></td><td>Cachés sensibles a la memoria, con comportamiento difícil de predecir</td></tr><tr><th scope="row"><code>WeakReference</code></th><td>En la siguiente recolección que detecte que solo quedan referencias débiles</td><td>Asociar datos a objetos ajenos, como en <code>WeakHashMap</code></td></tr><tr><th scope="row"><code>PhantomReference</code></th><td>Después de que el objeto deja de ser accesible; <code>get</code> siempre devuelve <code>null</code></td><td>Liberar recursos externos, por lo general mediante <code>Cleaner</code></td></tr></tbody>
+            </table></div>
+          </figure><p>Para un caché de negocio, un límite de tamaño y un vencimiento explícitos suelen ser preferibles a las referencias débiles o suaves, porque su comportamiento se puede razonar y probar. En cuanto a <code>finalize</code>, está deprecado para su eliminación desde Java 18; los recursos se cierran con <code>try-with-resources</code>.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="el-modelo-generacional">El modelo generacional</h2>
+          
+          
+          
+          
+          <p>La mayoría de los objetos de un servicio web vive muy poco: el cuerpo de una solicitud, un DTO, el texto de una línea de log. Unos pocos duran tanto como la aplicación. Los recolectores generacionales aprovechan esa diferencia y separan el heap en una generación joven, que se recolecta seguido, y una vieja, que se recolecta menos.</p><figure class="article__mermaid">
+            <figcaption>Ciclo de vida de un objeto en un recolector generacional</figcaption>
+            <pre class="mermaid" aria-label="Los objetos nacen en Eden. Los que sobreviven a una recolección joven pasan a Survivor y, tras varias, son promovidos a la generación vieja. El espacio de los inalcanzables se recupera.">flowchart LR
+  N[&quot;new Payment()&quot;] --&gt; E[&quot;Eden&quot;]
+  E --&gt;|&quot;sigue vivo en la&lt;br/&gt;recolección joven&quot;| S[&quot;Survivor&quot;]
+  E --&gt;|&quot;inalcanzable&quot;| X[&quot;Espacio recuperado&quot;]
+  S --&gt;|&quot;sobrevive otras&lt;br/&gt;recolecciones&quot;| S
+  S --&gt;|&quot;alcanza la edad&lt;br/&gt;de promoción&quot;| O[&quot;Old Generation&quot;]
+  S --&gt;|&quot;inalcanzable&quot;| X
+  O --&gt;|&quot;recolección de la&lt;br/&gt;generación vieja&quot;| X</pre>
+            <p class="architecture__description">Los objetos nacen en Eden. Los que sobreviven a una recolección joven pasan a Survivor y, tras varias, son promovidos a la generación vieja. El espacio de los inalcanzables se recupera.</p>
+          </figure><p>Un detalle con consecuencias prácticas: el costo de una recolección joven depende sobre todo de cuántos objetos <em>sobreviven</em>, porque son los que se copian, y no de cuántos se crearon. Crear muchos objetos de vida corta suele ser barato. El problema aparece cuando la tasa de asignación (<em>allocation rate</em>) es tan alta que las recolecciones se vuelven muy frecuentes, o cuando objetos que deberían morir jóvenes llegan a la generación vieja.</p><p>Los términos que siguen aparecen en logs y herramientas, y conviene usarlos con precisión:</p><ul class="article__list"><li><strong>Marking:</strong> recorrer el grafo desde las raíces e identificar lo vivo.</li><li><strong>Sweeping:</strong> recuperar el espacio de lo que no se marcó, sin mover el resto. Puede dejar fragmentación.</li><li><strong>Compactación:</strong> mover los objetos vivos para que queden contiguos.</li><li><strong>Evacuación:</strong> copiar los objetos vivos de una zona a otra y liberar la primera completa.</li><li><strong>Stop the world:</strong> detener todos los hilos de la aplicación durante una fase.</li><li><strong>Minor, Major y Full GC:</strong> recolección de la generación joven, de la vieja y del heap completo. &quot;Major GC&quot; no tiene un significado uniforme entre recolectores y herramientas, por lo que es preferible citar el nombre exacto que muestra el log.</li></ul><p>Todo recolector equilibra tres objetivos: <em>throughput</em>, la proporción de tiempo dedicada a la aplicación; latencia, la duración de las pausas; y <em>footprint</em>, la memoria adicional que necesita. Mejorar uno suele afectar a los otros.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="g1-por-dentro">G1 por dentro</h2>
+          
+          
+          
+          
+          <p>Garbage-First (G1) es el recolector por defecto en configuraciones de servidor desde Java 9. Divide el heap en regiones de igual tamaño y asigna a cada una un rol: Eden, Survivor u Old. Las generaciones son conjuntos de regiones que no necesitan ser contiguas. En la prueba, con un heap de 256 MB, las regiones midieron 1 MB.</p><p>Esa división permite recolectar solo una parte del heap en cada pausa. G1 estima cuánto tardará en procesar cada región y elige un conjunto que se ajuste al objetivo de pausa, 200 ms por defecto (<code>-XX:MaxGCPauseMillis</code>). Es un objetivo, no una garantía.</p><figure class="article__mermaid">
+            <figcaption>Ciclo de recolección de G1</figcaption>
+            <pre class="mermaid" aria-label="G1 alterna recolecciones jóvenes hasta que la ocupación de la generación vieja supera un umbral. Entonces inicia un marcado concurrente y, si conviene, sigue con recolecciones mixtas. Si se queda sin espacio para copiar objetos, recurre a una recolección completa con pausa.">flowchart TD
+  Y[&quot;Recolecciones jóvenes&lt;br/&gt;Pause Young (Normal)&quot;] --&gt;|&quot;la generación vieja&lt;br/&gt;supera el umbral IHOP&quot;| CS[&quot;Pause Young (Concurrent Start)&quot;]
+  CS --&gt; CM[&quot;Marcado concurrente&lt;br/&gt;la aplicación sigue ejecutando&quot;]
+  CM --&gt; RM[&quot;Pause Remark&quot;]
+  RM --&gt; CL[&quot;Pause Cleanup&quot;]
+  CL --&gt;|&quot;vale la pena recuperar&quot;| MX[&quot;Recolecciones mixtas&lt;br/&gt;jóvenes + regiones viejas&quot;]
+  CL --&gt;|&quot;poco para recuperar&quot;| Y
+  MX --&gt; Y
+  Y -.-&gt;|&quot;no hay espacio para evacuar&quot;| FG[&quot;Pause Full&lt;br/&gt;todo el heap, con pausa&quot;]
+  MX -.-&gt; FG</pre>
+            <p class="architecture__description">G1 alterna recolecciones jóvenes hasta que la ocupación de la generación vieja supera un umbral. Entonces inicia un marcado concurrente y, si conviene, sigue con recolecciones mixtas. Si se queda sin espacio para copiar objetos, recurre a una recolección completa con pausa.</p>
+          </figure><p>El umbral que inicia el marcado se llama IHOP (<em>Initiating Heap Occupancy Percent</em>). Comienza en 45 % y G1 lo ajusta según lo que observa. Las recolecciones mixtas agregan regiones viejas a la recolección joven, empezando por las que tienen más espacio para recuperar. De ahí proviene el nombre <em>Garbage-First</em>.</p><p>Dos situaciones merecen atención al leer un log:</p><ul class="article__list"><li><strong>Objetos humongous.</strong> Un objeto que ocupa la mitad de una región o más se asigna directamente en regiones viejas contiguas. Con regiones de 1 MB, un arreglo de 600 KB ya entra en esa categoría. Cargar archivos completos en memoria o serializar respuestas muy grandes puede generar muchos.</li><li><strong><code>Pause Full</code>.</strong> Es el mecanismo de respaldo. Indica que G1 no logró recuperar espacio al ritmo de las asignaciones. Que aparezca con regularidad señala un problema, no un modo normal de operación.</li></ul>
+          
+        </section>
+        <section>
+          
+          <h2 id="que-recolector-elegir">Qué recolector elegir</h2>
+          
+          
+          
+          
+          <figure class="article__table">
+            <figcaption>Recolectores de HotSpot: objetivo y disponibilidad</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Recolectores de HotSpot: objetivo y disponibilidad"><table>
+              <thead><tr><th scope="col">Recolector</th><th scope="col">Objetivo</th><th scope="col">Disponibilidad</th><th scope="col">Escenario orientativo</th></tr></thead>
+              <tbody><tr><th scope="row">Serial</th><td>Simplicidad y bajo consumo, un solo hilo</td><td>Todas las versiones</td><td>Procesos chicos, una CPU</td></tr><tr><th scope="row">Parallel</th><td>Máximo throughput, acepta pausas largas</td><td>Todas las versiones</td><td>Procesos batch sin requisitos de latencia</td></tr><tr><th scope="row">G1</th><td>Equilibrio entre throughput y pausas</td><td>Por defecto en servidores desde Java 9</td><td>Servicios de propósito general</td></tr><tr><th scope="row">ZGC</th><td>Pausas máximas por debajo del milisegundo, a cambio de algo de throughput</td><td>Generacional desde Java 21 con <code>-XX:+ZGenerational</code>; modo por defecto de ZGC desde 23; único modo desde 24</td><td>Latencia estricta, heaps grandes</td></tr><tr><th scope="row">Shenandoah</th><td>Pausas bajas con compactación concurrente</td><td>Producto desde Java 15; modo generacional como producto desde 25. No está en todas las distribuciones</td><td>Latencia estricta, según distribución</td></tr></tbody>
+            </table></div>
+          </figure><p>La tabla ordena la conversación, no reemplaza una medición con la carga real. Para elegir hace falta saber al menos qué percentil de latencia importa, cuál es la tasa de asignación, cuántos datos permanecen vivos, cuánta CPU sobra para el trabajo concurrente y cuánta memoria hay disponible.</p><h3>El recolector que nadie eligió</h3><p>Cuando no se indica un recolector, la JVM decide según el entorno. Hasta Java 26, HotSpot usa Serial si detecta una sola CPU o menos de 1.792 MB de memoria física. En un contenedor, esos valores provienen de sus límites. Un pod con un límite de 1 GiB queda por debajo del umbral.</p><p>Es sencillo de comprobar:</p><figure class="article__code">
+            <figcaption>Recolector elegido con una sola CPU en Java 21</figcaption>
+            <pre tabindex="0"><code class="language-bash">java -XX:ActiveProcessorCount=1 -XX:+PrintFlagsFinal -version | grep -E &quot;UseSerialGC|UseG1GC&quot;
+# UseG1GC      = false   {default}
+# UseSerialGC  = true    {ergonomic}</code></pre>
+          </figure><p>El JEP 523, incluido en Java 27, elimina esta diferencia: si no se especifica nada, HotSpot selecciona G1 en todos los entornos. En versiones anteriores, conviene declarar el recolector de forma explícita. La documentación y los tableros pueden estar describiendo un recolector que no se está usando.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="pausa-de-gc-y-fuga-de-memoria-dos-problemas-distintos">Pausa de GC y fuga de memoria: dos problemas distintos</h2>
+          
+          
+          
+          
+          <p>Una pausa es tiempo en el que la aplicación no avanza. Una fuga es memoria que se retiene sin necesidad. Se confunden porque la segunda provoca la primera: a medida que el heap se llena de objetos que no se pueden liberar, el recolector trabaja más seguido y recupera menos.</p><p>El siguiente programa reproduce el caso. Guarda en un mapa estático la respuesta de cada pago, para responder a solicitudes repetidas:</p><figure class="article__code">
+            <figcaption>Implementación problemática: un registro de idempotencia sin límite</figcaption>
+            <pre tabindex="0"><code class="language-java">record IdempotencyEntry(String key, byte[] response) {}
+
+static final Map&lt;String, IdempotencyEntry&gt; CACHE = new ConcurrentHashMap&lt;&gt;();
+
+void remember(String key, byte[] response) {
+    CACHE.put(key, new IdempotencyEntry(key, response));   // nunca se elimina
+}</code></pre>
+          </figure><p>Se ejecutó con <code>-Xmx256m</code> y <code>-Xlog:gc*</code>, generando además objetos temporales para simular la carga normal. El log muestra ocupación antes de la recolección, ocupación después y, entre paréntesis, el tamaño del heap:</p><figure class="article__code">
+            <figcaption>Log de GC con fuga: inicio y final</figcaption>
+            <pre tabindex="0"><code class="language-text">[0,148s] GC(1)  Pause Young (Normal) (G1 Evacuation Pause)   66M-&gt;6M(256M)    1,354ms
+[0,370s] GC(2)  Pause Young (Normal) (G1 Evacuation Pause)  154M-&gt;14M(256M)   6,227ms
+[0,576s] GC(3)  Pause Young (Normal) (G1 Evacuation Pause)  153M-&gt;22M(256M)   6,665ms
+[0,784s] GC(4)  Pause Young (Normal) (G1 Evacuation Pause)  158M-&gt;30M(256M)   7,166ms
+...
+[6,882s] GC(39) Pause Full (G1 Compaction Pause)            255M-&gt;255M(256M) 39,991ms
+[6,978s] GC(42) Pause Full (G1 Compaction Pause)            255M-&gt;255M(256M) 25,618ms
+[7,065s] GC(46) Pause Full (G1 Compaction Pause)            255M-&gt;255M(256M) 32,967ms
+java.lang.OutOfMemoryError: Java heap space</code></pre>
+          </figure><p>La información está en el segundo número. Después de cada recolección quedan 6, 14, 22, 30 MB: un piso que sube. En los primeros 800 milisegundos las pausas son breves y un tablero de latencia no mostraría nada, pero la tendencia ya es visible. Al final, una recolección completa no libera un solo megabyte.</p><p>La versión corregida limita la cantidad de entradas:</p><figure class="article__code">
+            <figcaption>Versión con límite de tamaño (demostración de un solo hilo)</figcaption>
+            <pre tabindex="0"><code class="language-java">Map&lt;String, IdempotencyEntry&gt; cache = new LinkedHashMap&lt;&gt;() {
+    @Override
+    protected boolean removeEldestEntry(Map.Entry&lt;String, IdempotencyEntry&gt; eldest) {
+        return size() &gt; 10_000;
+    }
+};</code></pre>
+          </figure><figure class="article__code">
+            <figcaption>Log de GC con el límite aplicado</figcaption>
+            <pre tabindex="0"><code class="language-text">[0,538s] GC(3)  Pause Young (Normal) (G1 Evacuation Pause)  153M-&gt;12M(256M)   3,679ms
+[2,698s] GC(14) Pause Young (Normal) (G1 Evacuation Pause)  153M-&gt;12M(256M)   4,718ms
+[8,774s] GC(18) Pause Young (Normal) (G1 Evacuation Pause)  154M-&gt;12M(256M)   2,148ms</code></pre>
+          </figure><p>El piso se mantiene en 12 MB y no hubo ninguna recolección completa. La tasa de asignación es similar; lo que cambió es la retención.</p><p><code>LinkedHashMap</code> no es seguro para uso concurrente, de modo que el fragmento sirve para el experimento y no para un servicio. En producción se usaría una biblioteca de caché con límite y vencimiento. Y en este caso particular hay una objeción de diseño previa: descartar una clave de idempotencia antes de tiempo permite un cobro duplicado, y un mapa en memoria no se comparte entre instancias. El registro corresponde a la base de datos. La fuga era el síntoma de una responsabilidad mal ubicada.</p><p>Otras fuentes habituales de retención son las variables <code>ThreadLocal</code> que no se limpian en hilos de un pool, los listeners que se registran y nunca se quitan, las colas en memoria sin límite y un Persistence Context que acumula miles de entidades durante un proceso batch.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="el-heap-no-es-toda-la-memoria-del-proceso">El heap no es toda la memoria del proceso</h2>
+          
+          
+          
+          
+          <p>Un contenedor con límite de 1 GiB y una JVM con <code>-Xmx1g</code> están mal dimensionados. Además del heap, el proceso necesita Metaspace, el stack de cada hilo, el código compilado por el JIT, las estructuras del propio recolector, los direct buffers que usan las bibliotecas de red y la memoria de bibliotecas nativas.</p><p>Native Memory Tracking permite verlo. Este es un extracto del programa anterior, con <code>-Xmx256m</code>:</p><figure class="article__table">
+            <figcaption>Memoria comprometida según Native Memory Tracking (extracto)</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Memoria comprometida según Native Memory Tracking (extracto)"><table>
+              <thead><tr><th scope="col">Área</th><th scope="col">Comprometida</th></tr></thead>
+              <tbody><tr><th scope="row">Total informado</th><td>382.666 KB</td></tr><tr><th scope="row">Java Heap</th><td>253.952 KB</td></tr><tr><th scope="row">GC (estructuras internas)</th><td>55.009 KB</td></tr><tr><th scope="row">Thread (stacks)</th><td>47.442 KB</td></tr><tr><th scope="row">Code (código compilado)</th><td>7.640 KB</td></tr></tbody>
+            </table></div>
+          </figure><p>Con un heap máximo de 256 MB, el proceso comprometió cerca de 374 MB, y se trata de un programa mínimo, sin framework. Los valores dependen de la plataforma y de la carga. Lo que se puede trasladar a otros casos es el método: medir la memoria externa al heap en lugar de suponerla. La herramienta tiene un costo, que la documentación de Oracle estima entre 5 % y 10 % de rendimiento, y no registra las asignaciones de código nativo de terceros.</p><h3>Dimensionar dentro de un contenedor</h3><p>Las versiones actuales de la JVM reconocen los límites del contenedor. Sin configuración adicional, el heap máximo es el 25 % de la memoria disponible, un valor conservador para un contenedor dedicado a un solo proceso.</p><figure class="article__table">
+            <figcaption>Heap máximo resultante con 1 GiB disponible, simulado con -XX:MaxRAM=1g</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Heap máximo resultante con 1 GiB disponible, simulado con -XX:MaxRAM=1g"><table>
+              <thead><tr><th scope="col">Configuración</th><th scope="col">Heap máximo</th></tr></thead>
+              <tbody><tr><th scope="row">Sin parámetros</th><td>256 MB</td></tr><tr><th scope="row"><code>-XX:MaxRAMPercentage=60</code></th><td>616 MB</td></tr><tr><th scope="row"><code>-XX:MaxRAMPercentage=60 -Xmx400m</code></th><td>400 MB</td></tr></tbody>
+            </table></div>
+          </figure><p>La última fila recuerda que <code>-Xmx</code> prevalece sobre el porcentaje. Tener ambos, uno en la imagen y otro en el despliegue, es una fuente habitual de confusión.</p><h3>OutOfMemoryError y OOMKilled</h3><figure class="article__table">
+            <figcaption>Dos formas de quedarse sin memoria</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Dos formas de quedarse sin memoria"><table>
+              <thead><tr><th scope="col">Aspecto</th><th scope="col"><code>OutOfMemoryError</code></th><th scope="col"><code>OOMKilled</code></th></tr></thead>
+              <tbody><tr><th scope="row">Quién lo produce</th><td>La JVM</td><td>El kernel de Linux, al superarse el límite del contenedor</td></tr><tr><th scope="row">Qué queda</th><td>Excepción en el log y, si se configuró, un heap dump</td><td>Código de salida 137, sin excepción ni heap dump</td></tr><tr><th scope="row">Qué sugiere</th><td>Heap u otra área de la JVM insuficiente, o retención</td><td>El proceso completo excedió el límite</td></tr><tr><th scope="row">Primer paso</th><td>Leer el mensaje y analizar el heap dump</td><td>Comparar el heap con la memoria total del proceso</td></tr></tbody>
+            </table></div>
+          </figure><p>La distinción evita un error frecuente: ante un <code>OOMKilled</code>, aumentar <code>-Xmx</code> sin tocar el límite del contenedor reduce el margen para la memoria nativa y puede empeorar la situación.</p><figure class="article__code">
+            <figcaption>Configuración inicial para Kubernetes (ilustrativa)</figcaption>
+            <pre tabindex="0"><code class="language-yaml">containers:
+  - name: payments
+    image: registry.example.com/payments:1.0.0
+    resources:
+      requests:
+        cpu: &quot;1&quot;
+        memory: 2Gi
+      limits:
+        memory: 2Gi
+    env:
+      - name: JAVA_TOOL_OPTIONS
+        value: &gt;-
+          -XX:+UseG1GC
+          -XX:MaxRAMPercentage=60
+          -XX:+HeapDumpOnOutOfMemoryError
+          -XX:HeapDumpPath=/dumps
+          -XX:+ExitOnOutOfMemoryError
+          -Xlog:gc*:file=/dumps/gc.log:time,uptime,level,tags:filecount=5,filesize=20M
+    volumeMounts:
+      - name: dumps
+        mountPath: /dumps
+volumes:
+  - name: dumps
+    emptyDir:
+      sizeLimit: 4Gi</code></pre>
+          </figure><p>El 60 % es un punto de partida para medir, no una recomendación general. Un servicio con muchos hilos o uso intensivo de direct buffers necesitará más margen. <code>ExitOnOutOfMemoryError</code> responde a un criterio operativo: después de un <code>OutOfMemoryError</code>, el estado de la aplicación es incierto, y suele ser más seguro que el orquestador la reemplace.</p><p class="article__note"><span>Los heap dumps contienen datos reales</span>En una plataforma de pagos pueden incluir datos personales, tokens y credenciales. Requieren los mismos controles de acceso, cifrado y retención que una copia de la base de datos.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="herramientas-que-pregunta-responde-cada-una">Herramientas: qué pregunta responde cada una</h2>
+          
+          
+          
+          
+          <figure class="article__table">
+            <figcaption>Herramientas de diagnóstico, de menor a mayor impacto</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Herramientas de diagnóstico, de menor a mayor impacto"><table>
+              <thead><tr><th scope="col">Pregunta</th><th scope="col">Herramienta</th><th scope="col">Impacto</th></tr></thead>
+              <tbody><tr><th scope="row">¿Cómo evoluciona la memoria después de cada GC?</th><td>Log de GC, métricas de Micrometer</td><td>Bajo</td></tr><tr><th scope="row">¿Qué estaba haciendo la aplicación durante la demora?</th><td>Java Flight Recorder y Java Mission Control</td><td>Bajo</td></tr><tr><th scope="row">¿Qué ocupa el heap ahora?</th><td><code>jcmd &lt;pid&gt; GC.class_histogram</code></td><td>Alto: recorre el heap</td></tr><tr><th scope="row">¿En qué están los hilos?</th><td><code>jcmd &lt;pid&gt; Thread.print</code></td><td>Medio</td></tr><tr><th scope="row">¿Cuánta memoria hay fuera del heap?</th><td><code>jcmd &lt;pid&gt; VM.native_memory summary</code></td><td>Medio; requiere activarlo al inicio</td></tr><tr><th scope="row">¿Quién retiene estos objetos?</th><td>Heap dump con Eclipse MAT</td><td>Alto: pausa y archivo grande</td></tr></tbody>
+            </table></div>
+          </figure><p>Los niveles de impacto de <code>jcmd</code> son los que indica su documentación. El histograma y el heap dump provocan una recolección completa, salvo que se use la opción <code>-all</code>. En un servicio con tráfico conviene retirar primero el pod del balanceo.</p><p>JConsole y VisualVM son útiles en desarrollo. En producción, JFR suele ser más apropiado, porque registra eventos de la propia JVM y permite analizarlos después.</p><figure class="article__code">
+            <figcaption>Comandos sobre un pod (ilustrativos; la imagen debe incluir las herramientas del JDK)</figcaption>
+            <pre tabindex="0"><code class="language-bash"># Grabar cinco minutos durante el problema
+kubectl exec deploy/payments -- jcmd 1 JFR.start name=p99 settings=profile \
+  duration=5m filename=/dumps/p99.jfr
+
+# Dos histogramas separados en el tiempo: interesa la diferencia
+kubectl exec deploy/payments -- jcmd 1 GC.class_histogram &gt; histo-1.txt
+sleep 600
+kubectl exec deploy/payments -- jcmd 1 GC.class_histogram &gt; histo-2.txt
+
+# Motivo del último reinicio
+kubectl get pod -l app=payments \
+  -o jsonpath='{.items[*].status.containerStatuses[*].lastState.terminated.reason}'</code></pre>
+          </figure><p>Con varias réplicas, <code>deploy/payments</code> elige un pod. Para comparar dos histogramas hay que indicar el mismo nombre de pod en ambos.</p><p>La comparación de histogramas es una técnica simple y efectiva. En el programa con fuga, separados por poco más de un segundo:</p><figure class="article__table">
+            <figcaption>Crecimiento entre dos histogramas</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Crecimiento entre dos histogramas"><table>
+              <thead><tr><th scope="col">Clase</th><th scope="col">Instancias, primera muestra</th><th scope="col">Instancias, segunda muestra</th></tr></thead>
+              <tbody><tr><th scope="row"><code>byte[]</code></th><td>118.827</td><td>209.527</td></tr><tr><th scope="row"><code>ConcurrentHashMap$Node</code></th><td>56.563</td><td>101.913</td></tr><tr><th scope="row"><code>IdempotencyEntry</code></th><td>55.501</td><td>100.851</td></tr></tbody>
+            </table></div>
+          </figure><p><code>byte[]</code> encabeza casi cualquier histograma de Java y, por sí solo, no dice mucho. Lo revelador es que una clase propia, <code>IdempotencyEntry</code>, crezca al mismo ritmo que los nodos de un mapa. Eso indica qué buscar en el código.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="caso-practico-latencia-p99-memoria-en-aumento-y-reinicios">Caso práctico: latencia P99, memoria en aumento y reinicios</h2>
+          
+          
+          
+          
+          <p>El escenario es ficticio. Un servicio de pagos con Spring Boot, desplegado en Kubernetes, muestra un P99 creciente, consumo elevado de memoria, pausas frecuentes y reinicios ocasionales. El P50 se mantiene estable.</p><h3>1. Observar antes de intervenir</h3><p>Cuatro preguntas delimitan el problema. ¿Cuál fue el motivo de los reinicios: <code>OOMKilled</code>, <code>OutOfMemoryError</code> o una liveness probe fallida? ¿Las pausas coinciden en el tiempo con los picos de latencia? ¿Cuánta memoria queda ocupada después de cada recolección? ¿Cambió algo, como una versión, el tráfico o la configuración?</p><p>Con Micrometer y Prometheus, las series relevantes son <code>jvm_gc_pause_seconds</code>, <code>jvm_gc_live_data_size_bytes</code>, <code>jvm_memory_used_bytes</code> por área y <code>jvm_gc_memory_allocated_bytes_total</code>. Del lado del contenedor, <code>container_memory_working_set_bytes</code> contra su límite.</p><h3>2. Formular hipótesis que se puedan descartar</h3><figure class="article__table">
+            <figcaption>Hipótesis y evidencia que las distingue</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Hipótesis y evidencia que las distingue"><table>
+              <thead><tr><th scope="col">Hipótesis</th><th scope="col">Qué se esperaría ver</th><th scope="col">Qué la descartaría</th></tr></thead>
+              <tbody><tr><th scope="row">Fuga en el heap</th><td>El piso posterior a cada GC sube de forma sostenida</td><td>Piso estable bajo carga constante</td></tr><tr><th scope="row">Heap insuficiente para la carga</th><td>Piso alto pero estable, recolecciones muy seguidas</td><td>Abundante espacio libre después de cada GC</td></tr><tr><th scope="row">Asignación excesiva</th><td>Piso bajo, muchas recolecciones jóvenes, tasa de asignación en aumento</td><td>Tasa de asignación sin cambios</td></tr><tr><th scope="row">Memoria nativa</th><td>El contenedor crece y el heap no; <code>OOMKilled</code></td><td>Ambos crecen juntos</td></tr><tr><th scope="row">La causa no es el GC</th><td>Picos de latencia sin pausas coincidentes</td><td>Correlación temporal clara</td></tr></tbody>
+            </table></div>
+          </figure><p>La última fila es la que más se omite. Un pool de conexiones agotado, un bloqueo en la base de datos o la limitación de CPU del contenedor también elevan el P99 sin afectar el P50.</p><h3>3. Reunir evidencia</h3><p>Supongamos que el motivo de los reinicios es <code>OutOfMemoryError</code> y que el piso sube unos 40 MB por hora, con independencia del tráfico nocturno. La evidencia apunta a una fuga. Dos histogramas sobre el mismo pod muestran el crecimiento de una clase propia. Un heap dump abierto con Eclipse MAT permite recorrer el camino desde esa clase hasta la raíz que la retiene: un mapa estático.</p><h3>4. Identificar la causa</h3><p>El mapa guarda las respuestas de los pagos para detectar duplicados. Se incorporó como optimización y nadie definió cuándo se eliminaban las entradas. La causa técnica es la falta de límite. La causa de fondo es que una decisión sobre idempotencia quedó resuelta como un detalle de implementación.</p><h3>5. Diseñar un experimento</h3><p>Se reproduce en un ambiente de pruebas, con la misma imagen, los mismos límites y una carga constante. Se compara la versión actual con la corregida, cambiando una sola variable. El criterio se escribe antes de ejecutar: <em>después del calentamiento, el piso posterior a cada recolección no debe crecer durante dos horas de carga sostenida</em>.</p><h3>6. Aplicar el cambio adecuado</h3><p>Mover el registro a la base de datos corrige la causa. Si el despliegue va a demorar, aumentar el heap puede ser una mitigación razonable, siempre que se registre como tal y con fecha de vencimiento. Cambiar el recolector no ayudaría: ZGC tampoco puede liberar objetos alcanzables.</p><p>Con otra hipótesis confirmada, la respuesta sería diferente:</p><ul class="article__list"><li><strong>Heap insuficiente:</strong> aumentar el heap y el límite del contenedor, manteniendo el margen para memoria nativa.</li><li><strong>Asignación excesiva:</strong> usar los eventos de asignación de JFR para encontrar el código que la genera antes de tocar parámetros.</li><li><strong>Pausas largas con heap sano:</strong> ajustar el objetivo de pausa de G1 o evaluar ZGC. La guía de Oracle desaconseja fijar el tamaño de la generación joven con <code>-Xmn</code>, porque anula el control de pausas.</li></ul><h3>7. Verificar el resultado</h3><p>Se despliega en una fracción de las instancias y se comparan las mismas métricas del primer paso, con tráfico equivalente. El P99 es el resultado que importa al negocio. El piso posterior a cada recolección demuestra que se corrigió la causa.</p><h3>8. Decidir el rollback de antemano</h3><p>Las condiciones se definen antes del despliegue. Por ejemplo: revertir si la tasa de error supera el umbral acordado, si el P99 empeora respecto del grupo de control o si aparecen duplicados. El último criterio no es de rendimiento y es el más importante, porque el cambio modifica la detección de pagos repetidos.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="parametros-que-se-puede-decir-sin-medir">Parámetros: qué se puede decir sin medir</h2>
+          
+          
+          
+          
+          <p>La guía de Oracle para G1 recomienda usarlo con su configuración por defecto, definir un tamaño máximo de heap y, si hace falta, ajustar el objetivo de pausa. Es un buen resumen de cuánto conviene intervenir al comienzo.</p><figure class="article__table">
+            <figcaption>Parámetros frecuentes y la pregunta previa a cada uno</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Parámetros frecuentes y la pregunta previa a cada uno"><table>
+              <thead><tr><th scope="col">Parámetro</th><th scope="col">Para qué sirve</th><th scope="col">Pregunta previa</th></tr></thead>
+              <tbody><tr><th scope="row"><code>-Xmx</code> o <code>-XX:MaxRAMPercentage</code></th><td>Limitar el heap</td><td>¿Cuánta memoria usa el proceso fuera del heap?</td></tr><tr><th scope="row"><code>-Xms</code> igual a <code>-Xmx</code></th><td>Evitar que el heap cambie de tamaño</td><td>¿El consumo fijo es aceptable para la densidad del cluster?</td></tr><tr><th scope="row"><code>-XX:MaxGCPauseMillis</code></th><td>Cambiar el objetivo de pausa de G1</td><td>¿Las pausas explican la latencia? Un objetivo menor suele costar throughput</td></tr><tr><th scope="row"><code>-XX:MaxMetaspaceSize</code></th><td>Acotar los metadatos de clases</td><td>¿Hay crecimiento de clases cargadas?</td></tr><tr><th scope="row"><code>-Xss</code></th><td>Cambiar el stack de cada hilo</td><td>¿Cuántos hilos de plataforma hay?</td></tr></tbody>
+            </table></div>
+          </figure><p>Copiar los parámetros de otro servicio traslada también supuestos que nadie documentó. Cada parámetro distinto del valor por defecto debería tener al lado el motivo y la medición que lo justificó.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="como-trasladarlo-al-equipo">Cómo trasladarlo al equipo</h2>
+          
+          
+          
+          
+          <p>La mayoría de los equipos no necesita especialistas en Garbage Collection. Necesita que el diagnóstico no dependa de una sola persona. Algunas medidas con buena relación entre esfuerzo y beneficio:</p><ul class="article__list"><li>Incluir en la plantilla de servicios el recolector explícito, el log de GC y el heap dump ante <code>OutOfMemoryError</code>. Durante un incidente ya es tarde para activarlos.</li><li>Alertar sobre la tendencia del piso posterior a cada recolección, y no solo sobre el porcentaje de heap usado, que sube y baja en condiciones normales.</li><li>Preguntar, en la revisión de cualquier caché o colección estática, quién elimina las entradas y cuándo.</li><li>Ensayar una vez el diagnóstico completo con un programa que tenga una fuga conocida, como el de este artículo.</li></ul><p>Al explicar el tema a otra persona del equipo, suele funcionar mejor empezar por dos logs, uno con el piso estable y otro creciente, y preguntar qué diferencia se observa. La teoría de las generaciones se entiende con más facilidad cuando ya hay algo que explicar.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="preguntas-para-una-entrevista-o-una-revision-tecnica">Preguntas para una entrevista o una revisión técnica</h2>
+          
+          
+          
+          
+          <h3>¿Cómo funciona el Garbage Collector?</h3><p><strong>Respuesta.</strong> Determina qué objetos son alcanzables desde un conjunto de raíces, como las variables de los hilos y los campos estáticos, y recupera el espacio del resto. La mayoría de los recolectores de HotSpot separa los objetos por edad, porque casi todos mueren jóvenes. G1 divide el heap en regiones, recolecta las jóvenes con pausas breves, marca las viejas en forma concurrente y recupera primero las que tienen más basura.</p><p><strong>Repregunta.</strong> ¿Por qué el costo de una recolección joven depende de los objetos que sobreviven?</p><h3>¿Puede haber una fuga de memoria en Java?</h3><p><strong>Respuesta.</strong> Sí. El recolector libera lo inalcanzable, y una fuga consiste en objetos innecesarios que siguen referenciados, por ejemplo desde un mapa estático sin límite. Se reconoce porque la memoria ocupada después de cada recolección crece de forma sostenida. Lo confirmaría comparando dos histogramas y buscando en un heap dump el camino hasta la raíz.</p><p><strong>Repregunta.</strong> ¿Cómo se distingue de un heap que es chico para la carga?</p><h3>El pod se reinicia con OOMKilled y el heap está al 60 %. ¿Qué revisaría?</h3><p><strong>Respuesta.</strong> <code>OOMKilled</code> lo produce el kernel cuando el contenedor supera su límite, así que miraría la memoria total del proceso. Si el heap está bien, el crecimiento está en la memoria nativa: hilos, Metaspace, direct buffers o bibliotecas nativas. Activaría Native Memory Tracking en un ambiente de prueba. Subir <code>-Xmx</code> sin cambiar el límite reduciría el margen.</p><p><strong>Repregunta.</strong> ¿Qué podría consumir memoria sin aparecer en Native Memory Tracking?</p><h3>¿Qué experiencia tiene con tuning de la JVM?</h3><p><strong>Respuesta honesta para quien conoce los mecanismos y todavía no hizo tuning avanzado en producción.</strong> Conozco el modelo de memoria, sé leer un log de GC y usar JFR, y practiqué el diagnóstico en un laboratorio. No ajusté un recolector en un sistema de alta exigencia. Ante un caso real empezaría por verificar si el GC explica la latencia, descartaría una fuga y cambiaría un parámetro por vez, con una medición antes y después y un criterio de rollback. Si el caso excediera mi experiencia, buscaría a alguien que la tuviera.</p><p><strong>Repregunta.</strong> ¿Qué evidencia lo convencería de que el problema no es el GC?</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="ejercicio-de-consolidacion">Ejercicio de consolidación</h2>
+          
+          
+          
+          
+          <p>Escribir un programa que acumule objetos en una colección estática y ejecutarlo con <code>-Xmx256m</code>, <code>-Xlog:gc</code> y <code>-XX:+HeapDumpOnOutOfMemoryError</code>.</p><ol class="article__list"><li>Antes de ejecutarlo, escribir qué se espera ver en el log.</li><li>Tomar dos histogramas con <code>jcmd</code> y explicar qué clase crece.</li><li>Abrir el heap dump en Eclipse MAT y encontrar el camino hasta la raíz.</li><li>Repetir con <code>-Xmx512m</code>. ¿Se corrigió el problema?</li><li>Repetir con <code>-XX:+UseZGC -XX:+ZGenerational</code>. ¿Cambió el resultado final?</li><li>Corregir la retención y mostrar, con el log, que el piso es estable.</li></ol><p><em>Criterio para considerarlo aprendido:</em> poder explicar en dos minutos, con los logs a la vista y sin apuntes, por qué los pasos 4 y 5 no corrigen la causa.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="glosario">Glosario</h2>
+          
+          
+          
+          
+          <figure class="article__table">
+            <figcaption>Términos usados en el artículo</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Términos usados en el artículo"><table>
+              <thead><tr><th scope="col">Término</th><th scope="col">Significado</th></tr></thead>
+              <tbody><tr><th scope="row">Allocation rate</th><td>Cantidad de memoria que la aplicación solicita por unidad de tiempo</td></tr><tr><th scope="row">Evacuation failure</th><td>Situación en la que G1 no encuentra espacio para copiar los objetos vivos</td></tr><tr><th scope="row">Footprint</th><td>Memoria total que utiliza el proceso</td></tr><tr><th scope="row">GC Root</th><td>Punto de partida desde el cual el recolector determina qué está vivo</td></tr><tr><th scope="row">IHOP</th><td>Umbral de ocupación que inicia el marcado concurrente en G1</td></tr><tr><th scope="row">JFR</th><td>Java Flight Recorder, registro de eventos integrado en la JVM</td></tr><tr><th scope="row">Metaspace</th><td>Memoria nativa donde HotSpot guarda los metadatos de las clases</td></tr><tr><th scope="row">NMT</th><td>Native Memory Tracking, seguimiento de la memoria que la JVM usa internamente</td></tr><tr><th scope="row">Promoción</th><td>Traslado de un objeto a la generación vieja</td></tr></tbody>
+            </table></div>
+          </figure>
+          
+        </section>
+        <section>
+          
+          <h2 id="referencias">Referencias</h2>
+          
+          
+          
+          
+          <ul class="article__list"><li>Oracle. <a href="https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html" target="_blank" rel="noopener noreferrer">Java Virtual Machine Specification 21, capítulo 2</a> y <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-12.html" target="_blank" rel="noopener noreferrer">Java Language Specification 21, capítulo 12</a>.</li><li>Oracle. HotSpot Garbage Collection Tuning Guide 21: <a href="https://docs.oracle.com/en/java/javase/21/gctuning/available-collectors.html" target="_blank" rel="noopener noreferrer">Available Collectors</a>, <a href="https://docs.oracle.com/en/java/javase/21/gctuning/garbage-first-g1-garbage-collector1.html" target="_blank" rel="noopener noreferrer">Garbage-First (G1)</a> y <a href="https://docs.oracle.com/en/java/javase/21/gctuning/garbage-first-garbage-collector-tuning.html" target="_blank" rel="noopener noreferrer">G1 Tuning</a>.</li><li>Oracle. <a href="https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html" target="_blank" rel="noopener noreferrer">Comando java</a>, <a href="https://docs.oracle.com/en/java/javase/21/docs/specs/man/jcmd.html" target="_blank" rel="noopener noreferrer">comando jcmd</a>, <a href="https://docs.oracle.com/en/java/javase/21/vm/native-memory-tracking.html" target="_blank" rel="noopener noreferrer">Native Memory Tracking</a> y <a href="https://docs.oracle.com/en/java/javase/21/troubleshoot/troubleshooting-memory-leaks.html" target="_blank" rel="noopener noreferrer">Troubleshoot Memory Leaks</a>.</li><li>Oracle. API de Java 21: <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ref/package-summary.html" target="_blank" rel="noopener noreferrer">java.lang.ref</a> y <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/System.html" target="_blank" rel="noopener noreferrer">System.gc</a>.</li><li>OpenJDK, G1: <a href="https://openjdk.org/jeps/248" target="_blank" rel="noopener noreferrer">JEP 248</a> (por defecto en servidores) y <a href="https://openjdk.org/jeps/523" target="_blank" rel="noopener noreferrer">JEP 523</a> (por defecto en todos los entornos).</li><li>OpenJDK, ZGC: <a href="https://openjdk.org/jeps/439" target="_blank" rel="noopener noreferrer">JEP 439</a>, <a href="https://openjdk.org/jeps/474" target="_blank" rel="noopener noreferrer">JEP 474</a> y <a href="https://openjdk.org/jeps/490" target="_blank" rel="noopener noreferrer">JEP 490</a>.</li><li>OpenJDK, Shenandoah: <a href="https://openjdk.org/jeps/379" target="_blank" rel="noopener noreferrer">JEP 379</a> y <a href="https://openjdk.org/jeps/521" target="_blank" rel="noopener noreferrer">JEP 521</a>.</li><li>OpenJDK. <a href="https://openjdk.org/jeps/328" target="_blank" rel="noopener noreferrer">JEP 328: Flight Recorder</a> y <a href="https://openjdk.org/jeps/421" target="_blank" rel="noopener noreferrer">JEP 421: Deprecate Finalization for Removal</a>.</li><li>Kubernetes. <a href="https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/" target="_blank" rel="noopener noreferrer">Resource Management for Pods and Containers</a> y <a href="https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/" target="_blank" rel="noopener noreferrer">Assign Memory Resources</a>.</li><li>Eclipse Foundation. <a href="https://eclipse.dev/mat/" target="_blank" rel="noopener noreferrer">Memory Analyzer (MAT)</a>.</li></ul>
+          
+        </section>
+      
+      <p class="article__takeaway">En síntesis: el Garbage Collector resuelve la liberación de memoria y deja en manos del equipo la decisión sobre qué retener. Ante un problema de latencia o de memoria, el orden que mejor funciona es observar el piso después de cada recolección, separar el heap del resto del proceso, formular hipótesis que se puedan descartar y cambiar una variable por vez.</p>
+      
+      <aside class="article__linkedin" aria-labelledby="article-linkedin-title">
+      <svg class="article__linkedin-icon" aria-hidden="true" viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+      <div>
+        <p class="article__conversation-label">Sigamos en LinkedIn</p>
+        <h2 id="article-linkedin-title">¿Te sirvió este artículo? Conectemos en LinkedIn</h2>
+        <p>Ahí comparto cada artículo nuevo, notas cortas sobre arquitectura, IA aplicada y liderazgo de equipos, y las conversaciones que surgen a partir de ellos.</p>
+        <a class="btn btn--primary js-track-linkedin" href="https://www.linkedin.com/in/juliancardozoviggiano/" target="_blank" rel="noopener noreferrer">Seguir en LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </aside>
+      <aside class="article__conversation">
+      <p class="article__conversation-label">Continuemos la conversación</p>
+      <h2>¿Estás diseñando una arquitectura parecida? Podemos contrastar decisiones y trade-offs.</h2>
+      <p>Si este tema se relaciona con tu producto, equipo o investigación, escribime. Respondo personalmente y sin compromiso comercial.</p>
+      <a class="btn btn--primary js-track-conversation" href="mailto:julian.cardozo.viggiano@gmail.com?subject=Conversaci%C3%B3n%20sobre%3A%20Memoria%20y%20Garbage%20Collection%20en%20la%20JVM%3A%20c%C3%B3mo%20funcionan%20y%20c%C3%B3mo%20diagnosticarlas%20en%20producci%C3%B3n&amp;body=%C2%BFEst%C3%A1s%20dise%C3%B1ando%20una%20arquitectura%20parecida%3F%20Podemos%20contrastar%20decisiones%20y%20trade-offs.%0A%0ALlegu%C3%A9%20desde%20el%20art%C3%ADculo%3A%20Memoria%20y%20Garbage%20Collection%20en%20la%20JVM%3A%20c%C3%B3mo%20funcionan%20y%20c%C3%B3mo%20diagnosticarlas%20en%20producci%C3%B3n%0Ahttps%3A%2F%2Fjuliancardozo.github.io%2Fblog%2Fjvm-memoria-garbage-collection-tuning%2F">Escribirme sobre este tema</a>
+    </aside>
+    </div>
+  </div>
+  <section class="shell article__related" aria-labelledby="related-articles-title">
+    <p class="section__eyebrow">Seguir leyendo</p>
+    <h2 id="related-articles-title">Artículos relacionados</h2>
+    <ul>
+      <li data-cat="arquitectura-plataforma"><a href="/blog/mas-alla-de-spring-boot-fundamentos-java-technical-lead/" class="js-track-related-article">
+        <span class="cat-label" data-cat="arquitectura-plataforma">Arquitectura y plataforma</span>
+        <strong>Más allá de Spring Boot: los fundamentos de Java que sostienen las decisiones de un Technical Lead</strong>
+        <small>Qué hay debajo de las abstracciones de Java y Spring Boot, con una plataforma de pagos ficticia como caso: igualdad, memoria, concurrencia, inyección de dependencias, @Transactional, N+1 y recuperación de eventos en Kafka. Incluye resultados de pruebas ejecutadas, ejercicios y preguntas de entrevista.</small>
+      </a></li><li data-cat="arquitectura-plataforma"><a href="/blog/quarkus-java-cloud-native-equipos-spring/" class="js-track-related-article">
+        <span class="cat-label" data-cat="arquitectura-plataforma">Arquitectura y plataforma</span>
+        <strong>Quarkus para equipos Java: qué cambia cuando el framework arranca en el build</strong>
+        <small>Una lectura técnica de la documentación de Quarkus 3.40 pensada para equipos que vienen de Spring: el modelo de arranque en tiempo de compilación, la comparación oficial entre JVM, caché AOT y ejecutable nativo, Dev Services y testing continuo, la capa de compatibilidad con Spring y sus límites, y un plan para evaluarlo sin reescribir un sistema.</small>
+      </a></li><li data-cat="arquitectura-plataforma"><a href="/blog/arquitectura-orientada-eventos-kafka-spring-boot-aws/" class="js-track-related-article">
+        <span class="cat-label" data-cat="arquitectura-plataforma">Arquitectura y plataforma</span>
+        <strong>Arquitectura orientada a eventos en producción: lo que hay que decidir antes de publicar el primer mensaje</strong>
+        <small>Publicar un evento en Kafka es sencillo; sostener en producción un sistema que depende de él, no tanto. Este artículo recorre las decisiones que más pesan con Java, Spring Boot y AWS (idempotencia, reintentos, consistencia eventual, particiones, observabilidad) y los estándares que un Technical Lead o Engineering Manager puede acordar con sus equipos.</small>
+      </a></li>
+    </ul>
+    <p class="article__related-more">
+      <a href="/blog/?categoria=arquitectura-plataforma#articulos" class="js-track-related-category">Más artículos de Arquitectura y plataforma <span aria-hidden="true">→</span></a>
+      <a href="/temas/plataforma-arquitectura/" class="js-track-pillar-hub">Ruta de lectura: Platform Engineering y arquitectura <span aria-hidden="true">→</span></a>
+    </p>
+  </section>
+</article><script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs';
+  const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  mermaid.initialize({ startOnLoad: true, theme: dark ? 'dark' : 'neutral', securityLevel: 'strict', fontFamily: 'Helvetica, Arial, sans-serif', themeVariables: dark ? { fontSize: '15px', edgeLabelBackground: '#161a1f', textColor: '#e9eaed' } : { fontSize: '15px' }, flowchart: { padding: 16 } });
+</script>
+</main>
+<footer class="site-footer">
+  <div class="shell site-footer__inner">
+    <p class="site-footer__name">Julián Cardozo · 2026</p>
+    <p class="site-footer__note">Sitio estático sin frameworks ni dependencias: HTML, CSS y un generador propio en Node.</p>
+    <ul class="site-footer__links">
+      <li><a href="/portfolio/">Portfolio</a></li>
+      <li><a href="/newsletter/">Newsletter</a></li>
+      <li><a href="/privacidad/">Privacidad</a></li>
+      <li><a href="https://github.com/juliancardozo" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li><a class="js-track-linkedin" href="https://www.linkedin.com/in/juliancardozoviggiano/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="mailto:julian.cardozo.viggiano@gmail.com">Email</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

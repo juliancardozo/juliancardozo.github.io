@@ -552,6 +552,7 @@ export const en = {
     defaultContext: 'Professional profile',
     viewRepo: 'View repository',
     architectureLabel: 'Reference architecture',
+    tocLabel: 'In this article',
     checkLabel: 'Check yourself',
     followLinkedin: 'Follow me on LinkedIn',
     linkedin: {

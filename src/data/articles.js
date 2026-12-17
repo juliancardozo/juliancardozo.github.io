@@ -6,6 +6,2287 @@ import { categories } from './categories.js';
 
 const articleEntries = [
   {
+    slug: 'internal-developer-platform-ai-native-agentes',
+    seoTitle: 'Internal Developer Platform AI-native: qué cambia con los agentes',
+    seoDescription: 'Qué es una Internal Developer Platform AI-native, qué se reutiliza de una IDP existente y qué hay que agregar. Análisis de cinco artículos de 2026 y lecciones del dominio de pagos.',
+    title: 'Internal Developer Platform AI-native: qué cambia cuando los agentes también usan la plataforma',
+    description: 'Análisis de cinco artículos publicados en 2026 sobre plataformas internas preparadas para agentes de IA: en qué coinciden, dónde difieren y qué evidencia aportan. Incluye un mapa de lo que se reutiliza, se adapta y se agrega a una plataforma existente, un contrato de ejemplo y una lectura desde el dominio de pagos.',
+    category: 'Arquitectura y plataforma',
+    tags: ['Platform Engineering', 'IA', 'Agentes', 'Arquitectura'],
+    date: '2026-12-17',
+    readingTime: '15 min de lectura',
+    projectSlug: '',
+    relatedSlugs: [
+      'plataforma-para-agentes-de-ia-7-capas',
+      'developer-experience-ia-friccion-plataforma',
+      'webhooks-pagos-maquinas-de-estado',
+    ],
+    contextLabel: 'Análisis de cinco fuentes · experiencia en Plataforma y pagos',
+    sourceUrl: '',
+    toc: true,
+    lead: 'Una Internal Developer Platform (IDP) se diseñó para una persona que abre un portal, elige una plantilla y sigue un camino recomendado. Los agentes de IA piden lo mismo (ambientes, despliegues, permisos, información) por otra vía y a otro ritmo. Este artículo analiza cinco textos publicados en 2026 sobre plataformas AI-native, compara lo que proponen con lo que demuestran y suma una lectura propia: buena parte de los controles que hoy se discuten para agentes ya se resolvió, con otros nombres, en los sistemas de pago.',
+    sections: [
+      {
+        title: 'Resumen',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              'Las cinco fuentes tratan a los agentes como usuarios de la plataforma, y ninguna propone construir una separada para ellos. Cuatro piden además una identidad propia para cada agente o tarea; el caso de Cloudflare describe atribución por usuario.',
+              'Una IDP madura ya tiene catálogo, pipelines, políticas y observabilidad. Lo que suele faltar son contratos legibles por máquinas, identidad por tarea y registro de quién actuó en nombre de quién.',
+              'Los controles tienen que aplicarse fuera del modelo. Una instrucción en un prompt orienta al agente, pero no le impide actuar.',
+              'La evidencia pública muestra adopción y volumen. Sobre calidad y estabilidad, las fuentes analizadas aportan pocos datos.',
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Las cinco fuentes',
+        paragraphs: [
+          'La selección busca puntos de vista distintos: una definición, un modelo conceptual, un modelo de madurez, una guía de diseño y un caso real. Cuatro de los cinco textos fueron escritos desde empresas que venden productos o servicios relacionados con el tema, un dato a tener en cuenta al leer sus conclusiones.',
+        ],
+        blocks: [
+          {
+            type: 'table',
+            caption: 'Qué aporta cada artículo y con qué cautela leerlo',
+            head: ['Fuente', 'Qué aporta', 'Cautela'],
+            rows: [
+              [
+                'Johnbosco Ejiofor, Platform Engineering (agosto)',
+                'Una definición de IDP AI-native apoyada en identidad, guardrails y orquestación',
+                'Es una síntesis de prácticas y productos, sin un caso medido',
+              ],
+              [
+                'Lakmal Warusawithana, blog de la CNCF (julio)',
+                'Un modelo en el que aplicaciones, recursos y agentes son entidades de primera clase, con el contexto como base',
+                'Publicación de un miembro (WSO2), que usa OpenChoreo como ejemplo',
+              ],
+              [
+                'Kaspar von Grünberg, Weave Intelligence (septiembre)',
+                'Cuatro niveles de autonomía y tres tipos de camino: probabilístico, determinístico e híbrido',
+                'Propone una categoría nueva, sobre la que la firma publica investigación y guías',
+              ],
+              [
+                'Shamieh, Benyaminov y Eastham, Datadog (agosto)',
+                'La guía de diseño más concreta: contratos, despacho de tareas, puntos de control y límites de reintento',
+                'Los ejemplos usan productos propios',
+              ],
+              [
+                'Thakur, Roe-Meschke y Bhatia, Cloudflare (abril)',
+                'Un caso en producción, con arquitectura y cifras de uso',
+                'La plataforma funciona sobre los productos que la empresa vende',
+              ],
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Qué significa "AI-native" en una plataforma interna',
+        paragraphs: [
+          'El término se usa con significados distintos. Agregar un asistente conversacional al portal mejora la búsqueda, pero la plataforma sigue pensada para una persona que lee la respuesta y actúa. Ejiofor propone un criterio más exigente: una IDP AI-native combina herramientas y plantillas accesibles por máquinas con identidades únicas, mínimo privilegio, políticas que se aplican de forma efectiva, orquestación, supervisión humana y observabilidad de punta a punta.',
+          'Una forma práctica de distinguirlas es preguntar quién puede completar una tarea. En una **IDP con asistente**, el agente explica cómo pedir un ambiente. En una **IDP AI-native**, el agente puede pedirlo con su propia identidad, dentro de un límite conocido, y el pedido queda registrado igual que el de cualquier integrante del equipo.',
+          'El artículo de la CNCF agrega un matiz relevante para la arquitectura: portal, línea de comandos, API y MCP (Model Context Protocol) son interfaces distintas sobre la misma plataforma. Cambia la puerta de entrada y se mantienen las reglas. Von Grünberg prefiere un nombre nuevo, Agentic Engineering Platform, aunque la presenta como evolución de la IDP y advierte que, sin una buena IDP, conviene no empezar por ahí.',
+        ],
+      },
+      {
+        title: 'Qué se reutiliza, qué se adapta y qué se agrega',
+        paragraphs: [
+          'Para un equipo de Plataforma con años de trabajo acumulado, la pregunta útil es cuánto de lo existente sirve. La siguiente tabla combina las propuestas de las cinco fuentes con un criterio propio de clasificación.',
+        ],
+        blocks: [
+          {
+            type: 'table',
+            caption: 'De una IDP existente a una AI-native (elaboración propia a partir de las fuentes)',
+            head: ['Capacidad', 'Situación', 'Qué cambia con agentes'],
+            rows: [
+              ['CI/CD y quality gates', 'Se reutiliza', 'Pasan a ser el control principal sobre un resultado probabilístico'],
+              ['Políticas como código', 'Se reutiliza', 'Se evalúan también en cada llamada a una herramienta'],
+              ['Catálogo de servicios', 'Se adapta', 'De referencia para personas a dato que habilita o bloquea una acción'],
+              ['Golden paths', 'Se adapta', 'Del formulario al contrato: entradas tipadas, límites y errores interpretables'],
+              ['Observabilidad', 'Se adapta', 'Suma trazas de modelo y herramientas, costo por tarea y rechazos de políticas'],
+              ['Documentación', 'Se adapta', 'Convenciones breves y versionadas en cada repositorio, por ejemplo en `AGENTS.md`'],
+              ['Identidad', 'Se agrega', 'Identidad propia por agente y credenciales que vencen con la tarea'],
+              ['Despacho de tareas', 'Se agrega', 'Un paso explícito entre la señal y la ejecución'],
+              ['Entorno aislado', 'Se agrega', 'Sandbox con red, archivos y tiempo restringidos'],
+              ['Gateway de modelos', 'Se agrega', 'Punto único para claves, ruteo, costos y retención de datos'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'El catálogo merece atención especial. Para una persona, un dueño desactualizado es una molestia: pregunta en un canal y sigue. Para un agente, según Datadog, ese mismo error puede enviar una aprobación al equipo equivocado o llevarlo a subestimar el impacto de un cambio. La recomendación es que, si el dato falta o es contradictorio, el camino limite al agente a operaciones de lectura, pida revisión humana o bloquee la acción.',
+          },
+        ],
+      },
+      {
+        title: 'El golden path como contrato',
+        paragraphs: [
+          'Un formulario guía a una persona con textos de ayuda y opciones limitadas. Un agente necesita esa información en forma estructurada. Datadog enumera lo que debería declarar cada acción: descripción clara, entradas y salidas tipadas, esquemas versionados, límites y categorías de error legibles por máquinas, efectos secundarios, precondiciones y requisitos de aprobación.',
+        ],
+        blocks: [
+          {
+            type: 'code',
+            caption: 'Contrato ilustrativo para crear un ambiente efímero (ejemplo propio, sin relación con un producto)',
+            lang: 'yaml',
+            text: `name: create-ephemeral-environment
+version: 1.2.0
+description: Crea un ambiente temporal para validar un cambio de un servicio.
+input:
+  service: { type: string, source: catalog }   # debe existir y tener dueño
+  commit: { type: string }
+  ttl_hours: { type: integer, max: 24 }
+  idempotency_key: { type: string, required: true }
+preconditions:
+  - catalog.owner_verified
+  - task.scope_includes(service)
+side_effects: [creates_infrastructure, generates_cost]
+limits:
+  concurrent_per_task: 2
+  timeout_minutes: 15
+data_policy: synthetic_only        # sin copias de datos productivos
+approval: none                     # producción usa otro contrato
+errors:
+  INVALID_INPUT: { retryable: false, action: fix_input }
+  RATE_LIMITED: { retryable: true, action: wait }
+  POLICY_DENIED: { retryable: false, action: stop_and_escalate }`,
+          },
+          {
+            type: 'p',
+            text: 'La lista de errores suele recibir menos atención de la que necesita. Un agente que recibe un "500" genérico tiende a probar de nuevo. Si la respuesta distingue entre un dato inválido, un límite temporal y una política que no se va a levantar, el paso siguiente deja de depender de la interpretación del modelo.',
+          },
+          {
+            type: 'p',
+            text: 'También conviene cuidar cuántas herramientas se exponen. Cloudflare cuenta que las 34 herramientas de su servidor MCP de GitLab consumían cerca de 15.000 tokens por solicitud, un 7,5% de una ventana de 200.000, antes de la primera pregunta. Lo resolvió en su portal de MCP, que reemplaza las definiciones individuales por dos herramientas: una para buscar y otra para ejecutar.',
+          },
+        ],
+      },
+      {
+        title: 'De la señal al cambio: el despacho de una tarea',
+        paragraphs: [
+          'Una alerta, un ticket o un aviso de seguridad indican que puede haber trabajo. Datadog insiste en que esa señal no autoriza a ejecutarlo. Entre ambas cosas propone un paso de despacho que verifica el origen, reúne el contexto, asigna una identidad a la tarea y otorga solo las capacidades necesarias.',
+        ],
+        blocks: [
+          {
+            type: 'mermaid',
+            caption: 'Recorrido de una tarea delegada a un agente',
+            text: `flowchart TD
+  S["Señal<br/>alerta, ticket o pedido"] --> D["Despacho<br/>valida origen y alcance,<br/>asigna identidad y credencial temporal"]
+  D --> A["Agente en sandbox<br/>propone un cambio"]
+  A --> G(["Controles<br/>pruebas, políticas, seguridad"])
+  G -- "falla y queda presupuesto" --> A
+  G -- "límite alcanzado" --> E["Escalar a una persona<br/>con la evidencia"]
+  G -- "aprueba, riesgo alto" --> P["Aprobación humana"]
+  G -- "aprueba, riesgo bajo" --> R["Aplicar y registrar"]
+  P --> R`,
+            description: 'La señal pasa por un despacho que valida origen, alcance y duplicados. La tarea recibe una identidad y credenciales temporales. El agente propone un cambio en un entorno aislado y los controles automáticos deciden si avanza, reintenta o escala. Los cambios de mayor riesgo requieren aprobación humana antes de aplicarse.',
+          },
+          {
+            type: 'p',
+            text: 'El diagrama separa dos tipos de paso. El agente interpreta, diagnostica y propone: es trabajo probabilístico. Las pruebas, las políticas y las aprobaciones deciden si el resultado avanza: son pasos determinísticos. El agente puede corregir lo que no pasó un control, pero no puede omitirlo ni declarar cumplida su propia condición de salida. Von Grünberg llama híbridos a estos caminos y ubica ahí las principales ganancias de productividad.',
+          },
+          {
+            type: 'p',
+            text: 'De esa separación se desprende una regla que Ejiofor resume así: los prompts no son controles de seguridad. Escribir "no modificar producción" influye en el comportamiento del modelo. No entregarle una credencial de producción lo impide.',
+          },
+        ],
+      },
+      {
+        title: 'Una lectura desde los sistemas de pago',
+        paragraphs: [
+          'Al trabajar en banca y medios de pago se aprende pronto que una operación puede repetirse, quedar a mitad de camino o terminar sin que nadie reciba la respuesta. Las recomendaciones para agentes describen problemas muy parecidos. En [MiCuota, un proyecto propio](/blog/webhooks-pagos-maquinas-de-estado/), cada cobro se modeló como una máquina de estados con idempotencia y un registro de eventos. El paralelo con una tarea de agente es directo.',
+        ],
+        blocks: [
+          {
+            type: 'table',
+            caption: 'Controles equivalentes entre un pago y una tarea de agente (elaboración propia)',
+            head: ['Problema', 'En un sistema de pagos', 'En una plataforma para agentes'],
+            rows: [
+              ['La solicitud se repite', 'Clave de idempotencia: el segundo intento devuelve el primer resultado', 'La misma clave en toda operación que modifica estado'],
+              ['No se sabe si se ejecutó', 'Consultar el estado antes de reintentar', 'Retomar desde el último punto de control, con la misma identidad de tarea'],
+              ['El proceso queda abierto', 'Estados finales explícitos: aprobado, rechazado, vencido', 'Completada, fallida, cancelada, vencida, escalada'],
+              ['Hay que explicar lo ocurrido', 'Ledger de eventos con origen y fecha', 'Auditoría con agente, recurso, política aplicada y resultado'],
+              ['Alguien actúa por otro', 'Consentimiento con alcance y vencimiento', 'Registro separado de quien actúa y quien delega'],
+              ['Quien inicia no debe aprobar', 'Segregación de funciones', 'El agente no aprueba su propio cambio'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'La comparación tiene un límite. Los estados de un pago se conocen de antemano, mientras que un agente elige su recorrido en cada ejecución. Por eso no alcanza con validar transiciones: también hay que acotar intentos, tiempo y gasto. Aun así, para equipos de fintech el punto de partida es favorable. Muchos de estos patrones ya están en sus servicios y pueden trasladarse a la plataforma interna.',
+          },
+          {
+            type: 'p',
+            text: 'El registro de la delegación es un buen ejemplo. Datadog cuenta que, cuando uno de sus agentes actúa a pedido de alguien, la auditoría guarda al agente como actor y a la persona como delegante. En un entorno regulado, esa diferencia permite responder quién hizo el cambio y con qué autoridad, dos preguntas que una clave compartida deja sin respuesta.',
+          },
+        ],
+      },
+      {
+        title: 'Qué muestra el caso de Cloudflare',
+        paragraphs: [
+          'Cloudflare publicó en abril el resultado de once meses de trabajo. En los 30 días anteriores, 3.683 personas habían usado herramientas de programación con IA: el 60% de la empresa y el 93% de Investigación y Desarrollo. Su portal interno reunía 13 servidores MCP con más de 182 herramientas detrás de un único acceso.',
+          'Tres decisiones resultan trasladables a organizaciones de otro tamaño:',
+        ],
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              '**Un punto de paso único desde el primer día.** Las solicitudes a los modelos pasan por un proxy propio. Al comienzo era más simple conectar los clientes directamente, pero ese punto permitió agregar después atribución por usuario, catálogo de modelos y permisos sin tocar cada equipo. Además, no hay claves de API en las computadoras.',
+              '**El catálogo antes que las herramientas.** El equipo explica que, para construir servidores MCP útiles, primero necesitó datos estructurados sobre servicios, dueños y dependencias. Los tenía en Backstage, con más de 2.000 servicios registrados.',
+              '**Contexto corto, revisado por sus dueños.** Generaron archivos `AGENTS.md` para unos 3.900 repositorios y los enviaron como merge requests. También advierten que un archivo desactualizado puede ser peor que no tenerlo.',
+            ],
+          },
+          {
+            type: 'p',
+            text: 'La cifra más difundida es el aumento de merge requests: el promedio móvil de cuatro semanas pasó de unas 5.600 a más de 8.700 por semana. Es una medida de actividad. El artículo no informa la evolución de defectos, incidentes o reversiones, de modo que no permite concluir que el software haya mejorado en la misma proporción.',
+          },
+          {
+            type: 'p',
+            text: 'La distinción importa porque el informe DORA 2025, basado en casi 5.000 respuestas, encontró una relación positiva entre adopción de IA y throughput, y una negativa con la estabilidad de las entregas. El mismo informe señala una correlación directa entre la calidad de la plataforma interna y la capacidad de obtener valor de la IA. Es una correlación, no una prueba de causa, pero apunta en la misma dirección que las cinco fuentes.',
+          },
+        ],
+      },
+      {
+        title: 'Cuánta autonomía y con qué condiciones',
+        paragraphs: [
+          'Von Grünberg distingue cuatro niveles según la participación humana y sostiene que la mayoría de las empresas está en el primero. La última columna es un agregado propio: la condición que debería cumplirse antes de avanzar.',
+        ],
+        blocks: [
+          {
+            type: 'table',
+            caption: 'Niveles de autonomía y condición para avanzar',
+            head: ['Nivel', 'Qué hace la persona', 'Qué exige a la plataforma', 'Condición para avanzar (criterio propio)'],
+            rows: [
+              ['1. En el ciclo', 'Aprueba línea por línea', 'Conocimiento de la organización legible por máquinas', 'Pruebas confiables y catálogo con dueños verificados'],
+              ['2. Sobre el ciclo', 'Inicia la tarea y verifica el comportamiento', 'Identidad, sandbox, límites y ciclos de validación', 'Trazas completas y tasa de rechazo estable'],
+              ['3. Orquestación', 'Interviene por excepción', 'Ejecución en segundo plano, estado persistente, promoción por reglas', 'Reversión probada y clasificación de riesgo auditada'],
+              ['4. Autonomía plena', 'Define restricciones y escalamiento', 'Planificación y autocorrección dentro de límites', 'El autor lo presenta como proyección, sin evidencia amplia de campo'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'En un punto la lectura propia es más conservadora. En el nivel 2, von Grünberg plantea que la persona revise resultados agregados y no cada diferencia de código. Puede funcionar en actualizaciones de dependencias o cambios mecánicos con buena cobertura. En sistemas que mueven dinero o datos personales, la revisión del cambio sigue siendo parte del control, porque alguien tiene que poder explicarlo después.',
+          },
+          {
+            type: 'p',
+            text: 'Por eso resulta más práctico asignar el nivel **por tipo de tarea** que a toda la organización. Un mismo equipo puede estar en el nivel 2 para documentación y en el 1 para el cálculo de una liquidación.',
+          },
+        ],
+      },
+      {
+        title: 'En qué orden construirla',
+        paragraphs: [
+          'El equipo de Arquitectura y SaaS que lidero trabaja para diez equipos internos. Allí los servidores MCP redujeron la integración de un sistema de semanas a horas, mientras que la memoria, la validación y la observabilidad avanzaron más despacio. Esa experiencia, que describí en [las siete capas de una plataforma para agentes](/blog/plataforma-para-agentes-de-ia-7-capas/), sugiere una advertencia: es más fácil conectar agentes que comprobar su trabajo. El orden propuesto busca compensar esa tendencia.',
+        ],
+        blocks: [
+          {
+            type: 'ol',
+            items: [
+              '**Sanear el catálogo** de los servicios que participarán del piloto: dueño, criticidad, dependencias y ambientes.',
+              '**Elegir un golden path existente**, frecuente y reversible, y escribir su contrato. Crear un ambiente efímero o actualizar una dependencia son buenos candidatos.',
+              '**Dar identidad propia al agente**, con credenciales temporales y sin reutilizar las de una persona.',
+              '**Conectar los controles actuales** (pruebas, análisis de seguridad, políticas) como condición para avanzar, con un máximo de intentos y de gasto.',
+              '**Registrar cada ejecución** de punta a punta: señal, contexto, acciones, decisiones de política y resultado.',
+              '**Exponer el camino por MCP** recién entonces, y comparar los resultados con los del mismo camino recorrido por personas.',
+            ],
+          },
+          {
+            type: 'table',
+            caption: 'Indicadores para decidir si ampliar el alcance (propuesta propia)',
+            head: ['Pregunta', 'Indicador'],
+            rows: [
+              ['¿El camino funciona?', 'Tareas completadas sin intervención, por tipo de tarea'],
+              ['¿El resultado sirve?', 'Cambios revertidos o con defectos, comparados con los de origen humano'],
+              ['¿Los límites actúan?', 'Rechazos de política y tareas detenidas por presupuesto'],
+              ['¿La revisión da abasto?', 'Tiempo de espera y tamaño de los cambios en revisión'],
+              ['¿Vale lo que cuesta?', 'Costo por tarea aceptada, con modelos, cómputo y tiempo de revisión'],
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Preguntas para evaluar una plataforma',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'ol',
+            items: [
+              '¿Un agente puede descubrir qué ofrece la plataforma y con qué límites, sin conocimiento informal del equipo?',
+              '¿Cada acción muestra qué agente la hizo, para qué tarea y por delegación de quién?',
+              '¿Qué ocurre si la misma solicitud llega dos veces?',
+              '¿Qué control impediría un cambio en producción si el agente ignorara sus instrucciones?',
+              '¿Qué hace la plataforma cuando el catálogo no tiene un dueño válido?',
+              '¿Se puede revocar el acceso de un agente sin afectar a personas ni a otros agentes?',
+              '¿Las personas y los agentes pasan por las mismas políticas, aunque usen interfaces distintas?',
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Conclusión',
+        paragraphs: [
+          'Las cinco fuentes describen una continuidad más que una ruptura. El trabajo acumulado en catálogos, pipelines y políticas conserva su valor, y en muchos casos lo aumenta, porque es lo que permite delegar con control. Lo nuevo se concentra en la identidad, los contratos, el despacho y la trazabilidad de cada tarea.',
+          'Queda pendiente la evidencia. Hay arquitecturas detalladas y cifras de adopción, pero todavía pocos datos públicos sobre calidad, estabilidad y costo total. Hasta que existan, cada organización necesita su propia línea de base y una ampliación gradual, tarea por tarea.',
+        ],
+      },
+      {
+        title: 'Referencias',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'h3',
+            text: 'Los cinco artículos analizados',
+          },
+          {
+            type: 'ul',
+            items: [
+              'Johnbosco Ejiofor. [Designing Internal Developer Platforms for AI Agents: Identity, Guardrails, and Autonomous Workflows](https://platformengineering.com/features/designing-internal-developer-platforms-for-ai-agents-identity-guardrails-and-autonomous-workflows/). Platform Engineering, 7 de agosto de 2026.',
+              'Lakmal Warusawithana. [Platform engineering for the agentic enterprise: Managing applications, resources, and AI agents](https://www.cncf.io/blog/2026/07/21/platform-engineering-for-the-agentic-enterprise-managing-applications-resources-and-ai-agents/). CNCF, 21 de julio de 2026.',
+              'Kaspar von Grünberg. [From IDP to AEP: Why platform engineers now build Agentic Engineering Platforms](https://platformengineering.org/blog/from-idp-to-aep). Weave Intelligence, 23 de septiembre de 2026, actualizado el 11 de diciembre.',
+              'Candace Shamieh, Shlomo Benyaminov y James Eastham. [Golden Paths for AI agents: What changes when platform users aren\'t human?](https://www.datadoghq.com/blog/golden-paths-for-ai-agents/). Datadog, 25 de agosto de 2026.',
+              'Ayush Thakur, Scott Roe-Meschke y Rajesh Bhatia. [The AI engineering stack we built internally — on the platform we ship](https://blog.cloudflare.com/internal-ai-engineering-stack/). Cloudflare, 20 de abril de 2026.',
+            ],
+          },
+          {
+            type: 'h3',
+            text: 'Dato complementario',
+          },
+          {
+            type: 'ul',
+            items: [
+              'Nathen Harvey y Derek DeBellis. [Announcing the 2025 DORA Report: State of AI-Assisted Software Development](https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report). Google Cloud, 23 de septiembre de 2025.',
+            ],
+          },
+        ],
+      },
+    ],
+    takeaway: 'En síntesis: una Internal Developer Platform AI-native extiende la plataforma existente para que personas y agentes usen las mismas capacidades bajo las mismas reglas. El trabajo nuevo está en los contratos, la identidad por tarea, los controles fuera del modelo y la trazabilidad. Conviene empezar por un camino frecuente y reversible, y ampliar la autonomía cuando los resultados se puedan comprobar.',
+  },
+  {
+    slug: 'mas-alla-de-spring-boot-fundamentos-java-technical-lead',
+    seoTitle: 'Más allá de Spring Boot: fundamentos de Java para Technical Leads',
+    seoDescription: 'Guía sobre los mecanismos detrás de Java y Spring Boot: memoria, concurrencia, @Transactional, Hibernate N+1 y Kafka, con ejemplos de pagos ejecutados en Java 21.',
+    title: 'Más allá de Spring Boot: los fundamentos de Java que sostienen las decisiones de un Technical Lead',
+    description: 'Qué hay debajo de las abstracciones de Java y Spring Boot, con una plataforma de pagos ficticia como caso: igualdad, memoria, concurrencia, inyección de dependencias, @Transactional, N+1 y recuperación de eventos en Kafka. Incluye resultados de pruebas ejecutadas, ejercicios y preguntas de entrevista.',
+    category: 'Arquitectura y plataforma',
+    tags: ['Java', 'Arquitectura', 'Liderazgo'],
+    date: '2026-12-15',
+    readingTime: '24 min de lectura',
+    projectSlug: '',
+    relatedSlugs: [
+      'jvm-memoria-garbage-collection-tuning',
+      'arquitectura-orientada-eventos-kafka-spring-boot-aws',
+      'webhooks-pagos-maquinas-de-estado',
+    ],
+    contextLabel: 'Guía técnica · Java 21, Spring Boot 3.5, Hibernate 6.6 y PostgreSQL 16',
+    sourceUrl: '',
+    toc: true,
+    lead: 'Spring Boot permite construir un servicio correcto sin pensar en proxies, en el Persistence Context ni en el modelo de memoria de Java. Esa es su virtud, y también la razón por la que ciertos errores resultan difíciles de explicar cuando aparecen: una transacción que no se abrió, cien consultas donde se esperaba una, dos débitos aprobados sobre un saldo que alcanzaba para uno. Este artículo recorre los mecanismos que hay debajo de esas abstracciones, con ejemplos de una plataforma de pagos ficticia, y propone una forma de usarlos al revisar código, diagnosticar incidentes y acompañar a un equipo.',
+    sections: [
+      {
+        title: 'Resumen',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              'La igualdad de objetos es una decisión de dominio. En Java, `80.0` y `80.00` son `BigDecimal` distintos según `equals` e iguales según `compareTo`.',
+              'El Garbage Collector libera lo inalcanzable, no lo innecesario. Una fuga de memoria en Java es un objeto que ya no hace falta y que alguien sigue referenciando.',
+              '`synchronized` protege una sección crítica dentro de una JVM. Entre dos instancias, la coordinación tiene que ocurrir en un lugar que ambas compartan, por lo general la base de datos.',
+              '`@Transactional` actúa a través de un proxy. Si la llamada no pasa por él, la anotación no tiene efecto.',
+              'El problema N+1 depende de cómo se consulta, no solo de si la relación es `LAZY` o `EAGER`.',
+              'Antes de recuperar un evento perdido en Kafka hay que establecer en qué punto se perdió. En algunos casos, Kafka ya no puede devolverlo.',
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Por qué volver a los fundamentos',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'A medida que una persona asume responsabilidades de liderazgo técnico, la agenda cambia. Coordinar, definir prioridades, escribir propuestas de arquitectura y acompañar a otros ocupa tiempo que antes se dedicaba a programar. Es una evolución natural del rol, con un efecto secundario conocido: se conserva el vocabulario y se pierde parte del detalle.',
+          },
+          {
+            type: 'p',
+            text: 'El detalle sigue haciendo falta. Quien revisa un pull request necesita notar que un método anotado con `@Transactional` se invoca desde la misma clase. Quien participa de un incidente tiene que distinguir una pausa del recolector de una fuga de memoria. Y quien aprueba una arquitectura debería poder explicar qué garantía ofrece cada componente y cuál no.',
+          },
+          {
+            type: 'p',
+            text: 'No se trata de que el liderazgo resuelva todos los problemas en persona. La comprensión de los mecanismos sirve para hacer mejores preguntas, evaluar las respuestas y enseñar el razonamiento, además de la solución.',
+          },
+        ],
+      },
+      {
+        title: 'El caso de estudio y cómo se verificaron los ejemplos',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'Los ejemplos pertenecen a una plataforma de procesamiento de pagos inventada. Hay pagos (`Payment`), comercios (`Merchant`), cuentas con saldo (`Account`) y un proveedor externo que ejecuta los cobros.',
+          },
+          {
+            type: 'p',
+            text: 'La línea base es Java 21 y Spring Boot 3.x. Es una elección pedagógica: a diciembre de 2026, la rama 3.5 ya terminó su soporte open source y los proyectos nuevos tienen disponible Spring Boot 4. Los mecanismos que se describen no cambian por eso, pero conviene consultar la documentación de la versión en uso.',
+          },
+          {
+            type: 'note',
+            label: 'Qué se ejecutó',
+            text: 'Los resultados de los ejemplos de identidad, concurrencia, transacciones e Hibernate provienen de ejecuciones reales con Temurin 21.0.13, Spring Boot 3.5.16, Hibernate 6.6 y PostgreSQL 16.6. Son demostraciones de comportamiento, no benchmarks. Los comandos de Kafka son ilustrativos y no se ejecutaron para este artículo.',
+          },
+        ],
+      },
+      {
+        title: 'Identidad e igualdad: cuándo dos importes son el mismo',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'El operador `==` compara referencias: responde si dos variables apuntan al mismo objeto. El método `equals` responde si dos objetos representan lo mismo, y esa definición la pone quien diseña la clase. La implementación heredada de `Object` usa identidad, de modo que una clase que no redefine `equals` trata como distintos a dos objetos con idéntico contenido.',
+          },
+          {
+            type: 'p',
+            text: 'El contrato se completa con `hashCode`: dos objetos iguales deben devolver el mismo valor. La inversa no se exige. Dos objetos distintos pueden compartir `hashCode`, y `HashMap` lo resuelve comparando con `equals` dentro del bucket. Si se redefine `equals` sin `hashCode`, dos claves iguales pueden terminar en buckets diferentes y la búsqueda falla sin lanzar ningún error.',
+          },
+          {
+            type: 'p',
+            text: 'En un sistema financiero, el caso más frecuente aparece con `BigDecimal`:',
+          },
+          {
+            type: 'code',
+            caption: 'Igualdad de importes con distinta escala',
+            lang: 'java',
+            text: `record Money(BigDecimal amount, String currency) {}
+
+var a = new BigDecimal("80.0");
+var b = new BigDecimal("80.00");
+
+a.equals(b);                                         // false: compara valor y escala
+a.compareTo(b);                                      // 0: compara solo el valor
+new HashSet<>(List.of(a, b)).size();                 // 2: HashSet usa equals
+new TreeSet<>(List.of(a, b)).size();                 // 1: TreeSet usa compareTo
+new Money(a, "USD").equals(new Money(b, "USD"));     // false`,
+          },
+          {
+            type: 'p',
+            text: 'Un `record` genera `equals` a partir de sus componentes, por lo que hereda el criterio de `BigDecimal`. Si un importe llega de una API con un decimal y otro de la base de datos con dos, una conciliación basada en `equals` informa diferencias que no existen. La corrección es normalizar la escala en un solo lugar, el constructor del value object:',
+          },
+          {
+            type: 'code',
+            caption: 'Normalización en el constructor compacto',
+            lang: 'java',
+            text: `record Money(BigDecimal amount, String currency) {
+    Money {
+        amount = amount.setScale(2, RoundingMode.UNNECESSARY);
+    }
+}`,
+          },
+          {
+            type: 'p',
+            text: '`RoundingMode.UNNECESSARY` lanza una excepción si la conversión exigiera redondear. Es deliberado: un importe con tres decimales donde se esperaban dos es un error que conviene ver. El ejemplo fija dos decimales por simplicidad, aunque no todas las monedas los usan; en un caso real, la escala depende de la moneda.',
+          },
+          {
+            type: 'p',
+            text: 'El segundo problema habitual son las claves mutables. Si se modifica un campo que participa en `hashCode` después de insertar el objeto en un `HashMap`, la entrada queda en el bucket anterior. En la prueba, el mapa informa tamaño 1 y `get` devuelve `null`, tanto con el objeto modificado como con uno igual al original. La entrada ocupa memoria y no se puede recuperar por clave. De ahí la recomendación de usar claves inmutables.',
+          },
+        ],
+      },
+      {
+        title: 'Memoria: qué mantiene vivo a un objeto',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'Conviene despejar primero una pregunta clásica. Java pasa los argumentos siempre por valor. Cuando el argumento es un objeto, el valor que se copia es la referencia. Un método puede modificar el estado del objeto recibido, pero si reasigna el parámetro, quien lo llamó no se entera.',
+          },
+          {
+            type: 'p',
+            text: 'Al terminar un método desaparece su frame del stack, y con él sus variables locales. Los objetos que esas variables referenciaban no se destruyen en ese momento. Dejan de tener una referencia desde allí y, si nadie más los alcanza, pasan a ser elegibles para el Garbage Collector, que decidirá cuándo liberar ese espacio. Asignar `null` a una variable tiene el mismo alcance: elimina una referencia, no un objeto.',
+          },
+          {
+            type: 'p',
+            text: 'La especificación del lenguaje define como alcanzable a todo objeto al que se pueda acceder en alguna continuación posible de la ejecución desde un hilo vivo. En la práctica, el recolector parte de un conjunto de raíces (variables locales de los hilos, campos estáticos, referencias desde código nativo) y recorre las referencias. Por eso dos objetos que se apuntan entre sí, pero a los que nadie más llega, son recolectables.',
+          },
+          {
+            type: 'p',
+            text: 'Esta definición explica las fugas de memoria. El recolector no conoce la intención del programa. Un mapa estático que acumula respuestas para detectar solicitudes repetidas, sin límite ni vencimiento, mantiene alcanzables todas las entradas. Ningún parámetro de la JVM corrige eso; a lo sumo demora el `OutOfMemoryError`.',
+          },
+          {
+            type: 'p',
+            text: 'El tema tiene suficiente extensión para un texto propio. [El capítulo sobre memoria y Garbage Collection](/blog/jvm-memoria-garbage-collection-tuning/) desarrolla el modelo generacional, G1, la comparación entre recolectores y un caso de diagnóstico en Kubernetes.',
+          },
+        ],
+      },
+      {
+        title: 'Concurrencia dentro de una JVM',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: '¿Qué sucede realmente cuando dos hilos ejecutan `counter++`? La expresión parece una operación y son tres: leer el valor, sumar uno y escribir el resultado. Si dos hilos leen 41 antes de que alguno escriba, ambos escriben 42 y se pierde un incremento.',
+          },
+          {
+            type: 'p',
+            text: 'La prueba usa ocho hilos con 100.000 incrementos cada uno. El total esperado es 800.000:',
+          },
+          {
+            type: 'table',
+            caption: 'Resultado de tres ejecuciones con ocho hilos (esperado: 800.000)',
+            head: ['Implementación', 'Ejecución 1', 'Ejecución 2', 'Ejecución 3'],
+            rows: [
+              ['`int` sin sincronizar', '190.990', '232.684', '201.232'],
+              ['`volatile int`', '262.261', '209.650', '270.966'],
+              ['`synchronized`', '800.000', '800.000', '800.000'],
+              ['`AtomicInteger`', '800.000', '800.000', '800.000'],
+              ['`ConcurrentHashMap` con `get` y `put`', '102.111', '97.989', '105.987'],
+              ['`ConcurrentHashMap` con `merge`', '800.000', '800.000', '800.000'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Las cifras incorrectas cambian en cada ejecución y en cada equipo. Lo estable es la conclusión: solo tres variantes garantizan el resultado.',
+          },
+          {
+            type: 'p',
+            text: 'El caso de `volatile` es el que más confusión genera. El Java Memory Model distingue propiedades que suelen mezclarse:',
+          },
+          {
+            type: 'ul',
+            items: [
+              '**Atomicidad:** una operación ocurre completa o no ocurre, sin estados intermedios visibles.',
+              '**Visibilidad:** lo que escribe un hilo puede ser observado por otro.',
+              '**Ordenamiento:** la relación *happens-before* establece qué escrituras están garantizadas como visibles ante una lectura.',
+            ],
+          },
+          {
+            type: 'p',
+            text: '`volatile` aporta visibilidad y ordenamiento. Una escritura en una variable `volatile` ocurre antes que toda lectura posterior de esa variable. No convierte en atómica una secuencia de lectura, cálculo y escritura. Es adecuada para una señal de apagado que un hilo escribe y otros consultan, e insuficiente para un contador.',
+          },
+          {
+            type: 'table',
+            caption: 'Elección de un mecanismo según el problema',
+            head: ['Mecanismo', 'Qué resuelve', 'Límite principal'],
+            rows: [
+              ['`volatile`', 'Publicar un valor que otros hilos leen', 'No protege actualizaciones compuestas'],
+              [
+                '`AtomicInteger`, `AtomicLong`',
+                'Actualizar una variable mediante compare-and-set',
+                'Una sola variable; no cubre invariantes entre varias',
+              ],
+              [
+                '`LongAdder`',
+                'Contadores con mucha contención, como métricas',
+                'La suma no es una lectura atómica del total',
+              ],
+              [
+                '`synchronized`',
+                'Una sección crítica con varias variables',
+                'Serializa a quienes compiten por el mismo monitor',
+              ],
+              [
+                '`ReentrantLock`',
+                'Lo anterior, con espera limitada o interrumpible',
+                'Exige liberar en un bloque `finally`',
+              ],
+              [
+                '`ConcurrentHashMap`',
+                'Operaciones atómicas por clave',
+                'No protege los valores mutables que contiene',
+              ],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'La última fila merece atención. `ConcurrentHashMap` garantiza la atomicidad de operaciones como `merge` o `computeIfAbsent`, no la de un `get` seguido de un `put`. Tampoco vuelve seguros los valores que guarda: un `ArrayList` dentro de un `ConcurrentHashMap` sigue siendo un `ArrayList`. En la misma prueba, agregar 800.000 elementos a una lista almacenada así dejó entre 113.561 y 203.233.',
+          },
+          {
+            type: 'p',
+            text: 'Los virtual threads de Java 21 no modifican este análisis. Abaratan los hilos que esperan, por lo que es posible tener muchos más, y cada condición de carrera existente tiene entonces más oportunidades de manifestarse. Hay una diferencia de versión para tener en cuenta: en Java 21, un virtual thread que se bloquea dentro de `synchronized` retiene al hilo de plataforma que lo ejecuta. Java 24 eliminó casi todos esos casos con el JEP 491.',
+          },
+        ],
+      },
+      {
+        title: 'Concurrencia entre instancias: dos débitos sobre el mismo saldo',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'Una cuenta tiene 100 dólares. Dos instancias del servicio reciben, al mismo tiempo, un débito de 80 cada una. Son dos operaciones legítimas y distintas. La invariante de negocio es que el saldo no puede quedar negativo, así que solo una debería aprobarse.',
+          },
+          {
+            type: 'mermaid',
+            caption: 'Lectura, decisión y escritura en dos instancias',
+            text: `sequenceDiagram
+  participant A as Instancia A
+  participant DB as PostgreSQL
+  participant B as Instancia B
+  A->>DB: SELECT balance (100)
+  B->>DB: SELECT balance (100)
+  A->>A: 100 alcanza para 80
+  B->>B: 100 alcanza para 80
+  A->>DB: UPDATE balance = 20, COMMIT
+  B->>DB: UPDATE balance = 20, COMMIT
+  Note over DB: Dos débitos aprobados, saldo final 20`,
+            description: 'Ambas instancias leen un saldo de 100, deciden por separado que alcanza y escriben 20. Se aprobaron débitos por 160 dólares sobre una cuenta de 100, y el saldo final no lo refleja.',
+          },
+          {
+            type: 'p',
+            text: 'El saldo final es 20, un valor verosímil. No hay excepción ni número negativo que dispare una alerta. Este patrón se conoce como *check-then-act*, y su consecuencia, como *lost update*. Al ejecutarlo contra PostgreSQL con el nivel de aislamiento por defecto, `READ COMMITTED`, ambos débitos se aprobaron. Cada transacción era correcta por separado.',
+          },
+          {
+            type: 'h3',
+            text: 'Por qué synchronized no alcanza',
+          },
+          {
+            type: 'p',
+            text: 'Un monitor de Java existe dentro de un proceso. Dos pods tienen dos JVM, dos heaps y dos monitores. Hay, además, un error menos evidente que se produce en una sola instancia:',
+          },
+          {
+            type: 'code',
+            caption: 'Código problemático: el monitor se libera antes del commit',
+            lang: 'java',
+            text: `@Transactional
+public synchronized void debit(Long accountId, BigDecimal amount) {
+    var balance = accounts.readBalance(accountId);
+    accounts.writeBalance(accountId, balance.subtract(amount));
+}`,
+          },
+          {
+            type: 'p',
+            text: 'El proxy de Spring abre la transacción antes de entrar al método y la confirma después de salir. El monitor, en cambio, se toma y se libera dentro del método. Entre la liberación y el commit hay una ventana en la que otro hilo puede entrar y leer el saldo anterior. En la prueba se aplicaron 500 débitos de 1 sobre un saldo de 1.000, con ocho hilos de una misma JVM. El resultado correcto era 500; las tres ejecuciones terminaron en 509, 523 y 530.',
+          },
+          {
+            type: 'h3',
+            text: 'Alternativas que coordinan en la base de datos',
+          },
+          {
+            type: 'p',
+            text: 'La primera opción a evaluar es una actualización condicional, que reúne la verificación y la escritura en una sola sentencia:',
+          },
+          {
+            type: 'code',
+            caption: 'Débito con UPDATE condicional en Spring Data JPA',
+            lang: 'java',
+            text: `public interface AccountRepository extends JpaRepository<Account, Long> {
+
+    @Modifying
+    @Query("""
+        update Account a set a.balance = a.balance - :amount
+        where a.id = :id and a.balance >= :amount
+        """)
+    int debitIfEnough(@Param("id") Long id, @Param("amount") BigDecimal amount);
+}`,
+          },
+          {
+            type: 'p',
+            text: 'Si devuelve 1, el débito se aplicó. Si devuelve 0, no había saldo o la cuenta no existe. Funciona porque, en `READ COMMITTED`, la segunda actualización espera a que la primera termine y PostgreSQL vuelve a evaluar la condición `WHERE` sobre la versión nueva de la fila. Con 50 débitos concurrentes de 30 dólares sobre un saldo de 100, se aprobaron exactamente tres y quedaron 10.',
+          },
+          {
+            type: 'p',
+            text: 'Tiene una contrapartida: la sentencia no pasa por el Persistence Context. Si la entidad `Account` ya estaba cargada, conserva el saldo anterior, y el campo `@Version` no se incrementa salvo que la consulta lo haga.',
+          },
+          {
+            type: 'table',
+            caption: 'Comportamiento de cada estrategia ante los dos débitos de 80',
+            head: ['Estrategia', 'Resultado observado', 'Cuándo conviene', 'Costo'],
+            rows: [
+              [
+                'Leer y escribir en `READ COMMITTED`',
+                'Dos aprobados',
+                'Nunca, para esta invariante',
+                'Pérdida silenciosa',
+              ],
+              [
+                '`UPDATE` condicional',
+                'Uno aprobado, otro con 0 filas',
+                'La regla se expresa en SQL',
+                'La lógica queda en la consulta',
+              ],
+              [
+                '`@Version` (optimista)',
+                'Uno aprobado, otro con `ObjectOptimisticLockingFailureException`',
+                'Conflictos poco frecuentes',
+                'Hay que reintentar la transacción completa',
+              ],
+              [
+                '`PESSIMISTIC_WRITE`',
+                'Uno aprobado, otro rechazado por saldo',
+                'Conflictos frecuentes o reglas complejas en Java',
+                'Esperas, riesgo de deadlock',
+              ],
+              [
+                '`REPEATABLE READ`',
+                'Uno aprobado, otro con error 40001',
+                'Varias lecturas que deben ser coherentes',
+                'Hay que reintentar la transacción completa',
+              ],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'El comportamiento de `REPEATABLE READ` es el de PostgreSQL, que detecta la actualización concurrente y aborta una de las transacciones. Otros motores resuelven ese nivel de otra manera. El estándar SQL define qué anomalías no deben ocurrir en cada nivel, y cada base de datos puede ofrecer garantías mayores.',
+          },
+          {
+            type: 'h3',
+            text: 'Idempotencia: un problema distinto',
+          },
+          {
+            type: 'p',
+            text: 'Supongamos ahora que un cliente envía un débito, no recibe respuesta y lo reintenta. Llegan dos solicitudes, pero la intención es una. Si el saldo fuera de 200 dólares, el `UPDATE` condicional aprobaría ambas, porque hay fondos suficientes, y el cliente pagaría dos veces.',
+          },
+          {
+            type: 'p',
+            text: 'El control de concurrencia protege una invariante sobre el estado. La idempotencia reconoce que dos mensajes representan la misma operación. Para lo segundo hace falta una clave que genere quien origina la operación y una restricción de unicidad que la respalde:',
+          },
+          {
+            type: 'code',
+            caption: 'Registro de la clave y débito en la misma transacción',
+            lang: 'sql',
+            text: `INSERT INTO debit_request (idempotency_key, account_id, amount)
+VALUES ('k-1', 1, 80.00)
+ON CONFLICT (idempotency_key) DO NOTHING;
+-- 1 fila: operación nueva, continuar con el débito
+-- 0 filas: ya procesada, devolver el resultado anterior`,
+          },
+          {
+            type: 'p',
+            text: 'En la prueba, dos solicitudes simultáneas con la misma clave sobre un saldo de 200 produjeron un débito y un duplicado descartado, con saldo final de 120. La inserción y el débito deben compartir transacción. Si se confirman por separado, una caída entre ambos deja una clave registrada sin débito, y el reintento se descarta por error.',
+          },
+          {
+            type: 'p',
+            text: 'Una restricción `UNIQUE` evita duplicados de la misma operación y no impide que dos operaciones con claves distintas compitan por el mismo saldo. Un sistema de pagos suele necesitar ambas protecciones.',
+          },
+        ],
+      },
+      {
+        title: 'Inyección de dependencias: qué pertenece al objeto',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'Spring puede entregar una dependencia por constructor, por atributo o por setter. La documentación del framework recomienda el constructor para las dependencias obligatorias y reserva el setter para las opcionales. Las razones se entienden mejor al observar qué ocurre sin Spring.',
+          },
+          {
+            type: 'p',
+            text: 'Con `@Autowired` sobre un atributo privado, la clase se puede instanciar con `new` y queda en un estado inválido, con la dependencia en `null`. Probarla exige levantar el contexto o recurrir a reflexión. Con el constructor, el objeto no llega a existir sin lo que necesita:',
+          },
+          {
+            type: 'code',
+            caption: 'Servicio con dependencias explícitas',
+            lang: 'java',
+            text: `class CreatePaymentService {
+    private final PaymentProviderPort provider;
+    private final Clock clock;
+
+    CreatePaymentService(PaymentProviderPort provider, Clock clock) {
+        this.provider = provider;
+        this.clock = clock;
+    }
+
+    PaymentReceipt create(PaymentRequest request) {
+        provider.charge(request.id(), request.money());
+        return new PaymentReceipt(request.id(), clock.instant());
+    }
+}`,
+          },
+          {
+            type: 'code',
+            caption: 'Prueba unitaria sin Spring ni mocks',
+            lang: 'java',
+            text: `@Test
+void chargesOnceWithTheRequestIdAsKey() {
+    var charged = new ArrayList<UUID>();
+    var clock = Clock.fixed(Instant.parse("2026-01-01T00:00:00Z"), ZoneOffset.UTC);
+    var service = new CreatePaymentService((key, money) -> charged.add(key), clock);
+    var id = UUID.randomUUID();
+
+    var receipt = service.create(new PaymentRequest(id, new Money(new BigDecimal("80.00"), "USD")));
+
+    assertEquals(List.of(id), charged);
+    assertEquals(clock.instant(), receipt.createdAt());
+}`,
+          },
+          {
+            type: 'p',
+            text: 'El ejemplo muestra también una distinción que suele pasarse por alto. `PaymentProviderPort` y `Clock` forman parte del estado estable del servicio: son los mismos en todas las llamadas. `PaymentRequest` pertenece a una operación y llega como parámetro. Los beans de Spring son singletons por defecto y atienden solicitudes concurrentes, de modo que guardar en un atributo algo propio de la operación, como el pago en curso, introduce una condición de carrera.',
+          },
+          {
+            type: 'p',
+            text: 'Lombok, con `@RequiredArgsConstructor`, genera el mismo constructor y conserva esas propiedades. Su costo es menos evidente: cuando el constructor no se ve, tampoco se ve que tiene nueve parámetros. Una lista larga de dependencias suele indicar que la clase concentra demasiadas responsabilidades. Declarar el bean con `@Bean` en una clase `@Configuration`, por su parte, resulta útil con clases de terceros o cuando se busca que el código de aplicación no dependa de anotaciones de Spring.',
+          },
+        ],
+      },
+      {
+        title: '@Transactional: lo que hace el proxy',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: '¿Qué sucede cuando se invoca un método anotado con `@Transactional`? En la configuración habitual de Spring Boot, el contenedor no entrega la clase original sino una subclase generada en ejecución. En la prueba, el nombre de la clase del bean era `SettlementService$$SpringCGLIB$$0`. Ese proxy intercepta la llamada y sigue una secuencia:',
+          },
+          {
+            type: 'mermaid',
+            caption: 'Recorrido de una llamada transaccional',
+            text: `sequenceDiagram
+  participant C as Cliente del bean
+  participant P as Proxy (TransactionInterceptor)
+  participant T as TransactionManager
+  participant S as Servicio real
+  C->>P: settle()
+  P->>T: obtener o unirse a una transacción
+  T-->>P: conexión asociada al hilo
+  P->>S: settle()
+  alt retorno normal
+    S-->>P: resultado
+    P->>T: flush y commit
+  else RuntimeException o Error
+    S-->>P: excepción
+    P->>T: rollback
+  end
+  P-->>C: resultado o excepción`,
+            description: 'El cliente invoca al proxy, que obtiene una transacción del TransactionManager y la asocia al hilo. Luego llama al servicio real. Si el método retorna, ejecuta flush y commit; si lanza una excepción no verificada, hace rollback.',
+          },
+          {
+            type: 'p',
+            text: 'Casi todos los errores con `@Transactional` se deducen de este diagrama:',
+          },
+          {
+            type: 'ul',
+            items: [
+              '**Self-invocation.** Un método que llama a otro de su misma clase usa `this`, no el proxy, y la anotación no interviene.',
+              '**Métodos privados o finales.** Una subclase no puede sobrescribirlos, por lo que tampoco interceptarlos. Desde Spring 6.0, los métodos `protected` y de paquete sí se admiten en proxies basados en clases.',
+              '**Objetos creados con `new`.** No hay contenedor y, por lo tanto, no hay proxy.',
+              '**Trabajo en otro hilo.** La transacción está asociada al hilo. Un método `@Async` no participa de la que abrió quien lo llamó.',
+              '**Excepciones verificadas.** Por defecto, el rollback se produce ante `RuntimeException` y `Error`. Una `IOException` confirma la transacción, salvo que se indique `rollbackFor`. Desde Spring 6.2 se puede cambiar el criterio global con `@EnableTransactionManagement(rollbackOn = ALL_EXCEPTIONS)`.',
+            ],
+          },
+          {
+            type: 'h3',
+            text: 'Ejercicio: commit, rollback o ninguna transacción',
+          },
+          {
+            type: 'p',
+            text: 'En los seis casos, el método guarda una fila y después ocurre algo. Conviene anticipar el resultado antes de leer la tabla siguiente.',
+          },
+          {
+            type: 'code',
+            caption: 'Seis variantes para analizar',
+            lang: 'java',
+            text: `void settleAll() { settleOne(); }                                          // A
+
+@Transactional
+public void settleOne() { save("a"); throw new IllegalStateException(); }
+
+@Transactional
+public void importFile() throws IOException { save("b"); throw new IOException(); }   // B
+
+@Transactional(rollbackFor = IOException.class)
+public void importStrict() throws IOException { save("c"); throw new IOException(); } // C
+
+@Transactional
+public void swallow() {                                                    // D
+    save("d");
+    try { throw new IllegalStateException(); } catch (IllegalStateException e) { }
+}
+
+@Transactional
+public void withFee() {                                                    // E
+    save("e");
+    try { fees.charge(); } catch (IllegalStateException e) { }  // otro bean, REQUIRED
+}
+
+@Transactional
+public void withSeparateFee() {                                            // F
+    save("f");
+    try { fees.chargeNew(); } catch (IllegalStateException e) { } // otro bean, REQUIRES_NEW
+}`,
+          },
+          {
+            type: 'table',
+            caption: 'Resultados obtenidos al ejecutar cada caso desde otro bean',
+            head: ['Caso', '¿Queda la fila?', 'Explicación'],
+            rows: [
+              [
+                'A',
+                'Sí',
+                '`settleAll` no es transaccional y la llamada interna no pasa por el proxy. El repositorio guardó en su propia transacción',
+              ],
+              ['B', 'Sí', '`IOException` es verificada: commit'],
+              ['C', 'No', '`rollbackFor` la incluye: rollback'],
+              ['D', 'Sí', 'La excepción no llegó al proxy: commit'],
+              [
+                'E',
+                'No',
+                '`charge` participó de la misma transacción y la marcó para rollback. Al intentar el commit, Spring lanza `UnexpectedRollbackException`',
+              ],
+              ['F', 'Sí', '`REQUIRES_NEW` usa una transacción independiente; la externa no se ve afectada'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'El caso E suele sorprender: se capturó la excepción y aun así la operación falla, con un mensaje que no menciona la causa. El F parece la solución natural, pero mantiene ocupada la primera conexión mientras pide una segunda. La documentación de Spring advierte que, sin un pool dimensionado para eso, los hilos pueden quedar bloqueados entre sí.',
+          },
+        ],
+      },
+      {
+        title: 'Hibernate y el problema N+1',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'Una pantalla lista cien pagos con el nombre de su comercio. La relación de `Payment` con `Merchant` es `LAZY` y el código parece inofensivo:',
+          },
+          {
+            type: 'code',
+            caption: 'Código problemático',
+            lang: 'java',
+            text: `List<Payment> payments = paymentRepository.findAll();
+payments.forEach(p -> log.info(p.getMerchant().getName()));`,
+          },
+          {
+            type: 'p',
+            text: 'La primera consulta trae los pagos. Cada `getName()` sobre un comercio todavía no cargado dispara otra. ¿Son siempre 101? No. El Persistence Context guarda una sola instancia por identificador, así que el número depende de cuántos comercios distintos haya:',
+          },
+          {
+            type: 'table',
+            caption: 'Sentencias ejecutadas al listar 100 pagos (Hibernate Statistics)',
+            head: ['Variante', '100 comercios distintos', '10 comercios distintos'],
+            rows: [
+              ['`LAZY`, accediendo al nombre', '101', '11'],
+              ['`LAZY`, sin acceder al comercio', '1', '1'],
+              ['`EAGER` con JPQL', '101', '11'],
+              ['`JOIN FETCH`', '1', '1'],
+              ['Proyección a DTO', '1', '1'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Dos filas ayudan a corregir intuiciones frecuentes. La segunda columna explica por qué el problema no se nota en desarrollo, donde los datos de prueba tienen pocos comercios. Y la tercera fila muestra que `EAGER` no lo evita: con JPQL, Hibernate ejecuta la consulta tal como fue escrita y después carga cada asociación por separado. `EAGER` indica cuándo se carga una relación, sin prometer que será en una sola sentencia.',
+          },
+          {
+            type: 'code',
+            caption: 'Dos formas de corregirlo',
+            lang: 'java',
+            text: `// Cuando se necesitan las entidades, por ejemplo para modificarlas
+@Query("select p from Payment p join fetch p.merchant")
+List<Payment> findAllWithMerchant();
+
+// Cuando solo se van a mostrar datos
+@Query("""
+    select new lab.PaymentView(p.id, p.amount, m.name)
+    from Payment p join p.merchant m
+    """)
+List<PaymentView> findViews();`,
+          },
+          {
+            type: 'p',
+            text: 'Cada estrategia tiene límites. `JOIN FETCH` sobre una relación `@ManyToOne` no multiplica filas, pero sobre una colección sí, y combinar dos colecciones genera un producto cartesiano. Si además se pagina, Hibernate no puede aplicar el límite en SQL: en la prueba, pedir una página de dos comercios con sus pagos cargó 110 entidades (los diez comercios y los cien pagos existentes) y registró la advertencia `HHH90003004`. La propiedad `hibernate.query.fail_on_pagination_over_collection_fetch` convierte esa advertencia en un error. Para paginar con colecciones, una alternativa es obtener primero los identificadores de la página y después sus datos, o usar batch fetching.',
+          },
+          {
+            type: 'p',
+            text: 'Para que el problema no regrese, la cantidad de consultas puede formar parte de una prueba:',
+          },
+          {
+            type: 'code',
+            caption: 'Prueba que controla la cantidad de sentencias',
+            lang: 'java',
+            text: `@Test
+void listsPaymentsWithOneStatement() {
+    var statistics = entityManagerFactory.unwrap(SessionFactory.class).getStatistics();
+    statistics.clear();
+
+    paymentRepository.findViews();
+
+    assertEquals(1, statistics.getPrepareStatementCount());
+}`,
+          },
+          {
+            type: 'p',
+            text: 'Requiere `hibernate.generate_statistics=true` en el perfil de pruebas. En producción, la señal equivalente es una traza con muchas consultas idénticas y cortas dentro de una misma solicitud.',
+          },
+        ],
+      },
+      {
+        title: 'Kafka: recuperar un evento exige saber dónde se perdió',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: '"Se perdió un evento" describe un síntoma. Antes de proponer un replay conviene ubicar el punto de falla, porque cada tramo del recorrido tiene una recuperación diferente y en algunos no hay nada que recuperar desde Kafka.',
+          },
+          {
+            type: 'table',
+            caption: 'Diagnóstico según el punto de falla',
+            head: ['Qué ocurrió', 'Cómo se comprueba', 'Recuperación'],
+            rows: [
+              [
+                'El productor nunca publicó',
+                'El pago existe en la base y no hay registro en el tópico',
+                'Publicar desde la fuente de verdad; prevenir con transactional outbox',
+              ],
+              [
+                'El consumidor está atrasado',
+                'Lag creciente, offset confirmado que avanza',
+                'No hay pérdida. Resolver la causa del atraso',
+              ],
+              [
+                'Se confirmó el offset antes de terminar el trabajo',
+                'El offset avanzó y no hay efecto en la base',
+                'Replay del rango afectado; confirmar después de procesar',
+              ],
+              [
+                'Se procesó y falló antes de confirmar el offset',
+                'El efecto existe y el evento vuelve a llegar',
+                'No hay pérdida sino un duplicado. Consumidor idempotente',
+              ],
+              [
+                'Terminó en un dead letter topic',
+                'El registro está en el DLT con la causa en sus headers',
+                'Corregir la causa y reprocesar',
+              ],
+              [
+                'Cambió el esquema y falla la deserialización',
+                'Excepciones de deserialización desde un offset determinado',
+                'Desplegar un consumidor compatible y reanudar',
+              ],
+              [
+                'Venció la retención',
+                'El offset buscado es menor que el más antiguo disponible',
+                'Imposible desde Kafka. Reconstruir desde la base o un archivo histórico',
+              ],
+              [
+                'El cluster perdió los datos',
+                'Particiones sin réplicas sincronizadas, huecos respecto del origen',
+                'Imposible desde Kafka. Reconciliar con el origen',
+              ],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Las dos últimas filas fijan un límite que conviene discutir antes del incidente. Kafka conserva registros durante el tiempo configurado; no es, por defecto, un archivo permanente. Si un flujo es crítico, tiene que existir otra fuente desde la cual reconstruirlo.',
+          },
+          {
+            type: 'p',
+            text: 'Cuando el evento sigue en el tópico, hay dos caminos. El primero es un consumer group independiente, que lee desde el punto necesario sin afectar al original. El segundo es mover los offsets del grupo existente, con sus instancias detenidas:',
+          },
+          {
+            type: 'code',
+            caption: 'Inspección y ajuste de offsets en un entorno de pruebas (ilustrativo)',
+            lang: 'bash',
+            text: `# Estado del grupo: offset actual, offset final y lag por partición
+kafka-consumer-groups.sh --bootstrap-server localhost:9092 \\
+  --describe --group settlement
+
+# Simular el cambio: muestra los offsets resultantes sin aplicarlos
+kafka-consumer-groups.sh --bootstrap-server localhost:9092 \\
+  --group settlement --topic payments.confirmed \\
+  --reset-offsets --to-datetime 2026-01-15T10:00:00.000 --dry-run`,
+          },
+          {
+            type: 'p',
+            text: 'Reemplazar `--dry-run` por `--execute` aplica el cambio. Cualquier replay vuelve a entregar eventos ya procesados, por lo que solo es seguro si el consumidor es idempotente. Esa propiedad, junto con outbox, reintentos y dead letter topics, se trata en el artículo sobre [arquitectura orientada a eventos](/blog/arquitectura-orientada-eventos-kafka-spring-boot-aws/).',
+          },
+        ],
+      },
+      {
+        title: 'Cuando el resultado es desconocido',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'Un proveedor recibe una solicitud de cobro, la ejecuta y la respuesta no llega a tiempo. Desde el servicio se ve un timeout. ¿Se cobró o no? Con la información disponible no es posible saberlo, y tratar el timeout como un rechazo puede terminar en un segundo cobro.',
+          },
+          {
+            type: 'p',
+            text: 'La primera decisión es de modelo: además de aprobado y rechazado, hace falta un estado para lo desconocido. A partir de ahí, el procedimiento es acotado:',
+          },
+          {
+            type: 'ol',
+            items: [
+              'Guardar el pago como pendiente, con su clave de idempotencia, antes de llamar al proveedor.',
+              'Enviar esa clave en la solicitud y repetirla en cada reintento. Generar una nueva equivale a pedir otro cobro.',
+              'Ante un timeout, marcar el resultado como desconocido y consultar al proveedor por esa clave.',
+              'Reintentar con espera creciente y variación aleatoria, para no sumar carga a un servicio en problemas.',
+              'Conciliar periódicamente contra los registros del proveedor, porque los pasos anteriores también pueden fallar.',
+            ],
+          },
+          {
+            type: 'p',
+            text: 'La llamada externa tampoco debería ocurrir dentro de una transacción de base de datos. Mientras el proveedor demora, la transacción retiene una conexión del pool, y un tercero lento alcanza para agotar las conexiones de todo el servicio. El modelo de estados se desarrolla en [webhooks de pagos y máquinas de estado](/blog/webhooks-pagos-maquinas-de-estado/).',
+          },
+        ],
+      },
+      {
+        title: 'Dónde ubicar estas decisiones',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'La arquitectura hexagonal, que Alistair Cockburn formuló como *Ports and Adapters*, propone que una aplicación pueda ser usada por personas, programas o pruebas, y desarrollarse aislada de sus dispositivos y bases de datos. `PaymentProviderPort`, en el ejemplo de inyección, es un puerto: expresa lo que la aplicación necesita en sus propios términos. El adaptador que conoce la API del proveedor vive afuera.',
+          },
+          {
+            type: 'p',
+            text: 'El beneficio concreto es poder probar el caso de uso en milisegundos y cambiar de proveedor sin tocar la regla de negocio. El costo son más tipos y conversiones entre capas, difíciles de justificar en un servicio que solo expone operaciones de lectura y escritura.',
+          },
+          {
+            type: 'p',
+            text: 'El patrón tampoco debería ocultar lo que importa. La elección entre un `UPDATE` condicional y un bloqueo optimista es una decisión de persistencia con consecuencias de negocio. Un puerto llamado `save(account)` la esconde. Uno llamado `debitIfEnough(accountId, amount)` la hace visible para quien lee el caso de uso.',
+          },
+        ],
+      },
+      {
+        title: 'Del conocimiento individual a la capacidad del equipo',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'Una persona que detecta estos problemas en las revisiones resulta útil. Un equipo que los detecta sin ella es más sólido. El trabajo de liderazgo técnico consiste en recorrer esa distancia, y cada hallazgo ofrece una oportunidad.',
+          },
+          {
+            type: 'table',
+            caption: 'De un hallazgo a una mejora del equipo',
+            head: ['Situación', 'Conversación con quien escribió el código', 'Cambio que queda en el sistema'],
+            rows: [
+              [
+                'Aparece una consulta N+1',
+                'Mirar juntos el SQL generado y contar las sentencias',
+                'Pruebas con límite de consultas en los listados críticos',
+              ],
+              [
+                '`@Transactional` sin efecto',
+                'Dibujar el proxy y seguir la llamada',
+                'Regla de ArchUnit para los casos detectables y guía breve',
+              ],
+              [
+                'Condición de carrera en producción',
+                'Reconstruir la línea de tiempo de ambos procesos',
+                'Prueba concurrente que verifica la invariante',
+              ],
+              [
+                'Pagos duplicados',
+                'Separar reintento de operación nueva',
+                'Clave de idempotencia obligatoria en el contrato de la API',
+              ],
+              [
+                'Código generado con IA que nadie puede explicar',
+                'Pedir la explicación del mecanismo, no de la sintaxis',
+                'La autoría implica poder defender el cambio en la revisión',
+              ],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'El orden de las columnas importa. La conversación viene antes que la regla, porque una norma sin explicación se cumple hasta la primera excepción. Y si el problema llegó a producción, un postmortem que busca causas en el sistema obtiene más información que uno que busca responsables.',
+          },
+          {
+            type: 'p',
+            text: 'También ocurre que quien lidera no conoce la causa. Decirlo con claridad y mostrar cómo se investiga (formular una hipótesis, elegir la evidencia que podría descartarla, acotar el experimento) enseña más que una respuesta inmediata. El equipo aprende un método que podrá usar cuando esa persona no esté.',
+          },
+          {
+            type: 'p',
+            text: 'Para conservar la fluidez no hay un porcentaje de tiempo válido para todos los roles. Algunas prácticas se adaptan a agendas distintas: reproducir en un laboratorio pequeño el último incidente, leer las notas de versión de las tecnologías en uso, revisar en profundidad pocos cambios de alto impacto o tomar tareas fuera del camino crítico. La inteligencia artificial puede acelerar esa práctica si se la usa para contrastar una explicación propia. Cuando la reemplaza, el conocimiento queda en la herramienta.',
+          },
+        ],
+      },
+      {
+        title: 'Preguntas para una entrevista o una revisión técnica',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'Las respuestas están pensadas para decirse en menos de un minuto. La repregunta marca hasta dónde llega la comprensión del mecanismo.',
+          },
+          {
+            type: 'h3',
+            text: '¿volatile hace que una variable sea thread-safe?',
+          },
+          {
+            type: 'p',
+            text: '**Respuesta.** Garantiza visibilidad y orden: una lectura posterior ve la última escritura y lo que ocurrió antes de ella. No hace atómica una operación compuesta como un incremento, que es leer, sumar y escribir. Sirve para una señal que un hilo publica y otros leen. Para un contador usaría `AtomicInteger` o, con mucha contención, `LongAdder`.',
+          },
+          {
+            type: 'p',
+            text: '**Repregunta.** ¿Qué cambia si la invariante involucra dos variables?',
+          },
+          {
+            type: 'h3',
+            text: '¿Por qué un método con @Transactional podría no abrir una transacción?',
+          },
+          {
+            type: 'p',
+            text: '**Respuesta.** Porque Spring la aplica mediante un proxy. Si la llamada viene de la misma clase, si el método es privado o final, o si el objeto se creó con `new`, el proxy no interviene. Lo comprobaría con `TransactionSynchronizationManager.isActualTransactionActive()` o con el log del interceptor. La corrección habitual es mover el método a otro bean.',
+          },
+          {
+            type: 'p',
+            text: '**Repregunta.** ¿Qué pasa si se captura la excepción de un método interno con propagación `REQUIRED`?',
+          },
+          {
+            type: 'h3',
+            text: '¿La idempotencia resuelve las condiciones de carrera?',
+          },
+          {
+            type: 'p',
+            text: '**Respuesta.** Resuelve una clase de ellas: la misma operación recibida más de una vez. No protege de dos operaciones legítimas que compiten por el mismo recurso. Para eso hace falta control de concurrencia sobre el estado, como un `UPDATE` condicional, un bloqueo optimista o uno pesimista. En pagos suelen hacer falta las dos cosas.',
+          },
+          {
+            type: 'p',
+            text: '**Repregunta.** ¿Por qué el registro de la clave y el efecto deben compartir transacción?',
+          },
+          {
+            type: 'h3',
+            text: '¿Cómo recuperaría eventos perdidos en Kafka?',
+          },
+          {
+            type: 'p',
+            text: '**Respuesta.** Primero establecería dónde se perdieron: antes de publicar, en el consumidor o por retención. Con los offsets y el lag se descarta que sea un atraso. Si el evento sigue en el tópico, haría un replay acotado con un grupo independiente, siempre que el consumidor sea idempotente. Si ya no está, lo reconstruiría desde la fuente de verdad y después corregiría la causa.',
+          },
+          {
+            type: 'p',
+            text: '**Repregunta.** ¿Qué distingue una respuesta de nivel Senior de una de Technical Lead? La primera recupera los datos. La segunda agrega cómo se detectó, qué alerta faltaba y quién es responsable del reproceso.',
+          },
+        ],
+      },
+      {
+        title: 'Ejercicios de consolidación',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'ol',
+            items: [
+              '**Igualdad.** Escribir una prueba que falle al conciliar `new BigDecimal("80.0")` con `new BigDecimal("80.00")`, y corregirla sin cambiar la prueba. *Criterio:* la normalización ocurre en un solo lugar.',
+              '**Concurrencia.** Implementar el débito con `@Version` y un reintento limitado. Lanzar 50 débitos de 30 sobre un saldo de 100. *Criterio:* la suma de los débitos aprobados y el saldo final siempre da 100, y ninguna prueba depende de `Thread.sleep`.',
+              '**Transacciones.** Reproducir el caso E y lograr que la fila quede guardada de dos maneras distintas. *Criterio:* poder explicar el costo de cada una.',
+              '**N+1.** Agregar una colección de reembolsos a `Payment` y paginar el listado sin cargar la tabla completa. *Criterio:* una prueba limita la cantidad de sentencias.',
+            ],
+          },
+        ],
+      },
+      {
+        title: 'La serie',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'Este texto funciona como mapa. Cada tema admite un desarrollo propio, con el mismo caso de estudio:',
+          },
+          {
+            type: 'ul',
+            items: [
+              '[Memoria y Garbage Collection en la JVM](/blog/jvm-memoria-garbage-collection-tuning/), el primer capítulo publicado.',
+              'Java Memory Model y concurrencia entre instancias.',
+              'Spring por dentro: contenedor, proxies y transacciones.',
+              'Hibernate, N+1 y rendimiento en PostgreSQL.',
+              'Recuperación de eventos en Kafka y consistencia distribuida.',
+              'Arquitectura hexagonal, AWS y Kubernetes para equipos backend.',
+              'Liderazgo técnico: cómo se desarrolla la capacidad de un equipo.',
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Glosario',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'table',
+            caption: 'Términos usados en el artículo',
+            head: ['Término', 'Significado'],
+            rows: [
+              ['Check-then-act', 'Decidir a partir de un valor que puede cambiar antes de actuar'],
+              [
+                'Compare-and-set (CAS)',
+                'Escribir solo si el valor actual es el esperado, en una operación atómica',
+              ],
+              [
+                'Consumer lag',
+                'Distancia entre el último registro de una partición y el último offset confirmado por el grupo',
+              ],
+              [
+                'Happens-before',
+                'Relación del Java Memory Model que garantiza la visibilidad entre acciones de distintos hilos',
+              ],
+              [
+                'Idempotencia',
+                'Propiedad por la que repetir una operación produce el mismo efecto que ejecutarla una vez',
+              ],
+              [
+                'Lost update',
+                'Escritura que se pierde porque otra, basada en una lectura anterior, la sobrescribe',
+              ],
+              [
+                'Persistence Context',
+                'Conjunto de entidades administradas por un `EntityManager`, con una instancia por identificador',
+              ],
+              ['Proxy', 'Objeto que se interpone entre quien llama y el bean para agregar comportamiento'],
+              ['Self-invocation', 'Llamada de un objeto a un método propio, que no pasa por el proxy'],
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Referencias',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              'Oracle. [Java Language Specification 21, capítulo 17: Threads and Locks](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html) y [capítulo 12: Execution](https://docs.oracle.com/javase/specs/jls/se21/html/jls-12.html).',
+              'Oracle. API de Java 21: [BigDecimal](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigDecimal.html), [Map](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html) y [ConcurrentHashMap](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html).',
+              'OpenJDK. [JEP 444: Virtual Threads](https://openjdk.org/jeps/444) y [JEP 491: Synchronize Virtual Threads without Pinning](https://openjdk.org/jeps/491).',
+              'Spring Framework. [Dependency Injection](https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html), [Using @Transactional](https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html), [Rolling Back a Declarative Transaction](https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/rolling-back.html) y [Transaction Propagation](https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/tx-propagation.html).',
+              'Spring Boot. [Versiones con soporte](https://spring.io/projects/spring-boot#support).',
+              'Hibernate. [ORM 6.6 User Guide](https://docs.hibernate.org/orm/6.6/userguide/html_single/).',
+              'PostgreSQL 16. [Transaction Isolation](https://www.postgresql.org/docs/16/transaction-iso.html) e [INSERT](https://www.postgresql.org/docs/16/sql-insert.html).',
+              'Apache Kafka. [Design](https://kafka.apache.org/41/design/design/) y [Basic Kafka Operations](https://kafka.apache.org/41/operations/basic-kafka-operations/).',
+              'AWS Builders\' Library. [Making retries safe with idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) y [Timeouts, retries, and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/).',
+              'Cockburn, A. [Hexagonal Architecture](https://alistair.cockburn.us/hexagonal-architecture).',
+              'Richardson, C. [Pattern: Transactional outbox](https://microservices.io/patterns/data/transactional-outbox.html). microservices.io.',
+              'Google. [Postmortem Culture: Learning from Failure](https://sre.google/sre-book/postmortem-culture/). Site Reliability Engineering.',
+            ],
+          },
+        ],
+      },
+    ],
+    takeaway: 'En síntesis: las abstracciones de Java y Spring Boot ahorran trabajo mientras se conocen sus límites. Saber qué mantiene vivo a un objeto, qué intercepta un proxy, qué garantiza un nivel de aislamiento y qué conserva Kafka permite pasar del síntoma a la causa con evidencia. El aporte del liderazgo técnico es que ese razonamiento quede en las pruebas, los contratos y las conversaciones del equipo.',
+  },
+  {
+    slug: 'jvm-memoria-garbage-collection-tuning',
+    seoTitle: 'Garbage Collection en la JVM: funcionamiento, tuning y diagnóstico',
+    seoDescription: 'Cómo administra la memoria la JVM: alcanzabilidad, G1, ZGC, fugas de memoria, contenedores y un caso de diagnóstico paso a paso en Kubernetes con Java 21.',
+    title: 'Memoria y Garbage Collection en la JVM: cómo funcionan y cómo diagnosticarlas en producción',
+    description: 'Cómo decide la JVM qué liberar, cómo trabaja G1, en qué se diferencian una pausa y una fuga de memoria, y por qué el heap no es toda la memoria de un contenedor. Con logs de ejecuciones reales y un caso de diagnóstico paso a paso.',
+    category: 'Arquitectura y plataforma',
+    tags: ['Java', 'Arquitectura', 'Cloud'],
+    date: '2026-12-15',
+    readingTime: '22 min de lectura',
+    projectSlug: '',
+    relatedSlugs: [
+      'mas-alla-de-spring-boot-fundamentos-java-technical-lead',
+      'quarkus-java-cloud-native-equipos-spring',
+      'arquitectura-orientada-eventos-kafka-spring-boot-aws',
+    ],
+    contextLabel: 'Guía técnica · HotSpot, Java 21 y Kubernetes',
+    sourceUrl: '',
+    toc: true,
+    lead: 'Un servicio de pagos responde bien durante horas y después empieza a demorarse. El consumo de memoria crece, las pausas del Garbage Collector se vuelven frecuentes y, cada tanto, Kubernetes reinicia un pod. Aumentar la memoria parece razonable y a veces oculta el problema por unos días. Este capítulo explica desde el comienzo cómo administra la memoria la JVM, qué hace un recolector y cómo llegar de los síntomas a una causa demostrable antes de modificar un parámetro.',
+    sections: [
+      {
+        title: 'Resumen',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              'Un objeto es recolectable cuando ningún hilo vivo puede llegar a él. Eso no implica que se libere de inmediato.',
+              'Una fuga de memoria en Java es retención: objetos que ya no sirven y siguen siendo alcanzables. Cambiar de recolector no la corrige.',
+              'La señal más útil de un log de GC es cuánta memoria queda ocupada después de cada recolección, más que la duración de las pausas.',
+              'El heap es solo una parte de la memoria del proceso. Un contenedor puede ser terminado por falta de memoria sin que haya un `OutOfMemoryError`.',
+              'En Java 21, un contenedor con una sola CPU o menos de 1.792 MB puede recibir Serial GC por defecto, aunque el equipo suponga que usa G1.',
+              'El tuning empieza por una hipótesis y una medición. Los parámetros vienen después.',
+            ],
+          },
+          {
+            type: 'note',
+            label: 'Qué se ejecutó',
+            text: 'Los logs, histogramas y valores de este artículo se obtuvieron con Temurin 21.0.13 sobre macOS (arm64), con un heap deliberadamente pequeño. Muestran comportamientos y no son benchmarks. La configuración de Kubernetes y los comandos dentro de un pod son ilustrativos.',
+          },
+        ],
+      },
+      {
+        title: 'Qué ejecuta la JVM',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'El compilador `javac` traduce el código fuente a bytecode, un conjunto de instrucciones para una máquina abstracta definida por la Java Virtual Machine Specification. HotSpot, la implementación de OpenJDK, comienza interpretando ese bytecode y compila a código nativo los métodos que se ejecutan con frecuencia. Es la compilación *just-in-time* (JIT).',
+          },
+          {
+            type: 'p',
+            text: 'Dos consecuencias importan para el diagnóstico. La primera es que una aplicación recién iniciada es más lenta que una en régimen, por lo que medir latencia durante el arranque lleva a conclusiones equivocadas. La segunda es que el código que se ejecuta puede diferir del que se escribió. El compilador JIT puede determinar que un objeto no sale de un método y evitar su asignación en el heap, reemplazándolo por sus campos. Por eso la frase "los objetos siempre se guardan en el heap" describe bien el modelo y no necesariamente lo que sucede en cada caso.',
+          },
+          {
+            type: 'p',
+            text: 'La especificación define áreas de datos en tiempo de ejecución, entre ellas los stacks, el heap y el área de métodos, y deja libertad sobre cómo implementarlas. Conceptos como Eden, regiones o Metaspace pertenecen a HotSpot o a un recolector en particular.',
+          },
+        ],
+      },
+      {
+        title: 'Dónde vive cada cosa',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'Cada hilo tiene su propio stack. Cada llamada a un método agrega un frame con sus variables locales, y al terminar ese frame se elimina. El heap, en cambio, es compartido por todos los hilos y contiene los objetos. Metaspace guarda los metadatos de las clases en memoria nativa, fuera del heap.',
+          },
+          {
+            type: 'mermaid',
+            caption: 'Stack, heap y referencias',
+            text: `flowchart LR
+  subgraph STACK["Stack del hilo http-1"]
+    F1["frame create()<br/>request, payment"]
+    F2["frame validate()<br/>amount"]
+  end
+  subgraph HEAP["Heap compartido"]
+    P["Payment"]
+    M["Money"]
+    R["PaymentRequest"]
+  end
+  subgraph META["Metaspace"]
+    K["Metadatos de Payment.class"]
+  end
+  F1 -->|"payment"| P
+  F1 -->|"request"| R
+  F2 -->|"amount"| M
+  P -->|"money"| M
+  P -.->|"clase"| K`,
+            description: 'El stack del hilo contiene frames con variables locales. Esas variables guardan referencias a objetos del heap, que a su vez se referencian entre sí. Los metadatos de las clases están en Metaspace.',
+          },
+          {
+            type: 'p',
+            text: 'Con este modelo se responden varias preguntas frecuentes:',
+          },
+          {
+            type: 'ul',
+            items: [
+              '**¿Qué sucede cuando termina un método?** Desaparece su frame y, con él, sus referencias. Los objetos continúan en el heap hasta que el recolector decida liberarlos.',
+              '**¿Qué sucede al asignar `null`?** Se elimina una referencia. Si era la última, el objeto pasa a ser recolectable. Con variables locales rara vez hace falta hacerlo a mano.',
+              '**¿Java pasa objetos por referencia?** Pasa todo por valor. En el caso de un objeto, el valor copiado es la referencia.',
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Las dos áreas se agotan de maneras distintas. Un `StackOverflowError` indica que un hilo necesitó más stack del permitido, casi siempre por una recursión sin fin. Un `OutOfMemoryError` indica que la JVM no pudo obtener memoria en alguna de sus áreas, y el mensaje que lo acompaña (`Java heap space`, `Metaspace`, `unable to create native thread`) señala cuál. Leer ese mensaje completo evita investigar el lugar equivocado.',
+          },
+        ],
+      },
+      {
+        title: 'Cómo decide la JVM qué puede recolectar',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'El recolector no busca basura. Busca lo que está vivo y considera libre el resto.',
+          },
+          {
+            type: 'p',
+            text: 'Parte de un conjunto de raíces, los *GC Roots*: variables locales y parámetros de los hilos activos, campos estáticos de clases cargadas, referencias desde código nativo y algunas estructuras internas. Desde allí recorre las referencias, y todo objeto al que llega es alcanzable.',
+          },
+          {
+            type: 'mermaid',
+            caption: 'Objetos alcanzables y no alcanzables',
+            text: `flowchart LR
+  ROOT1["GC Root<br/>variable local"] --> A["Payment"]
+  A --> B["Money"]
+  ROOT2["GC Root<br/>campo estático"] --> C["Map de respuestas"]
+  C --> D["Respuesta de hace 3 días"]
+  E["Objeto X"] --> F["Objeto Y"]
+  F --> E
+  style E stroke-dasharray: 5 5
+  style F stroke-dasharray: 5 5
+  style D stroke-width:3px`,
+            description: 'Payment y Money son alcanzables desde una variable local. Una respuesta antigua sigue viva porque un mapa estático la referencia. X e Y se apuntan entre sí, pero ninguna raíz llega a ellos: son recolectables.',
+          },
+          {
+            type: 'p',
+            text: 'El diagrama contiene los dos casos que más importan. X e Y forman un ciclo y, sin embargo, son basura, porque HotSpot no cuenta referencias sino que analiza alcanzabilidad. La respuesta de hace tres días, en cambio, ya no le sirve a nadie y se conserva, porque un campo estático conduce a ella.',
+          },
+          {
+            type: 'p',
+            text: 'Que un ciclo sea recolectable se puede observar con una referencia débil:',
+          },
+          {
+            type: 'code',
+            caption: 'Un ciclo sin raíces es recolectable',
+            lang: 'java',
+            text: `static class Node { Node other; byte[] payload = new byte[1_000_000]; }
+
+Node a = new Node(), b = new Node();
+a.other = b;
+b.other = a;
+var ref = new WeakReference<>(a);
+
+System.out.println("before: " + (ref.get() != null));   // before: true
+a = null;
+b = null;
+System.gc();
+Thread.sleep(200);
+System.out.println("after: " + (ref.get() != null));    // after: false`,
+          },
+          {
+            type: 'p',
+            text: 'El ejemplo usa `System.gc()` con fines didácticos. Según su documentación, el método *sugiere* a la JVM que haga el esfuerzo de reciclar objetos, sin garantizar un resultado. Con G1 provoca por defecto una recolección completa con pausa, razón suficiente para no incluirlo en código de producción.',
+          },
+          {
+            type: 'h3',
+            text: 'Tipos de referencia',
+          },
+          {
+            type: 'table',
+            caption: 'Fortaleza de las referencias en java.lang.ref',
+            head: ['Referencia', 'Cuándo puede liberarse el objeto', 'Uso habitual'],
+            rows: [
+              ['Fuerte', 'Nunca mientras sea alcanzable', 'Cualquier variable o campo'],
+              [
+                '`SoftReference`',
+                'Cuando la JVM necesita memoria, y siempre antes de un `OutOfMemoryError`',
+                'Cachés sensibles a la memoria, con comportamiento difícil de predecir',
+              ],
+              [
+                '`WeakReference`',
+                'En la siguiente recolección que detecte que solo quedan referencias débiles',
+                'Asociar datos a objetos ajenos, como en `WeakHashMap`',
+              ],
+              [
+                '`PhantomReference`',
+                'Después de que el objeto deja de ser accesible; `get` siempre devuelve `null`',
+                'Liberar recursos externos, por lo general mediante `Cleaner`',
+              ],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Para un caché de negocio, un límite de tamaño y un vencimiento explícitos suelen ser preferibles a las referencias débiles o suaves, porque su comportamiento se puede razonar y probar. En cuanto a `finalize`, está deprecado para su eliminación desde Java 18; los recursos se cierran con `try-with-resources`.',
+          },
+        ],
+      },
+      {
+        title: 'El modelo generacional',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'La mayoría de los objetos de un servicio web vive muy poco: el cuerpo de una solicitud, un DTO, el texto de una línea de log. Unos pocos duran tanto como la aplicación. Los recolectores generacionales aprovechan esa diferencia y separan el heap en una generación joven, que se recolecta seguido, y una vieja, que se recolecta menos.',
+          },
+          {
+            type: 'mermaid',
+            caption: 'Ciclo de vida de un objeto en un recolector generacional',
+            text: `flowchart LR
+  N["new Payment()"] --> E["Eden"]
+  E -->|"sigue vivo en la<br/>recolección joven"| S["Survivor"]
+  E -->|"inalcanzable"| X["Espacio recuperado"]
+  S -->|"sobrevive otras<br/>recolecciones"| S
+  S -->|"alcanza la edad<br/>de promoción"| O["Old Generation"]
+  S -->|"inalcanzable"| X
+  O -->|"recolección de la<br/>generación vieja"| X`,
+            description: 'Los objetos nacen en Eden. Los que sobreviven a una recolección joven pasan a Survivor y, tras varias, son promovidos a la generación vieja. El espacio de los inalcanzables se recupera.',
+          },
+          {
+            type: 'p',
+            text: 'Un detalle con consecuencias prácticas: el costo de una recolección joven depende sobre todo de cuántos objetos *sobreviven*, porque son los que se copian, y no de cuántos se crearon. Crear muchos objetos de vida corta suele ser barato. El problema aparece cuando la tasa de asignación (*allocation rate*) es tan alta que las recolecciones se vuelven muy frecuentes, o cuando objetos que deberían morir jóvenes llegan a la generación vieja.',
+          },
+          {
+            type: 'p',
+            text: 'Los términos que siguen aparecen en logs y herramientas, y conviene usarlos con precisión:',
+          },
+          {
+            type: 'ul',
+            items: [
+              '**Marking:** recorrer el grafo desde las raíces e identificar lo vivo.',
+              '**Sweeping:** recuperar el espacio de lo que no se marcó, sin mover el resto. Puede dejar fragmentación.',
+              '**Compactación:** mover los objetos vivos para que queden contiguos.',
+              '**Evacuación:** copiar los objetos vivos de una zona a otra y liberar la primera completa.',
+              '**Stop the world:** detener todos los hilos de la aplicación durante una fase.',
+              '**Minor, Major y Full GC:** recolección de la generación joven, de la vieja y del heap completo. "Major GC" no tiene un significado uniforme entre recolectores y herramientas, por lo que es preferible citar el nombre exacto que muestra el log.',
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Todo recolector equilibra tres objetivos: *throughput*, la proporción de tiempo dedicada a la aplicación; latencia, la duración de las pausas; y *footprint*, la memoria adicional que necesita. Mejorar uno suele afectar a los otros.',
+          },
+        ],
+      },
+      {
+        title: 'G1 por dentro',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'Garbage-First (G1) es el recolector por defecto en configuraciones de servidor desde Java 9. Divide el heap en regiones de igual tamaño y asigna a cada una un rol: Eden, Survivor u Old. Las generaciones son conjuntos de regiones que no necesitan ser contiguas. En la prueba, con un heap de 256 MB, las regiones midieron 1 MB.',
+          },
+          {
+            type: 'p',
+            text: 'Esa división permite recolectar solo una parte del heap en cada pausa. G1 estima cuánto tardará en procesar cada región y elige un conjunto que se ajuste al objetivo de pausa, 200 ms por defecto (`-XX:MaxGCPauseMillis`). Es un objetivo, no una garantía.',
+          },
+          {
+            type: 'mermaid',
+            caption: 'Ciclo de recolección de G1',
+            text: `flowchart TD
+  Y["Recolecciones jóvenes<br/>Pause Young (Normal)"] -->|"la generación vieja<br/>supera el umbral IHOP"| CS["Pause Young (Concurrent Start)"]
+  CS --> CM["Marcado concurrente<br/>la aplicación sigue ejecutando"]
+  CM --> RM["Pause Remark"]
+  RM --> CL["Pause Cleanup"]
+  CL -->|"vale la pena recuperar"| MX["Recolecciones mixtas<br/>jóvenes + regiones viejas"]
+  CL -->|"poco para recuperar"| Y
+  MX --> Y
+  Y -.->|"no hay espacio para evacuar"| FG["Pause Full<br/>todo el heap, con pausa"]
+  MX -.-> FG`,
+            description: 'G1 alterna recolecciones jóvenes hasta que la ocupación de la generación vieja supera un umbral. Entonces inicia un marcado concurrente y, si conviene, sigue con recolecciones mixtas. Si se queda sin espacio para copiar objetos, recurre a una recolección completa con pausa.',
+          },
+          {
+            type: 'p',
+            text: 'El umbral que inicia el marcado se llama IHOP (*Initiating Heap Occupancy Percent*). Comienza en 45 % y G1 lo ajusta según lo que observa. Las recolecciones mixtas agregan regiones viejas a la recolección joven, empezando por las que tienen más espacio para recuperar. De ahí proviene el nombre *Garbage-First*.',
+          },
+          {
+            type: 'p',
+            text: 'Dos situaciones merecen atención al leer un log:',
+          },
+          {
+            type: 'ul',
+            items: [
+              '**Objetos humongous.** Un objeto que ocupa la mitad de una región o más se asigna directamente en regiones viejas contiguas. Con regiones de 1 MB, un arreglo de 600 KB ya entra en esa categoría. Cargar archivos completos en memoria o serializar respuestas muy grandes puede generar muchos.',
+              '**`Pause Full`.** Es el mecanismo de respaldo. Indica que G1 no logró recuperar espacio al ritmo de las asignaciones. Que aparezca con regularidad señala un problema, no un modo normal de operación.',
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Qué recolector elegir',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'table',
+            caption: 'Recolectores de HotSpot: objetivo y disponibilidad',
+            head: ['Recolector', 'Objetivo', 'Disponibilidad', 'Escenario orientativo'],
+            rows: [
+              ['Serial', 'Simplicidad y bajo consumo, un solo hilo', 'Todas las versiones', 'Procesos chicos, una CPU'],
+              [
+                'Parallel',
+                'Máximo throughput, acepta pausas largas',
+                'Todas las versiones',
+                'Procesos batch sin requisitos de latencia',
+              ],
+              [
+                'G1',
+                'Equilibrio entre throughput y pausas',
+                'Por defecto en servidores desde Java 9',
+                'Servicios de propósito general',
+              ],
+              [
+                'ZGC',
+                'Pausas máximas por debajo del milisegundo, a cambio de algo de throughput',
+                'Generacional desde Java 21 con `-XX:+ZGenerational`; modo por defecto de ZGC desde 23; único modo desde 24',
+                'Latencia estricta, heaps grandes',
+              ],
+              [
+                'Shenandoah',
+                'Pausas bajas con compactación concurrente',
+                'Producto desde Java 15; modo generacional como producto desde 25. No está en todas las distribuciones',
+                'Latencia estricta, según distribución',
+              ],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'La tabla ordena la conversación, no reemplaza una medición con la carga real. Para elegir hace falta saber al menos qué percentil de latencia importa, cuál es la tasa de asignación, cuántos datos permanecen vivos, cuánta CPU sobra para el trabajo concurrente y cuánta memoria hay disponible.',
+          },
+          {
+            type: 'h3',
+            text: 'El recolector que nadie eligió',
+          },
+          {
+            type: 'p',
+            text: 'Cuando no se indica un recolector, la JVM decide según el entorno. Hasta Java 26, HotSpot usa Serial si detecta una sola CPU o menos de 1.792 MB de memoria física. En un contenedor, esos valores provienen de sus límites. Un pod con un límite de 1 GiB queda por debajo del umbral.',
+          },
+          {
+            type: 'p',
+            text: 'Es sencillo de comprobar:',
+          },
+          {
+            type: 'code',
+            caption: 'Recolector elegido con una sola CPU en Java 21',
+            lang: 'bash',
+            text: `java -XX:ActiveProcessorCount=1 -XX:+PrintFlagsFinal -version | grep -E "UseSerialGC|UseG1GC"
+# UseG1GC      = false   {default}
+# UseSerialGC  = true    {ergonomic}`,
+          },
+          {
+            type: 'p',
+            text: 'El JEP 523, incluido en Java 27, elimina esta diferencia: si no se especifica nada, HotSpot selecciona G1 en todos los entornos. En versiones anteriores, conviene declarar el recolector de forma explícita. La documentación y los tableros pueden estar describiendo un recolector que no se está usando.',
+          },
+        ],
+      },
+      {
+        title: 'Pausa de GC y fuga de memoria: dos problemas distintos',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'Una pausa es tiempo en el que la aplicación no avanza. Una fuga es memoria que se retiene sin necesidad. Se confunden porque la segunda provoca la primera: a medida que el heap se llena de objetos que no se pueden liberar, el recolector trabaja más seguido y recupera menos.',
+          },
+          {
+            type: 'p',
+            text: 'El siguiente programa reproduce el caso. Guarda en un mapa estático la respuesta de cada pago, para responder a solicitudes repetidas:',
+          },
+          {
+            type: 'code',
+            caption: 'Implementación problemática: un registro de idempotencia sin límite',
+            lang: 'java',
+            text: `record IdempotencyEntry(String key, byte[] response) {}
+
+static final Map<String, IdempotencyEntry> CACHE = new ConcurrentHashMap<>();
+
+void remember(String key, byte[] response) {
+    CACHE.put(key, new IdempotencyEntry(key, response));   // nunca se elimina
+}`,
+          },
+          {
+            type: 'p',
+            text: 'Se ejecutó con `-Xmx256m` y `-Xlog:gc*`, generando además objetos temporales para simular la carga normal. El log muestra ocupación antes de la recolección, ocupación después y, entre paréntesis, el tamaño del heap:',
+          },
+          {
+            type: 'code',
+            caption: 'Log de GC con fuga: inicio y final',
+            lang: 'text',
+            text: `[0,148s] GC(1)  Pause Young (Normal) (G1 Evacuation Pause)   66M->6M(256M)    1,354ms
+[0,370s] GC(2)  Pause Young (Normal) (G1 Evacuation Pause)  154M->14M(256M)   6,227ms
+[0,576s] GC(3)  Pause Young (Normal) (G1 Evacuation Pause)  153M->22M(256M)   6,665ms
+[0,784s] GC(4)  Pause Young (Normal) (G1 Evacuation Pause)  158M->30M(256M)   7,166ms
+...
+[6,882s] GC(39) Pause Full (G1 Compaction Pause)            255M->255M(256M) 39,991ms
+[6,978s] GC(42) Pause Full (G1 Compaction Pause)            255M->255M(256M) 25,618ms
+[7,065s] GC(46) Pause Full (G1 Compaction Pause)            255M->255M(256M) 32,967ms
+java.lang.OutOfMemoryError: Java heap space`,
+          },
+          {
+            type: 'p',
+            text: 'La información está en el segundo número. Después de cada recolección quedan 6, 14, 22, 30 MB: un piso que sube. En los primeros 800 milisegundos las pausas son breves y un tablero de latencia no mostraría nada, pero la tendencia ya es visible. Al final, una recolección completa no libera un solo megabyte.',
+          },
+          {
+            type: 'p',
+            text: 'La versión corregida limita la cantidad de entradas:',
+          },
+          {
+            type: 'code',
+            caption: 'Versión con límite de tamaño (demostración de un solo hilo)',
+            lang: 'java',
+            text: `Map<String, IdempotencyEntry> cache = new LinkedHashMap<>() {
+    @Override
+    protected boolean removeEldestEntry(Map.Entry<String, IdempotencyEntry> eldest) {
+        return size() > 10_000;
+    }
+};`,
+          },
+          {
+            type: 'code',
+            caption: 'Log de GC con el límite aplicado',
+            lang: 'text',
+            text: `[0,538s] GC(3)  Pause Young (Normal) (G1 Evacuation Pause)  153M->12M(256M)   3,679ms
+[2,698s] GC(14) Pause Young (Normal) (G1 Evacuation Pause)  153M->12M(256M)   4,718ms
+[8,774s] GC(18) Pause Young (Normal) (G1 Evacuation Pause)  154M->12M(256M)   2,148ms`,
+          },
+          {
+            type: 'p',
+            text: 'El piso se mantiene en 12 MB y no hubo ninguna recolección completa. La tasa de asignación es similar; lo que cambió es la retención.',
+          },
+          {
+            type: 'p',
+            text: '`LinkedHashMap` no es seguro para uso concurrente, de modo que el fragmento sirve para el experimento y no para un servicio. En producción se usaría una biblioteca de caché con límite y vencimiento. Y en este caso particular hay una objeción de diseño previa: descartar una clave de idempotencia antes de tiempo permite un cobro duplicado, y un mapa en memoria no se comparte entre instancias. El registro corresponde a la base de datos. La fuga era el síntoma de una responsabilidad mal ubicada.',
+          },
+          {
+            type: 'p',
+            text: 'Otras fuentes habituales de retención son las variables `ThreadLocal` que no se limpian en hilos de un pool, los listeners que se registran y nunca se quitan, las colas en memoria sin límite y un Persistence Context que acumula miles de entidades durante un proceso batch.',
+          },
+        ],
+      },
+      {
+        title: 'El heap no es toda la memoria del proceso',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'Un contenedor con límite de 1 GiB y una JVM con `-Xmx1g` están mal dimensionados. Además del heap, el proceso necesita Metaspace, el stack de cada hilo, el código compilado por el JIT, las estructuras del propio recolector, los direct buffers que usan las bibliotecas de red y la memoria de bibliotecas nativas.',
+          },
+          {
+            type: 'p',
+            text: 'Native Memory Tracking permite verlo. Este es un extracto del programa anterior, con `-Xmx256m`:',
+          },
+          {
+            type: 'table',
+            caption: 'Memoria comprometida según Native Memory Tracking (extracto)',
+            head: ['Área', 'Comprometida'],
+            rows: [
+              ['Total informado', '382.666 KB'],
+              ['Java Heap', '253.952 KB'],
+              ['GC (estructuras internas)', '55.009 KB'],
+              ['Thread (stacks)', '47.442 KB'],
+              ['Code (código compilado)', '7.640 KB'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Con un heap máximo de 256 MB, el proceso comprometió cerca de 374 MB, y se trata de un programa mínimo, sin framework. Los valores dependen de la plataforma y de la carga. Lo que se puede trasladar a otros casos es el método: medir la memoria externa al heap en lugar de suponerla. La herramienta tiene un costo, que la documentación de Oracle estima entre 5 % y 10 % de rendimiento, y no registra las asignaciones de código nativo de terceros.',
+          },
+          {
+            type: 'h3',
+            text: 'Dimensionar dentro de un contenedor',
+          },
+          {
+            type: 'p',
+            text: 'Las versiones actuales de la JVM reconocen los límites del contenedor. Sin configuración adicional, el heap máximo es el 25 % de la memoria disponible, un valor conservador para un contenedor dedicado a un solo proceso.',
+          },
+          {
+            type: 'table',
+            caption: 'Heap máximo resultante con 1 GiB disponible, simulado con -XX:MaxRAM=1g',
+            head: ['Configuración', 'Heap máximo'],
+            rows: [
+              ['Sin parámetros', '256 MB'],
+              ['`-XX:MaxRAMPercentage=60`', '616 MB'],
+              ['`-XX:MaxRAMPercentage=60 -Xmx400m`', '400 MB'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'La última fila recuerda que `-Xmx` prevalece sobre el porcentaje. Tener ambos, uno en la imagen y otro en el despliegue, es una fuente habitual de confusión.',
+          },
+          {
+            type: 'h3',
+            text: 'OutOfMemoryError y OOMKilled',
+          },
+          {
+            type: 'table',
+            caption: 'Dos formas de quedarse sin memoria',
+            head: ['Aspecto', '`OutOfMemoryError`', '`OOMKilled`'],
+            rows: [
+              ['Quién lo produce', 'La JVM', 'El kernel de Linux, al superarse el límite del contenedor'],
+              [
+                'Qué queda',
+                'Excepción en el log y, si se configuró, un heap dump',
+                'Código de salida 137, sin excepción ni heap dump',
+              ],
+              [
+                'Qué sugiere',
+                'Heap u otra área de la JVM insuficiente, o retención',
+                'El proceso completo excedió el límite',
+              ],
+              [
+                'Primer paso',
+                'Leer el mensaje y analizar el heap dump',
+                'Comparar el heap con la memoria total del proceso',
+              ],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'La distinción evita un error frecuente: ante un `OOMKilled`, aumentar `-Xmx` sin tocar el límite del contenedor reduce el margen para la memoria nativa y puede empeorar la situación.',
+          },
+          {
+            type: 'code',
+            caption: 'Configuración inicial para Kubernetes (ilustrativa)',
+            lang: 'yaml',
+            text: `containers:
+  - name: payments
+    image: registry.example.com/payments:1.0.0
+    resources:
+      requests:
+        cpu: "1"
+        memory: 2Gi
+      limits:
+        memory: 2Gi
+    env:
+      - name: JAVA_TOOL_OPTIONS
+        value: >-
+          -XX:+UseG1GC
+          -XX:MaxRAMPercentage=60
+          -XX:+HeapDumpOnOutOfMemoryError
+          -XX:HeapDumpPath=/dumps
+          -XX:+ExitOnOutOfMemoryError
+          -Xlog:gc*:file=/dumps/gc.log:time,uptime,level,tags:filecount=5,filesize=20M
+    volumeMounts:
+      - name: dumps
+        mountPath: /dumps
+volumes:
+  - name: dumps
+    emptyDir:
+      sizeLimit: 4Gi`,
+          },
+          {
+            type: 'p',
+            text: 'El 60 % es un punto de partida para medir, no una recomendación general. Un servicio con muchos hilos o uso intensivo de direct buffers necesitará más margen. `ExitOnOutOfMemoryError` responde a un criterio operativo: después de un `OutOfMemoryError`, el estado de la aplicación es incierto, y suele ser más seguro que el orquestador la reemplace.',
+          },
+          {
+            type: 'note',
+            label: 'Los heap dumps contienen datos reales',
+            text: 'En una plataforma de pagos pueden incluir datos personales, tokens y credenciales. Requieren los mismos controles de acceso, cifrado y retención que una copia de la base de datos.',
+          },
+        ],
+      },
+      {
+        title: 'Herramientas: qué pregunta responde cada una',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'table',
+            caption: 'Herramientas de diagnóstico, de menor a mayor impacto',
+            head: ['Pregunta', 'Herramienta', 'Impacto'],
+            rows: [
+              ['¿Cómo evoluciona la memoria después de cada GC?', 'Log de GC, métricas de Micrometer', 'Bajo'],
+              [
+                '¿Qué estaba haciendo la aplicación durante la demora?',
+                'Java Flight Recorder y Java Mission Control',
+                'Bajo',
+              ],
+              ['¿Qué ocupa el heap ahora?', '`jcmd <pid> GC.class_histogram`', 'Alto: recorre el heap'],
+              ['¿En qué están los hilos?', '`jcmd <pid> Thread.print`', 'Medio'],
+              [
+                '¿Cuánta memoria hay fuera del heap?',
+                '`jcmd <pid> VM.native_memory summary`',
+                'Medio; requiere activarlo al inicio',
+              ],
+              ['¿Quién retiene estos objetos?', 'Heap dump con Eclipse MAT', 'Alto: pausa y archivo grande'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Los niveles de impacto de `jcmd` son los que indica su documentación. El histograma y el heap dump provocan una recolección completa, salvo que se use la opción `-all`. En un servicio con tráfico conviene retirar primero el pod del balanceo.',
+          },
+          {
+            type: 'p',
+            text: 'JConsole y VisualVM son útiles en desarrollo. En producción, JFR suele ser más apropiado, porque registra eventos de la propia JVM y permite analizarlos después.',
+          },
+          {
+            type: 'code',
+            caption: 'Comandos sobre un pod (ilustrativos; la imagen debe incluir las herramientas del JDK)',
+            lang: 'bash',
+            text: `# Grabar cinco minutos durante el problema
+kubectl exec deploy/payments -- jcmd 1 JFR.start name=p99 settings=profile \\
+  duration=5m filename=/dumps/p99.jfr
+
+# Dos histogramas separados en el tiempo: interesa la diferencia
+kubectl exec deploy/payments -- jcmd 1 GC.class_histogram > histo-1.txt
+sleep 600
+kubectl exec deploy/payments -- jcmd 1 GC.class_histogram > histo-2.txt
+
+# Motivo del último reinicio
+kubectl get pod -l app=payments \\
+  -o jsonpath='{.items[*].status.containerStatuses[*].lastState.terminated.reason}'`,
+          },
+          {
+            type: 'p',
+            text: 'Con varias réplicas, `deploy/payments` elige un pod. Para comparar dos histogramas hay que indicar el mismo nombre de pod en ambos.',
+          },
+          {
+            type: 'p',
+            text: 'La comparación de histogramas es una técnica simple y efectiva. En el programa con fuga, separados por poco más de un segundo:',
+          },
+          {
+            type: 'table',
+            caption: 'Crecimiento entre dos histogramas',
+            head: ['Clase', 'Instancias, primera muestra', 'Instancias, segunda muestra'],
+            rows: [
+              ['`byte[]`', '118.827', '209.527'],
+              ['`ConcurrentHashMap$Node`', '56.563', '101.913'],
+              ['`IdempotencyEntry`', '55.501', '100.851'],
+            ],
+          },
+          {
+            type: 'p',
+            text: '`byte[]` encabeza casi cualquier histograma de Java y, por sí solo, no dice mucho. Lo revelador es que una clase propia, `IdempotencyEntry`, crezca al mismo ritmo que los nodos de un mapa. Eso indica qué buscar en el código.',
+          },
+        ],
+      },
+      {
+        title: 'Caso práctico: latencia P99, memoria en aumento y reinicios',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'El escenario es ficticio. Un servicio de pagos con Spring Boot, desplegado en Kubernetes, muestra un P99 creciente, consumo elevado de memoria, pausas frecuentes y reinicios ocasionales. El P50 se mantiene estable.',
+          },
+          {
+            type: 'h3',
+            text: '1. Observar antes de intervenir',
+          },
+          {
+            type: 'p',
+            text: 'Cuatro preguntas delimitan el problema. ¿Cuál fue el motivo de los reinicios: `OOMKilled`, `OutOfMemoryError` o una liveness probe fallida? ¿Las pausas coinciden en el tiempo con los picos de latencia? ¿Cuánta memoria queda ocupada después de cada recolección? ¿Cambió algo, como una versión, el tráfico o la configuración?',
+          },
+          {
+            type: 'p',
+            text: 'Con Micrometer y Prometheus, las series relevantes son `jvm_gc_pause_seconds`, `jvm_gc_live_data_size_bytes`, `jvm_memory_used_bytes` por área y `jvm_gc_memory_allocated_bytes_total`. Del lado del contenedor, `container_memory_working_set_bytes` contra su límite.',
+          },
+          {
+            type: 'h3',
+            text: '2. Formular hipótesis que se puedan descartar',
+          },
+          {
+            type: 'table',
+            caption: 'Hipótesis y evidencia que las distingue',
+            head: ['Hipótesis', 'Qué se esperaría ver', 'Qué la descartaría'],
+            rows: [
+              [
+                'Fuga en el heap',
+                'El piso posterior a cada GC sube de forma sostenida',
+                'Piso estable bajo carga constante',
+              ],
+              [
+                'Heap insuficiente para la carga',
+                'Piso alto pero estable, recolecciones muy seguidas',
+                'Abundante espacio libre después de cada GC',
+              ],
+              [
+                'Asignación excesiva',
+                'Piso bajo, muchas recolecciones jóvenes, tasa de asignación en aumento',
+                'Tasa de asignación sin cambios',
+              ],
+              ['Memoria nativa', 'El contenedor crece y el heap no; `OOMKilled`', 'Ambos crecen juntos'],
+              ['La causa no es el GC', 'Picos de latencia sin pausas coincidentes', 'Correlación temporal clara'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'La última fila es la que más se omite. Un pool de conexiones agotado, un bloqueo en la base de datos o la limitación de CPU del contenedor también elevan el P99 sin afectar el P50.',
+          },
+          {
+            type: 'h3',
+            text: '3. Reunir evidencia',
+          },
+          {
+            type: 'p',
+            text: 'Supongamos que el motivo de los reinicios es `OutOfMemoryError` y que el piso sube unos 40 MB por hora, con independencia del tráfico nocturno. La evidencia apunta a una fuga. Dos histogramas sobre el mismo pod muestran el crecimiento de una clase propia. Un heap dump abierto con Eclipse MAT permite recorrer el camino desde esa clase hasta la raíz que la retiene: un mapa estático.',
+          },
+          {
+            type: 'h3',
+            text: '4. Identificar la causa',
+          },
+          {
+            type: 'p',
+            text: 'El mapa guarda las respuestas de los pagos para detectar duplicados. Se incorporó como optimización y nadie definió cuándo se eliminaban las entradas. La causa técnica es la falta de límite. La causa de fondo es que una decisión sobre idempotencia quedó resuelta como un detalle de implementación.',
+          },
+          {
+            type: 'h3',
+            text: '5. Diseñar un experimento',
+          },
+          {
+            type: 'p',
+            text: 'Se reproduce en un ambiente de pruebas, con la misma imagen, los mismos límites y una carga constante. Se compara la versión actual con la corregida, cambiando una sola variable. El criterio se escribe antes de ejecutar: *después del calentamiento, el piso posterior a cada recolección no debe crecer durante dos horas de carga sostenida*.',
+          },
+          {
+            type: 'h3',
+            text: '6. Aplicar el cambio adecuado',
+          },
+          {
+            type: 'p',
+            text: 'Mover el registro a la base de datos corrige la causa. Si el despliegue va a demorar, aumentar el heap puede ser una mitigación razonable, siempre que se registre como tal y con fecha de vencimiento. Cambiar el recolector no ayudaría: ZGC tampoco puede liberar objetos alcanzables.',
+          },
+          {
+            type: 'p',
+            text: 'Con otra hipótesis confirmada, la respuesta sería diferente:',
+          },
+          {
+            type: 'ul',
+            items: [
+              '**Heap insuficiente:** aumentar el heap y el límite del contenedor, manteniendo el margen para memoria nativa.',
+              '**Asignación excesiva:** usar los eventos de asignación de JFR para encontrar el código que la genera antes de tocar parámetros.',
+              '**Pausas largas con heap sano:** ajustar el objetivo de pausa de G1 o evaluar ZGC. La guía de Oracle desaconseja fijar el tamaño de la generación joven con `-Xmn`, porque anula el control de pausas.',
+            ],
+          },
+          {
+            type: 'h3',
+            text: '7. Verificar el resultado',
+          },
+          {
+            type: 'p',
+            text: 'Se despliega en una fracción de las instancias y se comparan las mismas métricas del primer paso, con tráfico equivalente. El P99 es el resultado que importa al negocio. El piso posterior a cada recolección demuestra que se corrigió la causa.',
+          },
+          {
+            type: 'h3',
+            text: '8. Decidir el rollback de antemano',
+          },
+          {
+            type: 'p',
+            text: 'Las condiciones se definen antes del despliegue. Por ejemplo: revertir si la tasa de error supera el umbral acordado, si el P99 empeora respecto del grupo de control o si aparecen duplicados. El último criterio no es de rendimiento y es el más importante, porque el cambio modifica la detección de pagos repetidos.',
+          },
+        ],
+      },
+      {
+        title: 'Parámetros: qué se puede decir sin medir',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'La guía de Oracle para G1 recomienda usarlo con su configuración por defecto, definir un tamaño máximo de heap y, si hace falta, ajustar el objetivo de pausa. Es un buen resumen de cuánto conviene intervenir al comienzo.',
+          },
+          {
+            type: 'table',
+            caption: 'Parámetros frecuentes y la pregunta previa a cada uno',
+            head: ['Parámetro', 'Para qué sirve', 'Pregunta previa'],
+            rows: [
+              [
+                '`-Xmx` o `-XX:MaxRAMPercentage`',
+                'Limitar el heap',
+                '¿Cuánta memoria usa el proceso fuera del heap?',
+              ],
+              [
+                '`-Xms` igual a `-Xmx`',
+                'Evitar que el heap cambie de tamaño',
+                '¿El consumo fijo es aceptable para la densidad del cluster?',
+              ],
+              [
+                '`-XX:MaxGCPauseMillis`',
+                'Cambiar el objetivo de pausa de G1',
+                '¿Las pausas explican la latencia? Un objetivo menor suele costar throughput',
+              ],
+              ['`-XX:MaxMetaspaceSize`', 'Acotar los metadatos de clases', '¿Hay crecimiento de clases cargadas?'],
+              ['`-Xss`', 'Cambiar el stack de cada hilo', '¿Cuántos hilos de plataforma hay?'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Copiar los parámetros de otro servicio traslada también supuestos que nadie documentó. Cada parámetro distinto del valor por defecto debería tener al lado el motivo y la medición que lo justificó.',
+          },
+        ],
+      },
+      {
+        title: 'Cómo trasladarlo al equipo',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'La mayoría de los equipos no necesita especialistas en Garbage Collection. Necesita que el diagnóstico no dependa de una sola persona. Algunas medidas con buena relación entre esfuerzo y beneficio:',
+          },
+          {
+            type: 'ul',
+            items: [
+              'Incluir en la plantilla de servicios el recolector explícito, el log de GC y el heap dump ante `OutOfMemoryError`. Durante un incidente ya es tarde para activarlos.',
+              'Alertar sobre la tendencia del piso posterior a cada recolección, y no solo sobre el porcentaje de heap usado, que sube y baja en condiciones normales.',
+              'Preguntar, en la revisión de cualquier caché o colección estática, quién elimina las entradas y cuándo.',
+              'Ensayar una vez el diagnóstico completo con un programa que tenga una fuga conocida, como el de este artículo.',
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Al explicar el tema a otra persona del equipo, suele funcionar mejor empezar por dos logs, uno con el piso estable y otro creciente, y preguntar qué diferencia se observa. La teoría de las generaciones se entiende con más facilidad cuando ya hay algo que explicar.',
+          },
+        ],
+      },
+      {
+        title: 'Preguntas para una entrevista o una revisión técnica',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'h3',
+            text: '¿Cómo funciona el Garbage Collector?',
+          },
+          {
+            type: 'p',
+            text: '**Respuesta.** Determina qué objetos son alcanzables desde un conjunto de raíces, como las variables de los hilos y los campos estáticos, y recupera el espacio del resto. La mayoría de los recolectores de HotSpot separa los objetos por edad, porque casi todos mueren jóvenes. G1 divide el heap en regiones, recolecta las jóvenes con pausas breves, marca las viejas en forma concurrente y recupera primero las que tienen más basura.',
+          },
+          {
+            type: 'p',
+            text: '**Repregunta.** ¿Por qué el costo de una recolección joven depende de los objetos que sobreviven?',
+          },
+          {
+            type: 'h3',
+            text: '¿Puede haber una fuga de memoria en Java?',
+          },
+          {
+            type: 'p',
+            text: '**Respuesta.** Sí. El recolector libera lo inalcanzable, y una fuga consiste en objetos innecesarios que siguen referenciados, por ejemplo desde un mapa estático sin límite. Se reconoce porque la memoria ocupada después de cada recolección crece de forma sostenida. Lo confirmaría comparando dos histogramas y buscando en un heap dump el camino hasta la raíz.',
+          },
+          {
+            type: 'p',
+            text: '**Repregunta.** ¿Cómo se distingue de un heap que es chico para la carga?',
+          },
+          {
+            type: 'h3',
+            text: 'El pod se reinicia con OOMKilled y el heap está al 60 %. ¿Qué revisaría?',
+          },
+          {
+            type: 'p',
+            text: '**Respuesta.** `OOMKilled` lo produce el kernel cuando el contenedor supera su límite, así que miraría la memoria total del proceso. Si el heap está bien, el crecimiento está en la memoria nativa: hilos, Metaspace, direct buffers o bibliotecas nativas. Activaría Native Memory Tracking en un ambiente de prueba. Subir `-Xmx` sin cambiar el límite reduciría el margen.',
+          },
+          {
+            type: 'p',
+            text: '**Repregunta.** ¿Qué podría consumir memoria sin aparecer en Native Memory Tracking?',
+          },
+          {
+            type: 'h3',
+            text: '¿Qué experiencia tiene con tuning de la JVM?',
+          },
+          {
+            type: 'p',
+            text: '**Respuesta honesta para quien conoce los mecanismos y todavía no hizo tuning avanzado en producción.** Conozco el modelo de memoria, sé leer un log de GC y usar JFR, y practiqué el diagnóstico en un laboratorio. No ajusté un recolector en un sistema de alta exigencia. Ante un caso real empezaría por verificar si el GC explica la latencia, descartaría una fuga y cambiaría un parámetro por vez, con una medición antes y después y un criterio de rollback. Si el caso excediera mi experiencia, buscaría a alguien que la tuviera.',
+          },
+          {
+            type: 'p',
+            text: '**Repregunta.** ¿Qué evidencia lo convencería de que el problema no es el GC?',
+          },
+        ],
+      },
+      {
+        title: 'Ejercicio de consolidación',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'Escribir un programa que acumule objetos en una colección estática y ejecutarlo con `-Xmx256m`, `-Xlog:gc` y `-XX:+HeapDumpOnOutOfMemoryError`.',
+          },
+          {
+            type: 'ol',
+            items: [
+              'Antes de ejecutarlo, escribir qué se espera ver en el log.',
+              'Tomar dos histogramas con `jcmd` y explicar qué clase crece.',
+              'Abrir el heap dump en Eclipse MAT y encontrar el camino hasta la raíz.',
+              'Repetir con `-Xmx512m`. ¿Se corrigió el problema?',
+              'Repetir con `-XX:+UseZGC -XX:+ZGenerational`. ¿Cambió el resultado final?',
+              'Corregir la retención y mostrar, con el log, que el piso es estable.',
+            ],
+          },
+          {
+            type: 'p',
+            text: '*Criterio para considerarlo aprendido:* poder explicar en dos minutos, con los logs a la vista y sin apuntes, por qué los pasos 4 y 5 no corrigen la causa.',
+          },
+        ],
+      },
+      {
+        title: 'Glosario',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'table',
+            caption: 'Términos usados en el artículo',
+            head: ['Término', 'Significado'],
+            rows: [
+              ['Allocation rate', 'Cantidad de memoria que la aplicación solicita por unidad de tiempo'],
+              [
+                'Evacuation failure',
+                'Situación en la que G1 no encuentra espacio para copiar los objetos vivos',
+              ],
+              ['Footprint', 'Memoria total que utiliza el proceso'],
+              ['GC Root', 'Punto de partida desde el cual el recolector determina qué está vivo'],
+              ['IHOP', 'Umbral de ocupación que inicia el marcado concurrente en G1'],
+              ['JFR', 'Java Flight Recorder, registro de eventos integrado en la JVM'],
+              ['Metaspace', 'Memoria nativa donde HotSpot guarda los metadatos de las clases'],
+              ['NMT', 'Native Memory Tracking, seguimiento de la memoria que la JVM usa internamente'],
+              ['Promoción', 'Traslado de un objeto a la generación vieja'],
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Referencias',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              'Oracle. [Java Virtual Machine Specification 21, capítulo 2](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html) y [Java Language Specification 21, capítulo 12](https://docs.oracle.com/javase/specs/jls/se21/html/jls-12.html).',
+              'Oracle. HotSpot Garbage Collection Tuning Guide 21: [Available Collectors](https://docs.oracle.com/en/java/javase/21/gctuning/available-collectors.html), [Garbage-First (G1)](https://docs.oracle.com/en/java/javase/21/gctuning/garbage-first-g1-garbage-collector1.html) y [G1 Tuning](https://docs.oracle.com/en/java/javase/21/gctuning/garbage-first-garbage-collector-tuning.html).',
+              'Oracle. [Comando java](https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html), [comando jcmd](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jcmd.html), [Native Memory Tracking](https://docs.oracle.com/en/java/javase/21/vm/native-memory-tracking.html) y [Troubleshoot Memory Leaks](https://docs.oracle.com/en/java/javase/21/troubleshoot/troubleshooting-memory-leaks.html).',
+              'Oracle. API de Java 21: [java.lang.ref](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ref/package-summary.html) y [System.gc](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/System.html).',
+              'OpenJDK, G1: [JEP 248](https://openjdk.org/jeps/248) (por defecto en servidores) y [JEP 523](https://openjdk.org/jeps/523) (por defecto en todos los entornos).',
+              'OpenJDK, ZGC: [JEP 439](https://openjdk.org/jeps/439), [JEP 474](https://openjdk.org/jeps/474) y [JEP 490](https://openjdk.org/jeps/490).',
+              'OpenJDK, Shenandoah: [JEP 379](https://openjdk.org/jeps/379) y [JEP 521](https://openjdk.org/jeps/521).',
+              'OpenJDK. [JEP 328: Flight Recorder](https://openjdk.org/jeps/328) y [JEP 421: Deprecate Finalization for Removal](https://openjdk.org/jeps/421).',
+              'Kubernetes. [Resource Management for Pods and Containers](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/) y [Assign Memory Resources](https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/).',
+              'Eclipse Foundation. [Memory Analyzer (MAT)](https://eclipse.dev/mat/).',
+            ],
+          },
+        ],
+      },
+    ],
+    takeaway: 'En síntesis: el Garbage Collector resuelve la liberación de memoria y deja en manos del equipo la decisión sobre qué retener. Ante un problema de latencia o de memoria, el orden que mejor funciona es observar el piso después de cada recolección, separar el heap del resto del proceso, formular hipótesis que se puedan descartar y cambiar una variable por vez.',
+  },
+  {
     slug: 'gpt-6-3-astra-mejoras-esfuerzo-razonamiento',
     seoTitle: 'GPT-6.3 Astra: mejoras, tendencia y cómo elegir el nivel de esfuerzo',
     seoDescription: 'Qué cambia con GPT-6.3 Astra según OpenAI y cinco análisis publicados tras el lanzamiento: costo por tarea, audio y video nativos, modo persistente y cómo elegir entre low, medium y high.',

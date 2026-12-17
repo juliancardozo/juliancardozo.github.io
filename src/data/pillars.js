@@ -14,6 +14,7 @@ export const pillars = [
       '¿Qué controles necesita cada tarea según su riesgo, y en qué decisiones no se delega?',
     ],
     articleSlugs: [
+      'internal-developer-platform-ai-native-agentes',
       'ingenieria-agentes-ia-empresa-arquitectura-controles',
       'harness-engineering-agentes-codigo-guias-sensores',
       'superpowers-metodologia-agentes-codigo-skills',
@@ -78,6 +79,9 @@ export const pillars = [
       '¿Qué responsabilidades siguen siendo del equipo aunque la infraestructura esté en cloud?',
     ],
     articleSlugs: [
+      'internal-developer-platform-ai-native-agentes',
+      'mas-alla-de-spring-boot-fundamentos-java-technical-lead',
+      'jvm-memoria-garbage-collection-tuning',
       'plataforma-mlops-modelos-bayesianos-mlflow',
       'floci-emulacion-cloud-local-platform-engineering',
       'uber-h3-soluciones-optimas-ingenieria-arquitectura',

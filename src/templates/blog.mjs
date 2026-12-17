@@ -276,6 +276,15 @@ const mermaidScript = (article) =>
 </script>`
     : '';
 
+/** Índice navegable para artículos largos (`toc: true`): enlaza cada sección por el slug de su título. */
+const tableOfContents = (article, t) =>
+  article.toc
+    ? `<nav class="article__toc" aria-labelledby="article-toc-title">
+        <p id="article-toc-title">${esc(t.article.tocLabel)}</p>
+        <ol>${article.sections.map((section) => `<li><a href="#${tagKey(section.title)}">${esc(section.title)}</a></li>`).join('')}</ol>
+      </nav>`
+    : '';
+
 export const articlePage = ({ t, article, relatedProject, relatedArticles = [], pillar = null, articles = [], category = null }) => {
   const a = t.article;
   return `
@@ -300,11 +309,11 @@ export const articlePage = ({ t, article, relatedProject, relatedArticles = [], 
     </aside>
     <div class="article__content">
       ${downloadBox(article.download, t, articles)}
-      ${infographic(article.infographic)}
+      ${infographic(article.infographic)}${tableOfContents(article, t)}
       ${article.sections.map((section) => `
         <section${section.kicker ? ' class="notes-concept"' : ''}>
           ${section.kicker ? `<p class="notes-concept__kicker">${esc(section.kicker)}</p>` : ''}
-          <h2>${esc(section.title)}</h2>
+          <h2${article.toc ? ` id="${tagKey(section.title)}"` : ''}>${esc(section.title)}</h2>
           ${(section.paragraphs || []).map((paragraph) => `<p>${inlineCode(paragraph)}</p>`).join('')}
           ${fieldRows(section.fields)}
           ${architectureDiagram(section.architecture, t)}

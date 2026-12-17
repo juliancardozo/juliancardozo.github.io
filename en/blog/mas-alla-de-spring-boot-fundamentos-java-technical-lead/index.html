@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Más allá de Spring Boot: fundamentos de Java para Technical Leads | Julián Cardozo</title>
+<meta name="description" content="Guía sobre los mecanismos detrás de Java y Spring Boot: memoria, concurrencia, @Transactional, Hibernate N+1 y Kafka, con ejemplos de pagos ejecutados en Java 21." />
+<meta name="author" content="Julián Cardozo" />
+<meta name="keywords" content="Engineering Manager, Technical Leadership, Software Engineering, Product Builder, Java, Spring Boot, Fintech, Payment Platforms, APIs, Cloud, DevSecOps, AI-assisted development, Spec-driven development, Uruguay, LATAM" />
+<meta name="robots" content="index, follow" />
+<meta name="google-site-verification" content="_9BYvf-62uRivZ6uGYEifB2Gs6wYawZ0DcW4PvrZpRo" />
+<link rel="canonical" href="https://juliancardozo.github.io/en/blog/mas-alla-de-spring-boot-fundamentos-java-technical-lead/" />
+<link rel="alternate" hreflang="es" href="https://juliancardozo.github.io/blog/mas-alla-de-spring-boot-fundamentos-java-technical-lead/" />
+<link rel="alternate" hreflang="en" href="https://juliancardozo.github.io/en/blog/mas-alla-de-spring-boot-fundamentos-java-technical-lead/" />
+<link rel="alternate" hreflang="x-default" href="https://juliancardozo.github.io/blog/mas-alla-de-spring-boot-fundamentos-java-technical-lead/" />
+<meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Julián Cardozo" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Más allá de Spring Boot: fundamentos de Java para Technical Leads | Julián Cardozo" />
+<meta property="og:description" content="Guía sobre los mecanismos detrás de Java y Spring Boot: memoria, concurrencia, @Transactional, Hibernate N+1 y Kafka, con ejemplos de pagos ejecutados en Java 21." />
+<meta property="og:url" content="https://juliancardozo.github.io/en/blog/mas-alla-de-spring-boot-fundamentos-java-technical-lead/" />
+<meta property="og:image" content="https://juliancardozo.github.io/assets/img/og-cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Más allá de Spring Boot: fundamentos de Java para Technical Leads | Julián Cardozo" />
+<meta name="twitter:description" content="Guía sobre los mecanismos detrás de Java y Spring Boot: memoria, concurrencia, @Transactional, Hibernate N+1 y Kafka, con ejemplos de pagos ejecutados en Java 21." />
+<meta name="twitter:image" content="https://juliancardozo.github.io/assets/img/og-cover.png" />
+<link rel="alternate" type="application/rss+xml" title="Blog de Julián Cardozo" href="/feed.xml" />
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/assets/css/main.css" />
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KJ49CP7L');</script>
+<!-- End Google Tag Manager -->
+<!-- OpenAI Ads Measurement Pixel -->
+<script>
+(function (w, d, s, u) {
+  if (w.oaiq) return;
+  var q = function () { q.q.push(arguments); };
+  q.q = [];
+  w.oaiq = q;
+  var js = d.createElement(s); js.async = true; js.src = u;
+  var f = d.getElementsByTagName(s)[0]; f.parentNode.insertBefore(js, f);
+})(window, document, "script", "https://bzrcdn.openai.com/sdk/oaiq.min.js");
+oaiq("init", { pixelId: "N3bjU59DcWbZMaWFgpKk4j" });
+oaiq("measure", "page_viewed", { type: "contents", contents: [{ id: location.pathname, name: document.title, content_type: "page" }] });
+</script>
+<!-- End OpenAI Ads Measurement Pixel -->
+<script>/* Habilita las animaciones de entrada solo si hay JS. Si main.js no llega a correr, todo se muestra igual. */
+if('IntersectionObserver' in window){document.documentElement.classList.add('js');window.__revealFallback=setTimeout(function(){document.documentElement.classList.remove('js')},2500)}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://juliancardozo.github.io/en/blog/mas-alla-de-spring-boot-fundamentos-java-technical-lead/#article","headline":"Más allá de Spring Boot: los fundamentos de Java que sostienen las decisiones de un Technical Lead","description":"Qué hay debajo de las abstracciones de Java y Spring Boot, con una plataforma de pagos ficticia como caso: igualdad, memoria, concurrencia, inyección de dependencias, @Transactional, N+1 y recuperación de eventos en Kafka. Incluye resultados de pruebas ejecutadas, ejercicios y preguntas de entrevista.","datePublished":"2026-12-15","dateModified":"2026-12-15","inLanguage":"en","url":"https://juliancardozo.github.io/en/blog/mas-alla-de-spring-boot-fundamentos-java-technical-lead/","mainEntityOfPage":"https://juliancardozo.github.io/en/blog/mas-alla-de-spring-boot-fundamentos-java-technical-lead/","articleSection":"Architecture and platform","keywords":"Java, Architecture, Leadership","isPartOf":{"@type":"Blog","@id":"https://juliancardozo.github.io/en/blog/#blog"},"author":{"@id":"https://juliancardozo.github.io/#person","name":"Julián Cardozo","url":"https://juliancardozo.github.io"},"publisher":{"@id":"https://juliancardozo.github.io/#person","name":"Julián Cardozo","url":"https://juliancardozo.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Julián Cardozo","item":"https://juliancardozo.github.io/en/"},{"@type":"ListItem","position":2,"name":"Technology and product blog","item":"https://juliancardozo.github.io/en/blog/"},{"@type":"ListItem","position":3,"name":"Más allá de Spring Boot: los fundamentos de Java que sostienen las decisiones de un Technical Lead","item":"https://juliancardozo.github.io/en/blog/mas-alla-de-spring-boot-fundamentos-java-technical-lead/"}]}]}</script>
+</head>
+<body class="page-article">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KJ49CP7L"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell site-header__inner">
+    <a class="site-header__brand" href="/en/">
+      <span class="site-header__mark" aria-hidden="true">JC</span>
+      <span class="site-header__name">Julián Cardozo</span>
+    </a>
+    <nav class="site-nav" aria-label="Site sections">
+      <ul>
+        <li><a href="/en/#fortalezas">Strengths</a></li><li><a href="/en/#recorrido">Career</a></li><li><a href="/en/portfolio/">Portfolio</a></li><li><a href="/en/blog/">Blog</a></li><li><a class="site-nav__github" href="https://github.com/juliancardozo" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a></li><li><a href="/en/#contacto" class="site-nav__cta">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="site-lang" href="/blog/mas-alla-de-spring-boot-fundamentos-java-technical-lead/" hreflang="es" lang="es" aria-label="Leer esta página en español">ES</a>
+  </div>
+</header>
+<main id="main">
+
+<article class="article">
+  <header class="shell article__head">
+    <a class="case__back" href="/en/blog/"><span aria-hidden="true">←</span> Back to the blog</a>
+    <p class="article__meta"><a class="cat-label" data-cat="arquitectura-plataforma" href="/en/blog/?categoria=arquitectura-plataforma#articulos">Architecture and platform</a><time datetime="2026-12-15">December 15, 2026</time><span>24 min de lectura</span></p>
+    <h1 class="article__title">Más allá de Spring Boot: los fundamentos de Java que sostienen las decisiones de un Technical Lead</h1>
+    <p class="article__lead">Spring Boot permite construir un servicio correcto sin pensar en proxies, en el Persistence Context ni en el modelo de memoria de Java. Esa es su virtud, y también la razón por la que ciertos errores resultan difíciles de explicar cuando aparecen: una transacción que no se abrió, cien consultas donde se esperaba una, dos débitos aprobados sobre un saldo que alcanzaba para uno. Este artículo recorre los mecanismos que hay debajo de esas abstracciones, con ejemplos de una plataforma de pagos ficticia, y propone una forma de usarlos al revisar código, diagnosticar incidentes y acompañar a un equipo.</p>
+  </header>
+  <div class="shell article__layout">
+    <aside class="article__aside">
+      <div><p>Pillar</p><a href="/en/topics/plataforma-arquitectura/" class="js-track-pillar-hub">Platform engineering and architecture <span aria-hidden="true">→</span></a></div>
+      <div><p>Context</p>
+      <span>Guía técnica · Java 21, Spring Boot 3.5, Hibernate 6.6 y PostgreSQL 16</span>
+      </div>
+    </aside>
+    <div class="article__content">
+      
+      <nav class="article__toc" aria-labelledby="article-toc-title">
+        <p id="article-toc-title">In this article</p>
+        <ol><li><a href="#resumen">Resumen</a></li><li><a href="#por-que-volver-a-los-fundamentos">Por qué volver a los fundamentos</a></li><li><a href="#el-caso-de-estudio-y-como-se-verificaron-los-ejemplos">El caso de estudio y cómo se verificaron los ejemplos</a></li><li><a href="#identidad-e-igualdad-cuando-dos-importes-son-el-mismo">Identidad e igualdad: cuándo dos importes son el mismo</a></li><li><a href="#memoria-que-mantiene-vivo-a-un-objeto">Memoria: qué mantiene vivo a un objeto</a></li><li><a href="#concurrencia-dentro-de-una-jvm">Concurrencia dentro de una JVM</a></li><li><a href="#concurrencia-entre-instancias-dos-debitos-sobre-el-mismo-saldo">Concurrencia entre instancias: dos débitos sobre el mismo saldo</a></li><li><a href="#inyeccion-de-dependencias-que-pertenece-al-objeto">Inyección de dependencias: qué pertenece al objeto</a></li><li><a href="#transactional-lo-que-hace-el-proxy">@Transactional: lo que hace el proxy</a></li><li><a href="#hibernate-y-el-problema-n-1">Hibernate y el problema N+1</a></li><li><a href="#kafka-recuperar-un-evento-exige-saber-donde-se-perdio">Kafka: recuperar un evento exige saber dónde se perdió</a></li><li><a href="#cuando-el-resultado-es-desconocido">Cuando el resultado es desconocido</a></li><li><a href="#donde-ubicar-estas-decisiones">Dónde ubicar estas decisiones</a></li><li><a href="#del-conocimiento-individual-a-la-capacidad-del-equipo">Del conocimiento individual a la capacidad del equipo</a></li><li><a href="#preguntas-para-una-entrevista-o-una-revision-tecnica">Preguntas para una entrevista o una revisión técnica</a></li><li><a href="#ejercicios-de-consolidacion">Ejercicios de consolidación</a></li><li><a href="#la-serie">La serie</a></li><li><a href="#glosario">Glosario</a></li><li><a href="#referencias">Referencias</a></li></ol>
+      </nav>
+      
+        <section>
+          
+          <h2 id="resumen">Resumen</h2>
+          
+          
+          
+          
+          <ul class="article__list"><li>La igualdad de objetos es una decisión de dominio. En Java, <code>80.0</code> y <code>80.00</code> son <code>BigDecimal</code> distintos según <code>equals</code> e iguales según <code>compareTo</code>.</li><li>El Garbage Collector libera lo inalcanzable, no lo innecesario. Una fuga de memoria en Java es un objeto que ya no hace falta y que alguien sigue referenciando.</li><li><code>synchronized</code> protege una sección crítica dentro de una JVM. Entre dos instancias, la coordinación tiene que ocurrir en un lugar que ambas compartan, por lo general la base de datos.</li><li><code>@Transactional</code> actúa a través de un proxy. Si la llamada no pasa por él, la anotación no tiene efecto.</li><li>El problema N+1 depende de cómo se consulta, no solo de si la relación es <code>LAZY</code> o <code>EAGER</code>.</li><li>Antes de recuperar un evento perdido en Kafka hay que establecer en qué punto se perdió. En algunos casos, Kafka ya no puede devolverlo.</li></ul>
+          
+        </section>
+        <section>
+          
+          <h2 id="por-que-volver-a-los-fundamentos">Por qué volver a los fundamentos</h2>
+          
+          
+          
+          
+          <p>A medida que una persona asume responsabilidades de liderazgo técnico, la agenda cambia. Coordinar, definir prioridades, escribir propuestas de arquitectura y acompañar a otros ocupa tiempo que antes se dedicaba a programar. Es una evolución natural del rol, con un efecto secundario conocido: se conserva el vocabulario y se pierde parte del detalle.</p><p>El detalle sigue haciendo falta. Quien revisa un pull request necesita notar que un método anotado con <code>@Transactional</code> se invoca desde la misma clase. Quien participa de un incidente tiene que distinguir una pausa del recolector de una fuga de memoria. Y quien aprueba una arquitectura debería poder explicar qué garantía ofrece cada componente y cuál no.</p><p>No se trata de que el liderazgo resuelva todos los problemas en persona. La comprensión de los mecanismos sirve para hacer mejores preguntas, evaluar las respuestas y enseñar el razonamiento, además de la solución.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="el-caso-de-estudio-y-como-se-verificaron-los-ejemplos">El caso de estudio y cómo se verificaron los ejemplos</h2>
+          
+          
+          
+          
+          <p>Los ejemplos pertenecen a una plataforma de procesamiento de pagos inventada. Hay pagos (<code>Payment</code>), comercios (<code>Merchant</code>), cuentas con saldo (<code>Account</code>) y un proveedor externo que ejecuta los cobros.</p><p>La línea base es Java 21 y Spring Boot 3.x. Es una elección pedagógica: a diciembre de 2026, la rama 3.5 ya terminó su soporte open source y los proyectos nuevos tienen disponible Spring Boot 4. Los mecanismos que se describen no cambian por eso, pero conviene consultar la documentación de la versión en uso.</p><p class="article__note"><span>Qué se ejecutó</span>Los resultados de los ejemplos de identidad, concurrencia, transacciones e Hibernate provienen de ejecuciones reales con Temurin 21.0.13, Spring Boot 3.5.16, Hibernate 6.6 y PostgreSQL 16.6. Son demostraciones de comportamiento, no benchmarks. Los comandos de Kafka son ilustrativos y no se ejecutaron para este artículo.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="identidad-e-igualdad-cuando-dos-importes-son-el-mismo">Identidad e igualdad: cuándo dos importes son el mismo</h2>
+          
+          
+          
+          
+          <p>El operador <code>==</code> compara referencias: responde si dos variables apuntan al mismo objeto. El método <code>equals</code> responde si dos objetos representan lo mismo, y esa definición la pone quien diseña la clase. La implementación heredada de <code>Object</code> usa identidad, de modo que una clase que no redefine <code>equals</code> trata como distintos a dos objetos con idéntico contenido.</p><p>El contrato se completa con <code>hashCode</code>: dos objetos iguales deben devolver el mismo valor. La inversa no se exige. Dos objetos distintos pueden compartir <code>hashCode</code>, y <code>HashMap</code> lo resuelve comparando con <code>equals</code> dentro del bucket. Si se redefine <code>equals</code> sin <code>hashCode</code>, dos claves iguales pueden terminar en buckets diferentes y la búsqueda falla sin lanzar ningún error.</p><p>En un sistema financiero, el caso más frecuente aparece con <code>BigDecimal</code>:</p><figure class="article__code">
+            <figcaption>Igualdad de importes con distinta escala</figcaption>
+            <pre tabindex="0"><code class="language-java">record Money(BigDecimal amount, String currency) {}
+
+var a = new BigDecimal(&quot;80.0&quot;);
+var b = new BigDecimal(&quot;80.00&quot;);
+
+a.equals(b);                                         // false: compara valor y escala
+a.compareTo(b);                                      // 0: compara solo el valor
+new HashSet&lt;&gt;(List.of(a, b)).size();                 // 2: HashSet usa equals
+new TreeSet&lt;&gt;(List.of(a, b)).size();                 // 1: TreeSet usa compareTo
+new Money(a, &quot;USD&quot;).equals(new Money(b, &quot;USD&quot;));     // false</code></pre>
+          </figure><p>Un <code>record</code> genera <code>equals</code> a partir de sus componentes, por lo que hereda el criterio de <code>BigDecimal</code>. Si un importe llega de una API con un decimal y otro de la base de datos con dos, una conciliación basada en <code>equals</code> informa diferencias que no existen. La corrección es normalizar la escala en un solo lugar, el constructor del value object:</p><figure class="article__code">
+            <figcaption>Normalización en el constructor compacto</figcaption>
+            <pre tabindex="0"><code class="language-java">record Money(BigDecimal amount, String currency) {
+    Money {
+        amount = amount.setScale(2, RoundingMode.UNNECESSARY);
+    }
+}</code></pre>
+          </figure><p><code>RoundingMode.UNNECESSARY</code> lanza una excepción si la conversión exigiera redondear. Es deliberado: un importe con tres decimales donde se esperaban dos es un error que conviene ver. El ejemplo fija dos decimales por simplicidad, aunque no todas las monedas los usan; en un caso real, la escala depende de la moneda.</p><p>El segundo problema habitual son las claves mutables. Si se modifica un campo que participa en <code>hashCode</code> después de insertar el objeto en un <code>HashMap</code>, la entrada queda en el bucket anterior. En la prueba, el mapa informa tamaño 1 y <code>get</code> devuelve <code>null</code>, tanto con el objeto modificado como con uno igual al original. La entrada ocupa memoria y no se puede recuperar por clave. De ahí la recomendación de usar claves inmutables.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="memoria-que-mantiene-vivo-a-un-objeto">Memoria: qué mantiene vivo a un objeto</h2>
+          
+          
+          
+          
+          <p>Conviene despejar primero una pregunta clásica. Java pasa los argumentos siempre por valor. Cuando el argumento es un objeto, el valor que se copia es la referencia. Un método puede modificar el estado del objeto recibido, pero si reasigna el parámetro, quien lo llamó no se entera.</p><p>Al terminar un método desaparece su frame del stack, y con él sus variables locales. Los objetos que esas variables referenciaban no se destruyen en ese momento. Dejan de tener una referencia desde allí y, si nadie más los alcanza, pasan a ser elegibles para el Garbage Collector, que decidirá cuándo liberar ese espacio. Asignar <code>null</code> a una variable tiene el mismo alcance: elimina una referencia, no un objeto.</p><p>La especificación del lenguaje define como alcanzable a todo objeto al que se pueda acceder en alguna continuación posible de la ejecución desde un hilo vivo. En la práctica, el recolector parte de un conjunto de raíces (variables locales de los hilos, campos estáticos, referencias desde código nativo) y recorre las referencias. Por eso dos objetos que se apuntan entre sí, pero a los que nadie más llega, son recolectables.</p><p>Esta definición explica las fugas de memoria. El recolector no conoce la intención del programa. Un mapa estático que acumula respuestas para detectar solicitudes repetidas, sin límite ni vencimiento, mantiene alcanzables todas las entradas. Ningún parámetro de la JVM corrige eso; a lo sumo demora el <code>OutOfMemoryError</code>.</p><p>El tema tiene suficiente extensión para un texto propio. <a href="/blog/jvm-memoria-garbage-collection-tuning/">El capítulo sobre memoria y Garbage Collection</a> desarrolla el modelo generacional, G1, la comparación entre recolectores y un caso de diagnóstico en Kubernetes.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="concurrencia-dentro-de-una-jvm">Concurrencia dentro de una JVM</h2>
+          
+          
+          
+          
+          <p>¿Qué sucede realmente cuando dos hilos ejecutan <code>counter++</code>? La expresión parece una operación y son tres: leer el valor, sumar uno y escribir el resultado. Si dos hilos leen 41 antes de que alguno escriba, ambos escriben 42 y se pierde un incremento.</p><p>La prueba usa ocho hilos con 100.000 incrementos cada uno. El total esperado es 800.000:</p><figure class="article__table">
+            <figcaption>Resultado de tres ejecuciones con ocho hilos (esperado: 800.000)</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Resultado de tres ejecuciones con ocho hilos (esperado: 800.000)"><table>
+              <thead><tr><th scope="col">Implementación</th><th scope="col">Ejecución 1</th><th scope="col">Ejecución 2</th><th scope="col">Ejecución 3</th></tr></thead>
+              <tbody><tr><th scope="row"><code>int</code> sin sincronizar</th><td>190.990</td><td>232.684</td><td>201.232</td></tr><tr><th scope="row"><code>volatile int</code></th><td>262.261</td><td>209.650</td><td>270.966</td></tr><tr><th scope="row"><code>synchronized</code></th><td>800.000</td><td>800.000</td><td>800.000</td></tr><tr><th scope="row"><code>AtomicInteger</code></th><td>800.000</td><td>800.000</td><td>800.000</td></tr><tr><th scope="row"><code>ConcurrentHashMap</code> con <code>get</code> y <code>put</code></th><td>102.111</td><td>97.989</td><td>105.987</td></tr><tr><th scope="row"><code>ConcurrentHashMap</code> con <code>merge</code></th><td>800.000</td><td>800.000</td><td>800.000</td></tr></tbody>
+            </table></div>
+          </figure><p>Las cifras incorrectas cambian en cada ejecución y en cada equipo. Lo estable es la conclusión: solo tres variantes garantizan el resultado.</p><p>El caso de <code>volatile</code> es el que más confusión genera. El Java Memory Model distingue propiedades que suelen mezclarse:</p><ul class="article__list"><li><strong>Atomicidad:</strong> una operación ocurre completa o no ocurre, sin estados intermedios visibles.</li><li><strong>Visibilidad:</strong> lo que escribe un hilo puede ser observado por otro.</li><li><strong>Ordenamiento:</strong> la relación <em>happens-before</em> establece qué escrituras están garantizadas como visibles ante una lectura.</li></ul><p><code>volatile</code> aporta visibilidad y ordenamiento. Una escritura en una variable <code>volatile</code> ocurre antes que toda lectura posterior de esa variable. No convierte en atómica una secuencia de lectura, cálculo y escritura. Es adecuada para una señal de apagado que un hilo escribe y otros consultan, e insuficiente para un contador.</p><figure class="article__table">
+            <figcaption>Elección de un mecanismo según el problema</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Elección de un mecanismo según el problema"><table>
+              <thead><tr><th scope="col">Mecanismo</th><th scope="col">Qué resuelve</th><th scope="col">Límite principal</th></tr></thead>
+              <tbody><tr><th scope="row"><code>volatile</code></th><td>Publicar un valor que otros hilos leen</td><td>No protege actualizaciones compuestas</td></tr><tr><th scope="row"><code>AtomicInteger</code>, <code>AtomicLong</code></th><td>Actualizar una variable mediante compare-and-set</td><td>Una sola variable; no cubre invariantes entre varias</td></tr><tr><th scope="row"><code>LongAdder</code></th><td>Contadores con mucha contención, como métricas</td><td>La suma no es una lectura atómica del total</td></tr><tr><th scope="row"><code>synchronized</code></th><td>Una sección crítica con varias variables</td><td>Serializa a quienes compiten por el mismo monitor</td></tr><tr><th scope="row"><code>ReentrantLock</code></th><td>Lo anterior, con espera limitada o interrumpible</td><td>Exige liberar en un bloque <code>finally</code></td></tr><tr><th scope="row"><code>ConcurrentHashMap</code></th><td>Operaciones atómicas por clave</td><td>No protege los valores mutables que contiene</td></tr></tbody>
+            </table></div>
+          </figure><p>La última fila merece atención. <code>ConcurrentHashMap</code> garantiza la atomicidad de operaciones como <code>merge</code> o <code>computeIfAbsent</code>, no la de un <code>get</code> seguido de un <code>put</code>. Tampoco vuelve seguros los valores que guarda: un <code>ArrayList</code> dentro de un <code>ConcurrentHashMap</code> sigue siendo un <code>ArrayList</code>. En la misma prueba, agregar 800.000 elementos a una lista almacenada así dejó entre 113.561 y 203.233.</p><p>Los virtual threads de Java 21 no modifican este análisis. Abaratan los hilos que esperan, por lo que es posible tener muchos más, y cada condición de carrera existente tiene entonces más oportunidades de manifestarse. Hay una diferencia de versión para tener en cuenta: en Java 21, un virtual thread que se bloquea dentro de <code>synchronized</code> retiene al hilo de plataforma que lo ejecuta. Java 24 eliminó casi todos esos casos con el JEP 491.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="concurrencia-entre-instancias-dos-debitos-sobre-el-mismo-saldo">Concurrencia entre instancias: dos débitos sobre el mismo saldo</h2>
+          
+          
+          
+          
+          <p>Una cuenta tiene 100 dólares. Dos instancias del servicio reciben, al mismo tiempo, un débito de 80 cada una. Son dos operaciones legítimas y distintas. La invariante de negocio es que el saldo no puede quedar negativo, así que solo una debería aprobarse.</p><figure class="article__mermaid">
+            <figcaption>Lectura, decisión y escritura en dos instancias</figcaption>
+            <pre class="mermaid" aria-label="Ambas instancias leen un saldo de 100, deciden por separado que alcanza y escriben 20. Se aprobaron débitos por 160 dólares sobre una cuenta de 100, y el saldo final no lo refleja.">sequenceDiagram
+  participant A as Instancia A
+  participant DB as PostgreSQL
+  participant B as Instancia B
+  A-&gt;&gt;DB: SELECT balance (100)
+  B-&gt;&gt;DB: SELECT balance (100)
+  A-&gt;&gt;A: 100 alcanza para 80
+  B-&gt;&gt;B: 100 alcanza para 80
+  A-&gt;&gt;DB: UPDATE balance = 20, COMMIT
+  B-&gt;&gt;DB: UPDATE balance = 20, COMMIT
+  Note over DB: Dos débitos aprobados, saldo final 20</pre>
+            <p class="architecture__description">Ambas instancias leen un saldo de 100, deciden por separado que alcanza y escriben 20. Se aprobaron débitos por 160 dólares sobre una cuenta de 100, y el saldo final no lo refleja.</p>
+          </figure><p>El saldo final es 20, un valor verosímil. No hay excepción ni número negativo que dispare una alerta. Este patrón se conoce como <em>check-then-act</em>, y su consecuencia, como <em>lost update</em>. Al ejecutarlo contra PostgreSQL con el nivel de aislamiento por defecto, <code>READ COMMITTED</code>, ambos débitos se aprobaron. Cada transacción era correcta por separado.</p><h3>Por qué synchronized no alcanza</h3><p>Un monitor de Java existe dentro de un proceso. Dos pods tienen dos JVM, dos heaps y dos monitores. Hay, además, un error menos evidente que se produce en una sola instancia:</p><figure class="article__code">
+            <figcaption>Código problemático: el monitor se libera antes del commit</figcaption>
+            <pre tabindex="0"><code class="language-java">@Transactional
+public synchronized void debit(Long accountId, BigDecimal amount) {
+    var balance = accounts.readBalance(accountId);
+    accounts.writeBalance(accountId, balance.subtract(amount));
+}</code></pre>
+          </figure><p>El proxy de Spring abre la transacción antes de entrar al método y la confirma después de salir. El monitor, en cambio, se toma y se libera dentro del método. Entre la liberación y el commit hay una ventana en la que otro hilo puede entrar y leer el saldo anterior. En la prueba se aplicaron 500 débitos de 1 sobre un saldo de 1.000, con ocho hilos de una misma JVM. El resultado correcto era 500; las tres ejecuciones terminaron en 509, 523 y 530.</p><h3>Alternativas que coordinan en la base de datos</h3><p>La primera opción a evaluar es una actualización condicional, que reúne la verificación y la escritura en una sola sentencia:</p><figure class="article__code">
+            <figcaption>Débito con UPDATE condicional en Spring Data JPA</figcaption>
+            <pre tabindex="0"><code class="language-java">public interface AccountRepository extends JpaRepository&lt;Account, Long&gt; {
+
+    @Modifying
+    @Query(&quot;&quot;&quot;
+        update Account a set a.balance = a.balance - :amount
+        where a.id = :id and a.balance &gt;= :amount
+        &quot;&quot;&quot;)
+    int debitIfEnough(@Param(&quot;id&quot;) Long id, @Param(&quot;amount&quot;) BigDecimal amount);
+}</code></pre>
+          </figure><p>Si devuelve 1, el débito se aplicó. Si devuelve 0, no había saldo o la cuenta no existe. Funciona porque, en <code>READ COMMITTED</code>, la segunda actualización espera a que la primera termine y PostgreSQL vuelve a evaluar la condición <code>WHERE</code> sobre la versión nueva de la fila. Con 50 débitos concurrentes de 30 dólares sobre un saldo de 100, se aprobaron exactamente tres y quedaron 10.</p><p>Tiene una contrapartida: la sentencia no pasa por el Persistence Context. Si la entidad <code>Account</code> ya estaba cargada, conserva el saldo anterior, y el campo <code>@Version</code> no se incrementa salvo que la consulta lo haga.</p><figure class="article__table">
+            <figcaption>Comportamiento de cada estrategia ante los dos débitos de 80</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Comportamiento de cada estrategia ante los dos débitos de 80"><table>
+              <thead><tr><th scope="col">Estrategia</th><th scope="col">Resultado observado</th><th scope="col">Cuándo conviene</th><th scope="col">Costo</th></tr></thead>
+              <tbody><tr><th scope="row">Leer y escribir en <code>READ COMMITTED</code></th><td>Dos aprobados</td><td>Nunca, para esta invariante</td><td>Pérdida silenciosa</td></tr><tr><th scope="row"><code>UPDATE</code> condicional</th><td>Uno aprobado, otro con 0 filas</td><td>La regla se expresa en SQL</td><td>La lógica queda en la consulta</td></tr><tr><th scope="row"><code>@Version</code> (optimista)</th><td>Uno aprobado, otro con <code>ObjectOptimisticLockingFailureException</code></td><td>Conflictos poco frecuentes</td><td>Hay que reintentar la transacción completa</td></tr><tr><th scope="row"><code>PESSIMISTIC_WRITE</code></th><td>Uno aprobado, otro rechazado por saldo</td><td>Conflictos frecuentes o reglas complejas en Java</td><td>Esperas, riesgo de deadlock</td></tr><tr><th scope="row"><code>REPEATABLE READ</code></th><td>Uno aprobado, otro con error 40001</td><td>Varias lecturas que deben ser coherentes</td><td>Hay que reintentar la transacción completa</td></tr></tbody>
+            </table></div>
+          </figure><p>El comportamiento de <code>REPEATABLE READ</code> es el de PostgreSQL, que detecta la actualización concurrente y aborta una de las transacciones. Otros motores resuelven ese nivel de otra manera. El estándar SQL define qué anomalías no deben ocurrir en cada nivel, y cada base de datos puede ofrecer garantías mayores.</p><h3>Idempotencia: un problema distinto</h3><p>Supongamos ahora que un cliente envía un débito, no recibe respuesta y lo reintenta. Llegan dos solicitudes, pero la intención es una. Si el saldo fuera de 200 dólares, el <code>UPDATE</code> condicional aprobaría ambas, porque hay fondos suficientes, y el cliente pagaría dos veces.</p><p>El control de concurrencia protege una invariante sobre el estado. La idempotencia reconoce que dos mensajes representan la misma operación. Para lo segundo hace falta una clave que genere quien origina la operación y una restricción de unicidad que la respalde:</p><figure class="article__code">
+            <figcaption>Registro de la clave y débito en la misma transacción</figcaption>
+            <pre tabindex="0"><code class="language-sql">INSERT INTO debit_request (idempotency_key, account_id, amount)
+VALUES ('k-1', 1, 80.00)
+ON CONFLICT (idempotency_key) DO NOTHING;
+-- 1 fila: operación nueva, continuar con el débito
+-- 0 filas: ya procesada, devolver el resultado anterior</code></pre>
+          </figure><p>En la prueba, dos solicitudes simultáneas con la misma clave sobre un saldo de 200 produjeron un débito y un duplicado descartado, con saldo final de 120. La inserción y el débito deben compartir transacción. Si se confirman por separado, una caída entre ambos deja una clave registrada sin débito, y el reintento se descarta por error.</p><p>Una restricción <code>UNIQUE</code> evita duplicados de la misma operación y no impide que dos operaciones con claves distintas compitan por el mismo saldo. Un sistema de pagos suele necesitar ambas protecciones.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="inyeccion-de-dependencias-que-pertenece-al-objeto">Inyección de dependencias: qué pertenece al objeto</h2>
+          
+          
+          
+          
+          <p>Spring puede entregar una dependencia por constructor, por atributo o por setter. La documentación del framework recomienda el constructor para las dependencias obligatorias y reserva el setter para las opcionales. Las razones se entienden mejor al observar qué ocurre sin Spring.</p><p>Con <code>@Autowired</code> sobre un atributo privado, la clase se puede instanciar con <code>new</code> y queda en un estado inválido, con la dependencia en <code>null</code>. Probarla exige levantar el contexto o recurrir a reflexión. Con el constructor, el objeto no llega a existir sin lo que necesita:</p><figure class="article__code">
+            <figcaption>Servicio con dependencias explícitas</figcaption>
+            <pre tabindex="0"><code class="language-java">class CreatePaymentService {
+    private final PaymentProviderPort provider;
+    private final Clock clock;
+
+    CreatePaymentService(PaymentProviderPort provider, Clock clock) {
+        this.provider = provider;
+        this.clock = clock;
+    }
+
+    PaymentReceipt create(PaymentRequest request) {
+        provider.charge(request.id(), request.money());
+        return new PaymentReceipt(request.id(), clock.instant());
+    }
+}</code></pre>
+          </figure><figure class="article__code">
+            <figcaption>Prueba unitaria sin Spring ni mocks</figcaption>
+            <pre tabindex="0"><code class="language-java">@Test
+void chargesOnceWithTheRequestIdAsKey() {
+    var charged = new ArrayList&lt;UUID&gt;();
+    var clock = Clock.fixed(Instant.parse(&quot;2026-01-01T00:00:00Z&quot;), ZoneOffset.UTC);
+    var service = new CreatePaymentService((key, money) -&gt; charged.add(key), clock);
+    var id = UUID.randomUUID();
+
+    var receipt = service.create(new PaymentRequest(id, new Money(new BigDecimal(&quot;80.00&quot;), &quot;USD&quot;)));
+
+    assertEquals(List.of(id), charged);
+    assertEquals(clock.instant(), receipt.createdAt());
+}</code></pre>
+          </figure><p>El ejemplo muestra también una distinción que suele pasarse por alto. <code>PaymentProviderPort</code> y <code>Clock</code> forman parte del estado estable del servicio: son los mismos en todas las llamadas. <code>PaymentRequest</code> pertenece a una operación y llega como parámetro. Los beans de Spring son singletons por defecto y atienden solicitudes concurrentes, de modo que guardar en un atributo algo propio de la operación, como el pago en curso, introduce una condición de carrera.</p><p>Lombok, con <code>@RequiredArgsConstructor</code>, genera el mismo constructor y conserva esas propiedades. Su costo es menos evidente: cuando el constructor no se ve, tampoco se ve que tiene nueve parámetros. Una lista larga de dependencias suele indicar que la clase concentra demasiadas responsabilidades. Declarar el bean con <code>@Bean</code> en una clase <code>@Configuration</code>, por su parte, resulta útil con clases de terceros o cuando se busca que el código de aplicación no dependa de anotaciones de Spring.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="transactional-lo-que-hace-el-proxy">@Transactional: lo que hace el proxy</h2>
+          
+          
+          
+          
+          <p>¿Qué sucede cuando se invoca un método anotado con <code>@Transactional</code>? En la configuración habitual de Spring Boot, el contenedor no entrega la clase original sino una subclase generada en ejecución. En la prueba, el nombre de la clase del bean era <code>SettlementService$$SpringCGLIB$$0</code>. Ese proxy intercepta la llamada y sigue una secuencia:</p><figure class="article__mermaid">
+            <figcaption>Recorrido de una llamada transaccional</figcaption>
+            <pre class="mermaid" aria-label="El cliente invoca al proxy, que obtiene una transacción del TransactionManager y la asocia al hilo. Luego llama al servicio real. Si el método retorna, ejecuta flush y commit; si lanza una excepción no verificada, hace rollback.">sequenceDiagram
+  participant C as Cliente del bean
+  participant P as Proxy (TransactionInterceptor)
+  participant T as TransactionManager
+  participant S as Servicio real
+  C-&gt;&gt;P: settle()
+  P-&gt;&gt;T: obtener o unirse a una transacción
+  T--&gt;&gt;P: conexión asociada al hilo
+  P-&gt;&gt;S: settle()
+  alt retorno normal
+    S--&gt;&gt;P: resultado
+    P-&gt;&gt;T: flush y commit
+  else RuntimeException o Error
+    S--&gt;&gt;P: excepción
+    P-&gt;&gt;T: rollback
+  end
+  P--&gt;&gt;C: resultado o excepción</pre>
+            <p class="architecture__description">El cliente invoca al proxy, que obtiene una transacción del TransactionManager y la asocia al hilo. Luego llama al servicio real. Si el método retorna, ejecuta flush y commit; si lanza una excepción no verificada, hace rollback.</p>
+          </figure><p>Casi todos los errores con <code>@Transactional</code> se deducen de este diagrama:</p><ul class="article__list"><li><strong>Self-invocation.</strong> Un método que llama a otro de su misma clase usa <code>this</code>, no el proxy, y la anotación no interviene.</li><li><strong>Métodos privados o finales.</strong> Una subclase no puede sobrescribirlos, por lo que tampoco interceptarlos. Desde Spring 6.0, los métodos <code>protected</code> y de paquete sí se admiten en proxies basados en clases.</li><li><strong>Objetos creados con <code>new</code>.</strong> No hay contenedor y, por lo tanto, no hay proxy.</li><li><strong>Trabajo en otro hilo.</strong> La transacción está asociada al hilo. Un método <code>@Async</code> no participa de la que abrió quien lo llamó.</li><li><strong>Excepciones verificadas.</strong> Por defecto, el rollback se produce ante <code>RuntimeException</code> y <code>Error</code>. Una <code>IOException</code> confirma la transacción, salvo que se indique <code>rollbackFor</code>. Desde Spring 6.2 se puede cambiar el criterio global con <code>@EnableTransactionManagement(rollbackOn = ALL_EXCEPTIONS)</code>.</li></ul><h3>Ejercicio: commit, rollback o ninguna transacción</h3><p>En los seis casos, el método guarda una fila y después ocurre algo. Conviene anticipar el resultado antes de leer la tabla siguiente.</p><figure class="article__code">
+            <figcaption>Seis variantes para analizar</figcaption>
+            <pre tabindex="0"><code class="language-java">void settleAll() { settleOne(); }                                          // A
+
+@Transactional
+public void settleOne() { save(&quot;a&quot;); throw new IllegalStateException(); }
+
+@Transactional
+public void importFile() throws IOException { save(&quot;b&quot;); throw new IOException(); }   // B
+
+@Transactional(rollbackFor = IOException.class)
+public void importStrict() throws IOException { save(&quot;c&quot;); throw new IOException(); } // C
+
+@Transactional
+public void swallow() {                                                    // D
+    save(&quot;d&quot;);
+    try { throw new IllegalStateException(); } catch (IllegalStateException e) { }
+}
+
+@Transactional
+public void withFee() {                                                    // E
+    save(&quot;e&quot;);
+    try { fees.charge(); } catch (IllegalStateException e) { }  // otro bean, REQUIRED
+}
+
+@Transactional
+public void withSeparateFee() {                                            // F
+    save(&quot;f&quot;);
+    try { fees.chargeNew(); } catch (IllegalStateException e) { } // otro bean, REQUIRES_NEW
+}</code></pre>
+          </figure><figure class="article__table">
+            <figcaption>Resultados obtenidos al ejecutar cada caso desde otro bean</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Resultados obtenidos al ejecutar cada caso desde otro bean"><table>
+              <thead><tr><th scope="col">Caso</th><th scope="col">¿Queda la fila?</th><th scope="col">Explicación</th></tr></thead>
+              <tbody><tr><th scope="row">A</th><td>Sí</td><td><code>settleAll</code> no es transaccional y la llamada interna no pasa por el proxy. El repositorio guardó en su propia transacción</td></tr><tr><th scope="row">B</th><td>Sí</td><td><code>IOException</code> es verificada: commit</td></tr><tr><th scope="row">C</th><td>No</td><td><code>rollbackFor</code> la incluye: rollback</td></tr><tr><th scope="row">D</th><td>Sí</td><td>La excepción no llegó al proxy: commit</td></tr><tr><th scope="row">E</th><td>No</td><td><code>charge</code> participó de la misma transacción y la marcó para rollback. Al intentar el commit, Spring lanza <code>UnexpectedRollbackException</code></td></tr><tr><th scope="row">F</th><td>Sí</td><td><code>REQUIRES_NEW</code> usa una transacción independiente; la externa no se ve afectada</td></tr></tbody>
+            </table></div>
+          </figure><p>El caso E suele sorprender: se capturó la excepción y aun así la operación falla, con un mensaje que no menciona la causa. El F parece la solución natural, pero mantiene ocupada la primera conexión mientras pide una segunda. La documentación de Spring advierte que, sin un pool dimensionado para eso, los hilos pueden quedar bloqueados entre sí.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="hibernate-y-el-problema-n-1">Hibernate y el problema N+1</h2>
+          
+          
+          
+          
+          <p>Una pantalla lista cien pagos con el nombre de su comercio. La relación de <code>Payment</code> con <code>Merchant</code> es <code>LAZY</code> y el código parece inofensivo:</p><figure class="article__code">
+            <figcaption>Código problemático</figcaption>
+            <pre tabindex="0"><code class="language-java">List&lt;Payment&gt; payments = paymentRepository.findAll();
+payments.forEach(p -&gt; log.info(p.getMerchant().getName()));</code></pre>
+          </figure><p>La primera consulta trae los pagos. Cada <code>getName()</code> sobre un comercio todavía no cargado dispara otra. ¿Son siempre 101? No. El Persistence Context guarda una sola instancia por identificador, así que el número depende de cuántos comercios distintos haya:</p><figure class="article__table">
+            <figcaption>Sentencias ejecutadas al listar 100 pagos (Hibernate Statistics)</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Sentencias ejecutadas al listar 100 pagos (Hibernate Statistics)"><table>
+              <thead><tr><th scope="col">Variante</th><th scope="col">100 comercios distintos</th><th scope="col">10 comercios distintos</th></tr></thead>
+              <tbody><tr><th scope="row"><code>LAZY</code>, accediendo al nombre</th><td>101</td><td>11</td></tr><tr><th scope="row"><code>LAZY</code>, sin acceder al comercio</th><td>1</td><td>1</td></tr><tr><th scope="row"><code>EAGER</code> con JPQL</th><td>101</td><td>11</td></tr><tr><th scope="row"><code>JOIN FETCH</code></th><td>1</td><td>1</td></tr><tr><th scope="row">Proyección a DTO</th><td>1</td><td>1</td></tr></tbody>
+            </table></div>
+          </figure><p>Dos filas ayudan a corregir intuiciones frecuentes. La segunda columna explica por qué el problema no se nota en desarrollo, donde los datos de prueba tienen pocos comercios. Y la tercera fila muestra que <code>EAGER</code> no lo evita: con JPQL, Hibernate ejecuta la consulta tal como fue escrita y después carga cada asociación por separado. <code>EAGER</code> indica cuándo se carga una relación, sin prometer que será en una sola sentencia.</p><figure class="article__code">
+            <figcaption>Dos formas de corregirlo</figcaption>
+            <pre tabindex="0"><code class="language-java">// Cuando se necesitan las entidades, por ejemplo para modificarlas
+@Query(&quot;select p from Payment p join fetch p.merchant&quot;)
+List&lt;Payment&gt; findAllWithMerchant();
+
+// Cuando solo se van a mostrar datos
+@Query(&quot;&quot;&quot;
+    select new lab.PaymentView(p.id, p.amount, m.name)
+    from Payment p join p.merchant m
+    &quot;&quot;&quot;)
+List&lt;PaymentView&gt; findViews();</code></pre>
+          </figure><p>Cada estrategia tiene límites. <code>JOIN FETCH</code> sobre una relación <code>@ManyToOne</code> no multiplica filas, pero sobre una colección sí, y combinar dos colecciones genera un producto cartesiano. Si además se pagina, Hibernate no puede aplicar el límite en SQL: en la prueba, pedir una página de dos comercios con sus pagos cargó 110 entidades (los diez comercios y los cien pagos existentes) y registró la advertencia <code>HHH90003004</code>. La propiedad <code>hibernate.query.fail_on_pagination_over_collection_fetch</code> convierte esa advertencia en un error. Para paginar con colecciones, una alternativa es obtener primero los identificadores de la página y después sus datos, o usar batch fetching.</p><p>Para que el problema no regrese, la cantidad de consultas puede formar parte de una prueba:</p><figure class="article__code">
+            <figcaption>Prueba que controla la cantidad de sentencias</figcaption>
+            <pre tabindex="0"><code class="language-java">@Test
+void listsPaymentsWithOneStatement() {
+    var statistics = entityManagerFactory.unwrap(SessionFactory.class).getStatistics();
+    statistics.clear();
+
+    paymentRepository.findViews();
+
+    assertEquals(1, statistics.getPrepareStatementCount());
+}</code></pre>
+          </figure><p>Requiere <code>hibernate.generate_statistics=true</code> en el perfil de pruebas. En producción, la señal equivalente es una traza con muchas consultas idénticas y cortas dentro de una misma solicitud.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="kafka-recuperar-un-evento-exige-saber-donde-se-perdio">Kafka: recuperar un evento exige saber dónde se perdió</h2>
+          
+          
+          
+          
+          <p>&quot;Se perdió un evento&quot; describe un síntoma. Antes de proponer un replay conviene ubicar el punto de falla, porque cada tramo del recorrido tiene una recuperación diferente y en algunos no hay nada que recuperar desde Kafka.</p><figure class="article__table">
+            <figcaption>Diagnóstico según el punto de falla</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Diagnóstico según el punto de falla"><table>
+              <thead><tr><th scope="col">Qué ocurrió</th><th scope="col">Cómo se comprueba</th><th scope="col">Recuperación</th></tr></thead>
+              <tbody><tr><th scope="row">El productor nunca publicó</th><td>El pago existe en la base y no hay registro en el tópico</td><td>Publicar desde la fuente de verdad; prevenir con transactional outbox</td></tr><tr><th scope="row">El consumidor está atrasado</th><td>Lag creciente, offset confirmado que avanza</td><td>No hay pérdida. Resolver la causa del atraso</td></tr><tr><th scope="row">Se confirmó el offset antes de terminar el trabajo</th><td>El offset avanzó y no hay efecto en la base</td><td>Replay del rango afectado; confirmar después de procesar</td></tr><tr><th scope="row">Se procesó y falló antes de confirmar el offset</th><td>El efecto existe y el evento vuelve a llegar</td><td>No hay pérdida sino un duplicado. Consumidor idempotente</td></tr><tr><th scope="row">Terminó en un dead letter topic</th><td>El registro está en el DLT con la causa en sus headers</td><td>Corregir la causa y reprocesar</td></tr><tr><th scope="row">Cambió el esquema y falla la deserialización</th><td>Excepciones de deserialización desde un offset determinado</td><td>Desplegar un consumidor compatible y reanudar</td></tr><tr><th scope="row">Venció la retención</th><td>El offset buscado es menor que el más antiguo disponible</td><td>Imposible desde Kafka. Reconstruir desde la base o un archivo histórico</td></tr><tr><th scope="row">El cluster perdió los datos</th><td>Particiones sin réplicas sincronizadas, huecos respecto del origen</td><td>Imposible desde Kafka. Reconciliar con el origen</td></tr></tbody>
+            </table></div>
+          </figure><p>Las dos últimas filas fijan un límite que conviene discutir antes del incidente. Kafka conserva registros durante el tiempo configurado; no es, por defecto, un archivo permanente. Si un flujo es crítico, tiene que existir otra fuente desde la cual reconstruirlo.</p><p>Cuando el evento sigue en el tópico, hay dos caminos. El primero es un consumer group independiente, que lee desde el punto necesario sin afectar al original. El segundo es mover los offsets del grupo existente, con sus instancias detenidas:</p><figure class="article__code">
+            <figcaption>Inspección y ajuste de offsets en un entorno de pruebas (ilustrativo)</figcaption>
+            <pre tabindex="0"><code class="language-bash"># Estado del grupo: offset actual, offset final y lag por partición
+kafka-consumer-groups.sh --bootstrap-server localhost:9092 \
+  --describe --group settlement
+
+# Simular el cambio: muestra los offsets resultantes sin aplicarlos
+kafka-consumer-groups.sh --bootstrap-server localhost:9092 \
+  --group settlement --topic payments.confirmed \
+  --reset-offsets --to-datetime 2026-01-15T10:00:00.000 --dry-run</code></pre>
+          </figure><p>Reemplazar <code>--dry-run</code> por <code>--execute</code> aplica el cambio. Cualquier replay vuelve a entregar eventos ya procesados, por lo que solo es seguro si el consumidor es idempotente. Esa propiedad, junto con outbox, reintentos y dead letter topics, se trata en el artículo sobre <a href="/blog/arquitectura-orientada-eventos-kafka-spring-boot-aws/">arquitectura orientada a eventos</a>.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="cuando-el-resultado-es-desconocido">Cuando el resultado es desconocido</h2>
+          
+          
+          
+          
+          <p>Un proveedor recibe una solicitud de cobro, la ejecuta y la respuesta no llega a tiempo. Desde el servicio se ve un timeout. ¿Se cobró o no? Con la información disponible no es posible saberlo, y tratar el timeout como un rechazo puede terminar en un segundo cobro.</p><p>La primera decisión es de modelo: además de aprobado y rechazado, hace falta un estado para lo desconocido. A partir de ahí, el procedimiento es acotado:</p><ol class="article__list"><li>Guardar el pago como pendiente, con su clave de idempotencia, antes de llamar al proveedor.</li><li>Enviar esa clave en la solicitud y repetirla en cada reintento. Generar una nueva equivale a pedir otro cobro.</li><li>Ante un timeout, marcar el resultado como desconocido y consultar al proveedor por esa clave.</li><li>Reintentar con espera creciente y variación aleatoria, para no sumar carga a un servicio en problemas.</li><li>Conciliar periódicamente contra los registros del proveedor, porque los pasos anteriores también pueden fallar.</li></ol><p>La llamada externa tampoco debería ocurrir dentro de una transacción de base de datos. Mientras el proveedor demora, la transacción retiene una conexión del pool, y un tercero lento alcanza para agotar las conexiones de todo el servicio. El modelo de estados se desarrolla en <a href="/blog/webhooks-pagos-maquinas-de-estado/">webhooks de pagos y máquinas de estado</a>.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="donde-ubicar-estas-decisiones">Dónde ubicar estas decisiones</h2>
+          
+          
+          
+          
+          <p>La arquitectura hexagonal, que Alistair Cockburn formuló como <em>Ports and Adapters</em>, propone que una aplicación pueda ser usada por personas, programas o pruebas, y desarrollarse aislada de sus dispositivos y bases de datos. <code>PaymentProviderPort</code>, en el ejemplo de inyección, es un puerto: expresa lo que la aplicación necesita en sus propios términos. El adaptador que conoce la API del proveedor vive afuera.</p><p>El beneficio concreto es poder probar el caso de uso en milisegundos y cambiar de proveedor sin tocar la regla de negocio. El costo son más tipos y conversiones entre capas, difíciles de justificar en un servicio que solo expone operaciones de lectura y escritura.</p><p>El patrón tampoco debería ocultar lo que importa. La elección entre un <code>UPDATE</code> condicional y un bloqueo optimista es una decisión de persistencia con consecuencias de negocio. Un puerto llamado <code>save(account)</code> la esconde. Uno llamado <code>debitIfEnough(accountId, amount)</code> la hace visible para quien lee el caso de uso.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="del-conocimiento-individual-a-la-capacidad-del-equipo">Del conocimiento individual a la capacidad del equipo</h2>
+          
+          
+          
+          
+          <p>Una persona que detecta estos problemas en las revisiones resulta útil. Un equipo que los detecta sin ella es más sólido. El trabajo de liderazgo técnico consiste en recorrer esa distancia, y cada hallazgo ofrece una oportunidad.</p><figure class="article__table">
+            <figcaption>De un hallazgo a una mejora del equipo</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="De un hallazgo a una mejora del equipo"><table>
+              <thead><tr><th scope="col">Situación</th><th scope="col">Conversación con quien escribió el código</th><th scope="col">Cambio que queda en el sistema</th></tr></thead>
+              <tbody><tr><th scope="row">Aparece una consulta N+1</th><td>Mirar juntos el SQL generado y contar las sentencias</td><td>Pruebas con límite de consultas en los listados críticos</td></tr><tr><th scope="row"><code>@Transactional</code> sin efecto</th><td>Dibujar el proxy y seguir la llamada</td><td>Regla de ArchUnit para los casos detectables y guía breve</td></tr><tr><th scope="row">Condición de carrera en producción</th><td>Reconstruir la línea de tiempo de ambos procesos</td><td>Prueba concurrente que verifica la invariante</td></tr><tr><th scope="row">Pagos duplicados</th><td>Separar reintento de operación nueva</td><td>Clave de idempotencia obligatoria en el contrato de la API</td></tr><tr><th scope="row">Código generado con IA que nadie puede explicar</th><td>Pedir la explicación del mecanismo, no de la sintaxis</td><td>La autoría implica poder defender el cambio en la revisión</td></tr></tbody>
+            </table></div>
+          </figure><p>El orden de las columnas importa. La conversación viene antes que la regla, porque una norma sin explicación se cumple hasta la primera excepción. Y si el problema llegó a producción, un postmortem que busca causas en el sistema obtiene más información que uno que busca responsables.</p><p>También ocurre que quien lidera no conoce la causa. Decirlo con claridad y mostrar cómo se investiga (formular una hipótesis, elegir la evidencia que podría descartarla, acotar el experimento) enseña más que una respuesta inmediata. El equipo aprende un método que podrá usar cuando esa persona no esté.</p><p>Para conservar la fluidez no hay un porcentaje de tiempo válido para todos los roles. Algunas prácticas se adaptan a agendas distintas: reproducir en un laboratorio pequeño el último incidente, leer las notas de versión de las tecnologías en uso, revisar en profundidad pocos cambios de alto impacto o tomar tareas fuera del camino crítico. La inteligencia artificial puede acelerar esa práctica si se la usa para contrastar una explicación propia. Cuando la reemplaza, el conocimiento queda en la herramienta.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="preguntas-para-una-entrevista-o-una-revision-tecnica">Preguntas para una entrevista o una revisión técnica</h2>
+          
+          
+          
+          
+          <p>Las respuestas están pensadas para decirse en menos de un minuto. La repregunta marca hasta dónde llega la comprensión del mecanismo.</p><h3>¿volatile hace que una variable sea thread-safe?</h3><p><strong>Respuesta.</strong> Garantiza visibilidad y orden: una lectura posterior ve la última escritura y lo que ocurrió antes de ella. No hace atómica una operación compuesta como un incremento, que es leer, sumar y escribir. Sirve para una señal que un hilo publica y otros leen. Para un contador usaría <code>AtomicInteger</code> o, con mucha contención, <code>LongAdder</code>.</p><p><strong>Repregunta.</strong> ¿Qué cambia si la invariante involucra dos variables?</p><h3>¿Por qué un método con @Transactional podría no abrir una transacción?</h3><p><strong>Respuesta.</strong> Porque Spring la aplica mediante un proxy. Si la llamada viene de la misma clase, si el método es privado o final, o si el objeto se creó con <code>new</code>, el proxy no interviene. Lo comprobaría con <code>TransactionSynchronizationManager.isActualTransactionActive()</code> o con el log del interceptor. La corrección habitual es mover el método a otro bean.</p><p><strong>Repregunta.</strong> ¿Qué pasa si se captura la excepción de un método interno con propagación <code>REQUIRED</code>?</p><h3>¿La idempotencia resuelve las condiciones de carrera?</h3><p><strong>Respuesta.</strong> Resuelve una clase de ellas: la misma operación recibida más de una vez. No protege de dos operaciones legítimas que compiten por el mismo recurso. Para eso hace falta control de concurrencia sobre el estado, como un <code>UPDATE</code> condicional, un bloqueo optimista o uno pesimista. En pagos suelen hacer falta las dos cosas.</p><p><strong>Repregunta.</strong> ¿Por qué el registro de la clave y el efecto deben compartir transacción?</p><h3>¿Cómo recuperaría eventos perdidos en Kafka?</h3><p><strong>Respuesta.</strong> Primero establecería dónde se perdieron: antes de publicar, en el consumidor o por retención. Con los offsets y el lag se descarta que sea un atraso. Si el evento sigue en el tópico, haría un replay acotado con un grupo independiente, siempre que el consumidor sea idempotente. Si ya no está, lo reconstruiría desde la fuente de verdad y después corregiría la causa.</p><p><strong>Repregunta.</strong> ¿Qué distingue una respuesta de nivel Senior de una de Technical Lead? La primera recupera los datos. La segunda agrega cómo se detectó, qué alerta faltaba y quién es responsable del reproceso.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="ejercicios-de-consolidacion">Ejercicios de consolidación</h2>
+          
+          
+          
+          
+          <ol class="article__list"><li><strong>Igualdad.</strong> Escribir una prueba que falle al conciliar <code>new BigDecimal(&quot;80.0&quot;)</code> con <code>new BigDecimal(&quot;80.00&quot;)</code>, y corregirla sin cambiar la prueba. <em>Criterio:</em> la normalización ocurre en un solo lugar.</li><li><strong>Concurrencia.</strong> Implementar el débito con <code>@Version</code> y un reintento limitado. Lanzar 50 débitos de 30 sobre un saldo de 100. <em>Criterio:</em> la suma de los débitos aprobados y el saldo final siempre da 100, y ninguna prueba depende de <code>Thread.sleep</code>.</li><li><strong>Transacciones.</strong> Reproducir el caso E y lograr que la fila quede guardada de dos maneras distintas. <em>Criterio:</em> poder explicar el costo de cada una.</li><li><strong>N+1.</strong> Agregar una colección de reembolsos a <code>Payment</code> y paginar el listado sin cargar la tabla completa. <em>Criterio:</em> una prueba limita la cantidad de sentencias.</li></ol>
+          
+        </section>
+        <section>
+          
+          <h2 id="la-serie">La serie</h2>
+          
+          
+          
+          
+          <p>Este texto funciona como mapa. Cada tema admite un desarrollo propio, con el mismo caso de estudio:</p><ul class="article__list"><li><a href="/blog/jvm-memoria-garbage-collection-tuning/">Memoria y Garbage Collection en la JVM</a>, el primer capítulo publicado.</li><li>Java Memory Model y concurrencia entre instancias.</li><li>Spring por dentro: contenedor, proxies y transacciones.</li><li>Hibernate, N+1 y rendimiento en PostgreSQL.</li><li>Recuperación de eventos en Kafka y consistencia distribuida.</li><li>Arquitectura hexagonal, AWS y Kubernetes para equipos backend.</li><li>Liderazgo técnico: cómo se desarrolla la capacidad de un equipo.</li></ul>
+          
+        </section>
+        <section>
+          
+          <h2 id="glosario">Glosario</h2>
+          
+          
+          
+          
+          <figure class="article__table">
+            <figcaption>Términos usados en el artículo</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Términos usados en el artículo"><table>
+              <thead><tr><th scope="col">Término</th><th scope="col">Significado</th></tr></thead>
+              <tbody><tr><th scope="row">Check-then-act</th><td>Decidir a partir de un valor que puede cambiar antes de actuar</td></tr><tr><th scope="row">Compare-and-set (CAS)</th><td>Escribir solo si el valor actual es el esperado, en una operación atómica</td></tr><tr><th scope="row">Consumer lag</th><td>Distancia entre el último registro de una partición y el último offset confirmado por el grupo</td></tr><tr><th scope="row">Happens-before</th><td>Relación del Java Memory Model que garantiza la visibilidad entre acciones de distintos hilos</td></tr><tr><th scope="row">Idempotencia</th><td>Propiedad por la que repetir una operación produce el mismo efecto que ejecutarla una vez</td></tr><tr><th scope="row">Lost update</th><td>Escritura que se pierde porque otra, basada en una lectura anterior, la sobrescribe</td></tr><tr><th scope="row">Persistence Context</th><td>Conjunto de entidades administradas por un <code>EntityManager</code>, con una instancia por identificador</td></tr><tr><th scope="row">Proxy</th><td>Objeto que se interpone entre quien llama y el bean para agregar comportamiento</td></tr><tr><th scope="row">Self-invocation</th><td>Llamada de un objeto a un método propio, que no pasa por el proxy</td></tr></tbody>
+            </table></div>
+          </figure>
+          
+        </section>
+        <section>
+          
+          <h2 id="referencias">Referencias</h2>
+          
+          
+          
+          
+          <ul class="article__list"><li>Oracle. <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html" target="_blank" rel="noopener noreferrer">Java Language Specification 21, capítulo 17: Threads and Locks</a> y <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-12.html" target="_blank" rel="noopener noreferrer">capítulo 12: Execution</a>.</li><li>Oracle. API de Java 21: <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigDecimal.html" target="_blank" rel="noopener noreferrer">BigDecimal</a>, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html" target="_blank" rel="noopener noreferrer">Map</a> y <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html" target="_blank" rel="noopener noreferrer">ConcurrentHashMap</a>.</li><li>OpenJDK. <a href="https://openjdk.org/jeps/444" target="_blank" rel="noopener noreferrer">JEP 444: Virtual Threads</a> y <a href="https://openjdk.org/jeps/491" target="_blank" rel="noopener noreferrer">JEP 491: Synchronize Virtual Threads without Pinning</a>.</li><li>Spring Framework. <a href="https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html" target="_blank" rel="noopener noreferrer">Dependency Injection</a>, <a href="https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html" target="_blank" rel="noopener noreferrer">Using @Transactional</a>, <a href="https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/rolling-back.html" target="_blank" rel="noopener noreferrer">Rolling Back a Declarative Transaction</a> y <a href="https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/tx-propagation.html" target="_blank" rel="noopener noreferrer">Transaction Propagation</a>.</li><li>Spring Boot. <a href="https://spring.io/projects/spring-boot#support" target="_blank" rel="noopener noreferrer">Versiones con soporte</a>.</li><li>Hibernate. <a href="https://docs.hibernate.org/orm/6.6/userguide/html_single/" target="_blank" rel="noopener noreferrer">ORM 6.6 User Guide</a>.</li><li>PostgreSQL 16. <a href="https://www.postgresql.org/docs/16/transaction-iso.html" target="_blank" rel="noopener noreferrer">Transaction Isolation</a> e <a href="https://www.postgresql.org/docs/16/sql-insert.html" target="_blank" rel="noopener noreferrer">INSERT</a>.</li><li>Apache Kafka. <a href="https://kafka.apache.org/41/design/design/" target="_blank" rel="noopener noreferrer">Design</a> y <a href="https://kafka.apache.org/41/operations/basic-kafka-operations/" target="_blank" rel="noopener noreferrer">Basic Kafka Operations</a>.</li><li>AWS Builders' Library. <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/" target="_blank" rel="noopener noreferrer">Making retries safe with idempotent APIs</a> y <a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/" target="_blank" rel="noopener noreferrer">Timeouts, retries, and backoff with jitter</a>.</li><li>Cockburn, A. <a href="https://alistair.cockburn.us/hexagonal-architecture" target="_blank" rel="noopener noreferrer">Hexagonal Architecture</a>.</li><li>Richardson, C. <a href="https://microservices.io/patterns/data/transactional-outbox.html" target="_blank" rel="noopener noreferrer">Pattern: Transactional outbox</a>. microservices.io.</li><li>Google. <a href="https://sre.google/sre-book/postmortem-culture/" target="_blank" rel="noopener noreferrer">Postmortem Culture: Learning from Failure</a>. Site Reliability Engineering.</li></ul>
+          
+        </section>
+      
+      <p class="article__takeaway">En síntesis: las abstracciones de Java y Spring Boot ahorran trabajo mientras se conocen sus límites. Saber qué mantiene vivo a un objeto, qué intercepta un proxy, qué garantiza un nivel de aislamiento y qué conserva Kafka permite pasar del síntoma a la causa con evidencia. El aporte del liderazgo técnico es que ese razonamiento quede en las pruebas, los contratos y las conversaciones del equipo.</p>
+      
+      <aside class="article__linkedin" aria-labelledby="article-linkedin-title">
+      <svg class="article__linkedin-icon" aria-hidden="true" viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+      <div>
+        <p class="article__conversation-label">Let's connect on LinkedIn</p>
+        <h2 id="article-linkedin-title">Found this useful? Connect with me on LinkedIn</h2>
+        <p>I share every new article there, along with short notes on architecture, applied AI and engineering leadership, and the conversations they spark.</p>
+        <a class="btn btn--primary js-track-linkedin" href="https://www.linkedin.com/in/juliancardozoviggiano/" target="_blank" rel="noopener noreferrer">Follow me on LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </aside>
+      <aside class="article__conversation">
+      <p class="article__conversation-label">Let's keep the conversation going</p>
+      <h2>Designing a similar architecture? We can compare decisions and trade-offs.</h2>
+      <p>If this topic relates to your product, team or research, write to me. I reply personally and with no sales pitch.</p>
+      <a class="btn btn--primary js-track-conversation" href="mailto:julian.cardozo.viggiano@gmail.com?subject=Conversation%20about%3A%20M%C3%A1s%20all%C3%A1%20de%20Spring%20Boot%3A%20los%20fundamentos%20de%20Java%20que%20sostienen%20las%20decisiones%20de%20un%20Technical%20Lead&amp;body=Designing%20a%20similar%20architecture%3F%20We%20can%20compare%20decisions%20and%20trade-offs.%0A%0AI%20came%20from%20the%20article%3A%20M%C3%A1s%20all%C3%A1%20de%20Spring%20Boot%3A%20los%20fundamentos%20de%20Java%20que%20sostienen%20las%20decisiones%20de%20un%20Technical%20Lead%0Ahttps%3A%2F%2Fjuliancardozo.github.io%2Fen%2Fblog%2Fmas-alla-de-spring-boot-fundamentos-java-technical-lead%2F">Write to me about this</a>
+    </aside>
+    </div>
+  </div>
+  <section class="shell article__related" aria-labelledby="related-articles-title">
+    <p class="section__eyebrow">Keep reading</p>
+    <h2 id="related-articles-title">Related articles</h2>
+    <ul>
+      <li data-cat="arquitectura-plataforma"><a href="/en/blog/jvm-memoria-garbage-collection-tuning/" class="js-track-related-article">
+        <span class="cat-label" data-cat="arquitectura-plataforma">Architecture and platform</span>
+        <strong>Memoria y Garbage Collection en la JVM: cómo funcionan y cómo diagnosticarlas en producción</strong>
+        <small>Cómo decide la JVM qué liberar, cómo trabaja G1, en qué se diferencian una pausa y una fuga de memoria, y por qué el heap no es toda la memoria de un contenedor. Con logs de ejecuciones reales y un caso de diagnóstico paso a paso.</small>
+      </a></li><li data-cat="arquitectura-plataforma"><a href="/en/blog/arquitectura-orientada-eventos-kafka-spring-boot-aws/" class="js-track-related-article">
+        <span class="cat-label" data-cat="arquitectura-plataforma">Architecture and platform</span>
+        <strong>Arquitectura orientada a eventos en producción: lo que hay que decidir antes de publicar el primer mensaje</strong>
+        <small>Publicar un evento en Kafka es sencillo; sostener en producción un sistema que depende de él, no tanto. Este artículo recorre las decisiones que más pesan con Java, Spring Boot y AWS (idempotencia, reintentos, consistencia eventual, particiones, observabilidad) y los estándares que un Technical Lead o Engineering Manager puede acordar con sus equipos.</small>
+      </a></li><li data-cat="fintech-pagos"><a href="/en/blog/webhooks-pagos-maquinas-de-estado/" class="js-track-related-article">
+        <span class="cat-label" data-cat="fintech-pagos">Fintech and payments</span>
+        <strong>Payment architecture: why a charge isn't an HTTP call</strong>
+        <small>Integration patterns, idempotency and traceability for modeling payments as auditable business processes.</small>
+      </a></li>
+    </ul>
+    <p class="article__related-more">
+      <a href="/en/blog/?categoria=arquitectura-plataforma#articulos" class="js-track-related-category">More in Architecture and platform <span aria-hidden="true">→</span></a>
+      <a href="/en/topics/plataforma-arquitectura/" class="js-track-pillar-hub">Reading path: Platform engineering and architecture <span aria-hidden="true">→</span></a>
+    </p>
+  </section>
+</article><script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs';
+  const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  mermaid.initialize({ startOnLoad: true, theme: dark ? 'dark' : 'neutral', securityLevel: 'strict', fontFamily: 'Helvetica, Arial, sans-serif', themeVariables: dark ? { fontSize: '15px', edgeLabelBackground: '#161a1f', textColor: '#e9eaed' } : { fontSize: '15px' }, flowchart: { padding: 16 } });
+</script>
+</main>
+<footer class="site-footer">
+  <div class="shell site-footer__inner">
+    <p class="site-footer__name">Julián Cardozo · 2026</p>
+    <p class="site-footer__note">Static site with no frameworks or dependencies: HTML, CSS and a homemade Node generator.</p>
+    <ul class="site-footer__links">
+      <li><a href="/en/portfolio/">Portfolio</a></li>
+      <li><a href="/en/newsletter/">Newsletter</a></li>
+      <li><a href="/en/privacy/">Privacy</a></li>
+      <li><a href="https://github.com/juliancardozo" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li><a class="js-track-linkedin" href="https://www.linkedin.com/in/juliancardozoviggiano/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="mailto:julian.cardozo.viggiano@gmail.com">Email</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>
