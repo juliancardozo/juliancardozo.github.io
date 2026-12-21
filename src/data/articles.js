@@ -6,6 +6,193 @@ import { categories } from './categories.js';
 
 const articleEntries = [
   {
+    slug: 'claude-opus-5-6-sonnet-5-6-costo-pr-aprobado',
+    seoTitle: 'Claude Opus 5.6 y Sonnet 5.6: costo por PR aprobado',
+    seoDescription: 'Qué está confirmado de Opus 5.6 y Sonnet 5.6, y cómo armar un piloto repetible que mida el costo de cada cambio aprobado, con los intentos fallidos incluidos.',
+    title: 'Claude Opus 5.6 y Sonnet 5.6: ¿cuánto cuesta llegar a un PR aprobado?',
+    description: 'Un piloto de una semana para decidir el modelo de código del equipo según los cambios que pasan pruebas y revisión.',
+    category: 'Modelos y tendencias de IA',
+    tags: ['IA', 'Agentes', 'Platform Engineering'],
+    date: '2026-12-21',
+    readingTime: '6 min de lectura',
+    projectSlug: '',
+    relatedSlugs: ['developer-experience-ia-friccion-plataforma', 'webhooks-pagos-maquinas-de-estado', 'gpt-6-3-astra-mejoras-esfuerzo-razonamiento'],
+    contextLabel: 'Propuesta de evaluación · datos sintéticos, sin resultados propios',
+    sourceUrl: 'https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6',
+    sourceLabel: 'Anuncio de Claude Opus 5.6 y Sonnet 5.6 (Anthropic)',
+    toc: true,
+    lead: 'Un proveedor de pagos reenvía una confirmación que ya había mandado. El agente recibe el ticket, toca el handler y abre un PR en minutos. Los tests existentes pasan. Quien revisa hace una sola pregunta: si las dos confirmaciones llegan juntas, ¿acreditamos dos veces?',
+    sections: [
+      {
+        title: 'Entregar código y entregar un cambio correcto',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'La escena es un ejercicio propuesto para un laboratorio de MiCuota, con datos sintéticos. No describe un incidente ni una prueba real con Mercado Pago. Sirve porque separa dos cosas que solemos mezclar: entregar código y entregar un cambio correcto.',
+          },
+          {
+            type: 'p',
+            text: 'El ranking de un modelo no te dice cuánto cuesta lo segundo. Al equipo le importa el cambio que pasa pruebas, revisión y criterios de aceptación, y ese costo incluye los intentos que nunca llegaron a merge.',
+          },
+        ],
+      },
+      {
+        title: 'Lo verificado al 21 de diciembre',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: '**Lanzamiento.** Anthropic [anunció hoy ambos modelos](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6). Están en los planes pagos de Claude, en su API, en AWS, en Google Cloud y en Microsoft Foundry. El plan gratuito usa Sonnet 5.6 por defecto.',
+          },
+          {
+            type: 'p',
+            text: '**Precio de API.** [Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/overview) cuesta USD 4 por millón de tokens de entrada y USD 20 por millón de salida. [Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/overview), USD 2 y USD 10. Son los mismos precios que en la versión 5.5.',
+          },
+          {
+            type: 'p',
+            text: '**Claude Code.** Hace falta la [versión 2.1.354 o posterior](https://code.claude.com/docs/en/model-config). En la API de Anthropic, los alias `opus` y `sonnet` ya apuntan a los modelos nuevos.',
+          },
+          {
+            type: 'p',
+            text: '**Promoción.** El [uso doble](https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion) existe y termina el 3 de enero a las 16:00 del Pacífico (21:00 en Argentina y Uruguay). Alcanza a Pro, Max, Ultra, Team y Enterprise por asiento, con exclusiones. No cubre la API, así que no abarata ese gasto.',
+          },
+          {
+            type: 'p',
+            text: '**Benchmark.** En FrontierCode 2.0, [Anthropic informa](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) 57,6% para Opus 5.6 y 52,1% para Sonnet 5.6, ambos con esfuerzo `xhigh`. Con esfuerzo `medium`, informa 56% y 47%. El anuncio no detalla quién corrió la prueba ni con qué herramientas.',
+          },
+          {
+            type: 'p',
+            text: 'El mismo gráfico trae un dato más útil para esta discusión. Con esfuerzo `medium`, Sonnet 5.6 cuesta USD 0,59 por ejecución y Sonnet 5.5, USD 0,37, aunque el precio por token no cambió. También sube el puntaje: 47% contra 15%. La tarifa sola no alcanza para estimar el gasto, y ninguno de esos números predice cuántos PR va a aprobar tu equipo.',
+          },
+        ],
+      },
+      {
+        title: 'Una evaluación que otro equipo pueda repetir',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'Desde acá, todo es propuesta. Compará tres candidatos: el modelo que ya usás, Sonnet 5.6 y Opus 5.6, si los tenés disponibles. Dales las mismas tres tareas:',
+          },
+          {
+            type: 'ol',
+            items: [
+              '**Agregar una prueba de regresión.** Tiene que fallar en el commit inicial y pasar con una corrección de referencia que el agente no ve.',
+              '**Corregir la confirmación duplicada.** El cambio debe acreditar una sola vez ante reenvíos secuenciales y simultáneos, y también si el proceso se corta entre acreditar y registrar el evento.',
+              '**Diagnosticar un pago pendiente.** El agente recibe logs sintéticos con una causa plantada. Tiene que encontrarla, citar las líneas que la prueban y decir qué no puede saber.',
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Para la segunda tarea, guardá pruebas de aceptación fuera del repositorio. Si el agente las ve, puede ajustar el código a esos casos. El contexto de dominio está en [por qué un cobro no es una llamada HTTP](/blog/webhooks-pagos-maquinas-de-estado/).',
+          },
+          {
+            type: 'p',
+            text: 'Dejá fijas las condiciones:',
+          },
+          {
+            type: 'ul',
+            items: [
+              '**Punto de partida:** mismo commit, instrucciones, herramientas y permisos.',
+              '**Presupuesto:** mismo máximo de intentos; por ejemplo, una primera pasada y un reintento con la salida de los tests.',
+              '**Aislamiento:** una rama limpia por corrida, sin credenciales ni despliegues.',
+              '**Revisión:** una persona aprueba con criterios escritos antes de empezar y, si se puede, sin saber qué modelo hizo el cambio.',
+              '**Registro:** ID exacto del modelo, nivel de esfuerzo y versión de la herramienta.',
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Anotá también qué modelo respondió. Claude Code puede [pasar a otro modelo](https://code.claude.com/docs/en/model-config) cuando un clasificador de seguridad marca un pedido, y la sesión sigue ahí hasta que lo cambies. Si ocurre, marcá la corrida como mixta.',
+          },
+          {
+            type: 'p',
+            text: 'Con una sola corrida por tarea tenés un **piloto**. Te muestra fallas del proceso y casos para mirar, pero no alcanza para declarar un ganador.',
+          },
+        ],
+      },
+      {
+        title: 'Qué cuenta como éxito',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'p',
+            text: 'Usá una fila por cada combinación de tarea y modelo:',
+          },
+          {
+            type: 'table',
+            caption: 'Planilla del piloto, para completar',
+            head: ['Tarea', 'Modelo', 'Intentos', 'Pruebas superadas', 'Minutos de revisión y retrabajo', 'Costo API total', 'Aprobado o descartado'],
+            rows: [
+              ['Prueba de regresión', '', '', '', '', '', ''],
+              ['Confirmación duplicada', '', '', '', '', '', ''],
+              ['Pago pendiente', '', '', '', '', '', ''],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Para cada modelo, calculá:',
+          },
+          {
+            type: 'note',
+            text: 'Costo API por cambio aprobado = gasto API de todos los intentos ÷ cambios aprobados',
+          },
+          {
+            type: 'p',
+            text: 'El numerador incluye lo descartado. Si no hubo aprobaciones, reportá **«sin cambios aprobados»**: ni cero ni un promedio. La tercera tarea produce un diagnóstico, no un PR, así que calculá su costo aparte.',
+          },
+          {
+            type: 'p',
+            text: 'No sumes los minutos humanos al costo API. Un modelo puede gastar menos tokens y dejar una revisión más larga; si mostrás un solo número, ese traslado desaparece.',
+          },
+          {
+            type: 'p',
+            text: 'Claude Code [informa el costo de cada corrida](https://code.claude.com/docs/en/headless) en su salida JSON, pero es [una estimación local](https://code.claude.com/docs/en/agent-sdk/cost-tracking). Contrastala con la facturación antes de decidir.',
+          },
+          {
+            type: 'p',
+            text: 'La regla de descarte va antes que cualquier promedio: **ninguna mejora de tiempo o precio compensa un cambio que permite doble acreditación**. Ese cambio se descarta aunque pase todos los tests existentes, y su gasto queda en la cuenta.',
+          },
+        ],
+      },
+      {
+        title: 'La decisión de plataforma: una semana de piloto',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              '**Día 1:** congelá el commit, las pruebas ocultas, los criterios y los umbrales.',
+              '**Días 2 a 4:** corré las tareas, alternando el orden de los modelos.',
+              '**Día 5:** cerrá la revisión, conciliá costos y decidí el próximo paso.',
+            ],
+          },
+          {
+            type: 'p',
+            text: 'La hipótesis para poner a prueba: Sonnet como primera opción en tareas acotadas; Opus cuando el cambio cruza servicios o la primera pasada no cumple los criterios. Es una hipótesis, no un resultado. Si escalás de Sonnet a Opus, el costo del cambio incluye ambos intentos.',
+          },
+          {
+            type: 'p',
+            text: '**Para cambiar el modelo por defecto**, pediría corridas repetidas sobre tareas propias, ninguna doble acreditación en los cambios propuestos, un costo por cambio aprobado igual o menor y minutos de revisión que no suban. Si mejora una métrica y empeora otra, la decisión es un trade-off explícito del equipo. Una semana con una corrida por tarea solo justifica ampliar la prueba.',
+          },
+          {
+            type: 'p',
+            text: '**Para volver atrás**, alcanza con que un defecto crítico atraviese la revisión, o con que el costo o el retrabajo superen durante dos semanas el umbral que fijaste el primer día.',
+          },
+          {
+            type: 'p',
+            text: 'Volver atrás requiere saber dónde estabas. Los alias se actualizan con el tiempo, y Claude Code ya usa [Opus 5.6 por defecto en varios planes](https://code.claude.com/docs/en/model-config). Fijá el ID completo, como `claude-sonnet-5-6`, y tratá cada cambio como cualquier otro cambio de plataforma: con dueño, motivo y reversión.',
+          },
+          {
+            type: 'p',
+            text: 'En [Developer Experience con IA](/blog/developer-experience-ia-friccion-plataforma/) escribí sobre la fricción que queda alrededor del código. Este piloto la mira en un punto concreto: la revisión.',
+          },
+        ],
+      },
+    ],
+    takeaway: 'Antes de discutir qué modelo es mejor, elegí un cambio que tu equipo no pueda darse el lujo de aprobar mal. Empezá la evaluación por ahí.',
+  },
+  {
     slug: 'starter-kit-entorno-ia-parte-2-modelo-operativo',
     seoTitle: 'Starter kit de IA, parte 2: Claude Code, SDD y madurez DORA',
     seoDescription: 'Segunda parte del starter kit de IA: Claude Code avanzado y Spec-Driven Development, modelos operativos y gestión del cambio, y evaluación de madurez con el DORA AI Capabilities Model.',
