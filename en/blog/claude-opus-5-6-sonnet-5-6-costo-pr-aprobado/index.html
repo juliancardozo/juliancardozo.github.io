@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Claude Opus 5.6 y Sonnet 5.6: costo por PR aprobado | Julián Cardozo</title>
-<meta name="description" content="Qué está confirmado de Opus 5.6 y Sonnet 5.6, y cómo armar un piloto repetible que mida el costo de cada cambio aprobado, con los intentos fallidos incluidos." />
+<title>Claude Opus 5.6 y Sonnet 5.6: cómo decidir el modelo de un equipo | Julián Cardozo</title>
+<meta name="description" content="Opus 5.6 y Sonnet 5.6 desde la perspectiva de quien lidera un equipo de ingeniería: qué cambia, qué afecta a las integraciones, cuánto cuesta una tarea resuelta, qué modelo asignar a cada trabajo y cómo cambiar el valor por defecto con evidencia." />
 <meta name="author" content="Julián Cardozo" />
 <meta name="keywords" content="Engineering Manager, Technical Leadership, Software Engineering, Product Builder, Java, Spring Boot, Fintech, Payment Platforms, APIs, Cloud, DevSecOps, AI-assisted development, Spec-driven development, Uruguay, LATAM" />
 <meta name="robots" content="index, follow" />
@@ -18,15 +18,15 @@
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="Julián Cardozo" />
 <meta property="og:locale" content="en_US" />
-<meta property="og:title" content="Claude Opus 5.6 y Sonnet 5.6: costo por PR aprobado | Julián Cardozo" />
-<meta property="og:description" content="Qué está confirmado de Opus 5.6 y Sonnet 5.6, y cómo armar un piloto repetible que mida el costo de cada cambio aprobado, con los intentos fallidos incluidos." />
+<meta property="og:title" content="Claude Opus 5.6 y Sonnet 5.6: cómo decidir el modelo de un equipo | Julián Cardozo" />
+<meta property="og:description" content="Opus 5.6 y Sonnet 5.6 desde la perspectiva de quien lidera un equipo de ingeniería: qué cambia, qué afecta a las integraciones, cuánto cuesta una tarea resuelta, qué modelo asignar a cada trabajo y cómo cambiar el valor por defecto con evidencia." />
 <meta property="og:url" content="https://juliancardozo.github.io/en/blog/claude-opus-5-6-sonnet-5-6-costo-pr-aprobado/" />
 <meta property="og:image" content="https://juliancardozo.github.io/assets/img/og-cover.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Claude Opus 5.6 y Sonnet 5.6: costo por PR aprobado | Julián Cardozo" />
-<meta name="twitter:description" content="Qué está confirmado de Opus 5.6 y Sonnet 5.6, y cómo armar un piloto repetible que mida el costo de cada cambio aprobado, con los intentos fallidos incluidos." />
+<meta name="twitter:title" content="Claude Opus 5.6 y Sonnet 5.6: cómo decidir el modelo de un equipo | Julián Cardozo" />
+<meta name="twitter:description" content="Opus 5.6 y Sonnet 5.6 desde la perspectiva de quien lidera un equipo de ingeniería: qué cambia, qué afecta a las integraciones, cuánto cuesta una tarea resuelta, qué modelo asignar a cada trabajo y cómo cambiar el valor por defecto con evidencia." />
 <meta name="twitter:image" content="https://juliancardozo.github.io/assets/img/og-cover.png" />
 <link rel="alternate" type="application/rss+xml" title="Blog de Julián Cardozo" href="/feed.xml" />
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
@@ -55,7 +55,7 @@ oaiq("measure", "page_viewed", { type: "contents", contents: [{ id: location.pat
 <!-- End OpenAI Ads Measurement Pixel -->
 <script>/* Habilita las animaciones de entrada solo si hay JS. Si main.js no llega a correr, todo se muestra igual. */
 if('IntersectionObserver' in window){document.documentElement.classList.add('js');window.__revealFallback=setTimeout(function(){document.documentElement.classList.remove('js')},2500)}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://juliancardozo.github.io/en/blog/claude-opus-5-6-sonnet-5-6-costo-pr-aprobado/#article","headline":"Claude Opus 5.6 y Sonnet 5.6: ¿cuánto cuesta llegar a un PR aprobado?","description":"Un piloto de una semana para decidir el modelo de código del equipo según los cambios que pasan pruebas y revisión.","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","url":"https://juliancardozo.github.io/en/blog/claude-opus-5-6-sonnet-5-6-costo-pr-aprobado/","mainEntityOfPage":"https://juliancardozo.github.io/en/blog/claude-opus-5-6-sonnet-5-6-costo-pr-aprobado/","articleSection":"AI models and trends","keywords":"AI, Agents, Platform Engineering","isPartOf":{"@type":"Blog","@id":"https://juliancardozo.github.io/en/blog/#blog"},"author":{"@id":"https://juliancardozo.github.io/#person","name":"Julián Cardozo","url":"https://juliancardozo.github.io"},"publisher":{"@id":"https://juliancardozo.github.io/#person","name":"Julián Cardozo","url":"https://juliancardozo.github.io"},"citation":"https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Julián Cardozo","item":"https://juliancardozo.github.io/en/"},{"@type":"ListItem","position":2,"name":"Technology and product blog","item":"https://juliancardozo.github.io/en/blog/"},{"@type":"ListItem","position":3,"name":"Claude Opus 5.6 y Sonnet 5.6: ¿cuánto cuesta llegar a un PR aprobado?","item":"https://juliancardozo.github.io/en/blog/claude-opus-5-6-sonnet-5-6-costo-pr-aprobado/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://juliancardozo.github.io/en/blog/claude-opus-5-6-sonnet-5-6-costo-pr-aprobado/#article","headline":"Claude Opus 5.6 y Sonnet 5.6: cómo decidir el modelo de un equipo de ingeniería","description":"El lanzamiento analizado como una decisión de liderazgo técnico: qué cambió, qué revisar en las integraciones, la diferencia entre precio por token y costo por tarea resuelta, cómo asignar modelo y esfuerzo por tipo de trabajo, y qué evidencia pedir antes de cambiar el modelo por defecto.","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"en","url":"https://juliancardozo.github.io/en/blog/claude-opus-5-6-sonnet-5-6-costo-pr-aprobado/","mainEntityOfPage":"https://juliancardozo.github.io/en/blog/claude-opus-5-6-sonnet-5-6-costo-pr-aprobado/","articleSection":"AI models and trends","keywords":"AI, Agents, Leadership, Platform Engineering","isPartOf":{"@type":"Blog","@id":"https://juliancardozo.github.io/en/blog/#blog"},"author":{"@id":"https://juliancardozo.github.io/#person","name":"Julián Cardozo","url":"https://juliancardozo.github.io"},"publisher":{"@id":"https://juliancardozo.github.io/#person","name":"Julián Cardozo","url":"https://juliancardozo.github.io"},"citation":"https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Julián Cardozo","item":"https://juliancardozo.github.io/en/"},{"@type":"ListItem","position":2,"name":"Technology and product blog","item":"https://juliancardozo.github.io/en/blog/"},{"@type":"ListItem","position":3,"name":"Claude Opus 5.6 y Sonnet 5.6: cómo decidir el modelo de un equipo de ingeniería","item":"https://juliancardozo.github.io/en/blog/claude-opus-5-6-sonnet-5-6-costo-pr-aprobado/"}]}]}</script>
 </head>
 <body class="page-article">
 <!-- Google Tag Manager (noscript) -->
@@ -82,82 +82,165 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <article class="article">
   <header class="shell article__head">
     <a class="case__back" href="/en/blog/"><span aria-hidden="true">←</span> Back to the blog</a>
-    <p class="article__meta"><a class="cat-label" data-cat="modelos-ia" href="/en/blog/?categoria=modelos-ia#articulos">AI models and trends</a><time datetime="2026-12-21">December 21, 2026</time><span>6 min de lectura</span></p>
-    <h1 class="article__title">Claude Opus 5.6 y Sonnet 5.6: ¿cuánto cuesta llegar a un PR aprobado?</h1>
-    <p class="article__lead">Un proveedor de pagos reenvía una confirmación que ya había mandado. El agente recibe el ticket, toca el handler y abre un PR en minutos. Los tests existentes pasan. Quien revisa hace una sola pregunta: si las dos confirmaciones llegan juntas, ¿acreditamos dos veces?</p>
+    <p class="article__meta"><a class="cat-label" data-cat="modelos-ia" href="/en/blog/?categoria=modelos-ia#articulos">AI models and trends</a><time datetime="2026-12-21">December 21, 2026</time><span>10 min de lectura</span></p>
+    <h1 class="article__title">Claude Opus 5.6 y Sonnet 5.6: cómo decidir el modelo de un equipo de ingeniería</h1>
+    <p class="article__lead">Cada vez que sale un modelo nuevo, quien lidera un equipo de ingeniería recibe la misma pregunta: si conviene cambiar. Anthropic presentó el 21 de diciembre Claude Opus 5.6 y Sonnet 5.6, con el mismo precio por token que la versión 5.5 y mejores resultados en las pruebas de programación que publica. La pregunta útil no es cuál de los dos es mejor, sino qué modelo usa el equipo para cada tipo de trabajo, cuánto cuesta cada tarea terminada y con qué evidencia se cambia el valor por defecto. Esta nota recorre esa decisión en el orden en que conviene tomarla.</p>
   </header>
   <div class="shell article__layout">
     <aside class="article__aside">
       
       <div><p>Context</p>
-      <span>Propuesta de evaluación · datos sintéticos, sin resultados propios</span>
+      <span>Análisis de lanzamiento · datos publicados por Anthropic al 21 de diciembre de 2026</span>
       <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener noreferrer">Anuncio de Claude Opus 5.6 y Sonnet 5.6 (Anthropic) <span aria-hidden="true">↗</span></a></div>
     </aside>
     <div class="article__content">
       
       <nav class="article__toc" aria-labelledby="article-toc-title">
         <p id="article-toc-title">In this article</p>
-        <ol><li><a href="#entregar-codigo-y-entregar-un-cambio-correcto">Entregar código y entregar un cambio correcto</a></li><li><a href="#lo-verificado-al-21-de-diciembre">Lo verificado al 21 de diciembre</a></li><li><a href="#una-evaluacion-que-otro-equipo-pueda-repetir">Una evaluación que otro equipo pueda repetir</a></li><li><a href="#que-cuenta-como-exito">Qué cuenta como éxito</a></li><li><a href="#la-decision-de-plataforma-una-semana-de-piloto">La decisión de plataforma: una semana de piloto</a></li></ol>
+        <ol><li><a href="#una-decision-que-puede-tomarse-sola">Una decisión que puede tomarse sola</a></li><li><a href="#que-cambio">Qué cambió</a></li><li><a href="#que-dicen-las-pruebas-y-que-no">Qué dicen las pruebas, y qué no</a></li><li><a href="#la-conversacion-sobre-el-presupuesto-precio-por-token-y-costo-por-tarea">La conversación sobre el presupuesto: precio por token y costo por tarea</a></li><li><a href="#el-nivel-de-esfuerzo-como-politica-del-equipo">El nivel de esfuerzo como política del equipo</a></li><li><a href="#asignar-modelo-por-tipo-de-trabajo">Asignar modelo por tipo de trabajo</a></li><li><a href="#dejar-la-decision-escrita-en-el-repositorio">Dejar la decisión escrita en el repositorio</a></li><li><a href="#antes-de-cambiar-el-valor-por-defecto">Antes de cambiar el valor por defecto</a></li><li><a href="#conclusion">Conclusión</a></li><li><a href="#referencias">Referencias</a></li></ol>
       </nav>
       
         <section>
           
-          <h2 id="entregar-codigo-y-entregar-un-cambio-correcto">Entregar código y entregar un cambio correcto</h2>
+          <h2 id="una-decision-que-puede-tomarse-sola">Una decisión que puede tomarse sola</h2>
+          <p>El modelo por defecto de un equipo es una decisión de plataforma. Afecta el gasto, la carga de revisión, la reproducibilidad de los resultados y el comportamiento de los pipelines que usan agentes.</p>
           
           
           
-          
-          <p>La escena es un ejercicio propuesto para un laboratorio de MiCuota, con datos sintéticos. No describe un incidente ni una prueba real con Mercado Pago. Sirve porque separa dos cosas que solemos mezclar: entregar código y entregar un cambio correcto.</p><p>El ranking de un modelo no te dice cuánto cuesta lo segundo. Al equipo le importa el cambio que pasa pruebas, revisión y criterios de aceptación, y ese costo incluye los intentos que nunca llegaron a merge.</p>
-          
-        </section>
-        <section>
-          
-          <h2 id="lo-verificado-al-21-de-diciembre">Lo verificado al 21 de diciembre</h2>
-          
-          
-          
-          
-          <p><strong>Lanzamiento.</strong> Anthropic <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener noreferrer">anunció hoy ambos modelos</a>. Están en los planes pagos de Claude, en su API, en AWS, en Google Cloud y en Microsoft Foundry. El plan gratuito usa Sonnet 5.6 por defecto.</p><p><strong>Precio de API.</strong> <a href="https://platform.claude.com/docs/en/models/opus-5-6/overview" target="_blank" rel="noopener noreferrer">Opus 5.6</a> cuesta USD 4 por millón de tokens de entrada y USD 20 por millón de salida. <a href="https://platform.claude.com/docs/en/models/sonnet-5-6/overview" target="_blank" rel="noopener noreferrer">Sonnet 5.6</a>, USD 2 y USD 10. Son los mismos precios que en la versión 5.5.</p><p><strong>Claude Code.</strong> Hace falta la <a href="https://code.claude.com/docs/en/model-config" target="_blank" rel="noopener noreferrer">versión 2.1.354 o posterior</a>. En la API de Anthropic, los alias <code>opus</code> y <code>sonnet</code> ya apuntan a los modelos nuevos.</p><p><strong>Promoción.</strong> El <a href="https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion" target="_blank" rel="noopener noreferrer">uso doble</a> existe y termina el 3 de enero a las 16:00 del Pacífico (21:00 en Argentina y Uruguay). Alcanza a Pro, Max, Ultra, Team y Enterprise por asiento, con exclusiones. No cubre la API, así que no abarata ese gasto.</p><p><strong>Benchmark.</strong> En FrontierCode 2.0, <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener noreferrer">Anthropic informa</a> 57,6% para Opus 5.6 y 52,1% para Sonnet 5.6, ambos con esfuerzo <code>xhigh</code>. Con esfuerzo <code>medium</code>, informa 56% y 47%. El anuncio no detalla quién corrió la prueba ni con qué herramientas.</p><p>El mismo gráfico trae un dato más útil para esta discusión. Con esfuerzo <code>medium</code>, Sonnet 5.6 cuesta USD 0,59 por ejecución y Sonnet 5.5, USD 0,37, aunque el precio por token no cambió. También sube el puntaje: 47% contra 15%. La tarifa sola no alcanza para estimar el gasto, y ninguno de esos números predice cuántos PR va a aprobar tu equipo.</p>
+          <p>Con este lanzamiento, en muchos equipos esa decisión ya cambió sin que nadie la tomara. En la API de Anthropic, los alias <code>opus</code> y <code>sonnet</code> de Claude Code apuntan desde el 21 de diciembre a las versiones 5.6, y Opus 5.6 es el modelo por defecto en los planes Pro, Max, Ultra y Team. Un repositorio configurado con un alias pasó a usar el modelo nuevo con la siguiente actualización de la herramienta.</p><p>Eso no es necesariamente un problema, pero obliga a tres tareas concretas: revisar si alguna integración se rompe, entender cómo cambia el gasto y decidir de forma explícita qué modelo y qué nivel de esfuerzo corresponden a cada tipo de trabajo.</p>
           
         </section>
         <section>
           
-          <h2 id="una-evaluacion-que-otro-equipo-pueda-repetir">Una evaluación que otro equipo pueda repetir</h2>
+          <h2 id="que-cambio">Qué cambió</h2>
+          <p>Opus 5.6 es el modelo de mayor capacidad de la familia. Anthropic lo recomienda para agentes que trabajan durante horas, refactorizaciones grandes y tareas con visión o uso de computadora. Sonnet 5.6 está pensado para trabajo acotado y de alto volumen: correcciones, generación de código puntual, análisis de datos y uso de herramientas.</p>
           
           
           
-          
-          <p>Desde acá, todo es propuesta. Compará tres candidatos: el modelo que ya usás, Sonnet 5.6 y Opus 5.6, si los tenés disponibles. Dales las mismas tres tareas:</p><ol class="article__list"><li><strong>Agregar una prueba de regresión.</strong> Tiene que fallar en el commit inicial y pasar con una corrección de referencia que el agente no ve.</li><li><strong>Corregir la confirmación duplicada.</strong> El cambio debe acreditar una sola vez ante reenvíos secuenciales y simultáneos, y también si el proceso se corta entre acreditar y registrar el evento.</li><li><strong>Diagnosticar un pago pendiente.</strong> El agente recibe logs sintéticos con una causa plantada. Tiene que encontrarla, citar las líneas que la prueban y decir qué no puede saber.</li></ol><p>Para la segunda tarea, guardá pruebas de aceptación fuera del repositorio. Si el agente las ve, puede ajustar el código a esos casos. El contexto de dominio está en <a href="/blog/webhooks-pagos-maquinas-de-estado/">por qué un cobro no es una llamada HTTP</a>.</p><p>Dejá fijas las condiciones:</p><ul class="article__list"><li><strong>Punto de partida:</strong> mismo commit, instrucciones, herramientas y permisos.</li><li><strong>Presupuesto:</strong> mismo máximo de intentos; por ejemplo, una primera pasada y un reintento con la salida de los tests.</li><li><strong>Aislamiento:</strong> una rama limpia por corrida, sin credenciales ni despliegues.</li><li><strong>Revisión:</strong> una persona aprueba con criterios escritos antes de empezar y, si se puede, sin saber qué modelo hizo el cambio.</li><li><strong>Registro:</strong> ID exacto del modelo, nivel de esfuerzo y versión de la herramienta.</li></ul><p>Anotá también qué modelo respondió. Claude Code puede <a href="https://code.claude.com/docs/en/model-config" target="_blank" rel="noopener noreferrer">pasar a otro modelo</a> cuando un clasificador de seguridad marca un pedido, y la sesión sigue ahí hasta que lo cambies. Si ocurre, marcá la corrida como mixta.</p><p>Con una sola corrida por tarea tenés un <strong>piloto</strong>. Te muestra fallas del proceso y casos para mirar, pero no alcanza para declarar un ganador.</p>
-          
-        </section>
-        <section>
-          
-          <h2 id="que-cuenta-como-exito">Qué cuenta como éxito</h2>
-          
-          
-          
-          
-          <p>Usá una fila por cada combinación de tarea y modelo:</p><figure class="article__table">
-            <figcaption>Planilla del piloto, para completar</figcaption>
-            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Planilla del piloto, para completar"><table>
-              <thead><tr><th scope="col">Tarea</th><th scope="col">Modelo</th><th scope="col">Intentos</th><th scope="col">Pruebas superadas</th><th scope="col">Minutos de revisión y retrabajo</th><th scope="col">Costo API total</th><th scope="col">Aprobado o descartado</th></tr></thead>
-              <tbody><tr><th scope="row">Prueba de regresión</th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row">Confirmación duplicada</th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row">Pago pendiente</th><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+          <figure class="article__table">
+            <figcaption>Especificaciones principales (documentación de Anthropic)</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Especificaciones principales (documentación de Anthropic)"><table>
+              <thead><tr><th scope="col"></th><th scope="col">Opus 5.6</th><th scope="col">Sonnet 5.6</th></tr></thead>
+              <tbody><tr><th scope="row">ID en la API</th><td><code>claude-opus-5-6</code></td><td><code>claude-sonnet-5-6</code></td></tr><tr><th scope="row">Entrada, por millón de tokens</th><td>USD 4</td><td>USD 2</td></tr><tr><th scope="row">Salida, por millón de tokens</th><td>USD 20</td><td>USD 10</td></tr><tr><th scope="row">Lectura de caché, por millón</th><td>USD 0,20</td><td>USD 0,10</td></tr><tr><th scope="row">Ventana de contexto</th><td>1 millón de tokens</td><td>1 millón de tokens</td></tr><tr><th scope="row">Salida máxima</th><td>128.000 tokens</td><td>128.000 tokens</td></tr><tr><th scope="row">Esfuerzo por defecto</th><td><code>medium</code></td><td><code>medium</code></td></tr><tr><th scope="row">Corte de conocimiento</th><td>Octubre de 2026</td><td>Octubre de 2026</td></tr><tr><th scope="row">Latencia relativa</th><td>Moderada</td><td>Rápida</td></tr></tbody>
             </table></div>
-          </figure><p>Para cada modelo, calculá:</p><p class="article__note">Costo API por cambio aprobado = gasto API de todos los intentos ÷ cambios aprobados</p><p>El numerador incluye lo descartado. Si no hubo aprobaciones, reportá <strong>«sin cambios aprobados»</strong>: ni cero ni un promedio. La tercera tarea produce un diagnóstico, no un PR, así que calculá su costo aparte.</p><p>No sumes los minutos humanos al costo API. Un modelo puede gastar menos tokens y dejar una revisión más larga; si mostrás un solo número, ese traslado desaparece.</p><p>Claude Code <a href="https://code.claude.com/docs/en/headless" target="_blank" rel="noopener noreferrer">informa el costo de cada corrida</a> en su salida JSON, pero es <a href="https://code.claude.com/docs/en/agent-sdk/cost-tracking" target="_blank" rel="noopener noreferrer">una estimación local</a>. Contrastala con la facturación antes de decidir.</p><p>La regla de descarte va antes que cualquier promedio: <strong>ninguna mejora de tiempo o precio compensa un cambio que permite doble acreditación</strong>. Ese cambio se descarta aunque pase todos los tests existentes, y su gasto queda en la cuenta.</p>
+          </figure><p>Ambos están disponibles en los planes pagos de Claude, en la API de Anthropic, en Amazon Bedrock, Google Cloud y Microsoft Foundry. La API por lotes mantiene el descuento del 50%. Opus 5.6 tiene además un modo rápido, hasta 2,5 veces más veloz, a USD 8 y USD 40 por millón de tokens.</p><h3>Lo primero que revisar: las integraciones</h3><ul class="article__list"><li><strong>El razonamiento ya no se puede desactivar.</strong> Una solicitud que intente apagarlo devuelve un error. Cualquier integración que lo deshabilitaba para ahorrar tokens o reducir latencia falla al cambiar de modelo.</li><li><strong>Opus 5.6 exige retención de datos de 30 días</strong>, salvo en organizaciones habilitadas para retención cero. En la API, una solicitud que no cumple esa condición devuelve un error 400. Es un punto para revisar con seguridad y legal antes de usarlo con datos sensibles.</li><li><strong>Los modelos 5.5 siguen disponibles</strong> y Anthropic no anunció su retiro, lo que permite volver atrás sin apuro.</li></ul><p class="article__note"><span>Promoción de fin de año</span>Hasta el 3 de enero a las 16:00 del Pacífico (21:00 en Argentina y Uruguay), los límites de uso de los planes pagos elegibles son hasta el doble de lo habitual. No alcanza a la API, así que no cambia el gasto de las integraciones.</p>
           
         </section>
         <section>
           
-          <h2 id="la-decision-de-plataforma-una-semana-de-piloto">La decisión de plataforma: una semana de piloto</h2>
+          <h2 id="que-dicen-las-pruebas-y-que-no">Qué dicen las pruebas, y qué no</h2>
+          <p>De las pruebas que publicó Anthropic, tres son las más cercanas al trabajo de un equipo de desarrollo.</p>
+          
+          
+          
+          <figure class="article__table">
+            <figcaption>Resultados informados por Anthropic, con el máximo esfuerzo de cada modelo salvo indicación</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Resultados informados por Anthropic, con el máximo esfuerzo de cada modelo salvo indicación"><table>
+              <thead><tr><th scope="col">Prueba</th><th scope="col">Opus 5.6</th><th scope="col">Opus 5.5</th><th scope="col">Sonnet 5.6</th><th scope="col">Sonnet 5.5</th></tr></thead>
+              <tbody><tr><th scope="row">FrontierCode 2.0 (programación con agentes, esfuerzo <code>xhigh</code>)</th><td>57,6%</td><td>47,3%</td><td>52,1%</td><td>42,2%</td></tr><tr><th scope="row">Terminal-Bench 4.1 (tareas en terminal)</th><td>73,0%</td><td>69,2%</td><td>67,9%</td><td>68,8%</td></tr><tr><th scope="row">Artificial Analysis Intelligence Index v5.1</th><td>65</td><td>55</td><td>59</td><td>52</td></tr></tbody>
+            </table></div>
+          </figure><p>En FrontierCode, Opus 5.6 sube diez puntos respecto de su predecesor y queda primero en la comparación, que incluye a Fable 5.2 (50,2%), Gemini 4 Neon (46,2%) y GPT-6.3 Astra (44,1%). Sonnet 5.6 también supera a esos tres.</p><p>Para una decisión de equipo, estas cifras sirven para elegir qué candidatos evaluar, no para elegir el ganador. Son del propio proveedor, el anuncio no detalla el entorno de ejecución y la mejora no es pareja: en Terminal-Bench 4.1, Sonnet 5.6 queda levemente por debajo de Sonnet 5.5. Tampoco dicen nada sobre el código, las convenciones ni las reglas de negocio de un repositorio concreto.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="la-conversacion-sobre-el-presupuesto-precio-por-token-y-costo-por-tarea">La conversación sobre el presupuesto: precio por token y costo por tarea</h2>
+          <p>Cuando alguien pregunta cuánto va a costar el cambio, la respuesta rápida es &quot;lo mismo, el precio no cambió&quot;. Es incorrecta. El costo de una tarea depende de cuántos tokens consume el agente: el razonamiento, cada llamada a herramientas, cada archivo leído y cada reintento. Con la misma tarifa, un modelo que razona o explora más cuesta más por ejecución.</p>
+          
+          
+          
+          <p>El anuncio trae un ejemplo. En FrontierCode con esfuerzo <code>medium</code>, una ejecución de Sonnet 5.6 cuesta USD 0,59 y una de Sonnet 5.5, USD 0,37: un 60% más. En Claude Code, Anthropic estima que Sonnet 5.6 cuesta alrededor de un 10% más con la configuración por defecto, porque incorpora más herramientas al contexto.</p><p>La lectura cambia si se mide por tarea resuelta. Si se toma el puntaje como tasa de éxito aproximada, el costo por tarea resuelta es el costo por ejecución dividido por esa tasa:</p><figure class="article__table">
+            <figcaption>Costo aproximado por tarea resuelta en FrontierCode (cálculo propio con datos del anuncio)</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Costo aproximado por tarea resuelta en FrontierCode (cálculo propio con datos del anuncio)"><table>
+              <thead><tr><th scope="col">Modelo y esfuerzo</th><th scope="col">Costo por ejecución</th><th scope="col">Puntaje</th><th scope="col">Costo por tarea resuelta</th></tr></thead>
+              <tbody><tr><th scope="row">Sonnet 5.5, <code>medium</code></th><td>USD 0,37</td><td>15%</td><td>USD 2,47</td></tr><tr><th scope="row">Sonnet 5.6, <code>medium</code></th><td>USD 0,59</td><td>47%</td><td>USD 1,26</td></tr><tr><th scope="row">Sonnet 5.6, <code>low</code></th><td>USD 0,48</td><td>42%</td><td>USD 1,14</td></tr></tbody>
+            </table></div>
+          </figure><p>El modelo más caro por ejecución cuesta casi la mitad por resultado. Para Opus, Anthropic no publica cifras en dólares; indica que con esfuerzo <code>medium</code> Opus 5.6 obtiene 56%, frente a 31% de Opus 5.5, con un costo por ejecución menor.</p><p>De ahí sale la métrica que conviene llevar a la conversación con dirección o con finanzas: gasto total, incluidos los intentos descartados, dividido por los cambios que llegaron a producción. Un tablero que solo muestra gasto mensual o costo por ejecución puede marcar como problema un cambio que abarata el resultado, y al revés.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="el-nivel-de-esfuerzo-como-politica-del-equipo">El nivel de esfuerzo como política del equipo</h2>
+          <p>El nivel de esfuerzo regula cuánto razona el modelo antes de responder. Los dos modelos admiten <code>low</code>, <code>medium</code>, <code>high</code>, <code>xhigh</code> y <code>max</code>, con <code>medium</code> por defecto. Más esfuerzo mejora el resultado en tareas difíciles, pero el costo crece más rápido que el puntaje.</p>
+          
+          
+          
+          <p>Opus 5.6 pasa de 56% con <code>medium</code> a 57,6% con <code>xhigh</code> en FrontierCode: casi dos puntos más por un consumo bastante mayor. Sonnet 5.6 pasa de 42% con <code>low</code> a 47% con <code>medium</code>. Factory, cliente de Anthropic, informa que con <code>medium</code> completó aproximadamente el mismo trabajo que con <code>high</code>, con un 45% menos de tokens de salida. Es un dato de un cliente, no una medición independiente.</p><p>Por eso el esfuerzo conviene definirlo como una política por tipo de tarea, igual que el modelo, y no dejarlo a criterio de cada sesión: <code>low</code> para trabajo repetitivo o de alto volumen, <code>medium</code> como base, <code>high</code> o <code>xhigh</code> cuando un error cuesta más que los tokens. El concepto se desarrolla en el análisis de <a href="/blog/gpt-6-3-astra-mejoras-esfuerzo-razonamiento/">niveles de esfuerzo de razonamiento</a>.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="asignar-modelo-por-tipo-de-trabajo">Asignar modelo por tipo de trabajo</h2>
+          <p>Con lo anterior, la decisión deja de ser &quot;Opus o Sonnet&quot; y pasa a ser una tabla de asignación. La siguiente es una propuesta propia basada en las recomendaciones de Anthropic.</p>
+          
+          
+          
+          <figure class="article__table">
+            <figcaption>Modelo y esfuerzo por tipo de tarea (propuesta propia)</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Modelo y esfuerzo por tipo de tarea (propuesta propia)"><table>
+              <thead><tr><th scope="col">Tipo de tarea</th><th scope="col">Modelo</th><th scope="col">Esfuerzo inicial</th><th scope="col">Motivo</th></tr></thead>
+              <tbody><tr><th scope="row">Corrección localizada, pruebas, cambios en un archivo</th><td>Sonnet 5.6</td><td><code>low</code> o <code>medium</code></td><td>Alcance chico y verificación directa</td></tr><tr><th scope="row">Tareas en CI, revisión automática, alto volumen</th><td>Sonnet 5.6</td><td><code>low</code></td><td>El costo se multiplica por cada ejecución</td></tr><tr><th scope="row">Funcionalidad que cruza módulos o servicios</th><td>Opus 5.6</td><td><code>medium</code></td><td>Requiere sostener más contexto y decisiones</td></tr><tr><th scope="row">Refactorización grande o sesiones autónomas de horas</th><td>Opus 5.6</td><td><code>medium</code> o <code>high</code></td><td>Un error temprano se propaga</td></tr><tr><th scope="row">Diagnóstico de incidentes con información incompleta</th><td>Opus 5.6</td><td><code>high</code></td><td>El costo de equivocarse supera al de los tokens</td></tr></tbody>
+            </table></div>
+          </figure><p>Una estrategia habitual es empezar con Sonnet y pasar a Opus si la primera pasada no cumple los criterios. Funciona, siempre que el costo de ese cambio se cuente completo: incluye los dos intentos. Claude Code ofrece también el alias <code>opusplan</code>, que planifica con Opus y ejecuta con Sonnet.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="dejar-la-decision-escrita-en-el-repositorio">Dejar la decisión escrita en el repositorio</h2>
+          <p>Una decisión que vive en un alias cambia con el próximo lanzamiento. Para que sea reproducible y reversible, el identificador completo tiene que estar en la configuración versionada. Los modelos nuevos requieren Claude Code 2.1.354 o posterior (<code>claude update</code>).</p>
+          
+          
+          
+          <figure class="article__code">
+            <figcaption>.claude/settings.json, compartido en el repositorio</figcaption>
+            <pre tabindex="0"><code class="language-json">{
+  &quot;model&quot;: &quot;claude-opus-5-6&quot;,
+  &quot;effortLevel&quot;: &quot;medium&quot;
+}</code></pre>
+          </figure><figure class="article__code">
+            <figcaption>Excepción para una tarea puntual</figcaption>
+            <pre tabindex="0"><code class="language-bash">claude --model claude-sonnet-5-6 --effort low</code></pre>
+          </figure><p>El orden de prioridad en Claude Code es: <code>/model</code> durante la sesión, <code>--model</code> al iniciar, la variable <code>ANTHROPIC_MODEL</code> y por último la configuración. Conviene revisar dos casos que no siguen al resto: en Enterprise el valor por defecto sigue siendo Opus 5.5 hasta que la organización habilite la versión nueva, y una sesión autenticada con <code>claude setup-token</code>, típica de CI, usa Sonnet 5.6.</p><h3>Cambios de modelo por clasificadores de seguridad</h3><p>Los dos modelos incluyen clasificadores que, ante pedidos sobre ciberseguridad, biología, criptoanálisis o investigación de preentrenamiento de modelos, redirigen la solicitud a un modelo anterior. Según Anthropic, ocurre en menos del 0,5% de las sesiones. En Claude Code, la sesión sigue con el modelo anterior hasta que alguien ejecute <code>/model</code>. Para un equipo de seguridad es relevante: un pedido de ciberseguridad marcado en Opus 5.6 pasa a Opus 4.8.</p><p>Con <code>switchModelsOnFlag: false</code>, Claude Code pregunta antes de cambiar. En cualquier evaluación hay que registrar qué modelo respondió realmente: una corrida con cambio de modelo no se puede comparar con las demás.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="antes-de-cambiar-el-valor-por-defecto">Antes de cambiar el valor por defecto</h2>
+          <p>Ninguna de las cifras anteriores predice el resultado en un código base propio. La comprobación no necesita ser grande, pero sí repetible, y los criterios tienen que estar escritos antes de empezar.</p>
+          
+          
+          
+          <ul class="article__list"><li><strong>Tareas representativas.</strong> Tres a cinco tareas reales, con al menos una en la que un error tenga consecuencias, como la <a href="/blog/webhooks-pagos-maquinas-de-estado/">confirmación de un pago</a> que no debe acreditarse dos veces.</li><li><strong>Condiciones fijas.</strong> Mismo commit, instrucciones, herramientas, permisos y esfuerzo, con el ID completo del modelo registrado.</li><li><strong>Pruebas de aceptación fuera del repositorio.</strong> Si el agente las ve, puede ajustar el código a esos casos en lugar de resolver el problema.</li><li><strong>Métrica de costo.</strong> Gasto de API de todos los intentos dividido por los cambios aprobados. Claude Code informa el costo por ejecución en su salida JSON, pero es una estimación local: hay que contrastarla con la facturación.</li><li><strong>Minutos de revisión, por separado.</strong> Un modelo puede gastar menos tokens y trasladar el trabajo a quien revisa. Si se suman en un solo número, ese traslado no se ve.</li></ul><h3>Criterios de cambio y de reversión</h3><figure class="article__table">
+            <figcaption>Criterios para la decisión (propuesta propia)</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Criterios para la decisión (propuesta propia)"><table>
+              <thead><tr><th scope="col">Decisión</th><th scope="col">Condición</th></tr></thead>
+              <tbody><tr><th scope="row">Cambiar el valor por defecto</th><td>Corridas repetidas sobre tareas propias, ninguna falla crítica, costo por cambio aprobado igual o menor y minutos de revisión que no suben</td></tr><tr><th scope="row">Ampliar la prueba</th><td>Mejora una métrica y empeora otra: es un trade-off que el equipo tiene que decidir de forma explícita</td></tr><tr><th scope="row">Descartar un cambio</th><td>Rompe una regla crítica, aunque pase las pruebas existentes; su costo queda en la cuenta</td></tr><tr><th scope="row">Volver atrás</th><td>Un defecto crítico atraviesa la revisión, o el costo o el retrabajo superan el umbral acordado durante dos semanas</td></tr></tbody>
+            </table></div>
+          </figure><p>Volver atrás solo es posible si se sabe dónde se estaba. Por eso el identificador fijo y el registro de cada cambio de modelo, con responsable y motivo, son parte de la decisión y no un detalle de configuración. En <a href="/blog/developer-experience-ia-friccion-plataforma/">Developer Experience con IA</a> hay más sobre cómo tratar estas herramientas como parte de la plataforma.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="conclusion">Conclusión</h2>
+          <p>Opus 5.6 y Sonnet 5.6 mejoran en programación con la misma tarifa que sus predecesores, pero la tarifa es el dato que menos dice. El gasto depende de cuántos tokens consume cada tarea y de cuántas terminan bien, y eso varía con el modelo, el esfuerzo y el tipo de trabajo.</p><p>Para quien lidera el equipo, el lanzamiento es una buena ocasión para convertir una elección implícita en una política explícita: qué modelo y qué esfuerzo para cada tipo de tarea, identificadores fijos en el repositorio, una métrica de costo por cambio aprobado y criterios escritos para cambiar y para volver atrás.</p>
           
           
           
           
-          <ul class="article__list"><li><strong>Día 1:</strong> congelá el commit, las pruebas ocultas, los criterios y los umbrales.</li><li><strong>Días 2 a 4:</strong> corré las tareas, alternando el orden de los modelos.</li><li><strong>Día 5:</strong> cerrá la revisión, conciliá costos y decidí el próximo paso.</li></ul><p>La hipótesis para poner a prueba: Sonnet como primera opción en tareas acotadas; Opus cuando el cambio cruza servicios o la primera pasada no cumple los criterios. Es una hipótesis, no un resultado. Si escalás de Sonnet a Opus, el costo del cambio incluye ambos intentos.</p><p><strong>Para cambiar el modelo por defecto</strong>, pediría corridas repetidas sobre tareas propias, ninguna doble acreditación en los cambios propuestos, un costo por cambio aprobado igual o menor y minutos de revisión que no suban. Si mejora una métrica y empeora otra, la decisión es un trade-off explícito del equipo. Una semana con una corrida por tarea solo justifica ampliar la prueba.</p><p><strong>Para volver atrás</strong>, alcanza con que un defecto crítico atraviese la revisión, o con que el costo o el retrabajo superen durante dos semanas el umbral que fijaste el primer día.</p><p>Volver atrás requiere saber dónde estabas. Los alias se actualizan con el tiempo, y Claude Code ya usa <a href="https://code.claude.com/docs/en/model-config" target="_blank" rel="noopener noreferrer">Opus 5.6 por defecto en varios planes</a>. Fijá el ID completo, como <code>claude-sonnet-5-6</code>, y tratá cada cambio como cualquier otro cambio de plataforma: con dueño, motivo y reversión.</p><p>En <a href="/blog/developer-experience-ia-friccion-plataforma/">Developer Experience con IA</a> escribí sobre la fricción que queda alrededor del código. Este piloto la mira en un punto concreto: la revisión.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="referencias">Referencias</h2>
+          
+          
+          
+          
+          <ul class="article__list"><li>Anthropic. <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener noreferrer">Claude Opus 5.6 and Sonnet 5.6</a>. 21 de diciembre de 2026.</li><li>Anthropic. Documentación de modelos: <a href="https://platform.claude.com/docs/en/models/opus-5-6/overview" target="_blank" rel="noopener noreferrer">Opus 5.6</a> y <a href="https://platform.claude.com/docs/en/models/sonnet-5-6/overview" target="_blank" rel="noopener noreferrer">Sonnet 5.6</a>. Consultada el 22 de diciembre de 2026.</li><li>Anthropic. Documentación de Claude Code: <a href="https://code.claude.com/docs/en/model-config" target="_blank" rel="noopener noreferrer">Model configuration</a>, <a href="https://code.claude.com/docs/en/headless" target="_blank" rel="noopener noreferrer">Headless mode</a> y <a href="https://code.claude.com/docs/en/agent-sdk/cost-tracking" target="_blank" rel="noopener noreferrer">Cost tracking</a>. Consultada el 22 de diciembre de 2026.</li><li>Anthropic. <a href="https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion" target="_blank" rel="noopener noreferrer">Holiday 2026 usage promotion</a>.</li></ul>
           
         </section>
       
-      <p class="article__takeaway">Antes de discutir qué modelo es mejor, elegí un cambio que tu equipo no pueda darse el lujo de aprobar mal. Empezá la evaluación por ahí.</p>
+      <p class="article__takeaway">En síntesis: el modelo por defecto de un equipo es una decisión de plataforma, y con este lanzamiento puede haber cambiado sin que nadie la tomara. Opus 5.6 y Sonnet 5.6 mantienen el precio por token, pero el costo real se mide por tarea resuelta: con esa métrica, Sonnet 5.6 cuesta cerca de la mitad que su predecesor aunque cada ejecución salga más cara. La decisión se sostiene con una asignación por tipo de trabajo, identificadores fijos y criterios escritos para cambiar y volver atrás.</p>
       
       <aside class="article__linkedin" aria-labelledby="article-linkedin-title">
       <svg class="article__linkedin-icon" aria-hidden="true" viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
@@ -172,7 +255,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="article__conversation-label">Let's keep the conversation going</p>
       <h2>Is your team evaluating applied AI? I'd like to hear about the problem you're trying to solve.</h2>
       <p>If this topic relates to your product, team or research, write to me. I reply personally and with no sales pitch.</p>
-      <a class="btn btn--primary js-track-conversation" href="mailto:julian.cardozo.viggiano@gmail.com?subject=Conversation%20about%3A%20Claude%20Opus%205.6%20y%20Sonnet%205.6%3A%20%C2%BFcu%C3%A1nto%20cuesta%20llegar%20a%20un%20PR%20aprobado%3F&amp;body=Is%20your%20team%20evaluating%20applied%20AI%3F%20I'd%20like%20to%20hear%20about%20the%20problem%20you're%20trying%20to%20solve.%0A%0AI%20came%20from%20the%20article%3A%20Claude%20Opus%205.6%20y%20Sonnet%205.6%3A%20%C2%BFcu%C3%A1nto%20cuesta%20llegar%20a%20un%20PR%20aprobado%3F%0Ahttps%3A%2F%2Fjuliancardozo.github.io%2Fen%2Fblog%2Fclaude-opus-5-6-sonnet-5-6-costo-pr-aprobado%2F">Write to me about this</a>
+      <a class="btn btn--primary js-track-conversation" href="mailto:julian.cardozo.viggiano@gmail.com?subject=Conversation%20about%3A%20Claude%20Opus%205.6%20y%20Sonnet%205.6%3A%20c%C3%B3mo%20decidir%20el%20modelo%20de%20un%20equipo%20de%20ingenier%C3%ADa&amp;body=Is%20your%20team%20evaluating%20applied%20AI%3F%20I'd%20like%20to%20hear%20about%20the%20problem%20you're%20trying%20to%20solve.%0A%0AI%20came%20from%20the%20article%3A%20Claude%20Opus%205.6%20y%20Sonnet%205.6%3A%20c%C3%B3mo%20decidir%20el%20modelo%20de%20un%20equipo%20de%20ingenier%C3%ADa%0Ahttps%3A%2F%2Fjuliancardozo.github.io%2Fen%2Fblog%2Fclaude-opus-5-6-sonnet-5-6-costo-pr-aprobado%2F">Write to me about this</a>
     </aside>
     </div>
   </div>
