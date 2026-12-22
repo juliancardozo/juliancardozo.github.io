@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Optimizar el costo de cómputo en Amazon EKS: requests, Karpenter, Spot y Savings Plans | Julián Cardozo</title>
+<meta name="description" content="La guía de AWS para reducir el costo de cómputo en EKS, leída desde el liderazgo técnico: dimensionar cargas, eliminar capacidad ociosa con Karpenter o Cluster Autoscaler y elegir cómo pagar la capacidad. Con ejemplos actualizados a Karpenter v1." />
+<meta name="author" content="Julián Cardozo" />
+<meta name="keywords" content="Engineering Manager, Technical Leadership, Software Engineering, Product Builder, Java, Spring Boot, Fintech, Payment Platforms, APIs, Cloud, DevSecOps, AI-assisted development, Spec-driven development, Uruguay, LATAM" />
+<meta name="robots" content="index, follow" />
+<meta name="google-site-verification" content="_9BYvf-62uRivZ6uGYEifB2Gs6wYawZ0DcW4PvrZpRo" />
+<link rel="canonical" href="https://juliancardozo.github.io/en/blog/eks-optimizacion-costos-computo-karpenter/" />
+<link rel="alternate" hreflang="es" href="https://juliancardozo.github.io/blog/eks-optimizacion-costos-computo-karpenter/" />
+<link rel="alternate" hreflang="en" href="https://juliancardozo.github.io/en/blog/eks-optimizacion-costos-computo-karpenter/" />
+<link rel="alternate" hreflang="x-default" href="https://juliancardozo.github.io/blog/eks-optimizacion-costos-computo-karpenter/" />
+<meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Julián Cardozo" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Optimizar el costo de cómputo en Amazon EKS: requests, Karpenter, Spot y Savings Plans | Julián Cardozo" />
+<meta property="og:description" content="La guía de AWS para reducir el costo de cómputo en EKS, leída desde el liderazgo técnico: dimensionar cargas, eliminar capacidad ociosa con Karpenter o Cluster Autoscaler y elegir cómo pagar la capacidad. Con ejemplos actualizados a Karpenter v1." />
+<meta property="og:url" content="https://juliancardozo.github.io/en/blog/eks-optimizacion-costos-computo-karpenter/" />
+<meta property="og:image" content="https://juliancardozo.github.io/assets/img/og-cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Optimizar el costo de cómputo en Amazon EKS: requests, Karpenter, Spot y Savings Plans | Julián Cardozo" />
+<meta name="twitter:description" content="La guía de AWS para reducir el costo de cómputo en EKS, leída desde el liderazgo técnico: dimensionar cargas, eliminar capacidad ociosa con Karpenter o Cluster Autoscaler y elegir cómo pagar la capacidad. Con ejemplos actualizados a Karpenter v1." />
+<meta name="twitter:image" content="https://juliancardozo.github.io/assets/img/og-cover.png" />
+<link rel="alternate" type="application/rss+xml" title="Blog de Julián Cardozo" href="/feed.xml" />
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/assets/css/main.css" />
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KJ49CP7L');</script>
+<!-- End Google Tag Manager -->
+<!-- OpenAI Ads Measurement Pixel -->
+<script>
+(function (w, d, s, u) {
+  if (w.oaiq) return;
+  var q = function () { q.q.push(arguments); };
+  q.q = [];
+  w.oaiq = q;
+  var js = d.createElement(s); js.async = true; js.src = u;
+  var f = d.getElementsByTagName(s)[0]; f.parentNode.insertBefore(js, f);
+})(window, document, "script", "https://bzrcdn.openai.com/sdk/oaiq.min.js");
+oaiq("init", { pixelId: "N3bjU59DcWbZMaWFgpKk4j" });
+oaiq("measure", "page_viewed", { type: "contents", contents: [{ id: location.pathname, name: document.title, content_type: "page" }] });
+</script>
+<!-- End OpenAI Ads Measurement Pixel -->
+<script>/* Habilita las animaciones de entrada solo si hay JS. Si main.js no llega a correr, todo se muestra igual. */
+if('IntersectionObserver' in window){document.documentElement.classList.add('js');window.__revealFallback=setTimeout(function(){document.documentElement.classList.remove('js')},2500)}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://juliancardozo.github.io/en/blog/eks-optimizacion-costos-computo-karpenter/#article","headline":"Costo de cómputo en Amazon EKS: qué optimizar primero y quién decide cada palanca","description":"Un recorrido por las prácticas que recomienda AWS para reducir el costo de cómputo en EKS, en el orden en que conviene aplicarlas: dimensionar las cargas, eliminar la capacidad que nadie usa y elegir cómo pagar la que queda. Incluye ejemplos de configuración corregidos para Karpenter v1 y una propuesta de responsables y métricas.","datePublished":"2026-12-22","dateModified":"2026-12-22","inLanguage":"en","url":"https://juliancardozo.github.io/en/blog/eks-optimizacion-costos-computo-karpenter/","mainEntityOfPage":"https://juliancardozo.github.io/en/blog/eks-optimizacion-costos-computo-karpenter/","articleSection":"Architecture and platform","keywords":"AWS, Kubernetes, Platform Engineering, FinOps","isPartOf":{"@type":"Blog","@id":"https://juliancardozo.github.io/en/blog/#blog"},"author":{"@id":"https://juliancardozo.github.io/#person","name":"Julián Cardozo","url":"https://juliancardozo.github.io"},"publisher":{"@id":"https://juliancardozo.github.io/#person","name":"Julián Cardozo","url":"https://juliancardozo.github.io"},"citation":"https://docs.aws.amazon.com/eks/latest/best-practices/cost-opt-compute.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Julián Cardozo","item":"https://juliancardozo.github.io/en/"},{"@type":"ListItem","position":2,"name":"Technology and product blog","item":"https://juliancardozo.github.io/en/blog/"},{"@type":"ListItem","position":3,"name":"Costo de cómputo en Amazon EKS: qué optimizar primero y quién decide cada palanca","item":"https://juliancardozo.github.io/en/blog/eks-optimizacion-costos-computo-karpenter/"}]}]}</script>
+</head>
+<body class="page-article">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KJ49CP7L"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell site-header__inner">
+    <a class="site-header__brand" href="/en/">
+      <span class="site-header__mark" aria-hidden="true">JC</span>
+      <span class="site-header__name">Julián Cardozo</span>
+    </a>
+    <nav class="site-nav" aria-label="Site sections">
+      <ul>
+        <li><a href="/en/#fortalezas">Strengths</a></li><li><a href="/en/#recorrido">Career</a></li><li><a href="/en/portfolio/">Portfolio</a></li><li><a href="/en/blog/">Blog</a></li><li><a class="site-nav__github" href="https://github.com/juliancardozo" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a></li><li><a href="/en/#contacto" class="site-nav__cta">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="site-lang" href="/blog/eks-optimizacion-costos-computo-karpenter/" hreflang="es" lang="es" aria-label="Leer esta página en español">ES</a>
+  </div>
+</header>
+<main id="main">
+
+<article class="article">
+  <header class="shell article__head">
+    <a class="case__back" href="/en/blog/"><span aria-hidden="true">←</span> Back to the blog</a>
+    <p class="article__meta"><a class="cat-label" data-cat="arquitectura-plataforma" href="/en/blog/?categoria=arquitectura-plataforma#articulos">Architecture and platform</a><time datetime="2026-12-22">December 22, 2026</time><span>12 min de lectura</span></p>
+    <h1 class="article__title">Costo de cómputo en Amazon EKS: qué optimizar primero y quién decide cada palanca</h1>
+    <p class="article__lead">En la mayoría de los clústeres de Amazon EKS, la mayor parte de la factura corresponde a las instancias EC2 donde corren los contenedores. Cuando el costo sube, la primera reacción suele ser comprar un Savings Plan o pasar cargas a Spot. La guía de buenas prácticas de AWS propone otro orden: primero dimensionar las cargas, después eliminar la capacidad que nadie usa y recién al final decidir cómo pagar la que queda. Esta nota recorre ese orden desde la perspectiva de quien lidera un equipo de plataforma: qué hace cada palanca, quién la controla y qué medir. También señala qué ejemplos de la guía quedaron desactualizados con Karpenter v1.</p>
+  </header>
+  <div class="shell article__layout">
+    <aside class="article__aside">
+      <div><p>Pillar</p><a href="/en/topics/plataforma-arquitectura/" class="js-track-pillar-hub">Platform engineering and architecture <span aria-hidden="true">→</span></a></div>
+      <div><p>Context</p>
+      <span>Análisis de documentación · guía de buenas prácticas de Amazon EKS</span>
+      <a href="https://docs.aws.amazon.com/eks/latest/best-practices/cost-opt-compute.html" target="_blank" rel="noopener noreferrer">Amazon EKS Best Practices: Compute and Autoscaling (AWS) <span aria-hidden="true">↗</span></a></div>
+    </aside>
+    <div class="article__content">
+      
+      <nav class="article__toc" aria-labelledby="article-toc-title">
+        <p id="article-toc-title">In this article</p>
+        <ol><li><a href="#por-que-el-orden-importa">Por qué el orden importa</a></li><li><a href="#paso-1-dimensionar-las-cargas">Paso 1: dimensionar las cargas</a></li><li><a href="#paso-2-eliminar-la-capacidad-que-nadie-usa">Paso 2: eliminar la capacidad que nadie usa</a></li><li><a href="#paso-3-elegir-como-se-paga-la-capacidad">Paso 3: elegir cómo se paga la capacidad</a></li><li><a href="#atribuir-el-costo-a-cada-equipo">Atribuir el costo a cada equipo</a></li><li><a href="#un-plan-de-trabajo-para-el-equipo-de-plataforma">Un plan de trabajo para el equipo de plataforma</a></li><li><a href="#conclusion">Conclusión</a></li><li><a href="#referencias">Referencias</a></li></ol>
+      </nav>
+      
+        <section>
+          
+          <h2 id="por-que-el-orden-importa">Por qué el orden importa</h2>
+          <p>La guía de AWS ordena la optimización en tres pasos: dimensionar las cargas de trabajo, reducir la capacidad no utilizada y optimizar el tipo de capacidad, por ejemplo con Spot o con aceleradores. El orden no es arbitrario. Cada paso cambia la base sobre la que se calcula el siguiente.</p>
+          
+          
+          
+          <p>Un compromiso de uno o tres años calculado sobre un clúster sobredimensionado fija ese exceso durante todo el contrato. Y un autoescalador de nodos no puede liberar capacidad si las cargas piden más de lo que usan: para Kubernetes, un nodo con 60% de uso real puede estar 100% reservado.</p><p>Hay un segundo motivo, más organizacional. Cada palanca la controla una persona distinta, y sin esa asignación explícita el costo no tiene dueño.</p><figure class="article__table">
+            <figcaption>Palancas de costo y responsables (propuesta propia)</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Palancas de costo y responsables (propuesta propia)"><table>
+              <thead><tr><th scope="col">Palanca</th><th scope="col">Quién la controla</th><th scope="col">Riesgo si se aplica mal</th></tr></thead>
+              <tbody><tr><th scope="row">Requests y limits de cada contenedor</th><td>Equipo dueño del servicio</td><td>Reinicios por falta de memoria o degradación por CPU</td></tr><tr><th scope="row">Autoescalado de réplicas (HPA, KEDA)</th><td>Equipo dueño del servicio, con plataforma</td><td>Latencia en picos si escala tarde</td></tr><tr><th scope="row">Autoescalado y consolidación de nodos</th><td>Plataforma</td><td>Interrupciones si los PDB no están bien definidos</td></tr><tr><th scope="row">Tipo de capacidad (Spot, On-Demand, Fargate)</th><td>Plataforma</td><td>Interrupciones en cargas que no las toleran</td></tr><tr><th scope="row">Compromisos (Savings Plans, instancias reservadas)</th><td>Plataforma con finanzas</td><td>Pagar capacidad que ya no se usa</td></tr></tbody>
+            </table></div>
+          </figure>
+          
+        </section>
+        <section>
+          
+          <h2 id="paso-1-dimensionar-las-cargas">Paso 1: dimensionar las cargas</h2>
+          <p>Kubernetes ubica los pods según lo que piden (requests), no según lo que consumen. La guía define la utilización de un nodo como la suma de los recursos solicitados dividida por su capacidad. Si las requests están infladas, el clúster parece lleno, el autoescalador agrega nodos y la utilización real queda baja.</p>
+          
+          
+          
+          <p>Por eso la guía insiste en dos puntos. Las requests deben acompañar el uso real, y cada contenedor del pod, incluidos los sidecars, necesita sus propias requests y limits. Además, ajustarlas de forma continua importa más que acertar la primera vez: el consumo de una aplicación cambia con cada versión.</p><p>Para estimarlas, la guía menciona Goldilocks, KRR y Kubecost. También recomienda el Vertical Pod Autoscaler (VPA) en modo de recomendación, sin aplicar cambios ni reiniciar pods. Las recomendaciones se revisan y se prueban fuera de producción antes de aplicarlas.</p><figure class="article__code">
+            <figcaption>VPA solo con recomendaciones (no modifica los pods)</figcaption>
+            <pre tabindex="0"><code class="language-yaml">apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata:
+  name: pagos-api
+spec:
+  targetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: pagos-api
+  updatePolicy:
+    updateMode: &quot;Off&quot;</code></pre>
+          </figure><p>Con <code>kubectl describe vpa pagos-api</code> se obtienen los valores sugeridos. El reparto de tareas que propone la guía es claro: el Horizontal Pod Autoscaler (HPA) decide cuántas réplicas corren, el VPA cuánto pide cada una y un autoescalador de nodos cuántos nodos hacen falta. Una precaución conocida: el HPA y el VPA no deberían escalar sobre la misma métrica de CPU o memoria, porque compiten entre sí.</p><p>Para escalar por métricas que no sean CPU o memoria, como la profundidad de una cola de SQS o una métrica de CloudWatch, la guía recomienda KEDA. Para un servicio que procesa eventos, la cola suele anticipar la carga mejor que la CPU.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="paso-2-eliminar-la-capacidad-que-nadie-usa">Paso 2: eliminar la capacidad que nadie usa</h2>
+          <p>Con las cargas bien dimensionadas, el clúster tiene capacidad libre. El siguiente paso es que un autoescalador de nodos la devuelva. La guía recomienda no hacerlo a mano: el programador de Kubernetes y los autoescaladores están diseñados para eso. En AWS hay dos opciones principales: Cluster Autoscaler y Karpenter.</p>
+          
+          
+          
+          <h3>Antes de cualquier autoescalador: PodDisruptionBudgets</h3><p>Para retirar un nodo hay que desalojar sus pods, y tanto Cluster Autoscaler como Karpenter respetan los PodDisruptionBudgets (PDB). Un PDB demasiado estricto bloquea la reducción de nodos sin que nadie lo note. La regla de la guía: <code>minAvailable</code> siempre menor que la cantidad de réplicas, con margen. Con seis réplicas y un mínimo de cuatro, quedan dos pods que se pueden mover.</p><figure class="article__code">
+            <figcaption>PDB que permite reubicar pods (Deployment con 6 réplicas)</figcaption>
+            <pre tabindex="0"><code class="language-yaml">apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: pagos-api
+spec:
+  minAvailable: 4
+  selector:
+    matchLabels:
+      app: pagos-api</code></pre>
+          </figure><h3>Cluster Autoscaler</h3><p>Cluster Autoscaler trabaja sobre grupos de nodos predefinidos y solo ajusta el valor deseado de cada grupo de Auto Scaling, dentro del mínimo y el máximo configurados. Nunca baja del mínimo, así que la guía sugiere definir el mínimo como los nodos necesarios fuera del horario laboral.</p><ul class="article__list"><li><strong>Umbral de reducción.</strong> <code>scale-down-utilization-threshold</code> vale 50% por defecto y <code>scale-down-unneeded-time</code>, 10 minutos. Ajustarlos ayuda a retirar nodos subutilizados, pero conviene probarlos antes para no reducir el clúster de forma prematura.</li><li><strong>Pods costosos de mover.</strong> La anotación <code>cluster-autoscaler.kubernetes.io/safe-to-evict: &quot;false&quot;</code> evita que se retire el nodo donde corren.</li><li><strong>Prioridad entre grupos.</strong> El expansor de prioridades permite escalar primero los grupos más baratos, como capacidad reservada, Graviton o Spot. Requiere iniciar Cluster Autoscaler con <code>--expander=priority</code>.</li><li><strong>Desprogramador.</strong> Cluster Autoscaler no reubica pods que ya están programados. Con diez nodos al 60% se desperdicia el 40% de la capacidad, y ningún nodo baja del umbral. El <a href="https://github.com/kubernetes-sigs/descheduler" target="_blank" rel="noopener noreferrer">descheduler</a> de Kubernetes desaloja pods para reagruparlos.</li></ul><figure class="article__code">
+            <figcaption>Expansor de prioridades: capacidad reservada antes que On-Demand (mayor número, mayor prioridad)</figcaption>
+            <pre tabindex="0"><code class="language-yaml">apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cluster-autoscaler-priority-expander
+  namespace: kube-system
+data:
+  priorities: |-
+    10:
+      - .*ondemand.*
+    50:
+      - .*reserved.*</code></pre>
+          </figure><h3>Karpenter y la consolidación</h3><p>Karpenter no usa grupos de nodos. Elige el tipo de instancia según lo que piden los pods pendientes y, con la consolidación activa, revisa de forma continua si puede eliminar nodos vacíos, mover sus pods a otros nodos o reemplazar varios nodos por uno más barato. Es la opción que más reduce la configuración previa cuando el clúster tiene cargas variadas.</p><p>La guía advierte el costo de compactar: agrupar cargas en menos nodos puede demorar el arranque de pods nuevos en picos de demanda, porque hay que agregar capacidad. Los presupuestos de disrupción de cada NodePool permiten limitar cuántos nodos se retiran a la vez y en qué horario.</p><figure class="article__code">
+            <figcaption>NodePool de Karpenter v1 con consolidación y presupuestos de disrupción</figcaption>
+            <pre tabindex="0"><code class="language-yaml">apiVersion: karpenter.sh/v1
+kind: NodePool
+metadata:
+  name: general
+spec:
+  template:
+    spec:
+      nodeClassRef:
+        group: karpenter.k8s.aws
+        kind: EC2NodeClass
+        name: default
+      requirements:
+        - key: karpenter.sh/capacity-type
+          operator: In
+          values: [&quot;spot&quot;, &quot;on-demand&quot;]
+        - key: karpenter.k8s.aws/instance-category
+          operator: In
+          values: [&quot;c&quot;, &quot;m&quot;, &quot;r&quot;]
+  disruption:
+    consolidationPolicy: WhenEmptyOrUnderutilized
+    consolidateAfter: 1m
+    budgets:
+      - nodes: &quot;10%&quot;
+      # Sin consolidar nodos subutilizados de lunes a viernes,
+      # de 9 a 18 en Uruguay y Argentina (los horarios son UTC)
+      - nodes: &quot;0&quot;
+        schedule: &quot;0 12 * * mon-fri&quot;
+        duration: 9h
+        reasons: [&quot;Underutilized&quot;]
+  limits:
+    cpu: &quot;200&quot;</code></pre>
+          </figure><p class="article__note"><span>Ejemplos desactualizados en la guía</span>Los fragmentos de Karpenter de la guía usan el recurso <code>Provisioner</code> con <code>consolidation.enabled: true</code>. En Karpenter v1 ese recurso no existe: se reemplazó por <code>NodePool</code> y la consolidación se configura con <code>spec.disruption.consolidationPolicy</code>. La anotación <code>karpenter.sh/do-not-evict</code> pasó a ser <code>karpenter.sh/do-not-disrupt</code>, que además acepta una duración, como <code>&quot;30m&quot;</code>. Y la guía dice que Karpenter no reemplaza una instancia Spot por otra más barata: hoy puede hacerlo si se activa el feature flag <code>SpotToSpotConsolidation</code>, con al menos 15 tipos de instancia disponibles para el reemplazo.</p><h3>Clústeres compartidos y entornos que no son de producción</h3><ul class="article__list"><li><strong>Límites por equipo.</strong> Las <code>ResourceQuota</code> por namespace y los <code>limits</code> de cada NodePool evitan que un equipo consuma capacidad sin control. Conviene revisarlos con frecuencia para que no frenen un escalado legítimo.</li><li><strong>Vecinos ruidosos.</strong> Las requests aíslan CPU y memoria, pero no todos los recursos, como la entrada y salida de disco. Las cargas que los consumen de forma intensiva se aíslan con taints y tolerations.</li><li><strong>Escalar a cero.</strong> Los clústeres de prueba pueden apagarse por la noche y los fines de semana, con herramientas como cluster-turndown o con Karpenter.</li></ul>
+          
+        </section>
+        <section>
+          
+          <h2 id="paso-3-elegir-como-se-paga-la-capacidad">Paso 3: elegir cómo se paga la capacidad</h2>
+          <p>Con la capacidad ajustada, recién tiene sentido decidir cómo pagarla. La guía recomienda combinar tipos de capacidad en un mismo clúster en lugar de depender de uno solo. Los modelos de compra de AWS y la idea de que el costo es una decisión de arquitectura se repasan en <a href="/blog/aws-cloud-practitioner-conceptos-fundamentales/">lo que estoy aprendiendo al estudiar AWS Cloud Practitioner</a>.</p>
+          
+          
+          
+          <figure class="article__table">
+            <figcaption>Tipos de capacidad según la guía de AWS</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Tipos de capacidad según la guía de AWS"><table>
+              <thead><tr><th scope="col">Tipo</th><th scope="col">Descuento máximo frente a On-Demand</th><th scope="col">Condición</th><th scope="col">Adecuado para</th></tr></thead>
+              <tbody><tr><th scope="row">Spot</th><td>Hasta 90%</td><td>Puede interrumpirse con 2 minutos de aviso</td><td>Cargas sin estado, tolerantes a reinicios y con arranque rápido</td></tr><tr><th scope="row">Compute Savings Plans</th><td>Hasta 66%</td><td>Compromiso de 1 o 3 años, cualquier familia y región; también cubre Fargate y Lambda</td><td>La base de consumo que rara vez baja</td></tr><tr><th scope="row">EC2 Instance Savings Plans</th><td>Hasta 72%</td><td>Compromiso con una familia y una región</td><td>Base estable con una familia de instancias definida</td></tr><tr><th scope="row">Instancias reservadas</th><td>Hasta 72%</td><td>Compromiso que además reserva capacidad</td><td>Capacidad que debe estar garantizada</td></tr><tr><th scope="row">On-Demand</th><td>Sin descuento</td><td>Sin compromiso ni interrupciones</td><td>Lo que varía y no tolera interrupciones</td></tr><tr><th scope="row">Fargate</th><td>Admite Compute Savings Plans</td><td>Un pod por nodo, sin DaemonSets</td><td>Cargas aisladas o equipos sin gestión de nodos</td></tr></tbody>
+            </table></div>
+          </figure><p>El criterio de la guía para los compromisos es simple. Después de dimensionar, se puede calcular la capacidad mínima del clúster, un número que cambia con el tiempo pero rara vez baja. Esa base se cubre con un Savings Plan; lo que varía o se necesita para disponibilidad, con On-Demand, y lo que tolera interrupciones, con Spot.</p><p>Spot funciona bien con dos condiciones. La primera es diversificar: cuantos más tipos de instancia se admitan, menor es la probabilidad de quedarse sin capacidad. La segunda es manejar el aviso de interrupción. Los nodos de Karpenter y los grupos de nodos administrados lo hacen de forma automática; los autogestionados necesitan el AWS Node Termination Handler. Cuando un NodePool admite <code>spot</code> y <code>on-demand</code> y el pod no indica preferencia, Karpenter prioriza Spot.</p><p>Fargate merece un cálculo aparte. Elimina la gestión de instancias, pero no compacta cargas: cada pod es su propio nodo y se redondea a los tamaños disponibles. Según la guía, un pod que pide 1 vCPU y 0,5 GB recibe 1 vCPU y 2 GB. Los agentes que en EC2 corren como DaemonSet pasan a ser sidecars en cada pod.</p><h3>Graviton y aceleradores</h3><p>AWS indica que los procesadores Graviton cuestan hasta un 20% menos y son hasta un 60% más eficientes en energía que los x86 equivalentes. El requisito es construir imágenes para arm64. EKS admite clústeres con arquitecturas mixtas, pero la guía recomienda mantener cada carga en una sola arquitectura para que el rendimiento sea uniforme, y usar la otra solo si falta capacidad.</p><p>En cargas de IA, el costo de las GPU depende de cuánto se usan. La guía remite a dos técnicas para compartir una GPU entre varios pods: el time-slicing de NVIDIA y Multi-Instance GPU (MIG).</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="atribuir-el-costo-a-cada-equipo">Atribuir el costo a cada equipo</h2>
+          <p>Ninguna de estas palancas se sostiene si el costo no tiene dueño. La guía distingue dos niveles de etiquetado que no se corresponden entre sí: las etiquetas de AWS, que aparecen en Cost Explorer, y las etiquetas de Kubernetes, que permiten repartir el costo por namespace o por servicio con herramientas como Kubecost.</p>
+          
+          
+          
+          <ul class="article__list"><li><strong>Nodos de grupos administrados:</strong> etiquetas en la plantilla de lanzamiento.</li><li><strong>Nodos autogestionados:</strong> etiquetas en el grupo de Auto Scaling.</li><li><strong>Nodos de Karpenter:</strong> <code>spec.tags</code> en el <code>EC2NodeClass</code>.</li></ul><p>En un clúster compartido, el costo por namespace es la métrica que permite que cada equipo vea el efecto de sus propias requests. Sin ella, el ahorro queda en manos de plataforma, que no controla la palanca más importante.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="un-plan-de-trabajo-para-el-equipo-de-plataforma">Un plan de trabajo para el equipo de plataforma</h2>
+          <p>La siguiente secuencia traduce la guía a un plan con métricas. Es una propuesta propia; los plazos dependen del tamaño del clúster y de cuántos equipos lo comparten.</p>
+          
+          
+          
+          <figure class="article__table">
+            <figcaption>Secuencia y métricas (propuesta propia)</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Secuencia y métricas (propuesta propia)"><table>
+              <thead><tr><th scope="col">Etapa</th><th scope="col">Acción</th><th scope="col">Métrica de seguimiento</th></tr></thead>
+              <tbody><tr><th scope="row">1. Visibilidad</th><td>Etiquetar nodos y medir costo por namespace</td><td>Porcentaje del gasto atribuido a un equipo</td></tr><tr><th scope="row">2. Dimensionamiento</th><td>VPA en modo recomendación y revisión con cada equipo</td><td>Relación entre CPU y memoria pedidas y usadas</td></tr><tr><th scope="row">3. Disrupción segura</th><td>Revisar PDB y anotaciones que bloquean desalojos</td><td>Nodos que el autoescalador no puede retirar</td></tr><tr><th scope="row">4. Consolidación</th><td>Activar consolidación o ajustar umbrales, con presupuestos de disrupción</td><td>Utilización real de los nodos</td></tr><tr><th scope="row">5. Tipo de capacidad</th><td>Spot para cargas tolerantes, Graviton donde haya imágenes arm64</td><td>Porcentaje de horas en Spot y en Graviton</td></tr><tr><th scope="row">6. Compromisos</th><td>Savings Plan sobre la base estable medida</td><td>Cobertura y utilización del Savings Plan</td></tr></tbody>
+            </table></div>
+          </figure><p>Cada etapa tiene también una métrica de seguridad: reinicios por falta de memoria después de ajustar requests, latencia en picos después de consolidar e interrupciones de Spot que afectaron a usuarios. Un ahorro que degrada la confiabilidad se traslada a otra parte de la operación.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="conclusion">Conclusión</h2>
+          <p>La guía de AWS no propone una herramienta, sino un orden: primero lo que se pide, después lo que se aprovisiona y por último cómo se paga. Saltar al último paso es tentador porque el descuento es inmediato, pero fija el desperdicio de los dos anteriores.</p><p>Para quien lidera plataforma, el trabajo principal no es técnico: es asignar cada palanca a un responsable, darle visibilidad de su costo y acordar qué métricas de confiabilidad no pueden empeorar. La configuración se resuelve con los ejemplos de esta nota; conviene verificarlos contra la versión de Karpenter instalada, porque la guía de AWS todavía muestra la API anterior.</p>
+          
+          
+          
+          
+          
+        </section>
+        <section>
+          
+          <h2 id="referencias">Referencias</h2>
+          
+          
+          
+          
+          <ul class="article__list"><li>AWS. <a href="https://docs.aws.amazon.com/eks/latest/best-practices/cost-opt-compute.html" target="_blank" rel="noopener noreferrer">Compute and Autoscaling, Amazon EKS Best Practices Guide</a> (<a href="https://docs.aws.amazon.com/es_es/eks/latest/best-practices/cost-opt-compute.html" target="_blank" rel="noopener noreferrer">versión en español</a>, traducción automática). Consultada el 22 de diciembre de 2026.</li><li>Karpenter. <a href="https://karpenter.sh/docs/concepts/disruption/" target="_blank" rel="noopener noreferrer">Disruption</a> y <a href="https://karpenter.sh/docs/concepts/nodepools/" target="_blank" rel="noopener noreferrer">NodePools</a>. Consultadas el 22 de diciembre de 2026.</li><li>Kubernetes. <a href="https://github.com/kubernetes/autoscaler/blob/master/cluster-autoscaler/FAQ.md" target="_blank" rel="noopener noreferrer">Cluster Autoscaler FAQ</a> y <a href="https://kubernetes.io/docs/tasks/run-application/configure-pdb/" target="_blank" rel="noopener noreferrer">Configuring a PodDisruptionBudget</a>.</li><li>AWS. <a href="https://aws.amazon.com/blogs/containers/optimizing-your-kubernetes-compute-costs-with-karpenter-consolidation/" target="_blank" rel="noopener noreferrer">Optimizing your Kubernetes compute costs with Karpenter consolidation</a>.</li><li>AWS. <a href="https://aws.amazon.com/savingsplans/compute-pricing/" target="_blank" rel="noopener noreferrer">Savings Plans: precios de cómputo</a> y <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-interruptions.html" target="_blank" rel="noopener noreferrer">Spot Instance interruptions</a>.</li></ul>
+          
+        </section>
+      
+      <p class="article__takeaway">En síntesis: para reducir el costo de cómputo en EKS, AWS recomienda dimensionar primero las cargas, después eliminar la capacidad ociosa con Karpenter o Cluster Autoscaler y recién al final elegir entre Spot, Savings Plans, On-Demand y Fargate. El orden evita comprometer dinero sobre capacidad desperdiciada. La condición para que funcione es organizacional: cada palanca necesita un responsable, el costo tiene que verse por equipo y la confiabilidad no puede empeorar. Los ejemplos de Karpenter de la guía usan la API anterior a v1.</p>
+      
+      <aside class="article__linkedin" aria-labelledby="article-linkedin-title">
+      <svg class="article__linkedin-icon" aria-hidden="true" viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+      <div>
+        <p class="article__conversation-label">Let's connect on LinkedIn</p>
+        <h2 id="article-linkedin-title">Found this useful? Connect with me on LinkedIn</h2>
+        <p>I share every new article there, along with short notes on architecture, applied AI and engineering leadership, and the conversations they spark.</p>
+        <a class="btn btn--primary js-track-linkedin" href="https://www.linkedin.com/in/juliancardozoviggiano/" target="_blank" rel="noopener noreferrer">Follow me on LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </aside>
+      <aside class="article__conversation">
+      <p class="article__conversation-label">Let's keep the conversation going</p>
+      <h2>Working on a similar challenge? I'd like to learn the context and compare experiences.</h2>
+      <p>If this topic relates to your product, team or research, write to me. I reply personally and with no sales pitch.</p>
+      <a class="btn btn--primary js-track-conversation" href="mailto:julian.cardozo.viggiano@gmail.com?subject=Conversation%20about%3A%20Costo%20de%20c%C3%B3mputo%20en%20Amazon%20EKS%3A%20qu%C3%A9%20optimizar%20primero%20y%20qui%C3%A9n%20decide%20cada%20palanca&amp;body=Working%20on%20a%20similar%20challenge%3F%20I'd%20like%20to%20learn%20the%20context%20and%20compare%20experiences.%0A%0AI%20came%20from%20the%20article%3A%20Costo%20de%20c%C3%B3mputo%20en%20Amazon%20EKS%3A%20qu%C3%A9%20optimizar%20primero%20y%20qui%C3%A9n%20decide%20cada%20palanca%0Ahttps%3A%2F%2Fjuliancardozo.github.io%2Fen%2Fblog%2Feks-optimizacion-costos-computo-karpenter%2F">Write to me about this</a>
+    </aside>
+    </div>
+  </div>
+  <section class="shell article__related" aria-labelledby="related-articles-title">
+    <p class="section__eyebrow">Keep reading</p>
+    <h2 id="related-articles-title">Related articles</h2>
+    <ul>
+      <li data-cat="arquitectura-plataforma"><a href="/en/blog/finops-usage-optimization-optimizar-uso/" class="js-track-related-article">
+        <span class="cat-label" data-cat="arquitectura-plataforma">Architecture and platform</span>
+        <strong>FinOps Usage Optimization: reducir lo que se consume antes de negociar lo que se paga</strong>
+        <small>Un análisis de la capacidad Usage Optimization del FinOps Framework: por qué el consumo y la tarifa son palancas distintas, qué prácticas incluye, cómo se reparten las responsabilidades entre ingeniería, producto, finanzas y liderazgo, qué distingue cada nivel de madurez y cómo se aplica a cargas de IA.</small>
+      </a></li><li data-cat="arquitectura-plataforma"><a href="/en/blog/aws-cloud-practitioner-conceptos-fundamentales/" class="js-track-related-article">
+        <span class="cat-label" data-cat="arquitectura-plataforma">Architecture and platform</span>
+        <strong>What I'm learning while studying for AWS Cloud Practitioner</strong>
+        <small>Cloud concepts that change engineering and business decisions: shared responsibility, elasticity, security, architecture and cost.</small>
+      </a></li><li data-cat="arquitectura-plataforma"><a href="/en/blog/internal-developer-platform-ai-native-agentes/" class="js-track-related-article">
+        <span class="cat-label" data-cat="arquitectura-plataforma">Architecture and platform</span>
+        <strong>Internal Developer Platform AI-native: qué cambia cuando los agentes también usan la plataforma</strong>
+        <small>Análisis de cinco artículos publicados en 2026 sobre plataformas internas preparadas para agentes de IA: en qué coinciden, dónde difieren y qué evidencia aportan. Incluye un mapa de lo que se reutiliza, se adapta y se agrega a una plataforma existente, un contrato de ejemplo y una lectura desde el dominio de pagos.</small>
+      </a></li>
+    </ul>
+    <p class="article__related-more">
+      <a href="/en/blog/?categoria=arquitectura-plataforma#articulos" class="js-track-related-category">More in Architecture and platform <span aria-hidden="true">→</span></a>
+      <a href="/en/topics/plataforma-arquitectura/" class="js-track-pillar-hub">Reading path: Platform engineering and architecture <span aria-hidden="true">→</span></a>
+    </p>
+  </section>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="shell site-footer__inner">
+    <p class="site-footer__name">Julián Cardozo · 2026</p>
+    <p class="site-footer__note">Static site with no frameworks or dependencies: HTML, CSS and a homemade Node generator.</p>
+    <ul class="site-footer__links">
+      <li><a href="/en/portfolio/">Portfolio</a></li>
+      <li><a href="/en/newsletter/">Newsletter</a></li>
+      <li><a href="/en/privacy/">Privacy</a></li>
+      <li><a href="https://github.com/juliancardozo" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li><a class="js-track-linkedin" href="https://www.linkedin.com/in/juliancardozoviggiano/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="mailto:julian.cardozo.viggiano@gmail.com">Email</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

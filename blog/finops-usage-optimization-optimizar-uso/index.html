@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FinOps Usage Optimization: cómo reducir el consumo y no solo el precio | Julián Cardozo</title>
+<meta name="description" content="La capacidad Usage Optimization del FinOps Framework explicada desde el liderazgo técnico: diferencia con la optimización de tarifas, palancas concretas, roles, niveles de madurez, controles desde el diseño y optimización de IA y GPU." />
+<meta name="author" content="Julián Cardozo" />
+<meta name="keywords" content="Engineering Manager, Technical Leadership, Software Engineering, Product Builder, Java, Spring Boot, Fintech, Payment Platforms, APIs, Cloud, DevSecOps, AI-assisted development, Spec-driven development, Uruguay, LATAM" />
+<meta name="robots" content="index, follow" />
+<meta name="google-site-verification" content="_9BYvf-62uRivZ6uGYEifB2Gs6wYawZ0DcW4PvrZpRo" />
+<link rel="canonical" href="https://juliancardozo.github.io/blog/finops-usage-optimization-optimizar-uso/" />
+<link rel="alternate" hreflang="es" href="https://juliancardozo.github.io/blog/finops-usage-optimization-optimizar-uso/" />
+<link rel="alternate" hreflang="en" href="https://juliancardozo.github.io/en/blog/finops-usage-optimization-optimizar-uso/" />
+<link rel="alternate" hreflang="x-default" href="https://juliancardozo.github.io/blog/finops-usage-optimization-optimizar-uso/" />
+<meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Julián Cardozo" />
+<meta property="og:locale" content="es_UY" />
+<meta property="og:title" content="FinOps Usage Optimization: cómo reducir el consumo y no solo el precio | Julián Cardozo" />
+<meta property="og:description" content="La capacidad Usage Optimization del FinOps Framework explicada desde el liderazgo técnico: diferencia con la optimización de tarifas, palancas concretas, roles, niveles de madurez, controles desde el diseño y optimización de IA y GPU." />
+<meta property="og:url" content="https://juliancardozo.github.io/blog/finops-usage-optimization-optimizar-uso/" />
+<meta property="og:image" content="https://juliancardozo.github.io/assets/img/og-cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="FinOps Usage Optimization: cómo reducir el consumo y no solo el precio | Julián Cardozo" />
+<meta name="twitter:description" content="La capacidad Usage Optimization del FinOps Framework explicada desde el liderazgo técnico: diferencia con la optimización de tarifas, palancas concretas, roles, niveles de madurez, controles desde el diseño y optimización de IA y GPU." />
+<meta name="twitter:image" content="https://juliancardozo.github.io/assets/img/og-cover.png" />
+<link rel="alternate" type="application/rss+xml" title="Blog de Julián Cardozo" href="/feed.xml" />
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/assets/css/main.css" />
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KJ49CP7L');</script>
+<!-- End Google Tag Manager -->
+<!-- OpenAI Ads Measurement Pixel -->
+<script>
+(function (w, d, s, u) {
+  if (w.oaiq) return;
+  var q = function () { q.q.push(arguments); };
+  q.q = [];
+  w.oaiq = q;
+  var js = d.createElement(s); js.async = true; js.src = u;
+  var f = d.getElementsByTagName(s)[0]; f.parentNode.insertBefore(js, f);
+})(window, document, "script", "https://bzrcdn.openai.com/sdk/oaiq.min.js");
+oaiq("init", { pixelId: "N3bjU59DcWbZMaWFgpKk4j" });
+oaiq("measure", "page_viewed", { type: "contents", contents: [{ id: location.pathname, name: document.title, content_type: "page" }] });
+</script>
+<!-- End OpenAI Ads Measurement Pixel -->
+<script>/* Habilita las animaciones de entrada solo si hay JS. Si main.js no llega a correr, todo se muestra igual. */
+if('IntersectionObserver' in window){document.documentElement.classList.add('js');window.__revealFallback=setTimeout(function(){document.documentElement.classList.remove('js')},2500)}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://juliancardozo.github.io/blog/finops-usage-optimization-optimizar-uso/#article","headline":"FinOps Usage Optimization: reducir lo que se consume antes de negociar lo que se paga","description":"Un análisis de la capacidad Usage Optimization del FinOps Framework: por qué el consumo y la tarifa son palancas distintas, qué prácticas incluye, cómo se reparten las responsabilidades entre ingeniería, producto, finanzas y liderazgo, qué distingue cada nivel de madurez y cómo se aplica a cargas de IA.","datePublished":"2026-12-22","dateModified":"2026-12-22","inLanguage":"es","url":"https://juliancardozo.github.io/blog/finops-usage-optimization-optimizar-uso/","mainEntityOfPage":"https://juliancardozo.github.io/blog/finops-usage-optimization-optimizar-uso/","articleSection":"Arquitectura y plataforma","keywords":"FinOps, Platform Engineering, Liderazgo, IA","isPartOf":{"@type":"Blog","@id":"https://juliancardozo.github.io/blog/#blog"},"author":{"@id":"https://juliancardozo.github.io/#person","name":"Julián Cardozo","url":"https://juliancardozo.github.io"},"publisher":{"@id":"https://juliancardozo.github.io/#person","name":"Julián Cardozo","url":"https://juliancardozo.github.io"},"citation":"https://www.finops.org/framework/capabilities/usage-optimization/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Julián Cardozo","item":"https://juliancardozo.github.io/"},{"@type":"ListItem","position":2,"name":"Blog de tecnología y producto","item":"https://juliancardozo.github.io/blog/"},{"@type":"ListItem","position":3,"name":"FinOps Usage Optimization: reducir lo que se consume antes de negociar lo que se paga","item":"https://juliancardozo.github.io/blog/finops-usage-optimization-optimizar-uso/"}]}]}</script>
+</head>
+<body class="page-article">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KJ49CP7L"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip-link" href="#main">Ir al contenido</a>
+<header class="site-header">
+  <div class="shell site-header__inner">
+    <a class="site-header__brand" href="/">
+      <span class="site-header__mark" aria-hidden="true">JC</span>
+      <span class="site-header__name">Julián Cardozo</span>
+    </a>
+    <nav class="site-nav" aria-label="Secciones del sitio">
+      <ul>
+        <li><a href="/#fortalezas">Fortalezas</a></li><li><a href="/#recorrido">Trayectoria</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/blog/">Blog</a></li><li><a class="site-nav__github" href="https://github.com/juliancardozo" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a></li><li><a href="/#contacto" class="site-nav__cta">Contacto</a></li>
+      </ul>
+    </nav>
+    <a class="site-lang" href="/en/blog/finops-usage-optimization-optimizar-uso/" hreflang="en" lang="en" aria-label="Read this page in English">EN</a>
+  </div>
+</header>
+<main id="main">
+
+<article class="article">
+  <header class="shell article__head">
+    <a class="case__back" href="/blog/"><span aria-hidden="true">←</span> Volver al blog</a>
+    <p class="article__meta"><a class="cat-label" data-cat="arquitectura-plataforma" href="/blog/?categoria=arquitectura-plataforma#articulos">Arquitectura y plataforma</a><time datetime="2026-12-22">22 de diciembre de 2026</time><span>11 min de lectura</span></p>
+    <h1 class="article__title">FinOps Usage Optimization: reducir lo que se consume antes de negociar lo que se paga</h1>
+    <p class="article__lead">Cuando la factura de la nube crece, la conversación suele ir hacia los descuentos: compromisos de uso, instancias reservadas, negociación con el proveedor. El FinOps Framework de la FinOps Foundation separa esa palanca de otra que depende sobre todo de ingeniería: consumir menos. La capacidad Usage Optimization se ocupa de que cada recurso esté bien elegido, bien dimensionado, encendido solo cuando hace falta y efectivamente utilizado. Esta nota explica qué incluye, cómo se reparte el trabajo entre roles y qué cambia de un nivel de madurez a otro, con ejemplos de infraestructura y de cargas de IA.</p>
+  </header>
+  <div class="shell article__layout">
+    <aside class="article__aside">
+      <div><p>Pilar</p><a href="/temas/plataforma-arquitectura/" class="js-track-pillar-hub">Platform Engineering y arquitectura <span aria-hidden="true">→</span></a></div>
+      <div><p>Contexto</p>
+      <span>Análisis de marco de trabajo · FinOps Framework, FinOps Foundation</span>
+      <a href="https://www.finops.org/framework/capabilities/usage-optimization/" target="_blank" rel="noopener noreferrer">Usage Optimization, FinOps Framework (FinOps Foundation) <span aria-hidden="true">↗</span></a></div>
+    </aside>
+    <div class="article__content">
+      
+      <nav class="article__toc" aria-labelledby="article-toc-title">
+        <p id="article-toc-title">En este artículo</p>
+        <ol><li><a href="#consumo-y-tarifa-dos-palancas-distintas">Consumo y tarifa: dos palancas distintas</a></li><li><a href="#las-palancas-concretas">Las palancas concretas</a></li><li><a href="#quien-hace-que">Quién hace qué</a></li><li><a href="#priorizar-valor-frente-a-esfuerzo">Priorizar: valor frente a esfuerzo</a></li><li><a href="#niveles-de-madurez">Niveles de madurez</a></li><li><a href="#controles-desde-el-diseno-un-ejemplo">Controles desde el diseño: un ejemplo</a></li><li><a href="#usage-optimization-en-cargas-de-ia">Usage Optimization en cargas de IA</a></li><li><a href="#por-donde-empezar">Por dónde empezar</a></li><li><a href="#conclusion">Conclusión</a></li><li><a href="#referencias">Referencias</a></li></ol>
+      </nav>
+      
+        <section>
+          
+          <h2 id="consumo-y-tarifa-dos-palancas-distintas">Consumo y tarifa: dos palancas distintas</h2>
+          <p>El costo de cualquier recurso se puede descomponer en dos factores: cuánto se consume y a qué precio. El FinOps Framework agrupa ambos en el dominio Optimize Usage &amp; Cost, pero los trata como capacidades separadas. Rate Optimization reduce el precio, con compromisos y descuentos. Usage Optimization reduce la cantidad.</p>
+          
+          
+          
+          <p>La definición del marco es precisa: analizar y optimizar los recursos para que coincidan con los patrones de uso reales, de modo que las cargas operen de forma eficiente, sostenible y con suficiente valor de negocio en relación con su costo. La página la describe como la capacidad que probablemente más se practica, con el rango más amplio de opciones.</p><p>La distinción importa por el orden. Un descuento aplicado sobre un consumo inflado consolida el exceso, sobre todo si es un compromiso de uno o tres años. El marco pide que la estrategia defina de forma explícita cómo priorizar la optimización del uso frente a la de tarifas. En el análisis del <a href="/blog/eks-optimizacion-costos-computo-karpenter/">costo de cómputo en Amazon EKS</a> aparece el mismo criterio aplicado a Kubernetes: primero dimensionar, después eliminar capacidad ociosa y recién al final elegir cómo pagar.</p><p>El alcance tampoco se limita a máquinas virtuales. El marco habla de FinOps Scopes y extiende la capacidad a todas las categorías de tecnología: nube pública, SaaS, licencias, centros de datos propios y servicios de IA. La base conceptual, como la elasticidad y el pago por uso, está en <a href="/blog/aws-cloud-practitioner-conceptos-fundamentales/">lo que estoy aprendiendo al estudiar AWS Cloud Practitioner</a>, en particular en la sección sobre por qué FinOps empieza en la arquitectura.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="las-palancas-concretas">Las palancas concretas</h2>
+          <p>El marco enumera un conjunto de prácticas. La tabla las traduce a ejemplos técnicos; los ejemplos son propios, las categorías y sus condiciones son del marco.</p>
+          
+          
+          
+          <figure class="article__table">
+            <figcaption>Prácticas de Usage Optimization según el FinOps Framework, con ejemplos propios</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Prácticas de Usage Optimization según el FinOps Framework, con ejemplos propios"><table>
+              <thead><tr><th scope="col">Práctica</th><th scope="col">Qué propone el marco</th><th scope="col">Ejemplo técnico</th></tr></thead>
+              <tbody><tr><th scope="row">Reducción de desperdicio</th><td>Eliminar almacenamiento huérfano, backups y snapshots de más, sandboxes sin uso, licencias redundantes</td><td>Volúmenes EBS sin instancia, snapshots sin política de retención</td></tr><tr><th scope="row">Gestión de cargas</th><td>Encendido y apagado programado, en especial en preproducción</td><td>Entornos de prueba apagados de noche y fines de semana</td></tr><tr><th scope="row">Escalado</th><td>Escalado dinámico para patrones cíclicos y costosos</td><td>HPA o KEDA según la profundidad de una cola</td></tr><tr><th scope="row">Dimensionamiento</th><td>Ajustar recursos no escalables con utilización baja y sostenida</td><td>Base de datos con CPU por debajo del 15% durante meses</td></tr><tr><th scope="row">Licencias y SaaS</th><td>Revisar asignaciones y usuarios habilitados</td><td>Asientos de herramientas sin inicio de sesión en 90 días</td></tr><tr><th scope="row">Desplazamiento temporal</th><td>Ejecutar procesos sin horario fijo cuando el cómputo es más barato o la red eléctrica emite menos</td><td>Reentrenamientos y reportes por lotes en horario nocturno</td></tr><tr><th scope="row">Desplazamiento geográfico</th><td>Ubicar procesos en regiones más baratas o con menos carbono, si cumplen requisitos de cumplimiento, soberanía de datos y rendimiento</td><td>Procesamiento por lotes en otra región, sin datos personales</td></tr><tr><th scope="row">Modernización</th><td>Revisar el uso con cada nueva generación, versión serverless o nivel de servicio</td><td>Migrar a una generación de instancias o a almacenamiento por niveles</td></tr></tbody>
+            </table></div>
+          </figure><p>El marco agrega advertencias que conviene tener presentes. El dimensionamiento suele exigir recrear o reconfigurar recursos, por lo que necesita coordinación con ingeniería. Los picos de fin de mes o de trimestre pueden no aparecer en una ventana de observación corta. Y la modernización se evalúa por su costo completo: trabajo, interrupción y complejidad, no solo por el ahorro mensual.</p><p>En almacenamiento, el marco sugiere estimar la ineficiencia latente: datos sin comprimir que podrían comprimirse, o datos de acceso infrecuente guardados en niveles de alto rendimiento. Las respuestas son niveles de almacenamiento, compresión y deduplicación.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="quien-hace-que">Quién hace qué</h2>
+          <p>El marco es explícito: el trabajo de optimización del uso lo realiza principalmente ingeniería, pero la estrategia se define con FinOps, producto y otros roles. Para quien lidera, la consecuencia es que esta capacidad no se puede delegar entera en un equipo de FinOps: sin compromiso de ingeniería y sin prioridad asignada por liderazgo, las recomendaciones se acumulan sin ejecutarse.</p>
+          
+          
+          
+          <figure class="article__table">
+            <figcaption>Responsabilidades por rol según el FinOps Framework (resumen)</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Responsabilidades por rol según el FinOps Framework (resumen)"><table>
+              <thead><tr><th scope="col">Rol</th><th scope="col">Responsabilidades principales</th></tr></thead>
+              <tbody><tr><th scope="row">Práctica de FinOps</th><td>Definir y evolucionar la estrategia, priorizar oportunidades, equilibrar uso y tarifas, seguir cada recomendación hasta su resolución</td></tr><tr><th scope="row">Ingeniería</th><td>Diseñar y construir según la estrategia, definir políticas de retención, expiración y niveles, aplicar elasticidad y dimensionamiento, comprometer plazos</td></tr><tr><th scope="row">Producto</th><td>Definir KPI y límites de rendimiento del servicio, aportar pronósticos de demanda, evaluar el impacto en la experiencia del cliente</td></tr><tr><th scope="row">Finanzas</th><td>Cuantificar el impacto de la subutilización, fijar objetivos de eficiencia, reflejar los ahorros en presupuestos y pronósticos</td></tr><tr><th scope="row">Compras</th><td>Considerar la optimización planificada al negociar compromisos, exigir datos de uso y eficiencia a los proveedores</td></tr><tr><th scope="row">Liderazgo</th><td>Patrocinar la práctica, avalar los KPI, decidir cómo se equilibra la optimización frente al desarrollo de funcionalidades</td></tr></tbody>
+            </table></div>
+          </figure><p>La última fila es la que suele faltar. Cada hora de ingeniería dedicada a optimizar es una hora que no va a funcionalidades. Si nadie decide esa proporción, la optimización compite en cada sprint y casi siempre pierde.</p><p>Hay un punto de contacto con compras que merece atención: el marco pide evitar compromisos que entren en conflicto con los objetivos de optimización. Un plan de reducción de consumo y una compra de capacidad reservada tienen que conocerse entre sí.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="priorizar-valor-frente-a-esfuerzo">Priorizar: valor frente a esfuerzo</h2>
+          <p>El marco propone evaluar cada oportunidad por su retorno: ahorro, costo evitado y mejoras de eficiencia, frente al esfuerzo, el riesgo y la interrupción que implica. Y pide un método de ranking consistente, para que la prioridad no dependa de quién encontró la oportunidad.</p>
+          
+          
+          
+          <p>Un ejemplo con cifras ilustrativas. Dimensionar una base de datos ahorra USD 1.200 por mes y requiere 50 horas de ingeniería, entre pruebas, cambio y monitoreo. Con un costo interno de USD 60 por hora, la inversión es de USD 3.000 y se recupera en dos meses y medio. Apagar de noche diez entornos de prueba puede ahorrar menos por mes pero requerir una tarde de trabajo. Las dos oportunidades valen la pena; el orden depende del retorno por hora y del riesgo, no del ahorro absoluto.</p><figure class="article__table">
+            <figcaption>Criterios de priorización (propuesta propia basada en el marco)</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Criterios de priorización (propuesta propia basada en el marco)"><table>
+              <thead><tr><th scope="col">Criterio</th><th scope="col">Pregunta</th></tr></thead>
+              <tbody><tr><th scope="row">Ahorro estimado</th><td>¿Cuánto se ahorra por mes, en dinero y en carbono?</td></tr><tr><th scope="row">Esfuerzo</th><td>¿Cuántas horas de ingeniería y de qué equipo?</td></tr><tr><th scope="row">Riesgo</th><td>¿Afecta producción, rendimiento o un contrato?</td></tr><tr><th scope="row">Recurrencia</th><td>¿El desperdicio vuelve a aparecer si no se automatiza?</td></tr><tr><th scope="row">Reversibilidad</th><td>¿Se puede deshacer rápido si algo falla?</td></tr></tbody>
+            </table></div>
+          </figure><p>El criterio de recurrencia conecta con una idea central del marco: si el desperdicio vuelve, la solución no es otra limpieza, sino automatizar el aprovisionamiento o la limpieza.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="niveles-de-madurez">Niveles de madurez</h2>
+          <p>El FinOps Framework describe la madurez en tres niveles: Crawl, Walk y Run. La diferencia principal entre ellos no es cuánto se ahorra, sino cuándo se actúa: después de que el recurso existe, cuando se aprueba su uso o en el momento en que se consume.</p>
+          
+          
+          
+          <figure class="article__table">
+            <figcaption>Niveles de madurez de Usage Optimization (síntesis del marco)</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Niveles de madurez de Usage Optimization (síntesis del marco)"><table>
+              <thead><tr><th scope="col">Aspecto</th><th scope="col">Crawl</th><th scope="col">Walk</th><th scope="col">Run</th></tr></thead>
+              <tbody><tr><th scope="row">Momento de la optimización</th><td>Revisión manual y periódica de recursos que ya están corriendo</td><td>Controles, cuotas, niveles y expiración definidos cuando se aprueba un tipo de recurso</td><td>Controles aplicados automáticamente en el momento del consumo</td></tr><tr><th scope="row">Estrategia</th><td>Básica, con áreas prioritarias y KPI iniciales de costo y carbono</td><td>Diferenciada por tipo de uso y categoría de tecnología</td><td>Cubre todos los tipos de uso y alcances, con objetivos medibles</td></tr><tr><th scope="row">Estimación</th><td>Informal</td><td>Ahorro y esfuerzo estimados para cada oportunidad</td><td>Comparación regular entre impacto estimado y real</td></tr><tr><th scope="row">Seguimiento</th><td>Recomendaciones compartidas de manera informal</td><td>Recomendaciones documentadas y seguidas</td><td>Seguimiento de punta a punta y triage automático por valor y esfuerzo</td></tr><tr><th scope="row">Automatización</th><td>Casi nula</td><td>Procesos simples y repetibles</td><td>Alertas, limpieza y dimensionamiento con mínima intervención manual</td></tr></tbody>
+            </table></div>
+          </figure><p>El marco llama &quot;shift left&quot; a ese desplazamiento: en lugar de encontrar el desperdicio en una revisión posterior, los límites de consumo se fijan en el diseño. En Run incluye límites sobre modelos, consultas, llamadas a API y salida de datos.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="controles-desde-el-diseno-un-ejemplo">Controles desde el diseño: un ejemplo</h2>
+          <p>En una plataforma interna, el nivel Walk se puede implementar en el momento en que se crea un espacio de trabajo para un equipo. En Kubernetes, por ejemplo, cada namespace nuevo puede nacer con valores por defecto para los contenedores que no declaran recursos y con un tope total.</p>
+          
+          
+          
+          <figure class="article__code">
+            <figcaption>Valores por defecto y tope por namespace, creados junto con el namespace</figcaption>
+            <pre tabindex="0"><code class="language-yaml">apiVersion: v1
+kind: LimitRange
+metadata:
+  name: valores-por-defecto
+  namespace: equipo-pagos
+spec:
+  limits:
+    - type: Container
+      defaultRequest:
+        cpu: 100m
+        memory: 128Mi
+      default:
+        memory: 256Mi
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: tope-equipo
+  namespace: equipo-pagos
+spec:
+  hard:
+    requests.cpu: &quot;8&quot;
+    requests.memory: 16Gi</code></pre>
+          </figure><p>El mismo principio aplica fuera de Kubernetes: entornos efímeros con fecha de expiración, políticas de ciclo de vida en buckets desde su creación, etiquetas obligatorias para asignar el costo a un equipo y plantillas de infraestructura como código que solo ofrecen tamaños aprobados. La revisión manual sigue existiendo, pero se reserva para lo que no se pudo anticipar.</p><p class="article__note"><span>Un límite que hay que revisar</span>Una cuota fija puede frenar un escalado legítimo. Los topes son un punto de partida y necesitan una revisión periódica y una vía rápida para ampliarlos cuando el crecimiento es real.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="usage-optimization-en-cargas-de-ia">Usage Optimization en cargas de IA</h2>
+          <p>El marco incluye la IA de forma explícita. En servicios elásticos como serverless o los tokens de un modelo, gestionar la carga significa controlar cómo y cuándo se disparan las ejecuciones. Y entre sus estrategias de ejemplo describe una específica para IA generativa.</p>
+          
+          
+          
+          <ul class="article__list"><li><strong>Tamaño del modelo según el valor del caso de uso.</strong> No todas las tareas necesitan el modelo más capaz.</li><li><strong>Eficiencia de GPU</strong> con pools compartidos, multi-tenancy y escalado dinámico.</li><li><strong>Costo de inferencia</strong> reducido con lotes, caché, RAG, cuantización y enrutamiento entre modelos.</li><li><strong>Modelos agénticos</strong> que reparten el trabajo entre submodelos y multiplican las llamadas.</li><li><strong>Modos ampliados</strong>, como el razonamiento extendido, que consumen más tokens por respuesta.</li></ul><p>El análisis de <a href="/blog/claude-opus-5-6-sonnet-5-6-costo-pr-aprobado/">Claude Opus 5.6 y Sonnet 5.6</a> muestra por qué estas palancas son de uso y no de tarifa: con el mismo precio por token, el costo de una tarea cambió según el modelo y el nivel de esfuerzo. Elegir el modelo por tipo de tarea y fijar el esfuerzo por defecto es Usage Optimization aplicada a la IA.</p><p>En la lógica de madurez del marco, el nivel Run en IA significa límites aplicados en el momento del consumo: presupuesto de tokens por equipo o por pipeline, modelos permitidos por tipo de tarea y alertas cuando un agente supera el consumo esperado.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="por-donde-empezar">Por dónde empezar</h2>
+          <p>Para un equipo que está en Crawl, una secuencia razonable es la siguiente. Es una propuesta propia que sigue la lógica del marco.</p>
+          
+          
+          
+          <ol class="article__list"><li><strong>Visibilidad.</strong> Asignar el costo a equipos o servicios mediante etiquetas, para que cada recomendación tenga un destinatario.</li><li><strong>Desperdicio evidente.</strong> Eliminar recursos huérfanos y apagar entornos no productivos fuera de horario. Es el retorno más rápido y el de menor riesgo.</li><li><strong>Registro de recomendaciones.</strong> Documentar cada oportunidad con ahorro estimado, esfuerzo, responsable y fecha, y comparar después el resultado real.</li><li><strong>Una métrica de eficiencia con sentido para el negocio</strong>, como costo por transacción o por cliente activo, en lugar del gasto total.</li><li><strong>Un control desde el diseño</strong> para el tipo de recurso que más desperdicio genera.</li><li><strong>Un acuerdo con liderazgo</strong> sobre qué porcentaje del tiempo de ingeniería se destina a optimización.</li></ol>
+          
+        </section>
+        <section>
+          
+          <h2 id="conclusion">Conclusión</h2>
+          <p>Usage Optimization separa una pregunta que suele mezclarse con la negociación de precios: cuánto de lo que se paga se usa de verdad. La respuesta depende sobre todo de ingeniería, pero no se sostiene sin una estrategia compartida con producto y finanzas, y sin una decisión de liderazgo sobre cuánto tiempo se le dedica.</p><p>La madurez se mide por el momento en que se actúa. Revisar recursos que ya existen es el punto de partida; fijar límites cuando se aprueba un recurso, y aplicarlos en el momento del consumo, es lo que evita que el desperdicio vuelva. El criterio vale igual para una base de datos sobredimensionada que para un agente que consume más tokens de los necesarios.</p>
+          
+          
+          
+          
+          
+        </section>
+        <section>
+          
+          <h2 id="referencias">Referencias</h2>
+          
+          
+          
+          
+          <ul class="article__list"><li>FinOps Foundation. <a href="https://www.finops.org/framework/capabilities/usage-optimization/" target="_blank" rel="noopener noreferrer">Usage Optimization</a>, FinOps Framework. Consultada el 22 de diciembre de 2026.</li><li>FinOps Foundation. <a href="https://www.finops.org/framework/capabilities/rate-optimization/" target="_blank" rel="noopener noreferrer">Rate Optimization</a>, <a href="https://www.finops.org/framework/domains/optimize-usage-cost/" target="_blank" rel="noopener noreferrer">Optimize Usage &amp; Cost</a> y <a href="https://www.finops.org/framework/scopes" target="_blank" rel="noopener noreferrer">FinOps Scopes</a>.</li><li>FinOps Foundation. <a href="https://www.finops.org/insights/put-ai-gpu-reservations-to-work/" target="_blank" rel="noopener noreferrer">When You Can't Cancel the GPU Reservations, Put Them to Work</a>.</li><li>Kubernetes. <a href="https://kubernetes.io/docs/concepts/policy/limit-range/" target="_blank" rel="noopener noreferrer">Limit Ranges</a> y <a href="https://kubernetes.io/docs/concepts/policy/resource-quotas/" target="_blank" rel="noopener noreferrer">Resource Quotas</a>.</li></ul>
+          
+        </section>
+      
+      <p class="article__takeaway">En síntesis: el FinOps Framework separa lo que se consume de lo que se paga. Usage Optimization reduce el consumo con eliminación de desperdicio, escalado, dimensionamiento, modernización y controles desde el diseño, y se aplica igual a infraestructura, licencias y cargas de IA. La ejecuta sobre todo ingeniería, pero necesita una estrategia compartida con producto y finanzas, una priorización por retorno y una decisión de liderazgo sobre cuánto tiempo se le dedica.</p>
+      
+      <aside class="article__linkedin" aria-labelledby="article-linkedin-title">
+      <svg class="article__linkedin-icon" aria-hidden="true" viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+      <div>
+        <p class="article__conversation-label">Sigamos en LinkedIn</p>
+        <h2 id="article-linkedin-title">¿Te sirvió este artículo? Conectemos en LinkedIn</h2>
+        <p>Ahí comparto cada artículo nuevo, notas cortas sobre arquitectura, IA aplicada y liderazgo de equipos, y las conversaciones que surgen a partir de ellos.</p>
+        <a class="btn btn--primary js-track-linkedin" href="https://www.linkedin.com/in/juliancardozoviggiano/" target="_blank" rel="noopener noreferrer">Seguir en LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </aside>
+      <aside class="article__conversation">
+      <p class="article__conversation-label">Continuemos la conversación</p>
+      <h2>¿Estás liderando un equipo de ingeniería? Me interesa conversar sobre los desafíos que están atravesando.</h2>
+      <p>Si este tema se relaciona con tu producto, equipo o investigación, escribime. Respondo personalmente y sin compromiso comercial.</p>
+      <a class="btn btn--primary js-track-conversation" href="mailto:julian.cardozo.viggiano@gmail.com?subject=Conversaci%C3%B3n%20sobre%3A%20FinOps%20Usage%20Optimization%3A%20reducir%20lo%20que%20se%20consume%20antes%20de%20negociar%20lo%20que%20se%20paga&amp;body=%C2%BFEst%C3%A1s%20liderando%20un%20equipo%20de%20ingenier%C3%ADa%3F%20Me%20interesa%20conversar%20sobre%20los%20desaf%C3%ADos%20que%20est%C3%A1n%20atravesando.%0A%0ALlegu%C3%A9%20desde%20el%20art%C3%ADculo%3A%20FinOps%20Usage%20Optimization%3A%20reducir%20lo%20que%20se%20consume%20antes%20de%20negociar%20lo%20que%20se%20paga%0Ahttps%3A%2F%2Fjuliancardozo.github.io%2Fblog%2Ffinops-usage-optimization-optimizar-uso%2F">Escribirme sobre este tema</a>
+    </aside>
+    </div>
+  </div>
+  <section class="shell article__related" aria-labelledby="related-articles-title">
+    <p class="section__eyebrow">Seguir leyendo</p>
+    <h2 id="related-articles-title">Artículos relacionados</h2>
+    <ul>
+      <li data-cat="arquitectura-plataforma"><a href="/blog/eks-optimizacion-costos-computo-karpenter/" class="js-track-related-article">
+        <span class="cat-label" data-cat="arquitectura-plataforma">Arquitectura y plataforma</span>
+        <strong>Costo de cómputo en Amazon EKS: qué optimizar primero y quién decide cada palanca</strong>
+        <small>Un recorrido por las prácticas que recomienda AWS para reducir el costo de cómputo en EKS, en el orden en que conviene aplicarlas: dimensionar las cargas, eliminar la capacidad que nadie usa y elegir cómo pagar la que queda. Incluye ejemplos de configuración corregidos para Karpenter v1 y una propuesta de responsables y métricas.</small>
+      </a></li><li data-cat="arquitectura-plataforma"><a href="/blog/aws-cloud-practitioner-conceptos-fundamentales/" class="js-track-related-article">
+        <span class="cat-label" data-cat="arquitectura-plataforma">Arquitectura y plataforma</span>
+        <strong>Lo que estoy aprendiendo al estudiar AWS Cloud Practitioner</strong>
+        <small>Conceptos de cloud que cambian decisiones de ingeniería y negocio: responsabilidad compartida, elasticidad, seguridad, arquitectura y costos.</small>
+      </a></li><li data-cat="modelos-ia"><a href="/blog/claude-opus-5-6-sonnet-5-6-costo-pr-aprobado/" class="js-track-related-article">
+        <span class="cat-label" data-cat="modelos-ia">Modelos y tendencias de IA</span>
+        <strong>Claude Opus 5.6 y Sonnet 5.6: cómo decidir el modelo de un equipo de ingeniería</strong>
+        <small>El lanzamiento analizado como una decisión de liderazgo técnico: qué cambió, qué revisar en las integraciones, la diferencia entre precio por token y costo por tarea resuelta, cómo asignar modelo y esfuerzo por tipo de trabajo, y qué evidencia pedir antes de cambiar el modelo por defecto.</small>
+      </a></li>
+    </ul>
+    <p class="article__related-more">
+      <a href="/blog/?categoria=arquitectura-plataforma#articulos" class="js-track-related-category">Más artículos de Arquitectura y plataforma <span aria-hidden="true">→</span></a>
+      <a href="/temas/plataforma-arquitectura/" class="js-track-pillar-hub">Ruta de lectura: Platform Engineering y arquitectura <span aria-hidden="true">→</span></a>
+    </p>
+  </section>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="shell site-footer__inner">
+    <p class="site-footer__name">Julián Cardozo · 2026</p>
+    <p class="site-footer__note">Sitio estático sin frameworks ni dependencias: HTML, CSS y un generador propio en Node.</p>
+    <ul class="site-footer__links">
+      <li><a href="/portfolio/">Portfolio</a></li>
+      <li><a href="/newsletter/">Newsletter</a></li>
+      <li><a href="/privacidad/">Privacidad</a></li>
+      <li><a href="https://github.com/juliancardozo" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li><a class="js-track-linkedin" href="https://www.linkedin.com/in/juliancardozoviggiano/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="mailto:julian.cardozo.viggiano@gmail.com">Email</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

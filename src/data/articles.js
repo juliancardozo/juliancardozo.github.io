@@ -6,6 +6,586 @@ import { categories } from './categories.js';
 
 const articleEntries = [
   {
+    slug: 'finops-usage-optimization-optimizar-uso',
+    seoTitle: 'FinOps Usage Optimization: cómo reducir el consumo y no solo el precio',
+    seoDescription: 'La capacidad Usage Optimization del FinOps Framework explicada desde el liderazgo técnico: diferencia con la optimización de tarifas, palancas concretas, roles, niveles de madurez, controles desde el diseño y optimización de IA y GPU.',
+    title: 'FinOps Usage Optimization: reducir lo que se consume antes de negociar lo que se paga',
+    description: 'Un análisis de la capacidad Usage Optimization del FinOps Framework: por qué el consumo y la tarifa son palancas distintas, qué prácticas incluye, cómo se reparten las responsabilidades entre ingeniería, producto, finanzas y liderazgo, qué distingue cada nivel de madurez y cómo se aplica a cargas de IA.',
+    category: 'Arquitectura y plataforma',
+    tags: ['FinOps', 'Platform Engineering', 'Liderazgo', 'IA'],
+    date: '2026-12-22',
+    readingTime: '11 min de lectura',
+    projectSlug: '',
+    relatedSlugs: ['aws-cloud-practitioner-conceptos-fundamentales', 'eks-optimizacion-costos-computo-karpenter', 'claude-opus-5-6-sonnet-5-6-costo-pr-aprobado'],
+    contextLabel: 'Análisis de marco de trabajo · FinOps Framework, FinOps Foundation',
+    sourceUrl: 'https://www.finops.org/framework/capabilities/usage-optimization/',
+    sourceLabel: 'Usage Optimization, FinOps Framework (FinOps Foundation)',
+    toc: true,
+    lead: 'Cuando la factura de la nube crece, la conversación suele ir hacia los descuentos: compromisos de uso, instancias reservadas, negociación con el proveedor. El FinOps Framework de la FinOps Foundation separa esa palanca de otra que depende sobre todo de ingeniería: consumir menos. La capacidad Usage Optimization se ocupa de que cada recurso esté bien elegido, bien dimensionado, encendido solo cuando hace falta y efectivamente utilizado. Esta nota explica qué incluye, cómo se reparte el trabajo entre roles y qué cambia de un nivel de madurez a otro, con ejemplos de infraestructura y de cargas de IA.',
+    sections: [
+      {
+        title: 'Consumo y tarifa: dos palancas distintas',
+        paragraphs: [
+          'El costo de cualquier recurso se puede descomponer en dos factores: cuánto se consume y a qué precio. El FinOps Framework agrupa ambos en el dominio Optimize Usage & Cost, pero los trata como capacidades separadas. Rate Optimization reduce el precio, con compromisos y descuentos. Usage Optimization reduce la cantidad.',
+        ],
+        blocks: [
+          {
+            type: 'p',
+            text: 'La definición del marco es precisa: analizar y optimizar los recursos para que coincidan con los patrones de uso reales, de modo que las cargas operen de forma eficiente, sostenible y con suficiente valor de negocio en relación con su costo. La página la describe como la capacidad que probablemente más se practica, con el rango más amplio de opciones.',
+          },
+          {
+            type: 'p',
+            text: 'La distinción importa por el orden. Un descuento aplicado sobre un consumo inflado consolida el exceso, sobre todo si es un compromiso de uno o tres años. El marco pide que la estrategia defina de forma explícita cómo priorizar la optimización del uso frente a la de tarifas. En el análisis del [costo de cómputo en Amazon EKS](/blog/eks-optimizacion-costos-computo-karpenter/) aparece el mismo criterio aplicado a Kubernetes: primero dimensionar, después eliminar capacidad ociosa y recién al final elegir cómo pagar.',
+          },
+          {
+            type: 'p',
+            text: 'El alcance tampoco se limita a máquinas virtuales. El marco habla de FinOps Scopes y extiende la capacidad a todas las categorías de tecnología: nube pública, SaaS, licencias, centros de datos propios y servicios de IA. La base conceptual, como la elasticidad y el pago por uso, está en [lo que estoy aprendiendo al estudiar AWS Cloud Practitioner](/blog/aws-cloud-practitioner-conceptos-fundamentales/), en particular en la sección sobre por qué FinOps empieza en la arquitectura.',
+          },
+        ],
+      },
+      {
+        title: 'Las palancas concretas',
+        paragraphs: [
+          'El marco enumera un conjunto de prácticas. La tabla las traduce a ejemplos técnicos; los ejemplos son propios, las categorías y sus condiciones son del marco.',
+        ],
+        blocks: [
+          {
+            type: 'table',
+            caption: 'Prácticas de Usage Optimization según el FinOps Framework, con ejemplos propios',
+            head: ['Práctica', 'Qué propone el marco', 'Ejemplo técnico'],
+            rows: [
+              ['Reducción de desperdicio', 'Eliminar almacenamiento huérfano, backups y snapshots de más, sandboxes sin uso, licencias redundantes', 'Volúmenes EBS sin instancia, snapshots sin política de retención'],
+              ['Gestión de cargas', 'Encendido y apagado programado, en especial en preproducción', 'Entornos de prueba apagados de noche y fines de semana'],
+              ['Escalado', 'Escalado dinámico para patrones cíclicos y costosos', 'HPA o KEDA según la profundidad de una cola'],
+              ['Dimensionamiento', 'Ajustar recursos no escalables con utilización baja y sostenida', 'Base de datos con CPU por debajo del 15% durante meses'],
+              ['Licencias y SaaS', 'Revisar asignaciones y usuarios habilitados', 'Asientos de herramientas sin inicio de sesión en 90 días'],
+              ['Desplazamiento temporal', 'Ejecutar procesos sin horario fijo cuando el cómputo es más barato o la red eléctrica emite menos', 'Reentrenamientos y reportes por lotes en horario nocturno'],
+              ['Desplazamiento geográfico', 'Ubicar procesos en regiones más baratas o con menos carbono, si cumplen requisitos de cumplimiento, soberanía de datos y rendimiento', 'Procesamiento por lotes en otra región, sin datos personales'],
+              ['Modernización', 'Revisar el uso con cada nueva generación, versión serverless o nivel de servicio', 'Migrar a una generación de instancias o a almacenamiento por niveles'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'El marco agrega advertencias que conviene tener presentes. El dimensionamiento suele exigir recrear o reconfigurar recursos, por lo que necesita coordinación con ingeniería. Los picos de fin de mes o de trimestre pueden no aparecer en una ventana de observación corta. Y la modernización se evalúa por su costo completo: trabajo, interrupción y complejidad, no solo por el ahorro mensual.',
+          },
+          {
+            type: 'p',
+            text: 'En almacenamiento, el marco sugiere estimar la ineficiencia latente: datos sin comprimir que podrían comprimirse, o datos de acceso infrecuente guardados en niveles de alto rendimiento. Las respuestas son niveles de almacenamiento, compresión y deduplicación.',
+          },
+        ],
+      },
+      {
+        title: 'Quién hace qué',
+        paragraphs: [
+          'El marco es explícito: el trabajo de optimización del uso lo realiza principalmente ingeniería, pero la estrategia se define con FinOps, producto y otros roles. Para quien lidera, la consecuencia es que esta capacidad no se puede delegar entera en un equipo de FinOps: sin compromiso de ingeniería y sin prioridad asignada por liderazgo, las recomendaciones se acumulan sin ejecutarse.',
+        ],
+        blocks: [
+          {
+            type: 'table',
+            caption: 'Responsabilidades por rol según el FinOps Framework (resumen)',
+            head: ['Rol', 'Responsabilidades principales'],
+            rows: [
+              ['Práctica de FinOps', 'Definir y evolucionar la estrategia, priorizar oportunidades, equilibrar uso y tarifas, seguir cada recomendación hasta su resolución'],
+              ['Ingeniería', 'Diseñar y construir según la estrategia, definir políticas de retención, expiración y niveles, aplicar elasticidad y dimensionamiento, comprometer plazos'],
+              ['Producto', 'Definir KPI y límites de rendimiento del servicio, aportar pronósticos de demanda, evaluar el impacto en la experiencia del cliente'],
+              ['Finanzas', 'Cuantificar el impacto de la subutilización, fijar objetivos de eficiencia, reflejar los ahorros en presupuestos y pronósticos'],
+              ['Compras', 'Considerar la optimización planificada al negociar compromisos, exigir datos de uso y eficiencia a los proveedores'],
+              ['Liderazgo', 'Patrocinar la práctica, avalar los KPI, decidir cómo se equilibra la optimización frente al desarrollo de funcionalidades'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'La última fila es la que suele faltar. Cada hora de ingeniería dedicada a optimizar es una hora que no va a funcionalidades. Si nadie decide esa proporción, la optimización compite en cada sprint y casi siempre pierde.',
+          },
+          {
+            type: 'p',
+            text: 'Hay un punto de contacto con compras que merece atención: el marco pide evitar compromisos que entren en conflicto con los objetivos de optimización. Un plan de reducción de consumo y una compra de capacidad reservada tienen que conocerse entre sí.',
+          },
+        ],
+      },
+      {
+        title: 'Priorizar: valor frente a esfuerzo',
+        paragraphs: [
+          'El marco propone evaluar cada oportunidad por su retorno: ahorro, costo evitado y mejoras de eficiencia, frente al esfuerzo, el riesgo y la interrupción que implica. Y pide un método de ranking consistente, para que la prioridad no dependa de quién encontró la oportunidad.',
+        ],
+        blocks: [
+          {
+            type: 'p',
+            text: 'Un ejemplo con cifras ilustrativas. Dimensionar una base de datos ahorra USD 1.200 por mes y requiere 50 horas de ingeniería, entre pruebas, cambio y monitoreo. Con un costo interno de USD 60 por hora, la inversión es de USD 3.000 y se recupera en dos meses y medio. Apagar de noche diez entornos de prueba puede ahorrar menos por mes pero requerir una tarde de trabajo. Las dos oportunidades valen la pena; el orden depende del retorno por hora y del riesgo, no del ahorro absoluto.',
+          },
+          {
+            type: 'table',
+            caption: 'Criterios de priorización (propuesta propia basada en el marco)',
+            head: ['Criterio', 'Pregunta'],
+            rows: [
+              ['Ahorro estimado', '¿Cuánto se ahorra por mes, en dinero y en carbono?'],
+              ['Esfuerzo', '¿Cuántas horas de ingeniería y de qué equipo?'],
+              ['Riesgo', '¿Afecta producción, rendimiento o un contrato?'],
+              ['Recurrencia', '¿El desperdicio vuelve a aparecer si no se automatiza?'],
+              ['Reversibilidad', '¿Se puede deshacer rápido si algo falla?'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'El criterio de recurrencia conecta con una idea central del marco: si el desperdicio vuelve, la solución no es otra limpieza, sino automatizar el aprovisionamiento o la limpieza.',
+          },
+        ],
+      },
+      {
+        title: 'Niveles de madurez',
+        paragraphs: [
+          'El FinOps Framework describe la madurez en tres niveles: Crawl, Walk y Run. La diferencia principal entre ellos no es cuánto se ahorra, sino cuándo se actúa: después de que el recurso existe, cuando se aprueba su uso o en el momento en que se consume.',
+        ],
+        blocks: [
+          {
+            type: 'table',
+            caption: 'Niveles de madurez de Usage Optimization (síntesis del marco)',
+            head: ['Aspecto', 'Crawl', 'Walk', 'Run'],
+            rows: [
+              ['Momento de la optimización', 'Revisión manual y periódica de recursos que ya están corriendo', 'Controles, cuotas, niveles y expiración definidos cuando se aprueba un tipo de recurso', 'Controles aplicados automáticamente en el momento del consumo'],
+              ['Estrategia', 'Básica, con áreas prioritarias y KPI iniciales de costo y carbono', 'Diferenciada por tipo de uso y categoría de tecnología', 'Cubre todos los tipos de uso y alcances, con objetivos medibles'],
+              ['Estimación', 'Informal', 'Ahorro y esfuerzo estimados para cada oportunidad', 'Comparación regular entre impacto estimado y real'],
+              ['Seguimiento', 'Recomendaciones compartidas de manera informal', 'Recomendaciones documentadas y seguidas', 'Seguimiento de punta a punta y triage automático por valor y esfuerzo'],
+              ['Automatización', 'Casi nula', 'Procesos simples y repetibles', 'Alertas, limpieza y dimensionamiento con mínima intervención manual'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'El marco llama "shift left" a ese desplazamiento: en lugar de encontrar el desperdicio en una revisión posterior, los límites de consumo se fijan en el diseño. En Run incluye límites sobre modelos, consultas, llamadas a API y salida de datos.',
+          },
+        ],
+      },
+      {
+        title: 'Controles desde el diseño: un ejemplo',
+        paragraphs: [
+          'En una plataforma interna, el nivel Walk se puede implementar en el momento en que se crea un espacio de trabajo para un equipo. En Kubernetes, por ejemplo, cada namespace nuevo puede nacer con valores por defecto para los contenedores que no declaran recursos y con un tope total.',
+        ],
+        blocks: [
+          {
+            type: 'code',
+            caption: 'Valores por defecto y tope por namespace, creados junto con el namespace',
+            lang: 'yaml',
+            text: `apiVersion: v1
+kind: LimitRange
+metadata:
+  name: valores-por-defecto
+  namespace: equipo-pagos
+spec:
+  limits:
+    - type: Container
+      defaultRequest:
+        cpu: 100m
+        memory: 128Mi
+      default:
+        memory: 256Mi
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: tope-equipo
+  namespace: equipo-pagos
+spec:
+  hard:
+    requests.cpu: "8"
+    requests.memory: 16Gi`,
+          },
+          {
+            type: 'p',
+            text: 'El mismo principio aplica fuera de Kubernetes: entornos efímeros con fecha de expiración, políticas de ciclo de vida en buckets desde su creación, etiquetas obligatorias para asignar el costo a un equipo y plantillas de infraestructura como código que solo ofrecen tamaños aprobados. La revisión manual sigue existiendo, pero se reserva para lo que no se pudo anticipar.',
+          },
+          {
+            type: 'note',
+            label: 'Un límite que hay que revisar',
+            text: 'Una cuota fija puede frenar un escalado legítimo. Los topes son un punto de partida y necesitan una revisión periódica y una vía rápida para ampliarlos cuando el crecimiento es real.',
+          },
+        ],
+      },
+      {
+        title: 'Usage Optimization en cargas de IA',
+        paragraphs: [
+          'El marco incluye la IA de forma explícita. En servicios elásticos como serverless o los tokens de un modelo, gestionar la carga significa controlar cómo y cuándo se disparan las ejecuciones. Y entre sus estrategias de ejemplo describe una específica para IA generativa.',
+        ],
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              '**Tamaño del modelo según el valor del caso de uso.** No todas las tareas necesitan el modelo más capaz.',
+              '**Eficiencia de GPU** con pools compartidos, multi-tenancy y escalado dinámico.',
+              '**Costo de inferencia** reducido con lotes, caché, RAG, cuantización y enrutamiento entre modelos.',
+              '**Modelos agénticos** que reparten el trabajo entre submodelos y multiplican las llamadas.',
+              '**Modos ampliados**, como el razonamiento extendido, que consumen más tokens por respuesta.',
+            ],
+          },
+          {
+            type: 'p',
+            text: 'El análisis de [Claude Opus 5.6 y Sonnet 5.6](/blog/claude-opus-5-6-sonnet-5-6-costo-pr-aprobado/) muestra por qué estas palancas son de uso y no de tarifa: con el mismo precio por token, el costo de una tarea cambió según el modelo y el nivel de esfuerzo. Elegir el modelo por tipo de tarea y fijar el esfuerzo por defecto es Usage Optimization aplicada a la IA.',
+          },
+          {
+            type: 'p',
+            text: 'En la lógica de madurez del marco, el nivel Run en IA significa límites aplicados en el momento del consumo: presupuesto de tokens por equipo o por pipeline, modelos permitidos por tipo de tarea y alertas cuando un agente supera el consumo esperado.',
+          },
+        ],
+      },
+      {
+        title: 'Por dónde empezar',
+        paragraphs: [
+          'Para un equipo que está en Crawl, una secuencia razonable es la siguiente. Es una propuesta propia que sigue la lógica del marco.',
+        ],
+        blocks: [
+          {
+            type: 'ol',
+            items: [
+              '**Visibilidad.** Asignar el costo a equipos o servicios mediante etiquetas, para que cada recomendación tenga un destinatario.',
+              '**Desperdicio evidente.** Eliminar recursos huérfanos y apagar entornos no productivos fuera de horario. Es el retorno más rápido y el de menor riesgo.',
+              '**Registro de recomendaciones.** Documentar cada oportunidad con ahorro estimado, esfuerzo, responsable y fecha, y comparar después el resultado real.',
+              '**Una métrica de eficiencia con sentido para el negocio**, como costo por transacción o por cliente activo, en lugar del gasto total.',
+              '**Un control desde el diseño** para el tipo de recurso que más desperdicio genera.',
+              '**Un acuerdo con liderazgo** sobre qué porcentaje del tiempo de ingeniería se destina a optimización.',
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Conclusión',
+        paragraphs: [
+          'Usage Optimization separa una pregunta que suele mezclarse con la negociación de precios: cuánto de lo que se paga se usa de verdad. La respuesta depende sobre todo de ingeniería, pero no se sostiene sin una estrategia compartida con producto y finanzas, y sin una decisión de liderazgo sobre cuánto tiempo se le dedica.',
+          'La madurez se mide por el momento en que se actúa. Revisar recursos que ya existen es el punto de partida; fijar límites cuando se aprueba un recurso, y aplicarlos en el momento del consumo, es lo que evita que el desperdicio vuelva. El criterio vale igual para una base de datos sobredimensionada que para un agente que consume más tokens de los necesarios.',
+        ],
+      },
+      {
+        title: 'Referencias',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              'FinOps Foundation. [Usage Optimization](https://www.finops.org/framework/capabilities/usage-optimization/), FinOps Framework. Consultada el 22 de diciembre de 2026.',
+              'FinOps Foundation. [Rate Optimization](https://www.finops.org/framework/capabilities/rate-optimization/), [Optimize Usage & Cost](https://www.finops.org/framework/domains/optimize-usage-cost/) y [FinOps Scopes](https://www.finops.org/framework/scopes).',
+              'FinOps Foundation. [When You Can\'t Cancel the GPU Reservations, Put Them to Work](https://www.finops.org/insights/put-ai-gpu-reservations-to-work/).',
+              'Kubernetes. [Limit Ranges](https://kubernetes.io/docs/concepts/policy/limit-range/) y [Resource Quotas](https://kubernetes.io/docs/concepts/policy/resource-quotas/).',
+            ],
+          },
+        ],
+      },
+    ],
+    takeaway: 'En síntesis: el FinOps Framework separa lo que se consume de lo que se paga. Usage Optimization reduce el consumo con eliminación de desperdicio, escalado, dimensionamiento, modernización y controles desde el diseño, y se aplica igual a infraestructura, licencias y cargas de IA. La ejecuta sobre todo ingeniería, pero necesita una estrategia compartida con producto y finanzas, una priorización por retorno y una decisión de liderazgo sobre cuánto tiempo se le dedica.',
+  },
+  {
+    slug: 'eks-optimizacion-costos-computo-karpenter',
+    seoTitle: 'Optimizar el costo de cómputo en Amazon EKS: requests, Karpenter, Spot y Savings Plans',
+    seoDescription: 'La guía de AWS para reducir el costo de cómputo en EKS, leída desde el liderazgo técnico: dimensionar cargas, eliminar capacidad ociosa con Karpenter o Cluster Autoscaler y elegir cómo pagar la capacidad. Con ejemplos actualizados a Karpenter v1.',
+    title: 'Costo de cómputo en Amazon EKS: qué optimizar primero y quién decide cada palanca',
+    description: 'Un recorrido por las prácticas que recomienda AWS para reducir el costo de cómputo en EKS, en el orden en que conviene aplicarlas: dimensionar las cargas, eliminar la capacidad que nadie usa y elegir cómo pagar la que queda. Incluye ejemplos de configuración corregidos para Karpenter v1 y una propuesta de responsables y métricas.',
+    category: 'Arquitectura y plataforma',
+    tags: ['AWS', 'Kubernetes', 'Platform Engineering', 'FinOps'],
+    date: '2026-12-22',
+    readingTime: '12 min de lectura',
+    projectSlug: '',
+    relatedSlugs: ['aws-cloud-practitioner-conceptos-fundamentales', 'finops-usage-optimization-optimizar-uso', 'internal-developer-platform-ai-native-agentes'],
+    contextLabel: 'Análisis de documentación · guía de buenas prácticas de Amazon EKS',
+    sourceUrl: 'https://docs.aws.amazon.com/eks/latest/best-practices/cost-opt-compute.html',
+    sourceLabel: 'Amazon EKS Best Practices: Compute and Autoscaling (AWS)',
+    toc: true,
+    lead: 'En la mayoría de los clústeres de Amazon EKS, la mayor parte de la factura corresponde a las instancias EC2 donde corren los contenedores. Cuando el costo sube, la primera reacción suele ser comprar un Savings Plan o pasar cargas a Spot. La guía de buenas prácticas de AWS propone otro orden: primero dimensionar las cargas, después eliminar la capacidad que nadie usa y recién al final decidir cómo pagar la que queda. Esta nota recorre ese orden desde la perspectiva de quien lidera un equipo de plataforma: qué hace cada palanca, quién la controla y qué medir. También señala qué ejemplos de la guía quedaron desactualizados con Karpenter v1.',
+    sections: [
+      {
+        title: 'Por qué el orden importa',
+        paragraphs: [
+          'La guía de AWS ordena la optimización en tres pasos: dimensionar las cargas de trabajo, reducir la capacidad no utilizada y optimizar el tipo de capacidad, por ejemplo con Spot o con aceleradores. El orden no es arbitrario. Cada paso cambia la base sobre la que se calcula el siguiente.',
+        ],
+        blocks: [
+          {
+            type: 'p',
+            text: 'Un compromiso de uno o tres años calculado sobre un clúster sobredimensionado fija ese exceso durante todo el contrato. Y un autoescalador de nodos no puede liberar capacidad si las cargas piden más de lo que usan: para Kubernetes, un nodo con 60% de uso real puede estar 100% reservado.',
+          },
+          {
+            type: 'p',
+            text: 'Hay un segundo motivo, más organizacional. Cada palanca la controla una persona distinta, y sin esa asignación explícita el costo no tiene dueño.',
+          },
+          {
+            type: 'table',
+            caption: 'Palancas de costo y responsables (propuesta propia)',
+            head: ['Palanca', 'Quién la controla', 'Riesgo si se aplica mal'],
+            rows: [
+              ['Requests y limits de cada contenedor', 'Equipo dueño del servicio', 'Reinicios por falta de memoria o degradación por CPU'],
+              ['Autoescalado de réplicas (HPA, KEDA)', 'Equipo dueño del servicio, con plataforma', 'Latencia en picos si escala tarde'],
+              ['Autoescalado y consolidación de nodos', 'Plataforma', 'Interrupciones si los PDB no están bien definidos'],
+              ['Tipo de capacidad (Spot, On-Demand, Fargate)', 'Plataforma', 'Interrupciones en cargas que no las toleran'],
+              ['Compromisos (Savings Plans, instancias reservadas)', 'Plataforma con finanzas', 'Pagar capacidad que ya no se usa'],
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Paso 1: dimensionar las cargas',
+        paragraphs: [
+          'Kubernetes ubica los pods según lo que piden (requests), no según lo que consumen. La guía define la utilización de un nodo como la suma de los recursos solicitados dividida por su capacidad. Si las requests están infladas, el clúster parece lleno, el autoescalador agrega nodos y la utilización real queda baja.',
+        ],
+        blocks: [
+          {
+            type: 'p',
+            text: 'Por eso la guía insiste en dos puntos. Las requests deben acompañar el uso real, y cada contenedor del pod, incluidos los sidecars, necesita sus propias requests y limits. Además, ajustarlas de forma continua importa más que acertar la primera vez: el consumo de una aplicación cambia con cada versión.',
+          },
+          {
+            type: 'p',
+            text: 'Para estimarlas, la guía menciona Goldilocks, KRR y Kubecost. También recomienda el Vertical Pod Autoscaler (VPA) en modo de recomendación, sin aplicar cambios ni reiniciar pods. Las recomendaciones se revisan y se prueban fuera de producción antes de aplicarlas.',
+          },
+          {
+            type: 'code',
+            caption: 'VPA solo con recomendaciones (no modifica los pods)',
+            lang: 'yaml',
+            text: `apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata:
+  name: pagos-api
+spec:
+  targetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: pagos-api
+  updatePolicy:
+    updateMode: "Off"`,
+          },
+          {
+            type: 'p',
+            text: 'Con `kubectl describe vpa pagos-api` se obtienen los valores sugeridos. El reparto de tareas que propone la guía es claro: el Horizontal Pod Autoscaler (HPA) decide cuántas réplicas corren, el VPA cuánto pide cada una y un autoescalador de nodos cuántos nodos hacen falta. Una precaución conocida: el HPA y el VPA no deberían escalar sobre la misma métrica de CPU o memoria, porque compiten entre sí.',
+          },
+          {
+            type: 'p',
+            text: 'Para escalar por métricas que no sean CPU o memoria, como la profundidad de una cola de SQS o una métrica de CloudWatch, la guía recomienda KEDA. Para un servicio que procesa eventos, la cola suele anticipar la carga mejor que la CPU.',
+          },
+        ],
+      },
+      {
+        title: 'Paso 2: eliminar la capacidad que nadie usa',
+        paragraphs: [
+          'Con las cargas bien dimensionadas, el clúster tiene capacidad libre. El siguiente paso es que un autoescalador de nodos la devuelva. La guía recomienda no hacerlo a mano: el programador de Kubernetes y los autoescaladores están diseñados para eso. En AWS hay dos opciones principales: Cluster Autoscaler y Karpenter.',
+        ],
+        blocks: [
+          { type: 'h3', text: 'Antes de cualquier autoescalador: PodDisruptionBudgets' },
+          {
+            type: 'p',
+            text: 'Para retirar un nodo hay que desalojar sus pods, y tanto Cluster Autoscaler como Karpenter respetan los PodDisruptionBudgets (PDB). Un PDB demasiado estricto bloquea la reducción de nodos sin que nadie lo note. La regla de la guía: `minAvailable` siempre menor que la cantidad de réplicas, con margen. Con seis réplicas y un mínimo de cuatro, quedan dos pods que se pueden mover.',
+          },
+          {
+            type: 'code',
+            caption: 'PDB que permite reubicar pods (Deployment con 6 réplicas)',
+            lang: 'yaml',
+            text: `apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: pagos-api
+spec:
+  minAvailable: 4
+  selector:
+    matchLabels:
+      app: pagos-api`,
+          },
+          { type: 'h3', text: 'Cluster Autoscaler' },
+          {
+            type: 'p',
+            text: 'Cluster Autoscaler trabaja sobre grupos de nodos predefinidos y solo ajusta el valor deseado de cada grupo de Auto Scaling, dentro del mínimo y el máximo configurados. Nunca baja del mínimo, así que la guía sugiere definir el mínimo como los nodos necesarios fuera del horario laboral.',
+          },
+          {
+            type: 'ul',
+            items: [
+              '**Umbral de reducción.** `scale-down-utilization-threshold` vale 50% por defecto y `scale-down-unneeded-time`, 10 minutos. Ajustarlos ayuda a retirar nodos subutilizados, pero conviene probarlos antes para no reducir el clúster de forma prematura.',
+              '**Pods costosos de mover.** La anotación `cluster-autoscaler.kubernetes.io/safe-to-evict: "false"` evita que se retire el nodo donde corren.',
+              '**Prioridad entre grupos.** El expansor de prioridades permite escalar primero los grupos más baratos, como capacidad reservada, Graviton o Spot. Requiere iniciar Cluster Autoscaler con `--expander=priority`.',
+              '**Desprogramador.** Cluster Autoscaler no reubica pods que ya están programados. Con diez nodos al 60% se desperdicia el 40% de la capacidad, y ningún nodo baja del umbral. El [descheduler](https://github.com/kubernetes-sigs/descheduler) de Kubernetes desaloja pods para reagruparlos.',
+            ],
+          },
+          {
+            type: 'code',
+            caption: 'Expansor de prioridades: capacidad reservada antes que On-Demand (mayor número, mayor prioridad)',
+            lang: 'yaml',
+            text: `apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cluster-autoscaler-priority-expander
+  namespace: kube-system
+data:
+  priorities: |-
+    10:
+      - .*ondemand.*
+    50:
+      - .*reserved.*`,
+          },
+          { type: 'h3', text: 'Karpenter y la consolidación' },
+          {
+            type: 'p',
+            text: 'Karpenter no usa grupos de nodos. Elige el tipo de instancia según lo que piden los pods pendientes y, con la consolidación activa, revisa de forma continua si puede eliminar nodos vacíos, mover sus pods a otros nodos o reemplazar varios nodos por uno más barato. Es la opción que más reduce la configuración previa cuando el clúster tiene cargas variadas.',
+          },
+          {
+            type: 'p',
+            text: 'La guía advierte el costo de compactar: agrupar cargas en menos nodos puede demorar el arranque de pods nuevos en picos de demanda, porque hay que agregar capacidad. Los presupuestos de disrupción de cada NodePool permiten limitar cuántos nodos se retiran a la vez y en qué horario.',
+          },
+          {
+            type: 'code',
+            caption: 'NodePool de Karpenter v1 con consolidación y presupuestos de disrupción',
+            lang: 'yaml',
+            text: `apiVersion: karpenter.sh/v1
+kind: NodePool
+metadata:
+  name: general
+spec:
+  template:
+    spec:
+      nodeClassRef:
+        group: karpenter.k8s.aws
+        kind: EC2NodeClass
+        name: default
+      requirements:
+        - key: karpenter.sh/capacity-type
+          operator: In
+          values: ["spot", "on-demand"]
+        - key: karpenter.k8s.aws/instance-category
+          operator: In
+          values: ["c", "m", "r"]
+  disruption:
+    consolidationPolicy: WhenEmptyOrUnderutilized
+    consolidateAfter: 1m
+    budgets:
+      - nodes: "10%"
+      # Sin consolidar nodos subutilizados de lunes a viernes,
+      # de 9 a 18 en Uruguay y Argentina (los horarios son UTC)
+      - nodes: "0"
+        schedule: "0 12 * * mon-fri"
+        duration: 9h
+        reasons: ["Underutilized"]
+  limits:
+    cpu: "200"`,
+          },
+          {
+            type: 'note',
+            label: 'Ejemplos desactualizados en la guía',
+            text: 'Los fragmentos de Karpenter de la guía usan el recurso `Provisioner` con `consolidation.enabled: true`. En Karpenter v1 ese recurso no existe: se reemplazó por `NodePool` y la consolidación se configura con `spec.disruption.consolidationPolicy`. La anotación `karpenter.sh/do-not-evict` pasó a ser `karpenter.sh/do-not-disrupt`, que además acepta una duración, como `"30m"`. Y la guía dice que Karpenter no reemplaza una instancia Spot por otra más barata: hoy puede hacerlo si se activa el feature flag `SpotToSpotConsolidation`, con al menos 15 tipos de instancia disponibles para el reemplazo.',
+          },
+          { type: 'h3', text: 'Clústeres compartidos y entornos que no son de producción' },
+          {
+            type: 'ul',
+            items: [
+              '**Límites por equipo.** Las `ResourceQuota` por namespace y los `limits` de cada NodePool evitan que un equipo consuma capacidad sin control. Conviene revisarlos con frecuencia para que no frenen un escalado legítimo.',
+              '**Vecinos ruidosos.** Las requests aíslan CPU y memoria, pero no todos los recursos, como la entrada y salida de disco. Las cargas que los consumen de forma intensiva se aíslan con taints y tolerations.',
+              '**Escalar a cero.** Los clústeres de prueba pueden apagarse por la noche y los fines de semana, con herramientas como cluster-turndown o con Karpenter.',
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Paso 3: elegir cómo se paga la capacidad',
+        paragraphs: [
+          'Con la capacidad ajustada, recién tiene sentido decidir cómo pagarla. La guía recomienda combinar tipos de capacidad en un mismo clúster en lugar de depender de uno solo. Los modelos de compra de AWS y la idea de que el costo es una decisión de arquitectura se repasan en [lo que estoy aprendiendo al estudiar AWS Cloud Practitioner](/blog/aws-cloud-practitioner-conceptos-fundamentales/).',
+        ],
+        blocks: [
+          {
+            type: 'table',
+            caption: 'Tipos de capacidad según la guía de AWS',
+            head: ['Tipo', 'Descuento máximo frente a On-Demand', 'Condición', 'Adecuado para'],
+            rows: [
+              ['Spot', 'Hasta 90%', 'Puede interrumpirse con 2 minutos de aviso', 'Cargas sin estado, tolerantes a reinicios y con arranque rápido'],
+              ['Compute Savings Plans', 'Hasta 66%', 'Compromiso de 1 o 3 años, cualquier familia y región; también cubre Fargate y Lambda', 'La base de consumo que rara vez baja'],
+              ['EC2 Instance Savings Plans', 'Hasta 72%', 'Compromiso con una familia y una región', 'Base estable con una familia de instancias definida'],
+              ['Instancias reservadas', 'Hasta 72%', 'Compromiso que además reserva capacidad', 'Capacidad que debe estar garantizada'],
+              ['On-Demand', 'Sin descuento', 'Sin compromiso ni interrupciones', 'Lo que varía y no tolera interrupciones'],
+              ['Fargate', 'Admite Compute Savings Plans', 'Un pod por nodo, sin DaemonSets', 'Cargas aisladas o equipos sin gestión de nodos'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'El criterio de la guía para los compromisos es simple. Después de dimensionar, se puede calcular la capacidad mínima del clúster, un número que cambia con el tiempo pero rara vez baja. Esa base se cubre con un Savings Plan; lo que varía o se necesita para disponibilidad, con On-Demand, y lo que tolera interrupciones, con Spot.',
+          },
+          {
+            type: 'p',
+            text: 'Spot funciona bien con dos condiciones. La primera es diversificar: cuantos más tipos de instancia se admitan, menor es la probabilidad de quedarse sin capacidad. La segunda es manejar el aviso de interrupción. Los nodos de Karpenter y los grupos de nodos administrados lo hacen de forma automática; los autogestionados necesitan el AWS Node Termination Handler. Cuando un NodePool admite `spot` y `on-demand` y el pod no indica preferencia, Karpenter prioriza Spot.',
+          },
+          {
+            type: 'p',
+            text: 'Fargate merece un cálculo aparte. Elimina la gestión de instancias, pero no compacta cargas: cada pod es su propio nodo y se redondea a los tamaños disponibles. Según la guía, un pod que pide 1 vCPU y 0,5 GB recibe 1 vCPU y 2 GB. Los agentes que en EC2 corren como DaemonSet pasan a ser sidecars en cada pod.',
+          },
+          { type: 'h3', text: 'Graviton y aceleradores' },
+          {
+            type: 'p',
+            text: 'AWS indica que los procesadores Graviton cuestan hasta un 20% menos y son hasta un 60% más eficientes en energía que los x86 equivalentes. El requisito es construir imágenes para arm64. EKS admite clústeres con arquitecturas mixtas, pero la guía recomienda mantener cada carga en una sola arquitectura para que el rendimiento sea uniforme, y usar la otra solo si falta capacidad.',
+          },
+          {
+            type: 'p',
+            text: 'En cargas de IA, el costo de las GPU depende de cuánto se usan. La guía remite a dos técnicas para compartir una GPU entre varios pods: el time-slicing de NVIDIA y Multi-Instance GPU (MIG).',
+          },
+        ],
+      },
+      {
+        title: 'Atribuir el costo a cada equipo',
+        paragraphs: [
+          'Ninguna de estas palancas se sostiene si el costo no tiene dueño. La guía distingue dos niveles de etiquetado que no se corresponden entre sí: las etiquetas de AWS, que aparecen en Cost Explorer, y las etiquetas de Kubernetes, que permiten repartir el costo por namespace o por servicio con herramientas como Kubecost.',
+        ],
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              '**Nodos de grupos administrados:** etiquetas en la plantilla de lanzamiento.',
+              '**Nodos autogestionados:** etiquetas en el grupo de Auto Scaling.',
+              '**Nodos de Karpenter:** `spec.tags` en el `EC2NodeClass`.',
+            ],
+          },
+          {
+            type: 'p',
+            text: 'En un clúster compartido, el costo por namespace es la métrica que permite que cada equipo vea el efecto de sus propias requests. Sin ella, el ahorro queda en manos de plataforma, que no controla la palanca más importante.',
+          },
+        ],
+      },
+      {
+        title: 'Un plan de trabajo para el equipo de plataforma',
+        paragraphs: [
+          'La siguiente secuencia traduce la guía a un plan con métricas. Es una propuesta propia; los plazos dependen del tamaño del clúster y de cuántos equipos lo comparten.',
+        ],
+        blocks: [
+          {
+            type: 'table',
+            caption: 'Secuencia y métricas (propuesta propia)',
+            head: ['Etapa', 'Acción', 'Métrica de seguimiento'],
+            rows: [
+              ['1. Visibilidad', 'Etiquetar nodos y medir costo por namespace', 'Porcentaje del gasto atribuido a un equipo'],
+              ['2. Dimensionamiento', 'VPA en modo recomendación y revisión con cada equipo', 'Relación entre CPU y memoria pedidas y usadas'],
+              ['3. Disrupción segura', 'Revisar PDB y anotaciones que bloquean desalojos', 'Nodos que el autoescalador no puede retirar'],
+              ['4. Consolidación', 'Activar consolidación o ajustar umbrales, con presupuestos de disrupción', 'Utilización real de los nodos'],
+              ['5. Tipo de capacidad', 'Spot para cargas tolerantes, Graviton donde haya imágenes arm64', 'Porcentaje de horas en Spot y en Graviton'],
+              ['6. Compromisos', 'Savings Plan sobre la base estable medida', 'Cobertura y utilización del Savings Plan'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Cada etapa tiene también una métrica de seguridad: reinicios por falta de memoria después de ajustar requests, latencia en picos después de consolidar e interrupciones de Spot que afectaron a usuarios. Un ahorro que degrada la confiabilidad se traslada a otra parte de la operación.',
+          },
+        ],
+      },
+      {
+        title: 'Conclusión',
+        paragraphs: [
+          'La guía de AWS no propone una herramienta, sino un orden: primero lo que se pide, después lo que se aprovisiona y por último cómo se paga. Saltar al último paso es tentador porque el descuento es inmediato, pero fija el desperdicio de los dos anteriores.',
+          'Para quien lidera plataforma, el trabajo principal no es técnico: es asignar cada palanca a un responsable, darle visibilidad de su costo y acordar qué métricas de confiabilidad no pueden empeorar. La configuración se resuelve con los ejemplos de esta nota; conviene verificarlos contra la versión de Karpenter instalada, porque la guía de AWS todavía muestra la API anterior.',
+        ],
+      },
+      {
+        title: 'Referencias',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              'AWS. [Compute and Autoscaling, Amazon EKS Best Practices Guide](https://docs.aws.amazon.com/eks/latest/best-practices/cost-opt-compute.html) ([versión en español](https://docs.aws.amazon.com/es_es/eks/latest/best-practices/cost-opt-compute.html), traducción automática). Consultada el 22 de diciembre de 2026.',
+              'Karpenter. [Disruption](https://karpenter.sh/docs/concepts/disruption/) y [NodePools](https://karpenter.sh/docs/concepts/nodepools/). Consultadas el 22 de diciembre de 2026.',
+              'Kubernetes. [Cluster Autoscaler FAQ](https://github.com/kubernetes/autoscaler/blob/master/cluster-autoscaler/FAQ.md) y [Configuring a PodDisruptionBudget](https://kubernetes.io/docs/tasks/run-application/configure-pdb/).',
+              'AWS. [Optimizing your Kubernetes compute costs with Karpenter consolidation](https://aws.amazon.com/blogs/containers/optimizing-your-kubernetes-compute-costs-with-karpenter-consolidation/).',
+              'AWS. [Savings Plans: precios de cómputo](https://aws.amazon.com/savingsplans/compute-pricing/) y [Spot Instance interruptions](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-interruptions.html).',
+            ],
+          },
+        ],
+      },
+    ],
+    takeaway: 'En síntesis: para reducir el costo de cómputo en EKS, AWS recomienda dimensionar primero las cargas, después eliminar la capacidad ociosa con Karpenter o Cluster Autoscaler y recién al final elegir entre Spot, Savings Plans, On-Demand y Fargate. El orden evita comprometer dinero sobre capacidad desperdiciada. La condición para que funcione es organizacional: cada palanca necesita un responsable, el costo tiene que verse por equipo y la confiabilidad no puede empeorar. Los ejemplos de Karpenter de la guía usan la API anterior a v1.',
+  },
+  {
     slug: 'claude-opus-5-6-sonnet-5-6-costo-pr-aprobado',
     seoTitle: 'Claude Opus 5.6 y Sonnet 5.6: cómo decidir el modelo de un equipo',
     seoDescription: 'Opus 5.6 y Sonnet 5.6 desde la perspectiva de quien lidera un equipo de ingeniería: qué cambia, qué afecta a las integraciones, cuánto cuesta una tarea resuelta, qué modelo asignar a cada trabajo y cómo cambiar el valor por defecto con evidencia.',
@@ -10967,6 +11547,7 @@ module "tenant_runtime" {
     date: '2026-08-25',
     readingTime: '7 min de lectura',
     projectSlug: '',
+    relatedSlugs: ['finops-usage-optimization-optimizar-uso', 'eks-optimizacion-costos-computo-karpenter', 'aws-cloud-practitioner-field-notes'],
     contextLabel: 'Aprendizaje profesional en curso',
     lead: 'Estudiar AWS Cloud Practitioner está ordenando conceptos que aparecen en cada producto que construyo: dónde termina la responsabilidad del proveedor, cómo se diseña para fallar menos, por qué el costo es una decisión de arquitectura y qué significa operar un sistema sin administrar el hardware. Más que memorizar servicios, el valor está en incorporar un modelo para tomar mejores decisiones técnicas y de negocio.',
     architecture: {
