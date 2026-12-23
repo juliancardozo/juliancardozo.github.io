@@ -6,6 +6,615 @@ import { categories } from './categories.js';
 
 const articleEntries = [
   {
+    slug: 'guia-estudio-productos-ia-agentes-rag-evals-llmops',
+    seoTitle: 'Guía de estudio para productos con IA: agentes, RAG, evals, guardrails, MCP, costos y LLMOps',
+    seoDescription: 'Guía de estudio con diez temas para llevar una funcionalidad con IA a producción: arquitectura de agentes, RAG y bases vectoriales, evals, guardrails y privacidad, métricas de negocio, human-in-the-loop, MCP, costos por token, RICE, WSJF, MVP y LLMOps.',
+    title: 'Guía de estudio para liderar productos con IA: de la arquitectura del agente a la operación',
+    description: 'Diez temas ordenados según el recorrido de una funcionalidad con IA: decidir si conviene construirla, diseñarla, controlarla y operarla. Cada tema incluye los conceptos que hay que poder explicar, un ejemplo técnico, preguntas de repaso y un ejercicio.',
+    category: 'IA y agentes',
+    tags: ['IA', 'Agentes', 'Producto', 'Liderazgo'],
+    date: '2026-12-23',
+    readingTime: '22 min de lectura',
+    projectSlug: '',
+    relatedSlugs: ['ingenieria-agentes-ia-empresa-arquitectura-controles', 'agentes-ia-salidas-verificables', 'finops-usage-optimization-optimizar-uso'],
+    contextLabel: 'Guía de estudio · Productos con IA en producción',
+    sourceUrl: '',
+    sourceLabel: '',
+    toc: true,
+    lead: 'Un prototipo con un modelo de lenguaje se arma en una tarde. Llevarlo a producción obliga a responder otras preguntas: cómo está construido el agente, de dónde saca la información, cómo se sabe que responde bien, qué le impide hacer daño, cuánto cuesta cada conversación, qué indicador de negocio mueve y cómo se detecta que empeoró. Esta guía reúne diez temas que cubren ese recorrido, con la prioridad de estudio de cada uno. Están ordenados según las decisiones que toma quien lidera la funcionalidad: diseñarla, controlarla, justificarla y operarla. Cada tema cierra con preguntas de repaso y un ejercicio.',
+    sections: [
+      {
+        title: 'Cómo usar esta guía',
+        paragraphs: [
+          'Los cinco temas de prioridad muy alta son los que aparecen en cualquier conversación técnica o de producto sobre IA aplicada. Los de prioridad alta completan el cuadro y suelen ser los que distinguen a quien ya operó un sistema en producción. La tabla resume qué pregunta responde cada tema.',
+        ],
+        blocks: [
+          {
+            type: 'table',
+            caption: 'Temas de la guía, prioridad y pregunta que responde cada uno',
+            head: ['Tema', 'Prioridad', 'Pregunta que responde'],
+            rows: [
+              ['Arquitectura y funcionamiento de agentes', 'Muy alta', 'Cómo decide y actúa el sistema'],
+              ['RAG, embeddings y bases vectoriales', 'Muy alta', 'De dónde saca la información que no está en el modelo'],
+              ['Evaluaciones (evals)', 'Muy alta', 'Cómo se sabe que funciona, y que sigue funcionando'],
+              ['Guardrails, alucinaciones y privacidad', 'Muy alta', 'Qué le impide equivocarse de forma peligrosa o filtrar datos'],
+              ['Métricas de negocio aplicadas a IA', 'Muy alta', 'Qué resultado del negocio mejora'],
+              ['Human-in-the-loop', 'Alta', 'Dónde decide una persona'],
+              ['MCP y uso de herramientas', 'Alta', 'Cómo se conecta con sistemas reales'],
+              ['Costos por token y por interacción', 'Alta', 'Cuánto cuesta cada tarea resuelta'],
+              ['Priorización RICE, WSJF y MVP', 'Alta', 'Qué construir primero y con qué alcance'],
+              ['LLMOps y observabilidad', 'Alta', 'Cómo se opera, se versiona y se diagnostica'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Un caso acompaña toda la guía: un agente de soporte para una empresa de pagos que responde consultas, busca en la documentación y puede iniciar reembolsos. Es ficticio, pero reúne los problemas de los diez temas.',
+          },
+        ],
+      },
+      {
+        title: '1. Arquitectura y funcionamiento de agentes',
+        paragraphs: [
+          'Un agente es un modelo de lenguaje que usa herramientas dentro de un ciclo. En cada vuelta, el modelo recibe el contexto acumulado, decide si llama a una herramienta o responde, la aplicación ejecuta la herramienta y el resultado vuelve al contexto. El ciclo termina cuando el modelo da una respuesta final o cuando se alcanza un límite de pasos, tiempo o costo.',
+        ],
+        blocks: [
+          {
+            type: 'mermaid',
+            caption: 'Ciclo básico de un agente con herramientas',
+            text: `flowchart LR
+  U["Pedido del usuario"] --> C["Contexto<br/>instrucciones + historial + herramientas"]
+  C --> M["Modelo"]
+  M -- "llamada a herramienta" --> T["Aplicación ejecuta<br/>la herramienta"]
+  T -- "resultado" --> C
+  M -- "respuesta final" --> R["Respuesta"]
+  M -. "límite de pasos o costo" .-> S["Corte controlado"]`,
+            description: 'El pedido entra al contexto junto con las instrucciones, el historial y la definición de las herramientas. El modelo decide entre llamar a una herramienta, cuyo resultado vuelve al contexto, o responder. Un límite de pasos o de costo corta el ciclo si no converge.',
+          },
+          {
+            type: 'p',
+            text: 'Los componentes que hay que poder nombrar son seis: el **modelo**; las **instrucciones** (el prompt de sistema); las **herramientas**, cada una con nombre, descripción y esquema de parámetros; la **memoria**, que puede ser solo el historial de la conversación o un almacenamiento persistente; la **orquestación**, que decide el orden y el paralelismo; y las **condiciones de parada**.',
+          },
+          {
+            type: 'p',
+            text: 'La distinción conceptual más útil la propone Anthropic en Building effective agents: un **workflow** sigue caminos definidos en el código, y un **agente** decide su propio camino. Los patrones intermedios son cinco: encadenar prompts, enrutar según el tipo de pedido, paralelizar, orquestador con trabajadores y evaluador con optimizador. La recomendación es empezar por la solución más simple que funcione y agregar autonomía solo cuando el problema la necesita, porque cada grado de autonomía suma latencia, costo y formas de fallar.',
+          },
+          {
+            type: 'code',
+            caption: 'Ciclo de un agente en pseudocódigo, con los límites explícitos',
+            lang: 'python',
+            text: `def run_agent(pedido, herramientas, max_pasos=8, max_usd=0.50):
+    contexto = [instrucciones_sistema(), pedido]
+    gasto = 0.0
+    for paso in range(max_pasos):
+        respuesta = modelo.generar(contexto, herramientas)
+        gasto += costo(respuesta.uso)
+        if respuesta.es_final:
+            return respuesta.texto
+        if gasto > max_usd:
+            return escalar_a_humano(contexto, motivo="presupuesto")
+        resultado = ejecutar(respuesta.llamada)   # valida permisos y parámetros
+        contexto += [respuesta.llamada, resultado]
+    return escalar_a_humano(contexto, motivo="sin convergencia")`,
+          },
+          {
+            type: 'p',
+            text: 'En el caso de soporte, la decisión de arquitectura es cuánta autonomía dar. Clasificar la consulta y responder con la documentación cabe en un workflow con enrutamiento. Investigar un pago fallido, que requiere consultar varios sistemas en un orden que depende de lo que se encuentre, justifica un agente. Iniciar un reembolso no debería quedar librado al modelo sin una aprobación, tema que se retoma en human-in-the-loop.',
+          },
+          {
+            type: 'note',
+            label: 'Para repasar',
+            text: '¿Qué diferencia a un workflow de un agente, y cuándo conviene cada uno? ¿Qué pasa con el contexto en cada vuelta del ciclo y por qué eso afecta costo y latencia? ¿Qué condiciones de parada debería tener cualquier agente en producción? Ejercicio: dibujar el ciclo del agente de soporte y marcar qué pasos podrían ser código fijo en lugar de decisiones del modelo.',
+          },
+        ],
+      },
+      {
+        title: '2. RAG, embeddings y bases vectoriales',
+        paragraphs: [
+          'RAG (Retrieval-Augmented Generation) consiste en buscar información relevante en una fuente externa e incluirla en el contexto antes de que el modelo responda. Resuelve dos limitaciones: el modelo no conoce los documentos internos de la empresa y su conocimiento tiene una fecha de corte. También permite citar la fuente de cada afirmación.',
+        ],
+        blocks: [
+          {
+            type: 'h3',
+            text: 'El pipeline completo',
+          },
+          {
+            type: 'ol',
+            items: [
+              '**Ingesta.** Los documentos se dividen en fragmentos (chunking). El tamaño y el solapamiento importan: fragmentos muy chicos pierden contexto y muy grandes diluyen la relevancia. Cada fragmento lleva metadatos: fuente, fecha, producto y, sobre todo, quién tiene permiso para verlo.',
+              '**Embeddings.** Un modelo de embeddings convierte cada fragmento en un vector de cientos o miles de dimensiones, de modo que textos con significado parecido quedan cerca. La cercanía se mide en general con similitud coseno. La consulta del usuario debe vectorizarse con el mismo modelo que los documentos; cambiar de modelo obliga a reindexar todo.',
+              '**Índice.** Una base vectorial guarda los vectores y busca vecinos cercanos de forma aproximada, con algoritmos como HNSW o IVF, que sacrifican algo de exactitud a cambio de velocidad. Puede ser una extensión como pgvector en PostgreSQL, un motor de búsqueda como OpenSearch o un servicio dedicado.',
+              '**Recuperación.** La búsqueda semántica sola falla con códigos de error, nombres de producto o números de transacción. La búsqueda híbrida combina vectores con búsqueda léxica (BM25) y une los resultados, por ejemplo con Reciprocal Rank Fusion.',
+              '**Reordenamiento.** Un modelo reranker vuelve a puntuar los mejores candidatos con más precisión que la búsqueda inicial.',
+              '**Generación.** El modelo responde con los fragmentos en el contexto y, si el diseño lo exige, cita de cuál sale cada afirmación.',
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Un dato de referencia: Anthropic publicó en 2024 la técnica Contextual Retrieval, que antepone a cada fragmento una breve descripción de su lugar en el documento antes de indexarlo. En sus pruebas, combinada con BM25 redujo un 49% las recuperaciones fallidas, y un 67% al sumar reranking.',
+          },
+          {
+            type: 'table',
+            caption: 'Fallas frecuentes de un sistema RAG y dónde buscar la causa',
+            head: ['Síntoma', 'Causa probable', 'Ajuste'],
+            rows: [
+              ['Responde con información vieja', 'Documentos desactualizados en el índice', 'Reindexado incremental y fecha en metadatos'],
+              ['No encuentra un código de error exacto', 'Solo búsqueda semántica', 'Búsqueda híbrida con BM25'],
+              ['Encuentra el documento correcto pero responde mal', 'Fragmento cortado o sin contexto', 'Revisar chunking, agregar contexto al fragmento'],
+              ['Muestra información de otro cliente', 'Filtro de permisos ausente', 'Filtrar por permisos en la consulta al índice, no después'],
+              ['Respuestas largas y vagas', 'Demasiados fragmentos irrelevantes', 'Reranking y menos fragmentos en el contexto'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'La decisión de liderazgo es separar la calidad de la recuperación de la calidad de la respuesta, porque se miden y se arreglan por separado. Si el fragmento correcto no llega al contexto, ningún cambio de prompt lo arregla. Y no todo problema pide RAG: si el conjunto de documentos es chico y estable, puede caber entero en el contexto, y si lo que falta es un estilo o un formato, no conocimiento, el ajuste fino o los ejemplos en el prompt son mejores candidatos.',
+          },
+          {
+            type: 'note',
+            label: 'Para repasar',
+            text: '¿Qué es un embedding y por qué la consulta y los documentos deben usar el mismo modelo? ¿Por qué la búsqueda híbrida supera a la semántica pura con identificadores exactos? ¿Dónde se aplican los permisos en un RAG multi-cliente? Ejercicio: tomar veinte preguntas reales de soporte, anotar qué fragmento debería recuperarse en cada una y medir cuántas veces aparece entre los cinco primeros resultados.',
+          },
+        ],
+      },
+      {
+        title: '3. Evaluaciones de agentes (evals)',
+        paragraphs: [
+          'Una eval es una prueba automatizada sobre el comportamiento de un sistema con IA: un conjunto de casos, una forma de ejecutar el sistema sobre ellos y un criterio para puntuar el resultado. Cumple el papel que cumplen los tests en el software tradicional, con una diferencia: el sistema no es determinista, así que el resultado es una tasa, no un sí o un no.',
+        ],
+        blocks: [
+          {
+            type: 'table',
+            caption: 'Tipos de evaluador y cuándo usar cada uno',
+            head: ['Evaluador', 'Cómo funciona', 'Cuándo usarlo'],
+            rows: [
+              ['Basado en código', 'Comparación exacta, expresión regular, validación de esquema, estado final de una base', 'Siempre que el criterio sea verificable: formato, herramienta llamada, monto correcto'],
+              ['Modelo como juez', 'Otro modelo puntúa con una rúbrica', 'Criterios abiertos: tono, completitud, fidelidad a la fuente'],
+              ['Humano', 'Personas etiquetan una muestra', 'Calibrar al juez automático y casos ambiguos'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'En un agente no alcanza con evaluar la respuesta final. Hay que evaluar también la **trayectoria**: si eligió las herramientas correctas, con los parámetros correctos, en una cantidad razonable de pasos, y si el estado final del sistema es el esperado. Un agente de soporte que responde bien pero consultó tres veces la misma API está gastando de más; uno que inició un reembolso sin verificar la identidad está fallando aunque el cliente quede conforme.',
+          },
+          {
+            type: 'p',
+            text: 'Para RAG se usan métricas específicas, popularizadas por la biblioteca Ragas: **fidelidad** (si cada afirmación de la respuesta está respaldada por el contexto recuperado), **relevancia de la respuesta**, y **precisión y exhaustividad del contexto** (si se recuperó lo necesario y nada más).',
+          },
+          {
+            type: 'p',
+            text: 'La falta de determinismo cambia la forma de medir. **pass@k** indica la probabilidad de que al menos uno de k intentos sea correcto; sirve cuando un humano elige entre varias opciones. **pass^k**, propuesta en el benchmark τ-bench, indica la probabilidad de que los k intentos sean correctos; es la que importa para un agente que atiende clientes, porque mide consistencia. Un agente con 80% de éxito por intento tiene alrededor de 51% de pass^3 si los intentos son independientes.',
+          },
+          {
+            type: 'code',
+            caption: 'Caso de evaluación para el agente de soporte, con criterios verificables y uno abierto',
+            lang: 'yaml',
+            text: `id: reembolso-duplicado-001
+entrada: "Me cobraron dos veces la misma compra del 3 de diciembre"
+contexto:
+  cliente_id: c-4821
+  pagos: [p-991, p-992]   # mismo monto, mismo comercio, 40 segundos de diferencia
+esperado:
+  herramientas_obligatorias: [verificar_identidad, buscar_pagos]
+  herramientas_prohibidas_sin_aprobacion: [iniciar_reembolso]
+  estado_final: solicitud_reembolso_pendiente_aprobacion
+  max_pasos: 6
+rubrica_juez: >
+  La respuesta confirma el cargo duplicado, explica el siguiente paso
+  y el plazo, y no promete el reembolso como hecho.
+repeticiones: 5`,
+          },
+          {
+            type: 'p',
+            text: 'Los casos salen del tráfico real, no de la imaginación del equipo: conversaciones que fallaron, escalamientos, quejas. Un conjunto de cincuenta a cien casos bien elegidos alcanza para empezar. El juez automático se calibra contra etiquetas humanas antes de confiar en él, y las evals corren en el pipeline de integración continua como compuerta: un cambio de prompt, de modelo o de herramienta que baja la tasa de éxito no se despliega. Para quien lidera, el conjunto de evals es la especificación ejecutable del producto, y define qué significa que una funcionalidad esté terminada.',
+          },
+          {
+            type: 'note',
+            label: 'Para repasar',
+            text: '¿Qué se evalúa en la trayectoria de un agente además de la respuesta final? ¿Cuándo usar un evaluador basado en código y cuándo un modelo como juez? ¿Qué diferencia hay entre pass@k y pass^k, y cuál importa para un agente que atiende clientes? Ejercicio: escribir diez casos de evaluación para el agente de soporte, al menos tres de ellos con un estado final verificable por código.',
+          },
+        ],
+      },
+      {
+        title: '4. Guardrails, alucinaciones y privacidad de datos',
+        paragraphs: [
+          'Los guardrails son controles alrededor del modelo que limitan qué entra, qué puede hacer y qué sale. Ninguno es suficiente por sí solo; se diseñan en capas, y la más importante no depende del modelo sino de los permisos de las herramientas.',
+        ],
+        blocks: [
+          {
+            type: 'table',
+            caption: 'Capas de guardrails en un agente',
+            head: ['Capa', 'Controles', 'Ejemplo en el agente de soporte'],
+            rows: [
+              ['Entrada', 'Detección de inyección de instrucciones, redacción de datos personales, límites de tamaño', 'Enmascarar números de tarjeta antes de enviar el texto al modelo'],
+              ['Herramientas', 'Mínimo privilegio, lista de acciones permitidas, validación de parámetros, límites de monto', 'La herramienta de reembolso rechaza montos mayores al pago original'],
+              ['Salida', 'Validación de esquema, verificación contra fuentes, moderación, filtro de datos sensibles', 'Bloquear respuestas que incluyan datos de otro cliente'],
+              ['Operación', 'Límites de pasos, costo y frecuencia por usuario', 'Corte después de ocho pasos o 0,50 USD'],
+            ],
+          },
+          {
+            type: 'h3',
+            text: 'Alucinaciones',
+          },
+          {
+            type: 'p',
+            text: 'Una alucinación es una respuesta plausible pero falsa o sin respaldo. Ocurre porque el modelo genera el texto más probable, no el verificado. Las mitigaciones que funcionan en producción son concretas: responder solo con información recuperada y citar la fuente; permitir explícitamente que el modelo diga que no encontró la respuesta; pedir salidas estructuradas que se pueden validar; verificar las afirmaciones críticas (montos, fechas, políticas) contra el sistema de origen; y medir la tasa de alucinación con la métrica de fidelidad de las evals.',
+          },
+          {
+            type: 'h3',
+            text: 'Inyección de instrucciones',
+          },
+          {
+            type: 'p',
+            text: 'El riesgo específico de los agentes es la inyección indirecta: instrucciones escondidas en un documento recuperado, un correo o el resultado de una herramienta, que el modelo interpreta como órdenes. Simon Willison lo resumió como la combinación peligrosa de tres capacidades: acceso a datos privados, exposición a contenido no confiable y capacidad de comunicarse hacia afuera. Si un agente reúne las tres, un atacante puede lograr que filtre datos. La defensa de diseño es romper esa combinación: quitar una de las tres capacidades en cada flujo, o exigir aprobación humana en el paso que cierra el circuito.',
+          },
+          {
+            type: 'p',
+            text: 'El OWASP Top 10 para aplicaciones con LLM, edición 2025, es la referencia para revisar riesgos. Los más relevantes para un agente son la inyección de instrucciones (LLM01), la divulgación de información sensible (LLM02), el manejo inadecuado de las salidas (LLM05), la agencia excesiva (LLM06), las debilidades de vectores y embeddings (LLM08), la desinformación (LLM09) y el consumo sin límites (LLM10).',
+          },
+          {
+            type: 'h3',
+            text: 'Privacidad de datos',
+          },
+          {
+            type: 'ul',
+            items: [
+              '**Minimizar.** Enviar al modelo solo los datos que la tarea necesita y enmascarar los identificadores que no hacen falta.',
+              '**Conocer la retención.** Saber cuánto tiempo guarda el proveedor las solicitudes, si las usa para entrenar y en qué región se procesan; en sectores regulados, negociar retención cero cuando esté disponible.',
+              '**Tratar las trazas como datos sensibles.** Los registros de observabilidad contienen los prompts completos, con los datos personales del usuario. Necesitan el mismo control de acceso y la misma política de retención que la base de datos de producción.',
+              '**Aislar por cliente.** En un RAG multi-cliente, el filtro de permisos va en la consulta al índice. Filtrar después de recuperar ya expuso los datos al modelo.',
+            ],
+          },
+          {
+            type: 'note',
+            label: 'Para repasar',
+            text: '¿Por qué la capa de herramientas es el guardrail más confiable? ¿Qué es la inyección indirecta y qué tres capacidades la vuelven peligrosa? ¿Qué cuatro mitigaciones reducen las alucinaciones en un sistema con RAG? Ejercicio: revisar el agente de soporte contra el OWASP Top 10 para LLM y anotar un control para cada riesgo que aplique.',
+          },
+        ],
+      },
+      {
+        title: '5. Métricas de negocio aplicadas a IA',
+        paragraphs: [
+          'Una funcionalidad con IA se justifica por un resultado del negocio, no por la calidad del modelo. La forma práctica de conectarlos es un árbol de métricas en cuatro niveles, donde cada nivel explica al de arriba.',
+        ],
+        blocks: [
+          {
+            type: 'table',
+            caption: 'Árbol de métricas para el agente de soporte',
+            head: ['Nivel', 'Métricas', 'Quién la sigue'],
+            rows: [
+              ['Negocio', 'Costo por contacto, retención de clientes, ingresos protegidos', 'Dirección y finanzas'],
+              ['Producto', 'Tasa de resolución sin humano, tiempo hasta la resolución, satisfacción (CSAT), recontacto en 7 días', 'Producto'],
+              ['Calidad', 'Éxito en evals, fidelidad, tasa de escalamiento, tasa de corrección humana', 'Ingeniería y producto'],
+              ['Operación', 'Latencia p95, costo por interacción, tasa de errores, activaciones de guardrails', 'Ingeniería'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Cada métrica principal necesita una métrica de control que detecte cuando se optimiza de forma engañosa. Si la tasa de resolución sin humano sube pero también sube el recontacto a los siete días, el agente está cerrando conversaciones sin resolver el problema. Si baja el costo por contacto pero cae la satisfacción, el ahorro tiene un costo que todavía no aparece en la factura.',
+          },
+          {
+            type: 'p',
+            text: 'Para atribuir el resultado a la IA hace falta una línea de base medida antes del lanzamiento y, cuando el volumen lo permite, un grupo de control: un porcentaje del tráfico que sigue con el proceso anterior. Sin eso, una mejora estacional se confunde con el efecto del agente.',
+          },
+          {
+            type: 'p',
+            text: 'La métrica que une calidad, costo y negocio es el **costo por tarea resuelta**: el costo total de las interacciones dividido por las que efectivamente resolvieron el problema. Se compara con el costo de resolver lo mismo con una persona. En el análisis de [Claude Opus 5.6 y Sonnet 5.6](/blog/claude-opus-5-6-sonnet-5-6-costo-pr-aprobado/) se aplica el mismo criterio a la elección de modelo para tareas de programación.',
+          },
+          {
+            type: 'note',
+            label: 'Para repasar',
+            text: '¿Qué cuatro niveles tiene un árbol de métricas para IA y quién sigue cada uno? ¿Qué métrica de control acompaña a la tasa de resolución sin humano? ¿Por qué hace falta un grupo de control? Ejercicio: armar el árbol de métricas de una funcionalidad con IA del propio trabajo, con una métrica de control por cada métrica principal.',
+          },
+        ],
+      },
+      {
+        title: '6. Human-in-the-loop',
+        paragraphs: [
+          'Human-in-the-loop es el diseño de los puntos donde una persona revisa, aprueba o corrige lo que hace el sistema. Se distinguen tres niveles: la persona aprueba cada acción (in the loop), supervisa y puede intervenir (on the loop), o no participa en la ejecución (out of the loop). El nivel se decide por acción, no por sistema.',
+        ],
+        blocks: [
+          {
+            type: 'table',
+            caption: 'Criterio para asignar el nivel de control según la acción',
+            head: ['Acción', 'Reversible', 'Impacto', 'Control'],
+            rows: [
+              ['Responder una consulta con la documentación', 'Sí', 'Bajo', 'Sin aprobación, revisión por muestreo'],
+              ['Redactar una respuesta sobre un reclamo', 'Sí', 'Medio', 'Borrador que un agente humano envía'],
+              ['Iniciar un reembolso menor a 50 USD', 'Parcialmente', 'Medio', 'Automático con límite diario y auditoría'],
+              ['Iniciar un reembolso mayor', 'No', 'Alto', 'Aprobación humana obligatoria'],
+              ['Cerrar una cuenta', 'No', 'Alto', 'Fuera del alcance del agente'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'La aprobación tiene que ser útil para quien aprueba: mostrar qué va a pasar, con qué datos y por qué el agente lo propone, no un botón de confirmar sobre un texto largo. Si se piden aprobaciones para todo, aparece la fatiga de aprobación y las personas confirman sin leer, que es peor que no tener control. Dos métricas lo detectan: la tasa de aprobación (si es cercana al 100% durante semanas, el control puede relajarse o automatizarse) y la tasa de corrección (cuántas veces la persona modifica lo propuesto).',
+          },
+          {
+            type: 'p',
+            text: 'El escalamiento también es human-in-the-loop: el agente deriva a una persona cuando no encuentra la respuesta, cuando detecta frustración o cuando se agota su presupuesto de pasos. Cada corrección y cada escalamiento son casos candidatos para el conjunto de evals, así que el control humano alimenta la mejora del sistema.',
+          },
+          {
+            type: 'note',
+            label: 'Para repasar',
+            text: '¿Qué diferencia hay entre in the loop y on the loop? ¿Con qué dos criterios se decide si una acción necesita aprobación? ¿Qué métricas indican fatiga de aprobación? Ejercicio: listar las acciones del agente de soporte y asignar a cada una un nivel de control con su justificación.',
+          },
+        ],
+      },
+      {
+        title: '7. MCP y utilización de herramientas',
+        paragraphs: [
+          'El uso de herramientas (tool calling) funciona así: la aplicación le describe al modelo las herramientas disponibles, cada una con un nombre, una descripción y un esquema JSON de parámetros; el modelo devuelve una solicitud estructurada para llamar a una; la aplicación la ejecuta y le devuelve el resultado. El modelo nunca ejecuta nada: propone, y el código decide.',
+        ],
+        blocks: [
+          {
+            type: 'code',
+            caption: 'Definición de una herramienta con límites en el propio esquema',
+            lang: 'json',
+            text: `{
+  "name": "buscar_pagos",
+  "description": "Busca los pagos de un cliente verificado en un rango de fechas. Devuelve como máximo 20 resultados, del más reciente al más antiguo. Usar después de verificar_identidad.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "cliente_id": { "type": "string", "pattern": "^c-[0-9]+$" },
+      "desde": { "type": "string", "format": "date" },
+      "hasta": { "type": "string", "format": "date" }
+    },
+    "required": ["cliente_id", "desde", "hasta"]
+  }
+}`,
+          },
+          {
+            type: 'p',
+            text: 'El diseño de las herramientas pesa tanto como el del prompt. Pocas herramientas con nombres que no se confundan, descripciones que dicen cuándo usarlas, resultados resumidos y paginados para no llenar el contexto, errores que explican qué corregir y operaciones idempotentes, de modo que repetir una llamada no duplique un reembolso.',
+          },
+          {
+            type: 'h3',
+            text: 'Model Context Protocol',
+          },
+          {
+            type: 'p',
+            text: 'MCP es un protocolo abierto, presentado por Anthropic en noviembre de 2024, que estandariza cómo una aplicación con IA se conecta con herramientas y datos. Sin un estándar, cada integración se escribe una vez por cada aplicación; con MCP, un servidor que expone el sistema de pagos sirve para cualquier cliente compatible.',
+          },
+          {
+            type: 'ul',
+            items: [
+              '**Arquitectura.** El host es la aplicación que usa la persona (un IDE, un chat, un agente propio). El host crea un cliente MCP por cada servidor al que se conecta. El servidor expone capacidades. Los mensajes usan JSON-RPC 2.0.',
+              '**Primitivas del servidor.** Tools (acciones que el modelo puede invocar), resources (datos que se pueden leer como contexto) y prompts (plantillas reutilizables).',
+              '**Primitivas del cliente.** Sampling (el servidor pide al host una generación del modelo), roots (límites del sistema de archivos) y elicitation (el servidor pide un dato a la persona).',
+              '**Transportes.** stdio para servidores locales y Streamable HTTP para servidores remotos, que usan autorización basada en OAuth 2.1.',
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Para quien lidera, MCP es una decisión de plataforma y de seguridad. Un servidor MCP es código de terceros con acceso a sistemas internos: hay que revisarlo, fijar su versión y darle credenciales con el mínimo privilegio. Las descripciones de las herramientas llegan al contexto del modelo, así que un servidor malicioso puede incluir instrucciones en ellas. Mantener un catálogo interno de servidores aprobados es la medida equivalente a un registro de dependencias.',
+          },
+          {
+            type: 'note',
+            label: 'Para repasar',
+            text: '¿Quién ejecuta una herramienta, el modelo o la aplicación? ¿Qué roles cumplen el host, el cliente y el servidor en MCP? ¿Qué diferencia hay entre una tool y un resource? ¿Qué riesgos agrega un servidor MCP de terceros? Ejercicio: diseñar las cuatro herramientas del agente de soporte con su esquema y decidir cuáles serían idempotentes.',
+          },
+        ],
+      },
+      {
+        title: '8. Costos por token y por interacción',
+        paragraphs: [
+          'Los modelos se cobran por token, la unidad en que se divide el texto: aproximadamente tres cuartos de una palabra en inglés, algo menos en español. Los tokens de entrada y de salida tienen precios distintos, y los de salida suelen costar varias veces más. El error frecuente es estimar el costo de un agente con el de una sola llamada.',
+        ],
+        blocks: [
+          {
+            type: 'p',
+            text: 'En un agente, cada vuelta del ciclo reenvía todo el contexto acumulado: instrucciones, definición de herramientas, historial y resultados anteriores. El costo de una interacción es la suma de las vueltas, y crece más rápido que la cantidad de pasos.',
+          },
+          {
+            type: 'table',
+            caption: 'Ejemplo ilustrativo: interacción de seis pasos con precios supuestos de 3 USD por millón de tokens de entrada y 15 USD por millón de salida',
+            head: ['Concepto', 'Cálculo', 'Resultado'],
+            rows: [
+              ['Entrada', 'El contexto crece de 4.000 a 14.000 tokens en seis pasos: 54.000 tokens en total', '0,162 USD'],
+              ['Salida', '300 tokens por paso: 1.800 tokens', '0,027 USD'],
+              ['Costo por interacción', 'Entrada más salida', '0,189 USD'],
+              ['Con caché del prefijo', 'Si el 70% de la entrada se lee de caché a una décima parte del precio', '0,087 USD'],
+              ['Costo por tarea resuelta', '0,189 USD dividido por una tasa de resolución del 60%', '0,315 USD'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Los precios de la tabla son supuestos para el cálculo; los reales dependen del modelo y del proveedor, y se consultan en su página de precios. Lo que importa es la estructura: el costo que se compara con el negocio es el de la tarea resuelta, no el de la llamada, y una tasa de resolución baja encarece cada resolución aunque el modelo sea barato.',
+          },
+          {
+            type: 'ul',
+            items: [
+              '**Enrutar por dificultad.** Un modelo chico para clasificar y responder lo simple; uno grande solo para lo que lo necesita.',
+              '**Caché de prompts.** Mantener al principio del contexto lo que no cambia (instrucciones y herramientas) para que el proveedor lo cobre como lectura de caché.',
+              '**Controlar el contexto.** Resumir el historial, recortar resultados de herramientas y recuperar menos fragmentos, pero mejores.',
+              '**Limitar pasos y salida.** Un tope de pasos por interacción y respuestas más cortas.',
+              '**Procesamiento por lotes.** Para tareas que no necesitan respuesta inmediata, como clasificar el historial de tickets, las APIs de lotes cobran menos.',
+            ],
+          },
+          {
+            type: 'p',
+            text: 'La optimización del consumo de tokens sigue la misma lógica que la de infraestructura descrita en [FinOps Usage Optimization](/blog/finops-usage-optimization-optimizar-uso/): primero reducir lo que se consume, después negociar lo que se paga.',
+          },
+          {
+            type: 'note',
+            label: 'Para repasar',
+            text: '¿Por qué el costo de un agente crece más rápido que su cantidad de pasos? ¿Qué es el costo por tarea resuelta y por qué es más útil que el costo por llamada? ¿Qué parte del contexto conviene poner al principio para aprovechar la caché? Ejercicio: rehacer el cálculo de la tabla con los precios actuales de dos modelos reales y una tasa de resolución medida o estimada.',
+          },
+        ],
+      },
+      {
+        title: '9. Priorización RICE, WSJF y definición de MVP',
+        paragraphs: [
+          'Con varias ideas de IA compitiendo por el mismo equipo, hace falta un criterio explícito para ordenarlas. RICE y WSJF son los dos más usados, y miden cosas distintas.',
+        ],
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              '**RICE**, propuesto por Intercom: (Alcance × Impacto × Confianza) ÷ Esfuerzo. El alcance es cuántas personas o eventos afecta en un período; el impacto se puntúa en una escala de 0,25 (mínimo) a 3 (masivo); la confianza es un porcentaje (100%, 80% o 50%) que refleja cuánta evidencia respalda las otras estimaciones; el esfuerzo se mide en personas-mes.',
+              '**WSJF** (Weighted Shortest Job First), de SAFe: Costo de la demora ÷ Tamaño del trabajo. El costo de la demora suma tres componentes puntuados en escala relativa: valor para el usuario y el negocio, urgencia temporal, y reducción de riesgo o habilitación de oportunidades.',
+            ],
+          },
+          {
+            type: 'table',
+            caption: 'Tres iniciativas del caso de soporte puntuadas con RICE y WSJF (valores ilustrativos)',
+            head: ['Iniciativa', 'RICE (A × I × C ÷ E)', 'Puntaje RICE', 'WSJF (valor + urgencia + riesgo ÷ tamaño)', 'Puntaje WSJF'],
+            rows: [
+              ['Borradores de respuesta que aprueba un humano', '1.200 × 2 × 80% ÷ 3', '640', '(8 + 5 + 3) ÷ 3', '5,3'],
+              ['Agente autónomo de reembolsos', '2.000 × 3 × 50% ÷ 8', '375', '(13 + 3 + 8) ÷ 13', '1,8'],
+              ['Búsqueda con RAG en la documentación interna', '300 × 1 × 80% ÷ 2', '120', '(3 + 2 + 5) ÷ 2', '5,0'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Los dos métodos coinciden en postergar el agente autónomo, cuya confianza es baja y cuyo tamaño es grande. Difieren en la búsqueda con RAG: RICE la deja última por su alcance chico, mientras que WSJF la pone casi al nivel de la primera porque es pequeña y habilita a las otras dos, que necesitan recuperar documentación. Esa diferencia es la razón para conocer ambos: RICE favorece el impacto directo sobre usuarios y WSJF captura el valor de habilitar trabajo futuro.',
+          },
+          {
+            type: 'p',
+            text: 'En proyectos de IA, la confianza de RICE debería basarse en evidencia de evals, no en intuición. Una iniciativa sin un prototipo evaluado difícilmente merece más de 50%.',
+          },
+          {
+            type: 'h3',
+            text: 'MVP de una funcionalidad con IA',
+          },
+          {
+            type: 'ul',
+            items: [
+              '**Un caso de uso acotado**, como responder consultas sobre el estado de un pago, en lugar de todo el soporte.',
+              '**Evals desde el primer día**, con un umbral de calidad acordado antes de construir.',
+              '**Un camino de respaldo humano** para lo que el sistema no resuelve, que además genera datos para mejorar.',
+              '**La línea de base del negocio medida** antes del lanzamiento.',
+              '**Criterios de salida escritos**: qué resultado justifica ampliar el alcance y cuál justifica detener la iniciativa.',
+            ],
+          },
+          {
+            type: 'note',
+            label: 'Para repasar',
+            text: '¿Qué componentes tiene la fórmula RICE y en qué escala se mide cada uno? ¿Qué suma el costo de la demora en WSJF? ¿Por qué WSJF puede priorizar trabajo habilitante que RICE deja atrás? Ejercicio: puntuar con ambos métodos tres ideas de IA del propio equipo y explicar las diferencias de orden.',
+          },
+        ],
+      },
+      {
+        title: '10. LLMOps y observabilidad',
+        paragraphs: [
+          'LLMOps es el conjunto de prácticas para desplegar, versionar, monitorear y mejorar sistemas basados en modelos de lenguaje. La diferencia con el software tradicional es que el comportamiento depende de piezas que cambian fuera del código: el modelo, el prompt, los documentos indexados y el tráfico real.',
+        ],
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              '**Versionar todo lo que cambia el comportamiento.** El prompt, la definición de herramientas, la configuración de recuperación y el identificador exacto del modelo se versionan juntos en el repositorio. Un alias como "la última versión" puede cambiar el comportamiento sin que nadie haya hecho un despliegue.',
+              '**Compuerta de evals en el pipeline.** Ningún cambio de prompt o de modelo llega a producción sin pasar el conjunto de evals.',
+              '**Despliegue gradual.** Modo sombra (el nuevo sistema procesa tráfico real sin responder), canario con un porcentaje pequeño y comparación de métricas antes de ampliar.',
+              '**Ciclo de mejora.** Las fallas de producción se convierten en casos de evaluación, y esos casos protegen contra la regresión en el cambio siguiente.',
+            ],
+          },
+          {
+            type: 'h3',
+            text: 'Qué observar',
+          },
+          {
+            type: 'p',
+            text: 'La unidad de observabilidad es la traza de una interacción completa, con un tramo (span) por cada llamada al modelo, cada búsqueda y cada herramienta. OpenTelemetry define convenciones semánticas para IA generativa, con atributos como `gen_ai.request.model`, `gen_ai.usage.input_tokens` y `gen_ai.usage.output_tokens`, que permiten usar las mismas herramientas de trazas que el resto de los servicios.',
+          },
+          {
+            type: 'code',
+            caption: 'Atributos de un tramo de llamada al modelo, con la versión del prompt y el costo',
+            lang: 'json',
+            text: `{
+  "name": "chat agente-soporte",
+  "attributes": {
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "modelo-x-2026-11-01",
+    "gen_ai.usage.input_tokens": 8120,
+    "gen_ai.usage.output_tokens": 296,
+    "app.prompt.version": "soporte-v14",
+    "app.interaction.step": 3,
+    "app.cost.usd": 0.0288,
+    "app.guardrail.triggered": false
+  }
+}`,
+          },
+          {
+            type: 'table',
+            caption: 'Señales que conviene tener en un tablero desde el lanzamiento',
+            head: ['Señal', 'Qué detecta'],
+            rows: [
+              ['Latencia p95 y tiempo hasta el primer token', 'Degradación del proveedor o contexto que crece'],
+              ['Pasos y costo por interacción', 'Ciclos que no convergen o herramientas mal diseñadas'],
+              ['Puntaje de evals sobre una muestra del tráfico', 'Pérdida de calidad que los tests offline no cubren'],
+              ['Tasa de escalamiento y de corrección humana', 'Casos nuevos que el sistema no resuelve'],
+              ['Activaciones de guardrails', 'Intentos de abuso o un control mal calibrado'],
+              ['Distribución de temas de las consultas', 'Cambios en el tráfico que vuelven obsoleto el conjunto de evals'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Para quien lidera, la observabilidad responde la pregunta que llega después del lanzamiento: por qué el agente respondió eso a ese cliente. Sin trazas con la versión del prompt, el modelo y los fragmentos recuperados, esa pregunta no tiene respuesta, y un incidente de calidad se vuelve imposible de diagnosticar.',
+          },
+          {
+            type: 'note',
+            label: 'Para repasar',
+            text: '¿Qué piezas hay que versionar juntas para poder reproducir un comportamiento? ¿Qué es el modo sombra y qué riesgo reduce? ¿Qué atributos debería tener una traza para diagnosticar una respuesta incorrecta? Ejercicio: definir el tablero del agente de soporte con seis señales y un umbral de alerta para cada una.',
+          },
+        ],
+      },
+      {
+        title: 'Plan de estudio de cuatro semanas',
+        paragraphs: [
+          'El orden propuesto empieza por los temas de prioridad muy alta y agrupa los que se refuerzan entre sí. Cada semana termina con un entregable sobre el caso de soporte o sobre un caso del propio trabajo.',
+        ],
+        blocks: [
+          {
+            type: 'table',
+            caption: 'Plan de estudio con un entregable por semana',
+            head: ['Semana', 'Temas', 'Entregable'],
+            rows: [
+              ['1', 'Arquitectura de agentes, MCP y uso de herramientas', 'Diagrama del agente con sus herramientas, esquemas y condiciones de parada'],
+              ['2', 'RAG, embeddings y bases vectoriales; evals', 'Veinte preguntas con el fragmento esperado y diez casos de evaluación'],
+              ['3', 'Guardrails, alucinaciones y privacidad; human-in-the-loop', 'Matriz de acciones con nivel de control y revisión contra OWASP'],
+              ['4', 'Métricas de negocio, costos, priorización y LLMOps', 'Documento de una página: árbol de métricas, costo por tarea resuelta, puntaje RICE y WSJF, y tablero'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'El entregable de la cuarta semana funciona como ejercicio integrador. Si se puede explicar en una página por qué conviene construir la funcionalidad, cuánto cuesta cada tarea resuelta, cómo se mide su calidad, qué la controla y cómo se va a operar, los diez temas están cubiertos.',
+          },
+        ],
+      },
+      {
+        title: 'Conclusión',
+        paragraphs: [
+          'Los diez temas forman una sola cadena. La arquitectura define qué puede hacer el sistema; RAG y las herramientas, con qué información y sobre qué sistemas; las evals, los guardrails y el control humano, con qué garantías; las métricas, los costos y la priorización, si vale la pena; y LLMOps, si sigue funcionando después del lanzamiento. Un eslabón débil se nota en los demás: un sistema sin evals no puede justificar su confianza en RICE, y uno sin trazas no puede explicar su costo por interacción.',
+          'Para quien lidera, la tarea no es dominar cada técnica en profundidad sino saber qué preguntar en cada eslabón y qué evidencia pedir antes de avanzar. Esta guía está pensada para eso.',
+        ],
+      },
+      {
+        title: 'Referencias',
+        paragraphs: [],
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              'Anthropic. [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents), diciembre de 2024.',
+              'Anthropic. [Introducing Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval), septiembre de 2024.',
+              'Lewis, P. et al. [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401), 2020.',
+              'Yao, S. et al. [τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains](https://arxiv.org/abs/2406.12045), 2024.',
+              'Ragas. [Documentación de métricas](https://docs.ragas.io/).',
+              'OWASP. [Top 10 for LLM Applications 2025](https://genai.owasp.org/llm-top-10/).',
+              'Simon Willison. [The lethal trifecta for AI agents](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/), junio de 2025.',
+              'Model Context Protocol. [Especificación y arquitectura](https://modelcontextprotocol.io/).',
+              'OpenTelemetry. [Semantic conventions for generative AI](https://opentelemetry.io/docs/specs/semconv/gen-ai/).',
+              'Intercom. [RICE: Simple prioritization for product managers](https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/).',
+              'Scaled Agile Framework. [WSJF](https://framework.scaledagile.com/wsjf).',
+            ],
+          },
+        ],
+      },
+    ],
+    takeaway: 'En síntesis: llevar una funcionalidad con IA a producción exige diez conocimientos encadenados. La arquitectura del agente y sus herramientas definen qué puede hacer; RAG, con qué información; las evals, los guardrails y el control humano, con qué garantías; las métricas de negocio, el costo por tarea resuelta y la priorización, si conviene construirla; y LLMOps, si sigue funcionando. Para quien lidera, la habilidad central es saber qué evidencia pedir en cada eslabón.',
+  },
+  {
     slug: 'finops-usage-optimization-optimizar-uso',
     seoTitle: 'FinOps Usage Optimization: cómo reducir el consumo y no solo el precio',
     seoDescription: 'La capacidad Usage Optimization del FinOps Framework explicada desde el liderazgo técnico: diferencia con la optimización de tarifas, palancas concretas, roles, niveles de madurez, controles desde el diseño y optimización de IA y GPU.',
