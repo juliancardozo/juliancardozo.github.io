@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Guía de lectura: los 20 artículos de ingeniería de Anthropic sobre agentes de IA | Julián Cardozo</title>
+<meta name="description" content="Qué enseña cada uno de los 20 artículos del blog de ingeniería de Anthropic sobre agentes: patrones, herramientas, harnesses, evals, seguridad y operación a escala, con sus cifras, sus límites y rutas de lectura por rol." />
+<meta name="author" content="Julián Cardozo" />
+<meta name="keywords" content="Engineering Manager, Technical Leadership, Software Engineering, Product Builder, Java, Spring Boot, Fintech, Payment Platforms, APIs, Cloud, DevSecOps, AI-assisted development, Spec-driven development, Uruguay, LATAM" />
+<meta name="robots" content="index, follow" />
+<meta name="google-site-verification" content="_9BYvf-62uRivZ6uGYEifB2Gs6wYawZ0DcW4PvrZpRo" />
+<link rel="canonical" href="https://juliancardozo.github.io/blog/anthropic-engineering-agentes-guia-lectura-20-articulos/" />
+<link rel="alternate" hreflang="es" href="https://juliancardozo.github.io/blog/anthropic-engineering-agentes-guia-lectura-20-articulos/" />
+<link rel="alternate" hreflang="en" href="https://juliancardozo.github.io/en/blog/anthropic-engineering-agentes-guia-lectura-20-articulos/" />
+<link rel="alternate" hreflang="x-default" href="https://juliancardozo.github.io/blog/anthropic-engineering-agentes-guia-lectura-20-articulos/" />
+<meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Julián Cardozo" />
+<meta property="og:locale" content="es_UY" />
+<meta property="og:title" content="Guía de lectura: los 20 artículos de ingeniería de Anthropic sobre agentes de IA | Julián Cardozo" />
+<meta property="og:description" content="Qué enseña cada uno de los 20 artículos del blog de ingeniería de Anthropic sobre agentes: patrones, herramientas, harnesses, evals, seguridad y operación a escala, con sus cifras, sus límites y rutas de lectura por rol." />
+<meta property="og:url" content="https://juliancardozo.github.io/blog/anthropic-engineering-agentes-guia-lectura-20-articulos/" />
+<meta property="og:image" content="https://juliancardozo.github.io/assets/img/og-cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Guía de lectura: los 20 artículos de ingeniería de Anthropic sobre agentes de IA | Julián Cardozo" />
+<meta name="twitter:description" content="Qué enseña cada uno de los 20 artículos del blog de ingeniería de Anthropic sobre agentes: patrones, herramientas, harnesses, evals, seguridad y operación a escala, con sus cifras, sus límites y rutas de lectura por rol." />
+<meta name="twitter:image" content="https://juliancardozo.github.io/assets/img/og-cover.png" />
+<link rel="alternate" type="application/rss+xml" title="Blog de Julián Cardozo" href="/feed.xml" />
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/assets/css/main.css" />
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KJ49CP7L');</script>
+<!-- End Google Tag Manager -->
+<!-- OpenAI Ads Measurement Pixel -->
+<script>
+(function (w, d, s, u) {
+  if (w.oaiq) return;
+  var q = function () { q.q.push(arguments); };
+  q.q = [];
+  w.oaiq = q;
+  var js = d.createElement(s); js.async = true; js.src = u;
+  var f = d.getElementsByTagName(s)[0]; f.parentNode.insertBefore(js, f);
+})(window, document, "script", "https://bzrcdn.openai.com/sdk/oaiq.min.js");
+oaiq("init", { pixelId: "N3bjU59DcWbZMaWFgpKk4j" });
+oaiq("measure", "page_viewed", { type: "contents", contents: [{ id: location.pathname, name: document.title, content_type: "page" }] });
+</script>
+<!-- End OpenAI Ads Measurement Pixel -->
+<script>/* Habilita las animaciones de entrada solo si hay JS. Si main.js no llega a correr, todo se muestra igual. */
+if('IntersectionObserver' in window){document.documentElement.classList.add('js');window.__revealFallback=setTimeout(function(){document.documentElement.classList.remove('js')},2500)}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://juliancardozo.github.io/blog/anthropic-engineering-agentes-guia-lectura-20-articulos/#article","headline":"Los 20 artículos de ingeniería de Anthropic sobre agentes: una guía de lectura para equipos","description":"Una guía en español para leer los 20 artículos del blog de ingeniería de Anthropic sobre agentes de IA, publicados entre septiembre de 2024 y noviembre de 2026. Para cada uno: la idea central, el dato que lo respalda y qué llevar a un equipo. Incluye rutas de lectura por rol, seis ideas que atraviesan la colección y las cautelas para leer métricas que publica el propio proveedor.","datePublished":"2026-12-26","dateModified":"2026-12-26","inLanguage":"es","url":"https://juliancardozo.github.io/blog/anthropic-engineering-agentes-guia-lectura-20-articulos/","mainEntityOfPage":"https://juliancardozo.github.io/blog/anthropic-engineering-agentes-guia-lectura-20-articulos/","articleSection":"IA y agentes","keywords":"IA, Agentes, Arquitectura, Platform Engineering","isPartOf":{"@type":"Blog","@id":"https://juliancardozo.github.io/blog/#blog"},"author":{"@id":"https://juliancardozo.github.io/#person","name":"Julián Cardozo","url":"https://juliancardozo.github.io"},"publisher":{"@id":"https://juliancardozo.github.io/#person","name":"Julián Cardozo","url":"https://juliancardozo.github.io"},"citation":"https://www.anthropic.com/engineering"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Julián Cardozo","item":"https://juliancardozo.github.io/"},{"@type":"ListItem","position":2,"name":"Blog de tecnología y producto","item":"https://juliancardozo.github.io/blog/"},{"@type":"ListItem","position":3,"name":"Los 20 artículos de ingeniería de Anthropic sobre agentes: una guía de lectura para equipos","item":"https://juliancardozo.github.io/blog/anthropic-engineering-agentes-guia-lectura-20-articulos/"}]}]}</script>
+</head>
+<body class="page-article">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KJ49CP7L"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip-link" href="#main">Ir al contenido</a>
+<header class="site-header">
+  <div class="shell site-header__inner">
+    <a class="site-header__brand" href="/">
+      <span class="site-header__mark" aria-hidden="true">JC</span>
+      <span class="site-header__name">Julián Cardozo</span>
+    </a>
+    <nav class="site-nav" aria-label="Secciones del sitio">
+      <ul>
+        <li><a href="/#fortalezas">Fortalezas</a></li><li><a href="/#recorrido">Trayectoria</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/blog/">Blog</a></li><li><a class="site-nav__github" href="https://github.com/juliancardozo" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a></li><li><a href="/#contacto" class="site-nav__cta">Contacto</a></li>
+      </ul>
+    </nav>
+    <a class="site-lang" href="/en/blog/anthropic-engineering-agentes-guia-lectura-20-articulos/" hreflang="en" lang="en" aria-label="Read this page in English">EN</a>
+  </div>
+</header>
+<main id="main">
+
+<article class="article">
+  <header class="shell article__head">
+    <a class="case__back" href="/blog/"><span aria-hidden="true">←</span> Volver al blog</a>
+    <p class="article__meta"><a class="cat-label" data-cat="ia-agentes" href="/blog/?categoria=ia-agentes#articulos">IA y agentes</a><time datetime="2026-12-26">26 de diciembre de 2026</time><span>14 min de lectura</span></p>
+    <h1 class="article__title">Los 20 artículos de ingeniería de Anthropic sobre agentes: una guía de lectura para equipos</h1>
+    <p class="article__lead">En LinkedIn circula una lista de 20 artículos del blog de ingeniería de Anthropic, presentada como un libro gratuito sobre agentes. La descripción es justa: leídos en orden, cubren desde cuándo conviene construir un agente hasta cómo rediseñar el control de versiones cuando los agentes multiplican por diez el código que se integra. Pero son veinte textos en inglés, escritos a lo largo de dos años, con modelos que ya cambiaron y métricas que mide el propio proveedor. Esta guía los ordena para un equipo de ingeniería. Para cada artículo resume la idea central, el dato que la respalda y qué llevar a la práctica. Al final propone rutas de lectura por rol y seis ideas que atraviesan la colección. Los resúmenes y las cifras vienen de los artículos originales, consultados el 26 de diciembre de 2026. Las recomendaciones son propias.</p>
+  </header>
+  <div class="shell article__layout">
+    <aside class="article__aside">
+      <div><p>Pilar</p><a href="/temas/ingenieria-con-ia/" class="js-track-pillar-hub">Ingeniería con IA y agentes <span aria-hidden="true">→</span></a></div>
+      <div><p>Contexto</p>
+      <span>Guía de lectura · 20 artículos del blog de ingeniería de Anthropic, consultados el 26 de diciembre de 2026</span>
+      <a href="https://www.anthropic.com/engineering" target="_blank" rel="noopener noreferrer">Anthropic Engineering Blog <span aria-hidden="true">↗</span></a></div>
+    </aside>
+    <div class="article__content">
+      
+      <nav class="article__toc" aria-labelledby="article-toc-title">
+        <p id="article-toc-title">En este artículo</p>
+        <ol><li><a href="#antes-de-empezar-como-leer-esta-coleccion">Antes de empezar: cómo leer esta colección</a></li><li><a href="#patrones-cuando-y-como-construir-un-agente">Patrones: cuándo y cómo construir un agente</a></li><li><a href="#herramientas-lo-que-el-agente-puede-hacer">Herramientas: lo que el agente puede hacer</a></li><li><a href="#harnesses-el-trabajo-largo-y-su-evaluacion">Harnesses: el trabajo largo y su evaluación</a></li><li><a href="#seguridad-contener-lo-que-el-agente-puede-hacer">Seguridad: contener lo que el agente puede hacer</a></li><li><a href="#a-escala-lo-que-cambia-cuando-los-agentes-producen-mucho">A escala: lo que cambia cuando los agentes producen mucho</a></li><li><a href="#seis-ideas-que-atraviesan-la-coleccion">Seis ideas que atraviesan la colección</a></li><li><a href="#como-llevarlo-a-un-equipo">Cómo llevarlo a un equipo</a></li><li><a href="#conclusion">Conclusión</a></li><li><a href="#referencias">Referencias</a></li></ol>
+      </nav>
+      
+        <section>
+          
+          <h2 id="antes-de-empezar-como-leer-esta-coleccion">Antes de empezar: cómo leer esta colección</h2>
+          <p>Tres cautelas evitan malentendidos. La primera: <strong>lo escribe el proveedor</strong>. Casi todas las cifras salen de evaluaciones internas que no se pueden reproducir y que, en varios casos, describen productos de Anthropic. Sirven para entender órdenes de magnitud y mecanismos, no para comparar proveedores.</p><p>La segunda: <strong>la cronología importa</strong>. El artículo más antiguo es de septiembre de 2024 y el más reciente, de noviembre de 2026. El propio texto inicial, Building effective agents, abre con una nota que advierte que buena parte de las herramientas que describe cambió. Y Managed Agents explica que los harnesses codifican supuestos sobre lo que el modelo no puede hacer solo, y que esos supuestos vencen con cada generación.</p><p>La tercera: <strong>la numeración es la de la lista que circula, no la de Anthropic</strong>. La conservo porque agrupa bien los temas: patrones, herramientas, harnesses, seguridad y operación a escala.</p>
+          
+          
+          
+          <figure class="article__table">
+            <figcaption>Rutas de lectura según el rol (propuesta propia)</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Rutas de lectura según el rol (propuesta propia)"><table>
+              <thead><tr><th scope="col">Rol</th><th scope="col">Leer primero</th><th scope="col">Para qué</th></tr></thead>
+              <tbody><tr><th scope="row">Quien empieza con agentes</th><td>1, 3 y 7</td><td>Cuándo usar un agente, qué necesita ver y cuánto contexto consumen las herramientas</td></tr><tr><th scope="row">Engineering Manager</th><td>1, 12, 15 y 20</td><td>Decidir, medir, contener riesgos y anticipar qué se vuelve cuello de botella</td></tr><tr><th scope="row">Equipo de plataforma</th><td>5, 8, 11, 13 y 17</td><td>Herramientas, skills, infraestructura de sesiones, sandbox y ruido de medición</td></tr><tr><th scope="row">Desarrollo con agentes de código</th><td>9, 10, 18 y 19</td><td>Cómo sostener trabajo largo, en paralelo y verificable</td></tr><tr><th scope="row">Seguridad</th><td>13, 14, 15 y 16</td><td>Aislamiento, aprobaciones, modelo de amenazas y cómputo confidencial</td></tr></tbody>
+            </table></div>
+          </figure>
+          
+        </section>
+        <section>
+          
+          <h2 id="patrones-cuando-y-como-construir-un-agente">Patrones: cuándo y cómo construir un agente</h2>
+          
+          
+          
+          
+          <h3>1. Building effective agents (diciembre de 2024)</h3><p>Distingue <strong>workflows</strong>, donde el código fija el camino, de <strong>agentes</strong>, donde el modelo decide qué hacer y con qué herramientas. Recomienda la solución más simple posible, que muchas veces es una sola llamada al modelo con recuperación y ejemplos. Describe cinco patrones de workflow: encadenamiento de prompts, enrutamiento, paralelización, orquestador con trabajadores y evaluador con optimizador. <strong>Para aplicar:</strong> antes de aprobar un agente, preguntar qué workflow fijo resolvería lo mismo y por qué no alcanza.</p><h3>2. How we built our multi-agent research system (junio de 2025)</h3><p>Un agente principal planifica y lanza subagentes que buscan en paralelo, cada uno con su propia ventana de contexto. Con Claude Opus 4 como líder y Sonnet 4 como subagentes, el sistema superó en 90,2% a un solo agente Opus 4 en la evaluación interna. El dato incómodo está en el mismo texto: los agentes consumen unas 4 veces más tokens que un chat, y los sistemas multiagente, unas 15 veces. <strong>Para aplicar:</strong> reservar el multiagente para tareas amplias y de alto valor, y empezar a evaluar con unas 20 consultas reales.</p><h3>3. Effective context engineering for AI agents (septiembre de 2025)</h3><p>El contexto es un recurso finito: a medida que crece, el modelo recuerda peor lo que contiene, un fenómeno llamado context rot. El artículo propone cargar datos justo cuando hacen falta, con referencias livianas como rutas o consultas, y tres técnicas para tareas largas: compactar la conversación, tomar notas fuera del contexto y delegar en subagentes. <strong>Para aplicar:</strong> revisar qué entra en el contexto de cada agente y qué podría cargarse bajo demanda.</p><h3>4. Introducing Contextual Retrieval (septiembre de 2024)</h3><p>En un RAG tradicional, cada fragmento pierde el contexto del documento del que salió. La técnica agrega a cada fragmento una explicación de 50 a 100 tokens antes de indexarlo. Según Anthropic, eso redujo un 49% las recuperaciones fallidas, y un 67% al sumar reranking. También recuerda que, si la base de conocimiento tiene menos de 200.000 tokens, puede incluirse completa en el prompt. <strong>Para aplicar:</strong> medir la tasa de recuperación fallida antes de cambiar el modelo de embeddings.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="herramientas-lo-que-el-agente-puede-hacer">Herramientas: lo que el agente puede hacer</h2>
+          
+          
+          
+          
+          <h3>5. Writing effective tools for agents (septiembre de 2025)</h3><p>Una herramienta es un contrato entre un sistema determinístico y uno que no lo es. El método es prototipar, evaluar con tareas reales y pedirle a un agente que mejore las herramientas a partir de esas evaluaciones. Los principios: elegir pocas herramientas con propósito claro, agruparlas con nombres coherentes, devolver información útil y no identificadores crípticos, y cuidar el tamaño de las respuestas. Claude Code, por ejemplo, limita por defecto las respuestas de las herramientas a 25.000 tokens. <strong>Para aplicar:</strong> tratar las descripciones de las herramientas como documentación de API.</p><h3>6. Introducing advanced tool use (noviembre de 2025)</h3><p>Presenta tres funciones de la API. Una herramienta de búsqueda de herramientas evita cargar todas las definiciones: el uso de tokens bajó un 85%, y la precisión de Opus 4.5 en las evaluaciones de MCP pasó de 79,5% a 88,1%. Las llamadas programáticas a herramientas, desde código, redujeron un 37% los tokens en tareas complejas. Y los ejemplos de uso llevaron la precisión en parámetros complejos de 72% a 90%. <strong>Para aplicar:</strong> si un agente tiene decenas de herramientas, cargar solo las que la tarea necesita.</p><h3>7. Code execution with MCP (noviembre de 2025)</h3><p>En lugar de cargar todas las definiciones de herramientas y pasar cada resultado por el modelo, el agente escribe código que llama a los servidores MCP, presentados como archivos que puede explorar. En el ejemplo del artículo, el consumo bajó de 150.000 a 2.000 tokens: el 98,7% que cita la lista. Es un caso puntual, no un promedio. El enfoque también permite que los datos sensibles no pasen por el modelo. <strong>Para aplicar:</strong> exige un entorno de ejecución aislado, con el costo de operarlo.</p><h3>8. Equipping agents for the real world with Agent Skills (octubre de 2025)</h3><p>Una skill es una carpeta con un archivo <code>SKILL.md</code> y recursos adicionales. El agente lee al inicio solo el nombre y la descripción de cada skill. Carga el resto cuando lo necesita, en tres niveles de detalle. Anthropic la publicó como estándar abierto y recomienda instalar skills solo de fuentes confiables y auditarlas, porque pueden incluir código. <strong>Para aplicar:</strong> convertir los procedimientos que el equipo repite en skills versionadas, con dueño. En <a href="/blog/superpowers-metodologia-agentes-codigo-skills/">Superpowers</a> analizo una metodología completa construida sobre skills.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="harnesses-el-trabajo-largo-y-su-evaluacion">Harnesses: el trabajo largo y su evaluación</h2>
+          
+          
+          
+          
+          <h3>9. Effective harnesses for long-running agents (noviembre de 2025)</h3><p>Un agente que trabaja durante horas pasa por muchas ventanas de contexto y cada una empieza sin memoria. La solución tiene dos agentes. Uno inicializa el entorno con un script de arranque, un archivo de progreso y un primer commit. Otro avanza una funcionalidad por sesión, marca su estado en una lista y deja el repositorio listo para el siguiente. <strong>Para aplicar:</strong> pedir artefactos de traspaso explícitos, como haría un equipo con turnos rotativos. Es la misma idea que desarrollo en <a href="/blog/harness-engineering-agentes-codigo-guias-sensores/">Harness engineering</a>.</p><h3>10. Harness design for long-running application development (marzo de 2026)</h3><p>Inspirado en las redes generativas adversarias, separa un planificador, un generador y un evaluador. El planificador convierte una idea de una oración en una especificación; el evaluador califica con criterios explícitos, incluso para algo subjetivo como el diseño. El ejemplo de un editor de juegos muestra el costo: USD 9 sin harness frente a USD 200 con él, más de 20 veces, con una calidad claramente superior. <strong>Para aplicar:</strong> separar quien produce de quien evalúa, y presupuestar el costo de esa separación.</p><h3>11. Scaling Managed Agents: decoupling the brain from the hands (abril de 2026)</h3><p>Describe la arquitectura del servicio Managed Agents. Separa el cerebro (el modelo y su harness), las manos (los sandboxes y herramientas) y la sesión, un registro de eventos durable fuera de la ventana de contexto. Si un contenedor o un harness falla, se reemplaza y retoma desde la sesión. Al crear contenedores solo cuando hacen falta, el tiempo hasta el primer token bajó alrededor de 60% en la mediana y más de 90% en el percentil 95. <strong>Para aplicar:</strong> diseñar la plataforma de agentes con interfaces estables, porque el harness va a cambiar.</p><h3>12. Demystifying evals for AI agents (enero de 2026)</h3><p>El texto más útil para quien lidera. Explica tipos de evaluadores (código, modelo y personas), distingue las evaluaciones de capacidad de las de regresión, y presenta dos métricas distintas: pass@k, la probabilidad de acertar al menos una vez en k intentos, y pass^k, la de acertar en todos. Con 75% de éxito por intento, acertar tres de tres ocurre solo el 42% de las veces. Recomienda empezar con 20 a 50 tareas tomadas de fallas reales. <strong>Para aplicar:</strong> para agentes que atienden personas, medir consistencia y no solo el mejor intento.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="seguridad-contener-lo-que-el-agente-puede-hacer">Seguridad: contener lo que el agente puede hacer</h2>
+          
+          
+          
+          
+          <h3>13. Beyond permission prompts: making Claude Code more secure and autonomous (octubre de 2025)</h3><p>Pedir aprobación para cada acción genera fatiga: la persona deja de leer lo que aprueba. El sandbox de Claude Code define qué directorios y qué dominios puede usar el agente, con primitivas del sistema operativo. En uso interno, redujo un 84% las solicitudes de permiso. El artículo insiste en que hacen falta los dos aislamientos: sin red aislada, un agente comprometido puede filtrar claves; sin sistema de archivos aislado, puede modificar archivos del sistema. <strong>Para aplicar:</strong> preferir límites duros a aprobaciones frecuentes.</p><h3>14. How we built Claude Code auto mode (marzo de 2026)</h3><p>Auto mode delega las aprobaciones en clasificadores basados en modelos, un punto intermedio entre aprobar todo a mano y no controlar nada. Parte de un registro interno de incidentes reales, como borrar ramas remotas por una instrucción mal interpretada o intentar migraciones contra una base de producción. Según el artículo siguiente de la lista, bloquea cerca del 0,4% de los comandos inofensivos y deja pasar alrededor del 17% de las acciones excesivas. <strong>Para aplicar:</strong> es una capa dentro del sandbox, no un reemplazo.</p><h3>15. How we contain Claude across products (mayo de 2026)</h3><p>El mejor resumen del modelo de amenazas. Separa tres riesgos: mal uso del usuario, mal comportamiento del modelo y atacantes externos. Y tres lugares donde defender: el entorno, el modelo y el contenido externo que el agente lee. Un dato explica todo el enfoque: los usuarios aprobaban alrededor del 93% de las solicitudes de permiso. Describe tres patrones: contenedor efímero, sandbox con persona en el circuito y máquina virtual local. <strong>Para aplicar:</strong> si las credenciales nunca entran al sandbox, no se pueden filtrar.</p><h3>16. Confidential inference via trusted virtual machines (junio de 2025)</h3><p>Plantea cómo procesar datos cifrados y demostrar que solo se descifran en servidores que pueden probar que son confiables, con una cadena de confianza que parte de un TPM. Persigue dos objetivos: proteger los pesos del modelo y los datos de los usuarios. El propio texto aclara que es investigación temprana, no un producto. <strong>Para aplicar:</strong> sirve para formular las preguntas correctas a cualquier proveedor sobre dónde se descifran los datos.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="a-escala-lo-que-cambia-cuando-los-agentes-producen-mucho">A escala: lo que cambia cuando los agentes producen mucho</h2>
+          
+          
+          
+          
+          <h3>17. Quantifying infrastructure noise in agentic coding evals (febrero de 2026)</h3><p>Al correr Terminal-Bench 2.0 en Kubernetes, Anthropic encontró que los recursos asignados cambian el resultado. Con límites estrictos, el 5,8% de las tareas fallaba por errores de infraestructura; sin límites, el 0,5%. Hasta tres veces los recursos recomendados, la evaluación se vuelve más estable sin volverse más fácil; por encima de eso, el éxito sube casi 4 puntos porque el agente puede probar enfoques más costosos. <strong>Para aplicar:</strong> una diferencia de pocos puntos en un ranking puede ser ruido de infraestructura.</p><h3>18. Building a C compiler with a team of parallel Claudes (febrero de 2026)</h3><p>16 agentes trabajaron en paralelo, sin intervención humana activa, durante dos semanas y casi 2.000 sesiones. Costaron cerca de USD 20.000 y produjeron un compilador de C de 100.000 líneas en Rust, que compila Linux 6.9 en x86, ARM y RISC-V. Las lecciones son de gestión: tests de altísima calidad, porque son lo único que guía a los agentes; tareas que se puedan repartir sin pisarse; y salidas pensadas para el agente, que no percibe el paso del tiempo. <strong>Para aplicar:</strong> la calidad de los tests es el techo de la autonomía.</p><h3>19. Migrating our Messages API to Rust (noviembre de 2026)</h3><p>Parte de una idea clave: muchas tareas son más fáciles de verificar que de resolver, pero en un sistema en vivo verificar es lo difícil. El tráfico de la API había crecido unas 1.800 veces desde 2024. Claude escribió la primera versión en una semana. La versión en Rust pasaba el 98% de los tests, pero solo una cuarta parte de las respuestas coincidía con producción. La solución fue usar el tráfico real como verificador, con ciclos de corrección automáticos. Resultado: 70% menos CPU por solicitud y 20% menos latencia hasta el primer token. <strong>Para aplicar:</strong> antes de confiar en una migración hecha con agentes, definir cómo se va a verificar.</p><h3>20. Redesigning source control at Anthropic (octubre de 2026)</h3><p>Cuando escribir código deja de ser el cuello de botella, lo pasan a ser el control de versiones, los builds y la integración continua. Anthropic pasó de unos 2.500 cambios integrados por día en mayo de 2026 a más de 30.000 en septiembre. Un equipo de siete personas construyó Scion, un sistema de control de versiones propio, y migró el monorepo desde git en cinco meses. <strong>Para aplicar:</strong> antes de multiplicar agentes, revisar qué parte de la infraestructura de desarrollo fue pensada para el ritmo humano.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="seis-ideas-que-atraviesan-la-coleccion">Seis ideas que atraviesan la colección</h2>
+          <p>Leídos juntos, los veinte artículos repiten pocas ideas. Son las que vale la pena llevar a un equipo, más allá de cualquier producto.</p>
+          
+          
+          
+          <ol class="article__list"><li><strong>Empezar por lo más simple.</strong> Un workflow fijo antes que un agente, un agente antes que un sistema multiagente. La complejidad se paga en tokens, latencia y depuración (artículos 1, 2 y 10).</li><li><strong>El contexto es un presupuesto.</strong> Herramientas, skills y MCP convergen en la misma técnica: revelar información de forma progresiva y cargarla solo cuando hace falta (3, 6, 7 y 8).</li><li><strong>Verificar es el nuevo cuello de botella.</strong> Tests de calidad, evaluaciones con tareas reales y tráfico de producción como verificador hacen posible la autonomía (12, 18 y 19).</li><li><strong>El entorno protege mejor que las aprobaciones.</strong> Con el 93% de las solicitudes aprobadas, pedir permiso no alcanza. Los límites duros sí (13, 14 y 15).</li><li><strong>Los harnesses vencen.</strong> Lo que compensa una debilidad del modelo hoy puede ser peso muerto en la próxima versión. Conviene revisarlos con cada cambio de modelo (11).</li><li><strong>La medición tiene ruido.</strong> La infraestructura, el evaluador y la ambigüedad de las tareas mueven los resultados. Un número sin su método no sirve para decidir (12 y 17).</li></ol><p>Estas ideas son las mismas que ordenan las <a href="/blog/plataforma-para-agentes-de-ia-7-capas/">7 capas de una plataforma para agentes de IA</a>: permisos, contexto, herramientas, evaluación y observabilidad. La colección de Anthropic sirve como evidencia de por qué cada capa importa.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="como-llevarlo-a-un-equipo">Cómo llevarlo a un equipo</h2>
+          <p>Leer veinte artículos no cambia cómo trabaja un equipo. Lo que sí funciona, en mi experiencia, es convertir la lectura en decisiones pequeñas y verificables.</p>
+          
+          
+          
+          <ol class="article__list"><li><strong>Un artículo por semana, con una pregunta.</strong> Por ejemplo, después del 12: ¿qué tareas reales usaríamos para evaluar nuestro agente?</li><li><strong>Una decisión escrita por artículo.</strong> Un cambio en una herramienta, un límite del sandbox o una tarea nueva en la evaluación, con un responsable.</li><li><strong>Sin copiar cifras ajenas.</strong> Los porcentajes de Anthropic orientan; las metas del equipo salen de su propia línea de base.</li><li><strong>Revisión al cambiar de modelo.</strong> Repasar los harnesses y las instrucciones para eliminar lo que ya no compensa nada.</li></ol><p>Para un recorrido más amplio, que suma RAG, métricas de negocio y priorización, está la <a href="/blog/guia-estudio-productos-ia-agentes-rag-evals-llmops/">guía de estudio para liderar productos con IA</a>.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="conclusion">Conclusión</h2>
+          <p>La lista que circula en LinkedIn tiene razón en algo importante: estos artículos forman un curso coherente y gratuito sobre cómo construir con agentes. Su valor no está en las cifras, que mide el propio proveedor, sino en los mecanismos que explican: por qué se agota el contexto, por qué las aprobaciones fallan, por qué verificar cuesta más que generar. Leídos con esas cautelas, ayudan a un equipo a decidir mejor qué construir, qué controlar y qué medir.</p>
+          
+          
+          
+          
+          
+        </section>
+        <section>
+          
+          <h2 id="referencias">Referencias</h2>
+          
+          
+          
+          
+          <ul class="article__list"><li>Anthropic. <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Building effective agents</a>, 19 de diciembre de 2024.</li><li>Anthropic. <a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener noreferrer">How we built our multi-agent research system</a>, 13 de junio de 2025.</li><li>Anthropic. <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener noreferrer">Effective context engineering for AI agents</a>, 29 de septiembre de 2025.</li><li>Anthropic. <a href="https://www.anthropic.com/engineering/contextual-retrieval" target="_blank" rel="noopener noreferrer">Introducing Contextual Retrieval</a>, 19 de septiembre de 2024.</li><li>Anthropic. <a href="https://www.anthropic.com/engineering/writing-tools-for-agents" target="_blank" rel="noopener noreferrer">Writing effective tools for agents — with agents</a>, 11 de septiembre de 2025.</li><li>Anthropic. <a href="https://www.anthropic.com/engineering/advanced-tool-use" target="_blank" rel="noopener noreferrer">Introducing advanced tool use on the Claude Developer Platform</a>, 24 de noviembre de 2025.</li><li>Anthropic. <a href="https://www.anthropic.com/engineering/code-execution-with-mcp" target="_blank" rel="noopener noreferrer">Code execution with MCP: Building more efficient agents</a>, 4 de noviembre de 2025.</li><li>Anthropic. <a href="https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills" target="_blank" rel="noopener noreferrer">Equipping agents for the real world with Agent Skills</a>, 16 de octubre de 2025.</li><li>Anthropic. <a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener noreferrer">Effective harnesses for long-running agents</a>, 26 de noviembre de 2025.</li><li>Anthropic. <a href="https://www.anthropic.com/engineering/harness-design-long-running-apps" target="_blank" rel="noopener noreferrer">Harness design for long-running application development</a>, 24 de marzo de 2026.</li><li>Anthropic. <a href="https://www.anthropic.com/engineering/managed-agents" target="_blank" rel="noopener noreferrer">Scaling Managed Agents: Decoupling the brain from the hands</a>, 8 de abril de 2026.</li><li>Anthropic. <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Demystifying evals for AI agents</a>, 9 de enero de 2026.</li><li>Anthropic. <a href="https://www.anthropic.com/engineering/claude-code-sandboxing" target="_blank" rel="noopener noreferrer">Beyond permission prompts: making Claude Code more secure and autonomous</a>, 20 de octubre de 2025.</li><li>Anthropic. <a href="https://www.anthropic.com/engineering/claude-code-auto-mode" target="_blank" rel="noopener noreferrer">How we built Claude Code auto mode: a safer way to skip permissions</a>, 25 de marzo de 2026.</li><li>Anthropic. <a href="https://www.anthropic.com/engineering/how-we-contain-claude" target="_blank" rel="noopener noreferrer">How we contain Claude across products</a>, 25 de mayo de 2026.</li><li>Anthropic. <a href="https://www.anthropic.com/engineering/confidential-inference-trusted-vms" target="_blank" rel="noopener noreferrer">Confidential Inference via Trusted Virtual Machines</a>, 18 de junio de 2025.</li><li>Anthropic. <a href="https://www.anthropic.com/engineering/infrastructure-noise" target="_blank" rel="noopener noreferrer">Quantifying infrastructure noise in agentic coding evals</a>, 5 de febrero de 2026.</li><li>Anthropic. <a href="https://www.anthropic.com/engineering/building-c-compiler" target="_blank" rel="noopener noreferrer">Building a C compiler with a team of parallel Claudes</a>, 5 de febrero de 2026.</li><li>Anthropic. <a href="https://www.anthropic.com/engineering/migrating-api-to-rust" target="_blank" rel="noopener noreferrer">Migrating our Messages API to Rust</a>, 25 de noviembre de 2026.</li><li>Anthropic. <a href="https://www.anthropic.com/engineering/redesigning-source-control" target="_blank" rel="noopener noreferrer">Redesigning source control at Anthropic</a>, 13 de octubre de 2026.</li></ul>
+          
+        </section>
+      
+      <p class="article__takeaway">En síntesis: los 20 artículos de ingeniería de Anthropic forman un curso coherente sobre agentes, de los patrones básicos a la operación a escala. Su valor está en los mecanismos más que en las cifras, que mide el propio proveedor: el contexto es un presupuesto, verificar cuesta más que generar, el entorno protege mejor que las aprobaciones y los harnesses vencen con cada modelo. Para un equipo, conviene leerlos de a uno y convertir cada lectura en una decisión verificable.</p>
+      
+      <aside class="article__linkedin" aria-labelledby="article-linkedin-title">
+      <svg class="article__linkedin-icon" aria-hidden="true" viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+      <div>
+        <p class="article__conversation-label">Sigamos en LinkedIn</p>
+        <h2 id="article-linkedin-title">¿Te sirvió este artículo? Conectemos en LinkedIn</h2>
+        <p>Ahí comparto cada artículo nuevo, notas cortas sobre arquitectura, IA aplicada y liderazgo de equipos, y las conversaciones que surgen a partir de ellos.</p>
+        <a class="btn btn--primary js-track-linkedin" href="https://www.linkedin.com/in/juliancardozoviggiano/" target="_blank" rel="noopener noreferrer">Seguir en LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </aside>
+      <aside class="article__conversation">
+      <p class="article__conversation-label">Continuemos la conversación</p>
+      <h2>¿Tu equipo está evaluando IA aplicada? Me interesa conocer el problema que están intentando resolver.</h2>
+      <p>Si este tema se relaciona con tu producto, equipo o investigación, escribime. Respondo personalmente y sin compromiso comercial.</p>
+      <a class="btn btn--primary js-track-conversation" href="mailto:julian.cardozo.viggiano@gmail.com?subject=Conversaci%C3%B3n%20sobre%3A%20Los%2020%20art%C3%ADculos%20de%20ingenier%C3%ADa%20de%20Anthropic%20sobre%20agentes%3A%20una%20gu%C3%ADa%20de%20lectura%20para%20equipos&amp;body=%C2%BFTu%20equipo%20est%C3%A1%20evaluando%20IA%20aplicada%3F%20Me%20interesa%20conocer%20el%20problema%20que%20est%C3%A1n%20intentando%20resolver.%0A%0ALlegu%C3%A9%20desde%20el%20art%C3%ADculo%3A%20Los%2020%20art%C3%ADculos%20de%20ingenier%C3%ADa%20de%20Anthropic%20sobre%20agentes%3A%20una%20gu%C3%ADa%20de%20lectura%20para%20equipos%0Ahttps%3A%2F%2Fjuliancardozo.github.io%2Fblog%2Fanthropic-engineering-agentes-guia-lectura-20-articulos%2F">Escribirme sobre este tema</a>
+    </aside>
+    </div>
+  </div>
+  <section class="shell article__related" aria-labelledby="related-articles-title">
+    <p class="section__eyebrow">Seguir leyendo</p>
+    <h2 id="related-articles-title">Artículos relacionados</h2>
+    <ul>
+      <li data-cat="ia-agentes"><a href="/blog/harness-engineering-agentes-codigo-guias-sensores/" class="js-track-related-article">
+        <span class="cat-label" data-cat="ia-agentes">IA y agentes</span>
+        <strong>Harness engineering: cómo dar confianza al trabajo de un agente de código</strong>
+        <small>Una lectura técnica del modelo que Birgitta Böckeler publicó en martinfowler.com para quienes usan agentes de código: guías y sensores, controles computacionales e inferenciales, el momento en que conviene ejecutar cada uno, las tres dimensiones que un harness puede regular y sus límites. Incluye la aplicación del modelo a Website Factory, un sistema multiagente propio, y lo que ese ejercicio deja ver.</small>
+      </a></li><li data-cat="ia-agentes"><a href="/blog/guia-estudio-productos-ia-agentes-rag-evals-llmops/" class="js-track-related-article">
+        <span class="cat-label" data-cat="ia-agentes">IA y agentes</span>
+        <strong>Guía de estudio para liderar productos con IA: de la arquitectura del agente a la operación</strong>
+        <small>Diez temas ordenados según el recorrido de una funcionalidad con IA: decidir si conviene construirla, diseñarla, controlarla y operarla. Cada tema incluye los conceptos que hay que poder explicar, un ejemplo técnico, preguntas de repaso y un ejercicio.</small>
+      </a></li><li data-cat="ia-agentes"><a href="/blog/plataforma-para-agentes-de-ia-7-capas/" class="js-track-related-article">
+        <span class="cat-label" data-cat="ia-agentes">IA y agentes</span>
+        <strong>Plataforma para agentes de IA: las 7 capas que la sostienen</strong>
+        <small>La autonomía de los agentes de IA es una capacidad de plataforma. Un recorrido por siete capas, de los permisos a la observabilidad: qué ofrece Plataforma, qué límite no se negocia, cómo se mide y qué síntoma aparece cuando falta, con un plan de 90 días y un autodiagnóstico.</small>
+      </a></li>
+    </ul>
+    <p class="article__related-more">
+      <a href="/blog/?categoria=ia-agentes#articulos" class="js-track-related-category">Más artículos de IA y agentes <span aria-hidden="true">→</span></a>
+      <a href="/temas/ingenieria-con-ia/" class="js-track-pillar-hub">Ruta de lectura: Ingeniería con IA y agentes <span aria-hidden="true">→</span></a>
+    </p>
+  </section>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="shell site-footer__inner">
+    <p class="site-footer__name">Julián Cardozo · 2026</p>
+    <p class="site-footer__note">Sitio estático sin frameworks ni dependencias: HTML, CSS y un generador propio en Node.</p>
+    <ul class="site-footer__links">
+      <li><a href="/portfolio/">Portfolio</a></li>
+      <li><a href="/newsletter/">Newsletter</a></li>
+      <li><a href="/privacidad/">Privacidad</a></li>
+      <li><a href="https://github.com/juliancardozo" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li><a class="js-track-linkedin" href="https://www.linkedin.com/in/juliancardozoviggiano/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="mailto:julian.cardozo.viggiano@gmail.com">Email</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>
