@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Amazon EKS Capabilities: Argo CD, ACK y kro gestionados por AWS para tu plataforma interna | Julián Cardozo</title>
+<meta name="description" content="Cuándo conviene delegar en AWS la operación de Argo CD, ACK y kro: arquitectura de referencia fintech, comparación con controladores autogestionados, modelo de costos reproducible y piloto de 30 días." />
+<meta name="author" content="Julián Cardozo" />
+<meta name="keywords" content="Engineering Manager, Technical Leadership, Software Engineering, Product Builder, Java, Spring Boot, Fintech, Payment Platforms, APIs, Cloud, DevSecOps, AI-assisted development, Spec-driven development, Uruguay, LATAM" />
+<meta name="robots" content="index, follow" />
+<meta name="google-site-verification" content="_9BYvf-62uRivZ6uGYEifB2Gs6wYawZ0DcW4PvrZpRo" />
+<link rel="canonical" href="https://juliancardozo.github.io/en/blog/amazon-eks-capabilities-plataforma-interna-argo-cd-ack-kro/" />
+<link rel="alternate" hreflang="es" href="https://juliancardozo.github.io/blog/amazon-eks-capabilities-plataforma-interna-argo-cd-ack-kro/" />
+<link rel="alternate" hreflang="en" href="https://juliancardozo.github.io/en/blog/amazon-eks-capabilities-plataforma-interna-argo-cd-ack-kro/" />
+<link rel="alternate" hreflang="x-default" href="https://juliancardozo.github.io/blog/amazon-eks-capabilities-plataforma-interna-argo-cd-ack-kro/" />
+<meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Julián Cardozo" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Amazon EKS Capabilities: Argo CD, ACK y kro gestionados por AWS para tu plataforma interna | Julián Cardozo" />
+<meta property="og:description" content="Cuándo conviene delegar en AWS la operación de Argo CD, ACK y kro: arquitectura de referencia fintech, comparación con controladores autogestionados, modelo de costos reproducible y piloto de 30 días." />
+<meta property="og:url" content="https://juliancardozo.github.io/en/blog/amazon-eks-capabilities-plataforma-interna-argo-cd-ack-kro/" />
+<meta property="og:image" content="https://juliancardozo.github.io/assets/img/og-cover.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Amazon EKS Capabilities: Argo CD, ACK y kro gestionados por AWS para tu plataforma interna | Julián Cardozo" />
+<meta name="twitter:description" content="Cuándo conviene delegar en AWS la operación de Argo CD, ACK y kro: arquitectura de referencia fintech, comparación con controladores autogestionados, modelo de costos reproducible y piloto de 30 días." />
+<meta name="twitter:image" content="https://juliancardozo.github.io/assets/img/og-cover.png" />
+<link rel="alternate" type="application/rss+xml" title="Blog de Julián Cardozo" href="/feed.xml" />
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/assets/css/main.css" />
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KJ49CP7L');</script>
+<!-- End Google Tag Manager -->
+<!-- OpenAI Ads Measurement Pixel -->
+<script>
+(function (w, d, s, u) {
+  if (w.oaiq) return;
+  var q = function () { q.q.push(arguments); };
+  q.q = [];
+  w.oaiq = q;
+  var js = d.createElement(s); js.async = true; js.src = u;
+  var f = d.getElementsByTagName(s)[0]; f.parentNode.insertBefore(js, f);
+})(window, document, "script", "https://bzrcdn.openai.com/sdk/oaiq.min.js");
+oaiq("init", { pixelId: "N3bjU59DcWbZMaWFgpKk4j" });
+oaiq("measure", "page_viewed", { type: "contents", contents: [{ id: location.pathname, name: document.title, content_type: "page" }] });
+</script>
+<!-- End OpenAI Ads Measurement Pixel -->
+<script>/* Habilita las animaciones de entrada solo si hay JS. Si main.js no llega a correr, todo se muestra igual. */
+if('IntersectionObserver' in window){document.documentElement.classList.add('js');window.__revealFallback=setTimeout(function(){document.documentElement.classList.remove('js')},2500)}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://juliancardozo.github.io/en/blog/amazon-eks-capabilities-plataforma-interna-argo-cd-ack-kro/#article","headline":"Amazon EKS Capabilities: ¿conviene delegar la operación de nuestra plataforma interna a AWS?","description":"Un análisis de Amazon EKS Capabilities, las versiones de Argo CD, ACK y kro que AWS opera fuera de los nodos del clúster, desde la perspectiva de quien lidera un equipo de plataforma: qué resuelve cada una, una arquitectura de referencia para una fintech, la comparación con los controladores autogestionados y con Terraform, un modelo de costos reproducible, indicadores de producto y un piloto de 30 días con criterios de decisión.","datePublished":"2026-12-26","dateModified":"2026-12-26","inLanguage":"en","url":"https://juliancardozo.github.io/en/blog/amazon-eks-capabilities-plataforma-interna-argo-cd-ack-kro/","mainEntityOfPage":"https://juliancardozo.github.io/en/blog/amazon-eks-capabilities-plataforma-interna-argo-cd-ack-kro/","articleSection":"Architecture and platform","keywords":"AWS, Kubernetes, Platform Engineering, FinOps","isPartOf":{"@type":"Blog","@id":"https://juliancardozo.github.io/en/blog/#blog"},"author":{"@id":"https://juliancardozo.github.io/#person","name":"Julián Cardozo","url":"https://juliancardozo.github.io"},"publisher":{"@id":"https://juliancardozo.github.io/#person","name":"Julián Cardozo","url":"https://juliancardozo.github.io"},"citation":"https://docs.aws.amazon.com/eks/latest/userguide/capabilities.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Julián Cardozo","item":"https://juliancardozo.github.io/en/"},{"@type":"ListItem","position":2,"name":"Technology and product blog","item":"https://juliancardozo.github.io/en/blog/"},{"@type":"ListItem","position":3,"name":"Amazon EKS Capabilities: ¿conviene delegar la operación de nuestra plataforma interna a AWS?","item":"https://juliancardozo.github.io/en/blog/amazon-eks-capabilities-plataforma-interna-argo-cd-ack-kro/"}]}]}</script>
+</head>
+<body class="page-article">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KJ49CP7L"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="shell site-header__inner">
+    <a class="site-header__brand" href="/en/">
+      <span class="site-header__mark" aria-hidden="true">JC</span>
+      <span class="site-header__name">Julián Cardozo</span>
+    </a>
+    <nav class="site-nav" aria-label="Site sections">
+      <ul>
+        <li><a href="/en/#fortalezas">Strengths</a></li><li><a href="/en/#recorrido">Career</a></li><li><a href="/en/portfolio/">Portfolio</a></li><li><a href="/en/blog/">Blog</a></li><li><a class="site-nav__github" href="https://github.com/juliancardozo" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a></li><li><a href="/en/#contacto" class="site-nav__cta">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="site-lang" href="/blog/amazon-eks-capabilities-plataforma-interna-argo-cd-ack-kro/" hreflang="es" lang="es" aria-label="Leer esta página en español">ES</a>
+  </div>
+</header>
+<main id="main">
+
+<article class="article">
+  <header class="shell article__head">
+    <a class="case__back" href="/en/blog/"><span aria-hidden="true">←</span> Back to the blog</a>
+    <p class="article__meta"><a class="cat-label" data-cat="arquitectura-plataforma" href="/en/blog/?categoria=arquitectura-plataforma#articulos">Architecture and platform</a><time datetime="2026-12-26">December 26, 2026</time><span>16 min de lectura</span></p>
+    <h1 class="article__title">Amazon EKS Capabilities: ¿conviene delegar la operación de nuestra plataforma interna a AWS?</h1>
+    <p class="article__lead">Un equipo de plataforma puede pasar buena parte de su tiempo actualizando Argo CD, ajustando réplicas de controladores y revisando por qué uno dejó de reconciliar, sin que los desarrolladores perciban ninguna mejora. El 30 de noviembre de 2025, AWS anunció la disponibilidad general de EKS Capabilities: versiones de Argo CD, AWS Controllers for Kubernetes (ACK) y kro que AWS opera fuera de los nodos del clúster. Un año después, la pregunta ya no es qué son, sino cuándo conviene usarlas. Este artículo parte de una tesis: la madurez de una plataforma no se mide por cuántas herramientas administra el equipo, sino por la autonomía, la seguridad y el valor económico que entrega a los desarrolladores. Desde ahí analizo las tres capacidades, propongo una arquitectura para una fintech ficticia, comparo alternativas, construyo un modelo de costos con precios oficiales y diseño un piloto de 30 días. Todo lo que se atribuye a AWS viene de su documentación, consultada el 26 de diciembre de 2026. Los supuestos, el caso fintech y las recomendaciones son propios y se señalan como tales.</p>
+  </header>
+  <div class="shell article__layout">
+    <aside class="article__aside">
+      <div><p>Pillar</p><a href="/en/topics/plataforma-arquitectura/" class="js-track-pillar-hub">Platform engineering and architecture <span aria-hidden="true">→</span></a></div>
+      <div><p>Context</p>
+      <span>Análisis de documentación oficial de AWS · consultada el 26 de diciembre de 2026</span>
+      <a href="https://docs.aws.amazon.com/eks/latest/userguide/capabilities.html" target="_blank" rel="noopener noreferrer">Amazon EKS User Guide: EKS Capabilities (AWS) <span aria-hidden="true">↗</span></a></div>
+    </aside>
+    <div class="article__content">
+      
+      <nav class="article__toc" aria-labelledby="article-toc-title">
+        <p id="article-toc-title">In this article</p>
+        <ol><li><a href="#el-problema-de-construir-una-plataforma-interna">El problema de construir una plataforma interna</a></li><li><a href="#las-tres-capacidades">Las tres capacidades</a></li><li><a href="#arquitectura-de-referencia-para-una-fintech">Arquitectura de referencia para una fintech</a></li><li><a href="#la-decision-arquitectonica">La decisión arquitectónica</a></li><li><a href="#finops-el-costo-real-de-la-plataforma">FinOps: el costo real de la plataforma</a></li><li><a href="#platform-engineering-como-producto">Platform Engineering como producto</a></li><li><a href="#plan-de-adopcion-un-piloto-de-30-dias">Plan de adopción: un piloto de 30 días</a></li><li><a href="#lo-que-aprendi-liderando-un-equipo-de-plataforma">Lo que aprendí liderando un equipo de plataforma</a></li><li><a href="#conclusion">Conclusión</a></li><li><a href="#referencias">Referencias</a></li></ol>
+      </nav>
+      
+        <section>
+          
+          <h2 id="el-problema-de-construir-una-plataforma-interna">El problema de construir una plataforma interna</h2>
+          <p>Una plataforma interna empieza con buenas intenciones y un par de herramientas. Con el tiempo suma un controlador de GitOps, otro para recursos de la nube, plantillas, políticas, un portal y paneles de observabilidad. Cada pieza tiene su ciclo de versiones, sus CVE, sus requisitos de alta disponibilidad y una o dos personas que saben repararla. La plataforma termina siendo un producto que hay que operar antes de poder mejorarlo.</p><p>Ese costo se ve en cuatro síntomas. La <strong>sobrecarga operativa</strong>: actualizaciones, parches y guardias para componentes que no diferencian al negocio. La <strong>fragmentación</strong>: cada equipo combina las herramientas de otra forma y no hay un camino común. La <strong>dependencia de especialistas</strong>: si la persona que conoce el controlador de ACK se va de vacaciones, nadie toca la configuración. Y la <strong>carga cognitiva</strong>: el desarrollador que solo quería una cola y un despliegue tiene que entender CRD, roles IAM y sincronización.</p><p>EKS Capabilities cambia dónde corren esos controladores. Según la documentación, se ejecutan en infraestructura de AWS separada del clúster, y AWS se ocupa del escalado, los parches y las actualizaciones. No consumen CPU ni memoria de los nodos y AWS instala y mantiene sus CRD. Los recursos siguen viviendo en la API de Kubernetes del clúster, de modo que se usan con <code>kubectl</code>, con Git y con las mismas herramientas de siempre.</p>
+          
+          
+          
+          <p>Hay datos operativos que conviene tener presentes desde el inicio. Cada capacidad es un recurso de AWS independiente, y se puede crear solo una de cada tipo por clúster. Funcionan con todas las versiones de Kubernetes que EKS soporta, en soporte estándar o extendido, y están disponibles en todas las regiones comerciales donde existe EKS, salvo GovCloud (US) y China. Desde el lanzamiento, AWS agregó la entrega de logs de los controladores mediante CloudWatch Vended Logs (junio de 2026), la configuración personalizada de Argo CD con health checks propios (agosto de 2026) y Argo CD Notifications (noviembre de 2026).</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="las-tres-capacidades">Las tres capacidades</h2>
+          <p>Las tres están pensadas para usarse juntas, pero son independientes. Se puede habilitar una sola, dos o las tres.</p>
+          
+          
+          
+          <h3>Argo CD: GitOps sin operar Argo CD</h3><p>Argo CD toma un repositorio Git, un registro Helm u OCI como fuente de verdad y reconcilia de forma continua el clúster con ese estado. Si alguien cambia un recurso a mano, lo detecta y lo corrige. Con la capacidad gestionada, una sola instancia despliega en varios clústeres, incluso privados o de otras cuentas, sin VPC peering: el acceso se concede con EKS Access Entries. Las diferencias con la versión upstream importan. Requiere AWS Identity Center para autenticarse, ofrece solo tres roles (admin, editor y viewer) y solo despliega en clústeres EKS. No admite Config Management Plugins, extensiones de UI ni otros proveedores de SSO, y el timeout de sincronización está fijo en 120 segundos.</p><h3>ACK: recursos de AWS como recursos de Kubernetes</h3><p>ACK traduce custom resources de Kubernetes en llamadas a las APIs de AWS. Un manifiesto <code>Queue</code> crea una cola SQS y ACK la mantiene alineada con lo declarado. La capacidad gestionada incluye todos los controladores que están disponibles de forma general upstream, pero no los que están en preview. Usa un rol IAM propio, el capability role, en lugar de IRSA, y agrega session tags a cada llamada para auditar por namespace. Dos detalles tienen consecuencias. La corrección de cambios hechos fuera de Kubernetes puede demorar hasta 10 horas, que es el período de resincronización. Y por defecto, borrar el recurso de Kubernetes borra el recurso en AWS.</p><h3>kro: APIs propias para los Golden Paths</h3><p>kro permite definir nuevas APIs de Kubernetes con un recurso llamado <code>ResourceGraphDefinition</code> (RGD). Una RGD compone recursos nativos y de ACK, ordena sus dependencias y pasa valores de uno a otro con expresiones CEL. Es la pieza que convierte un conjunto de buenas prácticas en un Golden Path: el desarrollador declara un <code>JavaService</code> y la plataforma decide cómo se traduce en Deployment, Service y cola. La capacidad usa los mismos controladores upstream y es compatible con ellos, y puede funcionar sin permisos IAM.</p><figure class="article__table">
+            <figcaption>Qué resuelve cada capacidad y cuándo se puede prescindir de ella (análisis propio)</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Qué resuelve cada capacidad y cuándo se puede prescindir de ella (análisis propio)"><table>
+              <thead><tr><th scope="col">Capacidad</th><th scope="col">Problema que resuelve</th><th scope="col">Se puede omitir si…</th></tr></thead>
+              <tbody><tr><th scope="row">Argo CD</th><td>Llevar lo que está en Git al clúster y mantenerlo así</td><td>Ya hay un GitOps maduro con plugins o SSO que la capacidad no admite</td></tr><tr><th scope="row">ACK</th><td>Pedir recursos de AWS con la misma API que la aplicación</td><td>Toda la infraestructura vive en Terraform y no se quiere autoservicio desde el clúster</td></tr><tr><th scope="row">kro</th><td>Ofrecer una API simple que encapsula los estándares</td><td>Los equipos ya consumen plantillas Helm estables y no hace falta componer recursos de AWS</td></tr></tbody>
+            </table></div>
+          </figure>
+          
+        </section>
+        <section>
+          
+          <h2 id="arquitectura-de-referencia-para-una-fintech">Arquitectura de referencia para una fintech</h2>
+          <p>El caso es hipotético. Una fintech tiene 10 equipos, 3 clústeres (desarrollo, staging y producción) y 50 microservicios, casi todos en Java con Spring Boot. Un equipo quiere publicar <code>conciliacion-api</code>, que necesita un Deployment, un Service, una cola SQS con su cola de mensajes fallidos y la configuración de observabilidad estándar. La plataforma ofrece todo eso como un único recurso.</p>
+          
+          
+          
+          <figure class="article__mermaid">
+            <figcaption>Del Git y el portal a los recursos de AWS (caso hipotético)</figcaption>
+            <pre class="mermaid" aria-label="El desarrollador crea el servicio desde el portal, que abre un pull request con un recurso JavaService. Argo CD, operado por AWS fuera del clúster, lo sincroniza en la API de Kubernetes. kro lo expande en Deployment, Service, configuración de observabilidad y dos recursos Queue. ACK, también operado por AWS, crea las colas SQS en la cuenta de la aplicación.">flowchart LR
+  DEV[&quot;Desarrollador&quot;] --&gt; PORTAL[&quot;Portal o IDP&lt;br/&gt;(Backstage)&quot;]
+  PORTAL --&gt;|pull request| GIT[&quot;Repositorio Git&lt;br/&gt;JavaService&quot;]
+  subgraph AWS_PLANE[&quot;Operado por AWS&quot;]
+    ARGO[&quot;Argo CD&quot;]
+    KRO[&quot;kro&quot;]
+    ACK[&quot;ACK&quot;]
+  end
+  subgraph CLUSTER[&quot;Clúster de aplicaciones&quot;]
+    INST[&quot;JavaService&lt;br/&gt;conciliacion-api&quot;]
+    DEP[&quot;Deployment y Service&quot;]
+    OBS[&quot;Configuración&lt;br/&gt;de observabilidad&quot;]
+    Q[&quot;Queue y Queue DLQ&lt;br/&gt;(recursos ACK)&quot;]
+  end
+  subgraph CUENTA[&quot;Cuenta de la app&quot;]
+    SQS[&quot;Amazon SQS&lt;br/&gt;cola y DLQ&quot;]
+  end
+  GIT --&gt; ARGO
+  ARGO --&gt;|sincroniza| INST
+  KRO --&gt;|expande| INST
+  INST --&gt; DEP
+  INST --&gt; OBS
+  INST --&gt; Q
+  ACK --&gt;|reconcilia| Q
+  Q -.-&gt;|API de AWS| SQS</pre>
+            <p class="architecture__description">El desarrollador crea el servicio desde el portal, que abre un pull request con un recurso JavaService. Argo CD, operado por AWS fuera del clúster, lo sincroniza en la API de Kubernetes. kro lo expande en Deployment, Service, configuración de observabilidad y dos recursos Queue. ACK, también operado por AWS, crea las colas SQS en la cuenta de la aplicación.</p>
+          </figure><p>La RGD siguiente es una versión reducida de lo que publicaría el equipo de plataforma. Los campos de los recursos de ACK deben verificarse contra la referencia de la API del controlador de SQS antes de usarla.</p><figure class="article__code">
+            <figcaption>platform/rgd/java-service.yaml: el Golden Path como API (ejemplo ilustrativo)</figcaption>
+            <pre tabindex="0"><code class="language-yaml">apiVersion: kro.run/v1alpha1
+kind: ResourceGraphDefinition
+metadata:
+  name: java-service
+spec:
+  schema:
+    apiVersion: v1alpha1
+    kind: JavaService
+    spec:
+      name: string
+      team: string
+      image: string
+      replicas: integer | default=2
+    status:
+      queueUrl: ${queue.status.queueURL}
+  resources:
+    - id: dlq
+      template:
+        apiVersion: sqs.services.k8s.aws/v1alpha1
+        kind: Queue
+        metadata:
+          name: ${schema.spec.name}-dlq
+        spec:
+          queueName: ${schema.spec.name}-dlq
+    - id: queue
+      template:
+        apiVersion: sqs.services.k8s.aws/v1alpha1
+        kind: Queue
+        metadata:
+          name: ${schema.spec.name}
+        spec:
+          queueName: ${schema.spec.name}
+          redrivePolicy: '{&quot;deadLetterTargetArn&quot;:&quot;${dlq.status.ackResourceMetadata.arn}&quot;,&quot;maxReceiveCount&quot;:&quot;5&quot;}'
+    - id: deployment
+      template:
+        apiVersion: apps/v1
+        kind: Deployment
+        metadata:
+          name: ${schema.spec.name}
+          labels: { app: ${schema.spec.name}, team: ${schema.spec.team} }
+        spec:
+          replicas: ${schema.spec.replicas}
+          selector: { matchLabels: { app: ${schema.spec.name} } }
+          template:
+            metadata:
+              labels: { app: ${schema.spec.name}, team: ${schema.spec.team} }
+            spec:
+              containers:
+                - name: app
+                  image: ${schema.spec.image}
+                  env:
+                    - { name: QUEUE_URL, value: ${queue.status.queueURL} }
+                    - { name: OTEL_SERVICE_NAME, value: ${schema.spec.name} }
+                    - { name: OTEL_EXPORTER_OTLP_ENDPOINT, value: &quot;http://otel-collector.observability:4317&quot; }
+                  readinessProbe:
+                    httpGet: { path: /actuator/health/readiness, port: 8080 }
+    - id: service
+      template:
+        apiVersion: v1
+        kind: Service
+        metadata:
+          name: ${schema.spec.name}
+        spec:
+          selector: { app: ${schema.spec.name} }
+          ports: [{ port: 80, targetPort: 8080 }]</code></pre>
+          </figure><figure class="article__code">
+            <figcaption>apps/conciliacion-api/prod.yaml: lo único que escribe el equipo</figcaption>
+            <pre tabindex="0"><code class="language-yaml">apiVersion: kro.run/v1alpha1
+kind: JavaService
+metadata:
+  name: conciliacion-api
+  namespace: team-conciliacion
+spec:
+  name: conciliacion-api
+  team: conciliacion
+  image: 111122223333.dkr.ecr.us-east-1.amazonaws.com/conciliacion-api:1.8.2
+  replicas: 3</code></pre>
+          </figure><p>El rol IAM de la aplicación y su asociación con la ServiceAccount, por ejemplo con EKS Pod Identity, se pueden sumar a la misma RGD. Quedan fuera del ejemplo para no alargarlo.</p><h3>Dónde entra Backstage</h3><p>EKS Capabilities no es una Internal Developer Platform. No tiene catálogo de servicios, documentación, scorecards ni flujos de alta. Es el motor que ejecuta lo que el portal pide. El patrón que propongo es que Backstage, o el IDP que ya exista, genere el pull request con el <code>JavaService</code> y muestre el estado que Argo CD y kro reportan. Así la interfaz puede cambiar sin tocar el motor, y el motor puede cambiar sin rehacer la experiencia. En <a href="/blog/internal-developer-platform-ai-native-agentes/">Internal Developer Platform AI-native</a> analizo qué capas suma un IDP completo.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="la-decision-arquitectonica">La decisión arquitectónica</h2>
+          <p>La decisión no es adoptar o rechazar, sino qué operar y qué delegar. Hay tres alternativas razonables.</p>
+          
+          
+          
+          <figure class="article__table">
+            <figcaption>Tres alternativas para operar los controladores de la plataforma (análisis propio sobre la documentación de AWS)</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Tres alternativas para operar los controladores de la plataforma (análisis propio sobre la documentación de AWS)"><table>
+              <thead><tr><th scope="col">Criterio</th><th scope="col">Autogestionado</th><th scope="col">EKS Capabilities</th><th scope="col">Híbrido</th></tr></thead>
+              <tbody><tr><th scope="row">Operación de controladores</th><td>Del equipo: versiones, HA, parches</td><td>De AWS</td><td>AWS para lo estándar, el equipo para lo especial</td></tr><tr><th scope="row">Personalización</th><td>Total: plugins, imágenes propias, cualquier SSO</td><td>Acotada: sin CMP ni extensiones de UI, solo Identity Center</td><td>Total donde hace falta</td></tr><tr><th scope="row">Capacidad de los nodos</th><td>Los controladores consumen CPU, memoria e IP</td><td>No consume nodos</td><td>Intermedio</td></tr><tr><th scope="row">Costo directo de AWS</th><td>Solo cómputo</td><td>Cargo por hora y por recurso gestionado</td><td>Mixto</td></tr><tr><th scope="row">Dependencia del proveedor</th><td>Baja</td><td>Media: los manifiestos son upstream; Identity Center, roles y etiquetas no</td><td>Media</td></tr><tr><th scope="row">Riesgo principal</th><td>Deuda de actualizaciones</td><td>Funciones que no están disponibles</td><td>Dos controladores sobre el mismo recurso</td></tr></tbody>
+            </table></div>
+          </figure><h3>Terraform frente a ACK</h3><p>No compiten en todo. Terraform guarda su estado en un archivo y aplica cambios cuando alguien corre <code>plan</code> y <code>apply</code>: reconcilia por evento. ACK guarda el estado deseado en la API de Kubernetes y reconcilia de forma continua. Terraform es mejor para la base de la cuenta y el clúster (VPC, el propio EKS, Identity Center, el capability role), que cambia poco y necesita revisión cuidadosa. ACK es mejor para recursos con el ciclo de vida de la aplicación, como colas, buckets y tópicos, que conviene ofrecer como autoservicio. ACK puede adoptar recursos existentes con la anotación <code>adopt-or-create</code> y también ofrece recursos de solo lectura, lo que permite migrar de a uno.</p><p class="article__note"><span>Un recurso, un dueño</span>Si Terraform y ACK administran la misma cola, cada uno revierte los cambios del otro. Lo mismo pasa si un controlador de ACK autogestionado y la capacidad corren a la vez sobre el mismo servicio. AWS recomienda listar en <code>disabledServices</code> lo que todavía se autogestiona y migrar servicio por servicio, apagando primero el controlador propio. Propongo además etiquetar cada recurso con su herramienta dueña y verificarlo en el pipeline.</p><p><strong>Permisos y aislamiento.</strong> IAM define qué puede hacer la capacidad en AWS y el RBAC de Kubernetes define quién puede crear cada recurso. En producción, AWS recomienda usar <code>IAMRoleSelector</code> para que cada namespace use un rol distinto y un equipo no pueda usar los permisos de otro. En Argo CD, los AppProjects con <code>sourceNamespaces</code> cumplen esa función. <strong>Auditoría.</strong> Git registra quién pidió el cambio y CloudTrail registra las llamadas de ACK, con session tags que identifican namespace y capacidad. <strong>Dependencia.</strong> Los manifiestos de Argo CD, ACK y kro son upstream y se pueden llevar a una instalación propia. Lo que no se lleva es la integración con Identity Center, el capability role y las etiquetas <code>eks:</code>.</p><p class="article__note"><span>Revertir Git no recupera datos</span>GitOps restaura el estado declarado, no el contenido. Si un pull request borra la cola de un servicio, ACK borra la cola en AWS con sus mensajes, porque esa es la política por defecto. Revertir el commit crea una cola nueva y vacía. Lo mismo ocurre con una instancia de kro: al borrarla se borran sus recursos hijos. Para lo que guarda datos hacen falta la anotación <code>deletion-policy: retain</code>, protección contra borrado, copias de seguridad y una revisión explícita de los pull requests que eliminan recursos.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="finops-el-costo-real-de-la-plataforma">FinOps: el costo real de la plataforma</h2>
+          <p>Los cargos de EKS Capabilities tienen dos componentes que se facturan por hora: una tarifa base por capacidad habilitada y un cargo por cada recurso que gestiona. Son adicionales al costo del clúster, del cómputo y de los servicios que se aprovisionan. Si ACK crea una cola SQS, el cargo de ACK es por gestionarla; la cola se paga aparte, con el precio de SQS. El modelo siguiente usa los precios del ejemplo oficial para US East (N. Virginia), consultados el 26 de diciembre de 2026, y un mes de 730 horas.</p>
+          
+          
+          
+          <figure class="article__table">
+            <figcaption>Supuestos del modelo (fintech ficticia; todos reemplazables)</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Supuestos del modelo (fintech ficticia; todos reemplazables)"><table>
+              <thead><tr><th scope="col">Supuesto</th><th scope="col">Valor</th><th scope="col">Origen</th></tr></thead>
+              <tbody><tr><th scope="row">Clústeres con las tres capacidades</th><td>3 (desarrollo, staging, producción)</td><td>Caso hipotético</td></tr><tr><th scope="row">Aplicaciones de Argo CD</th><td>180: 50 servicios × 3 entornos + 10 de plataforma por clúster</td><td>AWS cuenta cada aplicación por clúster de destino</td></tr><tr><th scope="row">Recursos ACK</th><td>480: 3 por servicio y entorno (cola, DLQ, rol) + 30 compartidos</td><td>Caso hipotético</td></tr><tr><th scope="row">Instancias kro</th><td>150: un <code>JavaService</code> por servicio y entorno</td><td>Caso hipotético</td></tr><tr><th scope="row">Precio de referencia de EC2</th><td>USD 0,172 por hora (m5a.xlarge, 4 vCPU, 16 GiB)</td><td>Ejemplo 4 de la página de precios de EKS, en US West (Oregon)</td></tr><tr><th scope="row">Consumo de los controladores autogestionados</th><td>2 vCPU y 8 GiB por clúster en alta disponibilidad, media m5a.xlarge</td><td>Supuesto a medir en el piloto</td></tr><tr><th scope="row">Costo cargado de una hora de ingeniería</th><td>USD 50</td><td>Supuesto; reemplazar por el propio</td></tr></tbody>
+            </table></div>
+          </figure><figure class="article__table">
+            <figcaption>Costo mensual de EKS Capabilities (US East, N. Virginia, 730 horas)</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Costo mensual de EKS Capabilities (US East, N. Virginia, 730 horas)"><table>
+              <thead><tr><th scope="col">Componente</th><th scope="col">Cálculo</th><th scope="col">USD por mes</th></tr></thead>
+              <tbody><tr><th scope="row">Argo CD, tarifa base</th><td>3 × 0,03 × 730</td><td>65,70</td></tr><tr><th scope="row">Argo CD, aplicaciones</th><td>180 × 0,0015 × 730</td><td>197,10</td></tr><tr><th scope="row">ACK, tarifa base</th><td>3 × 0,005 × 730</td><td>10,95</td></tr><tr><th scope="row">ACK, recursos</th><td>480 × 0,00005 × 730</td><td>17,52</td></tr><tr><th scope="row">kro, tarifa base</th><td>3 × 0,005 × 730</td><td>10,95</td></tr><tr><th scope="row">kro, instancias</th><td>150 × 0,00005 × 730</td><td>5,48</td></tr><tr><th scope="row"><strong>Total</strong></th><td></td><td><strong>307,70</strong></td></tr></tbody>
+            </table></div>
+          </figure><p>El resultado equivale a unos <strong>USD 6,15 por microservicio y por mes</strong>, con sus tres entornos. El 64% corresponde a las aplicaciones de Argo CD, de modo que la variable que más pesa es cuántas aplicaciones genera cada servicio, no cuántos recursos de AWS crea.</p><h3>Comparación con la alternativa autogestionada</h3><p>Con los supuestos anteriores, los controladores propios ocupan media instancia por clúster: 3 × 0,5 × 0,172 × 730 = USD 188,34 por mes. La diferencia de caja es USD 119,36 por mes a favor de la opción autogestionada. Esa diferencia se compensa si la capacidad gestionada libera 2,4 horas de operación al mes, con una hora a USD 50. Si los controladores propios aprovechan capacidad ociosa que de todos modos se paga, no hay ahorro de nodos y el punto de equilibrio sube a 6,2 horas por mes.</p><figure class="article__table">
+            <figcaption>Análisis de sensibilidad (mismo modelo, una variable por fila)</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Análisis de sensibilidad (mismo modelo, una variable por fila)"><table>
+              <thead><tr><th scope="col">Escenario</th><th scope="col">USD por mes</th><th scope="col">Comentario</th></tr></thead>
+              <tbody><tr><th scope="row">Base</th><td>307,70</td><td>50 servicios, 3 clústeres</td></tr><tr><th scope="row">Una sola instancia de Argo CD (hub)</th><td>263,90</td><td>Baja la tarifa base; las aplicaciones se cuentan igual por destino</td></tr><tr><th scope="row">100 servicios</th><td>493,85</td><td>Crece casi lineal por las aplicaciones de Argo CD</td></tr><tr><th scope="row">100 entornos efímeros de revisión</th><td>417,19</td><td>Cada ApplicationSet generado cuenta como aplicación</td></tr><tr><th scope="row">6 recursos ACK por servicio</th><td>324,12</td><td>Los recursos de ACK pesan poco en el total</td></tr><tr><th scope="row">Hora de ingeniería a USD 30 u 80</th><td>307,70</td><td>El equilibrio pasa a 4,0 o 1,5 horas por mes</td></tr></tbody>
+            </table></div>
+          </figure><p class="article__note"><span>Tiempo liberado no es ahorro de caja</span>Las horas que deja de consumir la operación solo se convierten en dinero si se reasignan a trabajo con valor medible o evitan una contratación. Y la media instancia por clúster solo se ahorra si el autoescalado de nodos realmente consolida esa capacidad, como explica el análisis del <a href="/blog/eks-optimizacion-costos-computo-karpenter/">costo de cómputo en EKS</a>. El modelo no demuestra un ahorro; muestra qué habría que observar para que exista.</p><p>Para seguir el costo en el tiempo, la documentación indica que los cargos de las capacidades se pueden ver por separado en Cost Explorer y en los Cost and Usage Reports, y que las capacidades se pueden etiquetar. Es el mismo principio que describe <a href="/blog/finops-usage-optimization-optimizar-uso/">FinOps Usage Optimization</a>: primero entender qué se consume y quién lo consume, y después discutir el precio.</p>
+          
+        </section>
+        <section>
+          
+          <h2 id="platform-engineering-como-producto">Platform Engineering como producto</h2>
+          <p>Delegar la operación no resuelve la parte difícil, que es decidir qué ofrecer y cómo saber si sirve. Esa parte sigue siendo del equipo de plataforma, y conviene tratarla como un producto.</p>
+          
+          
+          
+          <ul class="article__list"><li><strong>Ownership.</strong> Cada RGD tiene un dueño, una versión y un canal de soporte. Los equipos de producto son dueños de sus instancias, no de la RGD.</li><li><strong>Roadmap y feedback.</strong> El backlog se alimenta de entrevistas, del registro de pedidos manuales y de las fricciones medidas. En <a href="/blog/developer-experience-ia-friccion-plataforma/">Developer Experience con IA</a> describo cómo detectar esa fricción.</li><li><strong>Catálogo y autoservicio.</strong> Pocas APIs bien documentadas, como <code>JavaService</code> y <code>AsyncWorker</code>, en lugar de una plantilla por caso.</li><li><strong>Seguridad por defecto.</strong> Valores fijos en la RGD (cifrado, etiquetas, límites) y políticas de admisión que rechacen recursos de ACK creados fuera del Golden Path.</li><li><strong>Costos por defecto.</strong> Etiquetas de equipo y servicio obligatorias, retención de mensajes acotada y un presupuesto por equipo que se revisa todos los meses.</li></ul><figure class="article__table">
+            <figcaption>Indicadores de la plataforma (propuesta propia)</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Indicadores de la plataforma (propuesta propia)"><table>
+              <thead><tr><th scope="col">Indicador</th><th scope="col">Cómo se mide</th><th scope="col">Señal de mejora</th></tr></thead>
+              <tbody><tr><th scope="row">Tiempo para aprovisionar un servicio</th><td>Desde el pedido hasta el primer despliegue sano en desarrollo</td><td>De días a minutos</td></tr><tr><th scope="row">Adopción del Golden Path</th><td>Servicios creados con una RGD sobre el total de servicios nuevos</td><td>Crece sin obligar</td></tr><tr><th scope="row">Lead time de cambios</th><td>Del merge al despliegue en producción</td><td>Baja o se mantiene</td></tr><tr><th scope="row">Fallos de despliegue</th><td>Despliegues que requieren rollback o corrección</td><td>Baja</td></tr><tr><th scope="row">Horas operativas de plataforma</th><td>Horas registradas en actualizaciones, incidentes y soporte de controladores</td><td>Baja y se reasigna</td></tr><tr><th scope="row">Costo por workload</th><td>Costo asignado por etiquetas, incluidos los cargos de las capacidades</td><td>Visible y estable</td></tr></tbody>
+            </table></div>
+          </figure>
+          
+        </section>
+        <section>
+          
+          <h2 id="plan-de-adopcion-un-piloto-de-30-dias">Plan de adopción: un piloto de 30 días</h2>
+          <p>El piloto busca evidencia para decidir, no una migración. Se hace en desarrollo y staging, con un servicio no crítico, sin tocar producción.</p>
+          
+          
+          
+          <ol class="article__list"><li><strong>Días 1 a 5, línea de base.</strong> Medir horas de operación de los controladores actuales en los últimos tres meses, consumo de los nodos, tiempo para aprovisionar un servicio y costos. Sin línea de base, el piloto no puede compararse con nada.</li><li><strong>Días 6 a 10, selección y diseño.</strong> Elegir un servicio sin datos críticos, con una cola y despliegue frecuente. Crear el capability role con mínimo privilegio, configurar Identity Center y escribir la RGD.</li><li><strong>Días 11 a 20, implementación.</strong> Habilitar las capacidades en desarrollo y staging. Si ya hay controladores propios, usar <code>disabledServices</code> y migrar uno por vez. Desplegar el servicio desde el portal o desde un pull request.</li><li><strong>Días 21 a 25, pruebas de fallo.</strong> Cambiar a mano la cola y medir cuánto tarda la corrección. Borrar y restaurar un recurso para confirmar la política de borrado. Intentar desde otro namespace un recurso sin permiso. Revisar logs en CloudWatch y eventos en CloudTrail.</li><li><strong>Días 26 a 30, evaluación.</strong> Comparar contra la línea de base, revisar el costo en Cost Explorer y decidir con los criterios de la tabla siguiente.</li></ol><figure class="article__table">
+            <figcaption>Criterios de decisión al cierre del piloto (propuesta propia)</figcaption>
+            <div class="article__table-scroll" tabindex="0" role="region" aria-label="Criterios de decisión al cierre del piloto (propuesta propia)"><table>
+              <thead><tr><th scope="col">Decisión</th><th scope="col">Cuándo</th></tr></thead>
+              <tbody><tr><th scope="row">Adoptar</th><td>Ninguna función imprescindible falta, las pruebas de seguridad y de fallo pasan, y las horas liberadas superan el punto de equilibrio con margen</td></tr><tr><th scope="row">Modelo híbrido</th><td>Argo CD gestionado no cubre un requisito (un plugin, un SSO), pero ACK y kro sí aportan; o hay controladores en preview que se siguen necesitando</td></tr><tr><th scope="row">Descartar</th><td>Identity Center no es viable en la organización, la corrección de drift no cumple los requisitos o el costo no se compensa con horas reales</td></tr></tbody>
+            </table></div>
+          </figure><figure class="article__code">
+            <figcaption>docs/adr/0042-eks-capabilities.md: ADR breve (borrador)</figcaption>
+            <pre tabindex="0"><code class="language-markdown"># ADR 0042: Uso de EKS Capabilities para GitOps y recursos de aplicación
+
+Estado: propuesto (piloto de 30 días)
+
+## Contexto
+La operación de Argo CD y de los controladores de ACK consume horas del equipo
+de plataforma y no diferencia al negocio. Los equipos piden colas y despliegues
+con tickets manuales.
+
+## Decisión
+Pilotear las capacidades de Argo CD, ACK y kro en desarrollo y staging con un
+servicio no crítico. Terraform sigue a cargo de la base: cuenta, red, clúster,
+Identity Center y capability roles. ACK solo administra recursos con el ciclo
+de vida de la aplicación. Cada recurso tiene una única herramienta dueña.
+
+## Consecuencias
+- Se paga un cargo por hora y por recurso gestionado (modelo: USD 307,70/mes).
+- Se aceptan las limitaciones de Argo CD gestionado (sin CMP, solo Identity Center).
+- Los recursos con datos usan deletion-policy retain y copias de seguridad.
+- Se revisa la decisión con los indicadores del piloto al día 30.</code></pre>
+          </figure>
+          
+        </section>
+        <section>
+          
+          <h2 id="lo-que-aprendi-liderando-un-equipo-de-plataforma">Lo que aprendí liderando un equipo de plataforma</h2>
+          <p>En itti lidero un equipo de plataforma de 10 personas organizadas en tres equipos, y trabajamos todos los días con Cloud, Arquitectura, SRE y Seguridad. Entre enero y julio de 2026, un programa del que formamos parte contribuyó a reducir un 48% el gasto de AWS de producción. Fue un logro colectivo de varias áreas y de otra iniciativa: no tuvo relación con EKS Capabilities, y este artículo no describe una implementación propia en producción. Lo menciono por lo que enseñó sobre cómo decidir: los ahorros grandes aparecieron cuando cada costo tuvo un dueño y una métrica, no cuando se agregó una herramienta.</p><p>Con EKS Capabilities aplicaría el mismo criterio. Delegar la operación de Argo CD, ACK y kro puede ser una buena decisión, pero solo si el tiempo liberado se dedica a lo que los desarrolladores perciben: APIs más simples, menos esperas y menos incidentes. Si el equipo de plataforma usa ese tiempo para sumar herramientas, el problema vuelve con otro nombre.</p>
+          
+          
+          
+          
+          
+        </section>
+        <section>
+          
+          <h2 id="conclusion">Conclusión</h2>
+          <p>EKS Capabilities resuelve un problema concreto: operar controladores que casi todas las plataformas sobre EKS necesitan y que pocas veces diferencian al negocio. A cambio, impone límites claros, como Identity Center obligatorio para Argo CD, la falta de plugins y la ausencia de controladores en preview. También suma un costo que en el caso analizado ronda los USD 6 por microservicio y por mes. Para la mayoría de los equipos, la pregunta útil no es si AWS opera mejor Argo CD, sino si el equipo de plataforma prefiere dedicar esas horas a operarlo o a diseñar mejores Golden Paths. Un piloto de 30 días con línea de base alcanza para responderla con datos.</p>
+          
+          
+          
+          
+          
+        </section>
+        <section>
+          
+          <h2 id="referencias">Referencias</h2>
+          
+          
+          
+          
+          <ul class="article__list"><li>AWS. <a href="https://aws.amazon.com/about-aws/whats-new/2025/11/amazon-eks-capabilities/" target="_blank" rel="noopener noreferrer">Announcing Amazon EKS Capabilities</a>. What’s New, 30 de noviembre de 2025.</li><li>AWS. <a href="https://docs.aws.amazon.com/eks/latest/userguide/capabilities.html" target="_blank" rel="noopener noreferrer">EKS Capabilities</a>, <a href="https://docs.aws.amazon.com/eks/latest/userguide/capabilities-considerations.html" target="_blank" rel="noopener noreferrer">EKS Capabilities considerations</a> y <a href="https://docs.aws.amazon.com/eks/latest/userguide/capabilities-security.html" target="_blank" rel="noopener noreferrer">Security considerations for EKS Capabilities</a>. Amazon EKS User Guide. Consultadas el 26 de diciembre de 2026.</li><li>AWS. <a href="https://docs.aws.amazon.com/eks/latest/userguide/argocd.html" target="_blank" rel="noopener noreferrer">Continuous Deployment with Argo CD</a> y <a href="https://docs.aws.amazon.com/eks/latest/userguide/argocd-comparison.html" target="_blank" rel="noopener noreferrer">Comparing EKS Capability for Argo CD to self-managed Argo CD</a>. Consultadas el 26 de diciembre de 2026.</li><li>AWS. <a href="https://docs.aws.amazon.com/eks/latest/userguide/ack.html" target="_blank" rel="noopener noreferrer">Deploy AWS resources from Kubernetes with ACK</a>, <a href="https://docs.aws.amazon.com/eks/latest/userguide/ack-considerations.html" target="_blank" rel="noopener noreferrer">ACK considerations for EKS</a> y <a href="https://docs.aws.amazon.com/eks/latest/userguide/ack-comparison.html" target="_blank" rel="noopener noreferrer">Comparing EKS Capability for ACK to self-managed ACK</a>. Consultadas el 26 de diciembre de 2026.</li><li>AWS. <a href="https://docs.aws.amazon.com/eks/latest/userguide/kro.html" target="_blank" rel="noopener noreferrer">Resource Composition with kro</a> y <a href="https://docs.aws.amazon.com/eks/latest/userguide/kro-comparison.html" target="_blank" rel="noopener noreferrer">Comparing EKS Capability for kro to self-managed kro</a>. Consultadas el 26 de diciembre de 2026.</li><li>AWS. <a href="https://aws.amazon.com/eks/pricing/" target="_blank" rel="noopener noreferrer">Amazon EKS pricing</a>. Consultada el 26 de diciembre de 2026.</li><li>AWS. What’s New: <a href="https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-eks-capabilities-logging/" target="_blank" rel="noopener noreferrer">CloudWatch Vended Logs para EKS Capabilities</a> (junio de 2026), <a href="https://aws.amazon.com/about-aws/whats-new/2026/08/amazon-eks-argo-cd-configuration/" target="_blank" rel="noopener noreferrer">configuración personalizada de Argo CD</a> (agosto de 2026) y <a href="https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-eks-argo-cd-notifications/" target="_blank" rel="noopener noreferrer">Argo CD Notifications</a> (noviembre de 2026).</li></ul>
+          
+        </section>
+      
+      <p class="article__takeaway">En síntesis: EKS Capabilities traslada a AWS la operación de Argo CD, ACK y kro, a cambio de límites de personalización y de un cargo por hora y por recurso que, en una fintech de 50 servicios, ronda los USD 300 por mes. Conviene cuando las horas que libera superan ese costo y se reinvierten en Golden Paths. Para decidirlo alcanza un piloto de 30 días con línea de base, un único dueño por recurso y protección explícita para todo lo que guarda datos.</p>
+      
+      <aside class="article__linkedin" aria-labelledby="article-linkedin-title">
+      <svg class="article__linkedin-icon" aria-hidden="true" viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+      <div>
+        <p class="article__conversation-label">Let's connect on LinkedIn</p>
+        <h2 id="article-linkedin-title">Found this useful? Connect with me on LinkedIn</h2>
+        <p>I share every new article there, along with short notes on architecture, applied AI and engineering leadership, and the conversations they spark.</p>
+        <a class="btn btn--primary js-track-linkedin" href="https://www.linkedin.com/in/juliancardozoviggiano/" target="_blank" rel="noopener noreferrer">Follow me on LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </aside>
+      <aside class="article__conversation">
+      <p class="article__conversation-label">Let's keep the conversation going</p>
+      <h2>Working on a similar challenge? I'd like to learn the context and compare experiences.</h2>
+      <p>If this topic relates to your product, team or research, write to me. I reply personally and with no sales pitch.</p>
+      <a class="btn btn--primary js-track-conversation" href="mailto:julian.cardozo.viggiano@gmail.com?subject=Conversation%20about%3A%20Amazon%20EKS%20Capabilities%3A%20%C2%BFconviene%20delegar%20la%20operaci%C3%B3n%20de%20nuestra%20plataforma%20interna%20a%20AWS%3F&amp;body=Working%20on%20a%20similar%20challenge%3F%20I'd%20like%20to%20learn%20the%20context%20and%20compare%20experiences.%0A%0AI%20came%20from%20the%20article%3A%20Amazon%20EKS%20Capabilities%3A%20%C2%BFconviene%20delegar%20la%20operaci%C3%B3n%20de%20nuestra%20plataforma%20interna%20a%20AWS%3F%0Ahttps%3A%2F%2Fjuliancardozo.github.io%2Fen%2Fblog%2Famazon-eks-capabilities-plataforma-interna-argo-cd-ack-kro%2F">Write to me about this</a>
+    </aside>
+    </div>
+  </div>
+  <section class="shell article__related" aria-labelledby="related-articles-title">
+    <p class="section__eyebrow">Keep reading</p>
+    <h2 id="related-articles-title">Related articles</h2>
+    <ul>
+      <li data-cat="arquitectura-plataforma"><a href="/en/blog/eks-optimizacion-costos-computo-karpenter/" class="js-track-related-article">
+        <span class="cat-label" data-cat="arquitectura-plataforma">Architecture and platform</span>
+        <strong>Costo de cómputo en Amazon EKS: qué optimizar primero y quién decide cada palanca</strong>
+        <small>Un recorrido por las prácticas que recomienda AWS para reducir el costo de cómputo en EKS, en el orden en que conviene aplicarlas: dimensionar las cargas, eliminar la capacidad que nadie usa y elegir cómo pagar la que queda. Incluye ejemplos de configuración corregidos para Karpenter v1 y una propuesta de responsables y métricas.</small>
+      </a></li><li data-cat="arquitectura-plataforma"><a href="/en/blog/finops-usage-optimization-optimizar-uso/" class="js-track-related-article">
+        <span class="cat-label" data-cat="arquitectura-plataforma">Architecture and platform</span>
+        <strong>FinOps Usage Optimization: reducir lo que se consume antes de negociar lo que se paga</strong>
+        <small>Un análisis de la capacidad Usage Optimization del FinOps Framework: por qué el consumo y la tarifa son palancas distintas, qué prácticas incluye, cómo se reparten las responsabilidades entre ingeniería, producto, finanzas y liderazgo, qué distingue cada nivel de madurez y cómo se aplica a cargas de IA.</small>
+      </a></li><li data-cat="liderazgo-producto"><a href="/en/blog/developer-experience-ia-friccion-plataforma/" class="js-track-related-article">
+        <span class="cat-label" data-cat="liderazgo-producto">Leadership and product</span>
+        <strong>Escribimos código más rápido. ¿Desarrollamos mejor software? DevEx, IA y Platform Engineering</strong>
+        <small>El State of Developer Experience 2026 de Atlassian muestra una brecha entre velocidad y fricción. Qué dicen los datos, qué no dicen, y cómo una plataforma interna gestionada como producto, ahora también para agentes, puede cerrarla. Con las novedades de noviembre de 2026.</small>
+      </a></li>
+    </ul>
+    <p class="article__related-more">
+      <a href="/en/blog/?categoria=arquitectura-plataforma#articulos" class="js-track-related-category">More in Architecture and platform <span aria-hidden="true">→</span></a>
+      <a href="/en/topics/plataforma-arquitectura/" class="js-track-pillar-hub">Reading path: Platform engineering and architecture <span aria-hidden="true">→</span></a>
+    </p>
+  </section>
+</article><script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs';
+  const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  mermaid.initialize({ startOnLoad: true, theme: dark ? 'dark' : 'neutral', securityLevel: 'strict', fontFamily: 'Helvetica, Arial, sans-serif', themeVariables: dark ? { fontSize: '15px', edgeLabelBackground: '#161a1f', textColor: '#e9eaed' } : { fontSize: '15px' }, flowchart: { padding: 16 } });
+</script>
+</main>
+<footer class="site-footer">
+  <div class="shell site-footer__inner">
+    <p class="site-footer__name">Julián Cardozo · 2026</p>
+    <p class="site-footer__note">Static site with no frameworks or dependencies: HTML, CSS and a homemade Node generator.</p>
+    <ul class="site-footer__links">
+      <li><a href="/en/portfolio/">Portfolio</a></li>
+      <li><a href="/en/newsletter/">Newsletter</a></li>
+      <li><a href="/en/privacy/">Privacy</a></li>
+      <li><a href="https://github.com/juliancardozo" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li><a class="js-track-linkedin" href="https://www.linkedin.com/in/juliancardozoviggiano/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="mailto:julian.cardozo.viggiano@gmail.com">Email</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>
