@@ -14,6 +14,7 @@ export const pillars = [
       '¿Qué controles necesita cada tarea según su riesgo, y en qué decisiones no se delega?',
     ],
     articleSlugs: [
+      'anthropic-engineering-agentes-guia-lectura-20-articulos',
       'guia-estudio-productos-ia-agentes-rag-evals-llmops',
       'starter-kit-entorno-ia-comprender-disenar',
       'starter-kit-entorno-ia-parte-2-modelo-operativo',
