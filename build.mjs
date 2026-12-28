@@ -248,10 +248,10 @@ const build = async () => {
       .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
     const lab = projects.filter((p) => !p.featured);
 
-    const page = async (kind, slug, options, priority) => {
+    const page = async (kind, slug, options, priority, lastmod = '') => {
       const pagePath = href(t, kind, slug);
       written.push(await write(fileFor(pagePath), layout({ t, path: pagePath, alternates: alternatesFor(kind, slug), ...options })));
-      urls.push({ kind, slug, code, priority });
+      urls.push({ kind, slug, code, priority, lastmod });
       return pagePath;
     };
 
@@ -273,6 +273,7 @@ const build = async () => {
       jsonLd: portfolioJsonLd([...featured, ...lab], t, `${site.baseUrl}${href(t, 'portfolio')}`),
     }, '0.9');
 
+    const latest = (dates) => dates.reduce((max, date) => (date > max ? date : max), '');
     const blogPath = href(t, 'blog');
     await page('blog', '', {
       title: `${t.pages.blogTitle} | ${site.author}`,
@@ -292,7 +293,7 @@ const build = async () => {
           .slice(0, 10)
           .map((article) => ({ '@type': 'BlogPosting', headline: article.title, datePublished: article.date, url: `${site.baseUrl}${href(t, 'blog', article.slug)}` })),
       },
-    }, '0.8');
+    }, '0.8', latest(articles.map((article) => article.updated || article.date)));
 
     await page('privacy', '', {
       title: `${t.pages.privacyTitle} | ${site.author}`,
@@ -316,7 +317,7 @@ const build = async () => {
         projectsBySlug: projectBySlug,
       }),
       jsonLd: newsletterJsonLd(newsletter, t, `${site.baseUrl}${href(t, 'newsletter')}`),
-    }, '0.78');
+    }, '0.78', latest(issues.map((issue) => issue.date)));
 
     for (const issue of issues) {
       const relatedArticle = articles.find((article) => article.slug === issue.articleSlug) || null;
@@ -328,7 +329,7 @@ const build = async () => {
         content: newsletterIssuePage({ t, issue, relatedArticle, relatedProject }),
         jsonLd: newsletterIssueJsonLd(newsletter, issue, t, `${site.baseUrl}${href(t, 'newsletter', issue.slug)}`),
         ogType: 'article',
-      }, '0.68');
+      }, '0.68', issue.date);
     }
 
     for (const pillar of pillars) {
@@ -361,7 +362,7 @@ const build = async () => {
         content: articlePage({ t, article, relatedProject, relatedArticles, pillar: articlePillar, articles, category: categories.find((c) => c.slug === article.categorySlug) }),
         jsonLd: articleJsonLd(article, t, `${site.baseUrl}${href(t, 'blog', article.slug)}`),
         ogType: 'article',
-      }, '0.7');
+      }, '0.7', article.updated || article.date);
 
       // Slugs anteriores: la ruta vieja redirige a la nueva y queda fuera del sitemap.
       for (const oldSlug of article.previousSlugs || []) {
@@ -448,12 +449,13 @@ const build = async () => {
   written.push(...assetFiles.filter((f) => path.extname(f)).map((f) => `assets/${f}`));
 
   // sitemap.xml, con las versiones de cada idioma enlazadas entre si
-  const sitemapEntry = ({ kind, slug, code, priority }) => {
+  // lastmod solo donde hay una fecha editorial real; una fecha inventada (p. ej. la del build) le resta credibilidad.
+  const sitemapEntry = ({ kind, slug, code, priority, lastmod }) => {
     const alternates = alternatesFor(kind, slug);
     const links = Object.entries(alternates)
       .map(([lang, altPath]) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${site.baseUrl}${altPath}"/>`)
       .join('');
-    return `  <url><loc>${site.baseUrl}${alternates[code]}</loc>${links}<priority>${priority}</priority></url>`;
+    return `  <url><loc>${site.baseUrl}${alternates[code]}</loc>${links}${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}<priority>${priority}</priority></url>`;
   };
   written.push(
     await write(
