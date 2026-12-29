@@ -30,6 +30,7 @@
 <meta name="twitter:image" content="https://juliancardozo.github.io/assets/img/og-cover.png" />
 <link rel="alternate" type="application/rss+xml" title="Blog de Julián Cardozo" href="/feed.xml" />
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/assets/css/main.css" />
 
 <!-- Google Tag Manager -->
@@ -69,7 +70,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="site-header__mark" aria-hidden="true">JC</span>
       <span class="site-header__name">Julián Cardozo</span>
     </a>
-    <nav class="site-nav" aria-label="Secciones del sitio">
+    <button type="button" class="site-menu" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>Menú</button>
+    <nav class="site-nav" id="site-nav" aria-label="Secciones del sitio">
       <ul>
         <li><a href="/#fortalezas">Fortalezas</a></li><li><a href="/#recorrido">Trayectoria</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/blog/">Blog</a></li><li><a class="site-nav__github" href="https://github.com/juliancardozo" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a></li><li><a href="/#contacto" class="site-nav__cta">Contacto</a></li>
       </ul>
@@ -97,7 +99,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
       <article class="blog-feature" data-cat="ia-agentes">
-        <p class="blog-feature__label">Último artículo</p>
+        <p class="blog-feature__label">Destacado</p>
         <p class="article-card__meta"><a class="cat-label" data-cat="ia-agentes" href="/blog/?categoria=ia-agentes#articulos" data-blog-category-link="ia-agentes">IA y agentes</a><time datetime="2026-11-26">26 de noviembre de 2026</time></p>
         <h2 class="blog-feature__title"><a href="/blog/gpt-live-voz-razonamiento-separados-openai-api/" class="js-track-article-card">GPT-Live-1.1: la voz y el razonamiento pasan a ser dos modelos distintos</a></h2>
         <p class="blog-feature__description">OpenAI publicó GPT-Live-1.1, un modelo de voz full-duplex que no razona por sí mismo: conversa, escucha mientras habla y delega el razonamiento y las herramientas a un segundo modelo que elige el equipo. Qué dice la documentación, cómo se compara con la Realtime API y con una cadena de voz clásica, y qué consecuencias tiene esa separación para la arquitectura, el costo, la latencia, el prompting y la evaluación.</p>
@@ -109,19 +111,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h2 id="blog-latest-title" class="blog-section-title">Lo más reciente</h2>
       <ol class="blog-latest__list">
         <li>
-          <span class="blog-latest__index" aria-hidden="true">02</span>
           <div>
             <p class="article-card__meta"><a class="cat-label" data-cat="ia-agentes" href="/blog/?categoria=ia-agentes#articulos" data-blog-category-link="ia-agentes">IA y agentes</a><span>9 min de lectura</span></p>
             <h3><a href="/blog/repositorios-github-claude-agent-sdk-mcp-2027/" class="js-track-article-card">8 repositorios para construir agentes con Claude y MCP: lo que la lista no dice</a></h3>
           </div>
         </li><li>
-          <span class="blog-latest__index" aria-hidden="true">03</span>
           <div>
             <p class="article-card__meta"><a class="cat-label" data-cat="ia-agentes" href="/blog/?categoria=ia-agentes#articulos" data-blog-category-link="ia-agentes">IA y agentes</a><span>14 min de lectura</span></p>
             <h3><a href="/blog/anthropic-engineering-agentes-guia-lectura-20-articulos/" class="js-track-article-card">Los 20 artículos de ingeniería de Anthropic sobre agentes: una guía de lectura para equipos</a></h3>
           </div>
         </li><li>
-          <span class="blog-latest__index" aria-hidden="true">04</span>
           <div>
             <p class="article-card__meta"><a class="cat-label" data-cat="arquitectura-plataforma" href="/blog/?categoria=arquitectura-plataforma#articulos" data-blog-category-link="arquitectura-plataforma">Arquitectura y plataforma</a><span>16 min de lectura</span></p>
             <h3><a href="/blog/amazon-eks-capabilities-plataforma-interna-argo-cd-ack-kro/" class="js-track-article-card">Amazon EKS Capabilities: ¿conviene delegar la operación de nuestra plataforma interna a AWS?</a></h3>

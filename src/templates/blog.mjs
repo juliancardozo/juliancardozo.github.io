@@ -8,6 +8,9 @@ const formattedDate = (t, date) =>
 const tagKey = (tag) =>
   tag.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
+/** Permite cortar identificadores largos (PaymentProviderGateway, payment_events) en sus límites naturales. */
+const breakable = (value) => esc(value).replace(/([a-z])(?=[A-Z])|(_)/g, '$1$2<wbr>');
+
 const architectureDiagram = (architecture, t) => {
   if (!architecture?.layers?.length) return '';
   return `
@@ -20,7 +23,7 @@ const architectureDiagram = (architecture, t) => {
           ${index ? '<span class="architecture__arrow" aria-hidden="true">→</span>' : ''}
           <div class="architecture__layer">
             <p>${esc(layer.label)}</p>
-            <ul>${layer.items.map((item) => `<li>${esc(item)}</li>`).join('')}</ul>
+            <ul>${layer.items.map((item) => `<li>${breakable(item)}</li>`).join('')}</ul>
           </div>`).join('')}
       </div>
       <p class="architecture__description" id="architecture-title">${esc(architecture.description)}</p>
@@ -110,8 +113,7 @@ export const blogIndex = ({ t, articles, pillars, newsletter, categories }) => {
     <section class="blog-latest" aria-labelledby="blog-latest-title">
       <h2 id="blog-latest-title" class="blog-section-title">${esc(b.latestTitle)}</h2>
       <ol class="blog-latest__list">
-        ${latest.map((article, index) => `<li>
-          <span class="blog-latest__index" aria-hidden="true">${String(index + 2).padStart(2, '0')}</span>
+        ${latest.map((article) => `<li>
           <div>
             <p class="article-card__meta"><a class="cat-label" data-cat="${esc(article.categorySlug)}" href="${blogFilterHref(t, article.categorySlug)}" data-blog-category-link="${esc(article.categorySlug)}">${esc(article.category)}</a><span>${esc(article.readingTime)}</span></p>
             <h3><a href="${href(t, 'blog', article.slug)}" class="js-track-article-card">${esc(article.title)}</a></h3>

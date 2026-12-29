@@ -14,6 +14,31 @@
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ── 0. Menú en pantallas chicas ───────────────────────────────────────── */
+  var menuToggle = document.querySelector('[data-menu-toggle]');
+  var menuPanel = menuToggle && document.getElementById(menuToggle.getAttribute('aria-controls'));
+
+  if (menuToggle && menuPanel) {
+    var setMenu = function (open) {
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuPanel.classList.toggle('is-open', open);
+    };
+    menuToggle.addEventListener('click', function () {
+      setMenu(menuToggle.getAttribute('aria-expanded') !== 'true');
+    });
+    menuPanel.addEventListener('click', function (event) {
+      if (event.target.closest('a')) setMenu(false);
+    });
+    document.addEventListener('click', function (event) {
+      if (!menuPanel.contains(event.target) && !menuToggle.contains(event.target)) setMenu(false);
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape' || menuToggle.getAttribute('aria-expanded') !== 'true') return;
+      setMenu(false);
+      menuToggle.focus();
+    });
+  }
+
   /* ── 1. Filtros del laboratorio ────────────────────────────────────────── */
   var filterBar = document.querySelector('[data-filters]');
   var grid = document.querySelector('[data-lab-grid]');

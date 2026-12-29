@@ -473,6 +473,7 @@ export const en = {
   },
 
   ui: {
+    menu: 'Menu',
     skipToContent: 'Skip to content',
     backHome: 'Back to home',
     viewCase: 'Read the case study',
@@ -523,7 +524,7 @@ export const en = {
     statsArticles: 'Articles',
     statsCategories: 'Categories',
     statsUpdated: 'Latest post',
-    featuredLabel: 'Latest article',
+    featuredLabel: 'Featured',
     latestTitle: 'Most recent',
     categoriesEyebrow: 'Categories',
     categoriesTitle: 'Browse by category',

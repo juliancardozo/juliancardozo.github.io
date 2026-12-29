@@ -64,6 +64,7 @@ ${
 <meta name="twitter:image" content="${esc(ogImage)}" />
 <link rel="alternate" type="application/rss+xml" title="Blog de Julián Cardozo" href="/feed.xml" />
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/assets/css/main.css" />
 ${styles.map((sheet) => `<link rel="stylesheet" href="${esc(sheet)}" />`).join('\n')}
 <!-- Google Tag Manager -->
@@ -103,7 +104,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="site-header__mark" aria-hidden="true">JC</span>
       <span class="site-header__name">${esc(site.author)}</span>
     </a>
-    <nav class="site-nav" aria-label="${esc(t.ui.navLabel)}">
+    <button type="button" class="site-menu" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>${esc(t.ui.menu)}</button>
+    <nav class="site-nav" id="site-nav" aria-label="${esc(t.ui.navLabel)}">
       <ul>
         ${t.nav
           .map((item) => {

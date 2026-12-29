@@ -497,6 +497,7 @@ export const content = {
     },
 
     ui: {
+      menu: 'Menú',
       skipToContent: 'Ir al contenido',
       backHome: 'Volver al inicio',
       viewCase: 'Ver caso de estudio',
@@ -547,7 +548,7 @@ export const content = {
       statsArticles: 'Artículos',
       statsCategories: 'Categorías',
       statsUpdated: 'Última publicación',
-      featuredLabel: 'Último artículo',
+      featuredLabel: 'Destacado',
       latestTitle: 'Lo más reciente',
       categoriesEyebrow: 'Categorías',
       categoriesTitle: 'Explorá por categoría',
