@@ -61,18 +61,10 @@ export const home = ({ t, featured, pillars }) => {
     <p class="hero__eyebrow">${esc(t.hero.eyebrow)}</p>
     <h1 class="hero__title">${esc(t.hero.title)}</h1>
     <p class="hero__lead">${esc(t.hero.lead)}</p>
-    <aside class="hero__offer" aria-labelledby="hero-offer-title">
-      <h2 class="hero__offer-title" id="hero-offer-title">${esc(t.hero.opportunity.title)}</h2>
-      <ul class="hero__offer-roles">${t.hero.opportunity.roles.map((role) => `<li>${esc(role)}</li>`).join('')}</ul>
-      <p class="hero__offer-areas">${esc(t.hero.opportunity.areas)}</p>
-      <div class="hero__offer-actions">
-        <a class="btn btn--primary js-track-linkedin" href="${esc(site.links.linkedin)}" ${external}>${esc(t.hero.opportunity.linkedin)}</a>
-        <a class="btn btn--ghost" href="${href(t, 'portfolio')}">${esc(t.hero.opportunity.portfolio)}</a>
-      </div>
-    </aside>
     <div class="hero__ctas">
       ${t.hero.ctas.map(heroCta).join('')}
     </div>
+    <p class="hero__offer">${esc(t.hero.opportunity.text)} <span class="hero__offer-links"><a class="js-track-linkedin" href="${esc(site.links.linkedin)}" ${external}>${esc(t.hero.opportunity.linkedin)}</a> · <a href="${href(t, 'portfolio')}">${esc(t.hero.opportunity.portfolio)}</a></span></p>
     <dl class="facts">
       ${t.hero.facts
         .map((fact) => {

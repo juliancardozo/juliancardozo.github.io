@@ -93,38 +93,15 @@
   letter-spacing: -0.03em;
   margin-bottom: clamp(2rem, 4vw, 3rem);
 }
-/* Tarjeta de búsqueda laboral: papel sobre petróleo; la terracota queda solo en la acción principal. */
-.hero__offer {
-  align-self: start;
-  margin-top: 2rem;
-  padding: 1.5rem 1.75rem 1.75rem;
-  border-radius: 10px;
-  background: #faf9f6;
-  color: #14171b;
-}
-.hero__offer-title { font-size: 1.0625rem; font-weight: 600; line-height: 1.3; letter-spacing: 0; color: #0b5f58; }
-.hero__offer-roles { margin-top: 0.75rem; }
-.hero__offer-roles li {
-  padding-block: 0.6rem;
-  border-top: 1px solid #cfc9bb;
-  font-size: clamp(1.5rem, 2vw, 1.75rem);
-  font-weight: 650;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
-}
-.hero__offer-areas { padding-top: 0.75rem; border-top: 1px solid #cfc9bb; font-size: 1rem; line-height: 1.5; color: #3d434c; }
-.hero__offer-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.25rem; }
-.hero__offer .btn { flex: 1 0 auto; justify-content: center; min-height: 3.25rem; padding-inline: 1rem; font-size: 1rem; }
-.page-home .hero .hero__offer .btn--primary { background: #b4471f; color: #ffffff; }
-.page-home .hero .hero__offer .btn--primary:hover { background: #94380f; }
-.hero__offer .btn--ghost { border-color: #14171b; color: #14171b; }
-.hero__offer .btn--ghost:hover { background: #14171b; color: #ffffff; }
-.hero__offer :focus-visible { outline-color: #0b5f58; }
+/* Nota de búsqueda laboral: texto chico y sin caja, a propósito en segundo plano. */
+.hero__offer { max-width: 68ch; margin-top: 1.25rem; font-size: 0.875rem; line-height: 1.6; color: var(--ink-soft); }
+.hero__offer-links { white-space: nowrap; }
+.hero__offer a { color: inherit; text-decoration: underline; text-underline-offset: 0.25em; }
+.hero__offer a:hover { color: var(--ink); }
 
 @media (min-width: 900px) {
   .page-home .hero > .shell > .hero__lead { grid-column: 1 / 7; }
   .page-home .hero > .shell > .hero__ctas { grid-column: 1 / 7; align-self: start; }
-  .page-home .hero > .shell > .hero__offer { grid-column: 8 / -1; grid-row: 3 / span 2; margin-top: 0; }
   .page-home .hero > .shell > .hero__lead { grid-row: 3; }
 }
 
@@ -290,8 +267,6 @@
   .hero__letter { animation: letter-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 28ms) backwards; }
   @keyframes letter-in { from { font-weight: 400; transform: translateY(0.32em) scaleY(0.72); } }
 
-  .hero__offer { animation: offer-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.55s backwards; }
-  @keyframes offer-in { from { clip-path: inset(0 100% 0 0 round 10px); } to { clip-path: inset(0 round 10px); } }
 
   @supports (animation-timeline: view()) {
     /* Los títulos suben desde una línea de corte. */
