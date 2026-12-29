@@ -22,6 +22,7 @@ import { blogIndex, articlePage } from './src/templates/blog.mjs';
 import { pillarPage } from './src/templates/pillar.mjs';
 import { newsletterIndex, newsletterIssuePage } from './src/templates/newsletter.mjs';
 import { prosePage } from './src/templates/prose-page.mjs';
+import { aboutPage } from './src/templates/about.mjs';
 import { portfolioPage } from './src/templates/portfolio.mjs';
 import { href } from './src/templates/components.mjs';
 import { articles as articlesEs } from './src/data/articles.js';
@@ -45,47 +46,56 @@ const alternatesFor = (kind, slug = '') =>
 
 const fileFor = (pagePath) => `${pagePath.replace(/^\//, '')}index.html`;
 
+/** Una sola entidad Person en todo el sitio: mismo @id y misma URL en cualquier idioma. */
+const personId = `${site.baseUrl}/#person`;
+const aboutUrl = (t) => `${site.baseUrl}${href(t, 'about')}`;
+const authorRef = () => ({ '@type': 'Person', '@id': personId, name: site.author, url: aboutUrl(content[site.defaultLocale]) });
+
 const personJsonLd = (t) => ({
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: site.author,
-  url: site.baseUrl,
-  jobTitle: 'Engineering Manager',
-  description: t.meta.description,
+  ...authorRef(),
+  alternateName: site.authorFullName,
+  jobTitle: t.about.jobTitle,
+  description: t.about.definition,
+  homeLocation: { '@type': 'Country', name: 'Uruguay' },
+  worksFor: { '@type': 'Organization', name: 'itti' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidad Católica del Uruguay' },
+  hasCredential: {
+    '@type': 'EducationalOccupationalCredential',
+    name: t.about.awsCert,
+    credentialCategory: 'certification',
+    recognizedBy: { '@type': 'Organization', name: 'Amazon Web Services' },
+  },
   sameAs: [site.links.github, site.links.linkedin].filter(Boolean),
-  knowsAbout: t.meta.keywords,
+  // El puesto y los lugares tienen su propia propiedad: acá van solo temas.
+  knowsAbout: t.meta.keywords.filter((keyword) => !['Engineering Manager', 'Product Builder', 'Uruguay', 'LATAM'].includes(keyword)),
 });
 
-const homeJsonLd = (t) => {
-  const homeUrl = `${site.baseUrl}${href(t)}`;
-  const person = personJsonLd(t);
-  delete person['@context'];
-  return {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'WebSite',
-        '@id': `${site.baseUrl}/#website`,
-        url: site.baseUrl,
-        name: site.author,
-        inLanguage: locales,
-        description: t.meta.description,
-      },
-      {
-        '@type': 'ProfilePage',
-        '@id': `${homeUrl}#profile`,
-        url: homeUrl,
-        name: site.author,
-        inLanguage: t.lang,
-        mainEntity: { '@id': `${site.baseUrl}/#person` },
-      },
-      {
-        ...person,
-        '@id': `${site.baseUrl}/#person`,
-      },
-    ],
-  };
-};
+const homeJsonLd = (t) => ({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${site.baseUrl}/#website`,
+      url: site.baseUrl,
+      name: site.author,
+      inLanguage: locales,
+      description: t.meta.description,
+      publisher: authorRef(),
+    },
+    personJsonLd(t),
+  ],
+});
+
+const aboutJsonLd = (t) => ({
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  '@id': `${aboutUrl(t)}#profile`,
+  url: aboutUrl(t),
+  name: t.about.meta.title,
+  inLanguage: t.lang,
+  isPartOf: { '@id': `${site.baseUrl}/#website` },
+  mainEntity: personJsonLd(t),
+});
 
 const projectJsonLd = (project, t, url) => ({
   '@context': 'https://schema.org',
@@ -95,7 +105,7 @@ const projectJsonLd = (project, t, url) => ({
   description: project.problem,
   url,
   inLanguage: t.lang,
-  author: { '@type': 'Person', name: site.author, url: site.baseUrl },
+  author: authorRef(),
   keywords: project.stack.join(', '),
   ...(project.repositoryUrl ? { codeRepository: project.repositoryUrl } : {}),
 });
@@ -140,8 +150,8 @@ const articleJsonLd = (article, t, url) => ({
       articleSection: article.category,
       keywords: article.tags.join(', '),
       isPartOf: { '@type': 'Blog', '@id': `${site.baseUrl}${href(t, 'blog')}#blog` },
-      author: { '@id': `${site.baseUrl}/#person`, name: site.author, url: site.baseUrl },
-      publisher: { '@id': `${site.baseUrl}/#person`, name: site.author, url: site.baseUrl },
+      author: authorRef(),
+      publisher: authorRef(),
       ...(article.sourceUrl ? { citation: article.sourceUrl } : {}),
     },
     {
@@ -162,7 +172,7 @@ const portfolioJsonLd = (projects, t, url) => ({
   description: t.portfolio.meta.description,
   url,
   inLanguage: t.lang,
-  author: { '@id': `${site.baseUrl}/#person`, name: site.author, url: site.baseUrl },
+  author: authorRef(),
   mainEntity: {
     '@type': 'ItemList',
     numberOfItems: projects.length,
@@ -189,7 +199,7 @@ const pillarJsonLd = (pillar, t, url, articles, projects) => ({
   description: pillar.description,
   url,
   inLanguage: t.lang,
-  author: { '@id': `${site.baseUrl}/#person`, name: site.author, url: site.baseUrl },
+  author: authorRef(),
   hasPart: [
     ...articles.map((article) => ({ '@type': 'BlogPosting', name: article.title, url: `${site.baseUrl}${href(t, 'blog', article.slug)}` })),
     ...projects.map((project) => ({ '@type': 'CreativeWork', name: project.title, url: `${site.baseUrl}${href(t, 'project', project.slug)}` })),
@@ -203,7 +213,7 @@ const newsletterJsonLd = (newsletter, t, url) => ({
   description: newsletter.description,
   url,
   inLanguage: t.lang,
-  author: { '@id': `${site.baseUrl}/#person`, name: site.author, url: site.baseUrl },
+  author: authorRef(),
   hasPart: newsletter.issues.map((issue) => ({
     '@type': 'BlogPosting',
     headline: issue.title,
@@ -220,8 +230,8 @@ const newsletterIssueJsonLd = (newsletter, issue, t, url) => ({
   dateModified: issue.date,
   inLanguage: t.lang,
   url,
-  author: { '@id': `${site.baseUrl}/#person`, name: site.author, url: site.baseUrl },
-  publisher: { '@id': `${site.baseUrl}/#person`, name: site.author, url: site.baseUrl },
+  author: authorRef(),
+  publisher: authorRef(),
   isPartOf: { '@type': 'CreativeWorkSeries', name: newsletter.fullTitle, url: `${site.baseUrl}${href(t, 'newsletter')}` },
 });
 
@@ -232,7 +242,7 @@ const build = async () => {
   // Limpieza de la salida generada (nunca toca src/, assets/img ni archivos de configuracion).
   const generatedDirs = new Set(['blog', 'newsletter', ...locales.flatMap((code) => {
     const t = content[code];
-    return t.prefix ? [t.prefix.replace(/^\//, '')] : [t.routes.project, t.routes.topic, t.routes.privacy, t.routes.portfolio];
+    return t.prefix ? [t.prefix.replace(/^\//, '')] : [t.routes.project, t.routes.topic, t.routes.privacy, t.routes.portfolio, t.routes.about];
   })]);
   for (const dir of generatedDirs) {
     if (existsSync(out(dir))) await rm(out(dir), { recursive: true, force: true });
@@ -265,6 +275,15 @@ const build = async () => {
       jsonLd: homeJsonLd(t),
     }, '1.0');
 
+    await page('about', '', {
+      title: t.about.meta.title,
+      description: t.about.meta.description,
+      bodyClass: 'page-about',
+      content: aboutPage({ t, pillars }),
+      jsonLd: aboutJsonLd(t),
+      ogType: 'profile',
+    }, '0.9');
+
     await page('portfolio', '', {
       title: `${t.portfolio.meta.title} | ${site.author}`,
       description: t.portfolio.meta.description,
@@ -289,7 +308,7 @@ const build = async () => {
         name: `${t.pages.blogName} ${site.author}`,
         url: `${site.baseUrl}${blogPath}`,
         inLanguage: t.lang,
-        author: { '@id': `${site.baseUrl}/#person`, name: site.author, url: site.baseUrl },
+        author: authorRef(),
         blogPost: [...articles]
           .sort((a, z) => z.date.localeCompare(a.date))
           .slice(0, 10)

@@ -13,6 +13,8 @@ export const site = {
   baseUrl: 'https://juliancardozo.github.io',
   defaultLocale: 'es',
   author: 'Julián Cardozo',
+  // Nombre completo: distingue al autor de sus homónimos en buscadores.
+  authorFullName: 'Julián Cardozo Viggiano',
   // Enlaces verificados. Un enlace vacio no se renderiza (ver templates/components.mjs).
   links: {
     github: 'https://github.com/juliancardozo',
@@ -28,7 +30,7 @@ export const content = {
   es: {
     lang: 'es',
     prefix: '',
-    routes: { blog: 'blog', project: 'proyectos', topic: 'temas', newsletter: 'newsletter', privacy: 'privacidad', portfolio: 'portfolio' },
+    routes: { blog: 'blog', project: 'proyectos', topic: 'temas', newsletter: 'newsletter', privacy: 'privacidad', portfolio: 'portfolio', about: 'sobre-mi' },
     dateLocale: 'es-UY',
     ogLocale: 'es_UY',
     meta: {
@@ -60,6 +62,7 @@ export const content = {
       { href: '#recorrido', label: 'Trayectoria' },
       { href: '/portfolio/', label: 'Portfolio' },
       { href: '/blog/', label: 'Blog' },
+      { href: '/sobre-mi/', label: 'Sobre mí' },
       { kind: 'github', label: 'GitHub' },
       { href: '#contacto', label: 'Contacto', cta: true },
     ],
@@ -499,6 +502,32 @@ export const content = {
         subject: 'Portfolio: feedback o contribución',
         body: 'Hola Julián:\n\nVi tu portfolio y me gustaría conversar sobre:\n\nProyecto:\nCómo me gustaría aportar:\n',
       },
+    },
+
+    // Página /sobre-mi/: identidad del autor. La trayectoria sale de sections.recorrido.
+    about: {
+      navLabel: 'Sobre mí',
+      meta: {
+        title: 'Sobre Julián Cardozo, Engineering Manager en Uruguay',
+        description: 'Quién es Julián Cardozo Viggiano: Engineering Manager en Uruguay con más de 15 años en software, banca, fintech y plataformas. Trayectoria, formación y temas.',
+      },
+      jobTitle: 'Engineering Manager',
+      definition: 'Julián Cardozo Viggiano es Engineering Manager en Uruguay, con más de 15 años de experiencia en software, banca, fintech y plataformas.',
+      intro: [
+        'Empezó como desarrollador Java en 2011 y trabajó con clientes financieros en Atos, en la reingeniería de la banca digital de Santander Uruguay con F1RST y en la plataforma de Scanntech. Su trabajo actual combina gestión de equipos, arquitectura y plataforma.',
+        'En este sitio publica notas técnicas sobre ingeniería de software y documenta los productos propios que construye.',
+      ],
+      topicsTitle: 'Temas sobre los que escribe',
+      careerTitle: 'Trayectoria',
+      educationTitle: 'Formación y certificación',
+      awsCert: 'AWS Certified Cloud Practitioner',
+      awsCertNote: 'Amazon Web Services, 2026',
+      profilesTitle: 'Perfiles y contacto',
+      profilesLead: 'Estos son los perfiles que corresponden a esta persona:',
+      byline: 'Por',
+      bioTitle: 'Sobre el autor',
+      bioCta: 'Ver trayectoria y perfiles',
+      blogCta: 'Leer el blog',
     },
 
     ui: {

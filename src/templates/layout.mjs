@@ -156,6 +156,7 @@ ${content}
     <p class="site-footer__name">${esc(site.author)} · ${year}</p>
     <p class="site-footer__note">${esc(t.ui.footerNote)}</p>
     <ul class="site-footer__links">
+      <li><a href="${esc(href(t, 'about'))}">${esc(t.about.navLabel)}</a></li>
       <li><a href="${esc(href(t, 'portfolio'))}">${esc(t.portfolio.navLabel)}</a></li>
       <li><a href="${esc(href(t, 'newsletter'))}">Newsletter</a></li>
       <li><a href="${esc(href(t, 'privacy'))}">${esc(t.ui.privacy)}</a></li>

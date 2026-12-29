@@ -6,7 +6,7 @@
 export const en = {
   lang: 'en',
   prefix: '/en',
-  routes: { blog: 'blog', project: 'projects', topic: 'topics', newsletter: 'newsletter', privacy: 'privacy', portfolio: 'portfolio' },
+  routes: { blog: 'blog', project: 'projects', topic: 'topics', newsletter: 'newsletter', privacy: 'privacy', portfolio: 'portfolio', about: 'about' },
   dateLocale: 'en-US',
   ogLocale: 'en_US',
   meta: {
@@ -37,6 +37,7 @@ export const en = {
     { href: '#recorrido', label: 'Career' },
     { href: '/en/portfolio/', label: 'Portfolio' },
     { href: '/en/blog/', label: 'Blog' },
+    { href: '/en/about/', label: 'About' },
     { kind: 'github', label: 'GitHub' },
     { href: '#contacto', label: 'Contact', cta: true },
   ],
@@ -475,6 +476,31 @@ export const en = {
       subject: 'Portfolio: feedback or contribution',
       body: "Hi Julián,\n\nI saw your portfolio and I'd like to talk about:\n\nProject:\nHow I'd like to help:\n",
     },
+  },
+
+  about: {
+    navLabel: 'About',
+    meta: {
+      title: 'About Julián Cardozo, Engineering Manager in Uruguay',
+      description: 'Who Julián Cardozo Viggiano is: an Engineering Manager in Uruguay with 15+ years in software, banking, fintech and platforms. Career, education and topics.',
+    },
+    jobTitle: 'Engineering Manager',
+    definition: 'Julián Cardozo Viggiano is an Engineering Manager in Uruguay with more than 15 years of experience in software, banking, fintech and platforms.',
+    intro: [
+      'Julián started as a Java developer in 2011 and went on to work with financial clients at Atos, on the digital banking re-engineering of Santander Uruguay with F1RST, and on the Scanntech platform. Current work combines team management, architecture and platform.',
+      'This site collects technical notes on software engineering and documents the products Julián builds independently.',
+    ],
+    topicsTitle: 'Topics covered on this site',
+    careerTitle: 'Career',
+    educationTitle: 'Education and certification',
+    awsCert: 'AWS Certified Cloud Practitioner',
+    awsCertNote: 'Amazon Web Services, 2026',
+    profilesTitle: 'Profiles and contact',
+    profilesLead: 'These are the profiles that belong to this person:',
+    byline: 'By',
+    bioTitle: 'About the author',
+    bioCta: 'See career and profiles',
+    blogCta: 'Read the blog',
   },
 
   ui: {
