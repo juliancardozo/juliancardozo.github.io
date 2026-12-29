@@ -260,6 +260,7 @@ const build = async () => {
       title: t.meta.title,
       description: t.meta.description,
       bodyClass: 'page-home',
+      theme: 'home',
       content: home({ t, featured, lab, labFilters, pillars, newsletter }),
       jsonLd: homeJsonLd(t),
     }, '1.0');
@@ -268,7 +269,7 @@ const build = async () => {
       title: `${t.portfolio.meta.title} | ${site.author}`,
       description: t.portfolio.meta.description,
       bodyClass: 'page-portfolio',
-      styles: ['/assets/css/portfolio.css'],
+      theme: 'portfolio',
       content: portfolioPage({ t, projects, featured, lab, articles }),
       jsonLd: portfolioJsonLd([...featured, ...lab], t, `${site.baseUrl}${href(t, 'portfolio')}`),
     }, '0.9');
@@ -279,6 +280,7 @@ const build = async () => {
       title: `${t.pages.blogTitle} | ${site.author}`,
       description: t.pages.blogDescription,
       bodyClass: 'page-blog',
+      theme: 'blog',
       content: blogIndex({ t, articles, pillars, newsletter, categories }),
       jsonLd: {
         '@context': 'https://schema.org',
@@ -359,6 +361,7 @@ const build = async () => {
         title: `${article.seoTitle || article.title} | ${site.author}`,
         description: article.seoDescription || article.description,
         bodyClass: 'page-article',
+        theme: 'blog',
         content: articlePage({ t, article, relatedProject, relatedArticles, pillar: articlePillar, articles, category: categories.find((c) => c.slug === article.categorySlug) }),
         jsonLd: articleJsonLd(article, t, `${site.baseUrl}${href(t, 'blog', article.slug)}`),
         ogType: 'article',

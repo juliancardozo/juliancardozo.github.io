@@ -6,6 +6,150 @@ import { categories } from './categories.js';
 
 const articleEntries = [
   {
+    slug: 'rediseno-blog-terminal-platform-engineering',
+    seoTitle: 'Rediseño de un blog como terminal Linux: lecciones de Platform Engineering para productos',
+    seoDescription: 'Cómo se rediseñó este blog como una consola de Linux de los 2000 y qué enseña sobre Platform Engineering: tokens, contratos, controles automáticos y revisión humana aplicados a productos.',
+    title: 'El blog como terminal: lo que un rediseño enseña sobre Platform Engineering',
+    description: 'Este blog pasó a verse como una consola de Linux de los 2000. El artículo cuenta cómo se hizo, qué falló en el camino y qué prácticas de Platform Engineering sirven para mejorar cualquier producto: defaults compartidos, contratos explícitos, controles automáticos y revisión con usuarios.',
+    category: 'Arquitectura y plataforma',
+    tags: ['Platform Engineering', 'Producto', 'Liderazgo', 'IA'],
+    date: '2026-12-28',
+    featured: true,
+    readingTime: '7 min de lectura',
+    projectSlug: '',
+    relatedSlugs: ['internal-developer-platform-ai-native-agentes', 'developer-experience-ia-friccion-plataforma', 'technical-product-manager-developer-platform'],
+    contextLabel: 'Rediseño de este sitio · Diciembre de 2026',
+    sourceUrl: 'https://github.com/juliancardozo/juliancardozo.github.io',
+    sourceLabel: 'Código del sitio en GitHub',
+    toc: true,
+    lead: 'El blog se lee ahora como una sesión de terminal: la portada es un cat, la búsqueda es un grep y el archivo avanza de a una pantalla, como en more. El aspecto es lo más visible, pero no lo más útil. El trabajo consistió en cambiar 120 páginas, entre español e inglés, sin tocar su contenido ni romper lo que dependía de ellas. Ese problema es el mismo que tiene un equipo de plataforma cuando mejora una base que usan varios productos.',
+    sections: [
+      {
+        title: 'La decisión: identidad sin perder lectura',
+        paragraphs: [
+          'El diseño anterior era correcto y genérico: tarjetas iguales, sombras y etiquetas en mayúsculas. Quien lo visita suele ser una persona que lidera ingeniería, recluta perfiles técnicos o programa. Tiene que reconocer el criterio técnico en segundos y poder leer quince minutos con comodidad.',
+          'La consola de Linux resuelve la primera parte porque es un entorno que ese público conoce. La segunda exige límites. El verde queda para el prompt, los enlaces y lo que está activo. El texto largo va en gris claro sobre negro, en columnas de hasta 72 caracteres. La tipografía es DejaVu Sans Mono, derivada de Bitstream Vera, que se publicó en 2003.',
+        ],
+        blocks: [
+          {
+            type: 'table',
+            caption: 'Qué hace cada elemento de la terminal en el blog',
+            head: ['Elemento', 'Función en la página'],
+            rows: [
+              ['`cat LEEME`', 'Presenta el blog'],
+              ['`ls -R | grep -i`', 'Es el campo de búsqueda'],
+              ['`--Más--(34%)`', 'Carga más artículos e indica cuánto se recorrió'],
+              ['Colores de `ls`', 'Distinguen las cinco categorías, siempre junto a su nombre'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'La mayoría de los comandos son ambientación: los lectores de pantalla los omiten y encuentran títulos, botones y campos con nombres comunes. El último de cada página sí funciona. Acepta `ls`, `grep kafka` o `cd portfolio`, y `ayuda` muestra las opciones. Quien no use la consola llega a lo mismo con el menú y los enlaces.',
+          },
+        ],
+      },
+      {
+        title: 'Cómo se hizo',
+        paragraphs: [
+          'El punto de partida fue una especificación escrita: público, errores por corregir, dirección visual, lista de lo que no se podía romper y condiciones para darlo por terminado. Un agente de código (Claude Code) hizo los cambios en una rama. Primero corrigió diez errores existentes en un commit aparte. Después aplicó el diseño al índice y a los artículos, y se detuvo a mostrar capturas.',
+          'La primera versión cumplía la especificación y no me convenció. Era un registro contable, sobrio y ordenado, pero todo tenía el mismo tono verdoso. Pedí otra dirección, la de la terminal. Ese desvío costó poco por una razón técnica: los colores, los tamaños y las tipografías ya estaban concentrados en un solo lugar.',
+        ],
+        blocks: [
+          {
+            type: 'mermaid',
+            caption: 'El recorrido de cada cambio',
+            description: 'La especificación guía el cambio en el código fuente. Pasa por controles automáticos y por la revisión de una persona. Si se aprueba, se extiende al resto del sitio; si no convence, vuelve a la especificación.',
+            text: 'flowchart TB\n  A["Especificación"] --> B["Cambio en src/"]\n  B --> C["Controles<br/>automáticos"]\n  C --> D["Revisión<br/>de una persona"]\n  D -->|aprobado| E["Resto del sitio"]\n  D -->|no convence| A',
+          },
+          {
+            type: 'code',
+            lang: 'css',
+            caption: 'Extracto de los valores compartidos',
+            text: ':root {\n  --paper: #000000;\n  --ink-soft: #c8c8c8;   /* texto de lectura */\n  --accent: #4ee44e;     /* prompt, enlaces y estado activo */\n  --blue: #7ba2ff;       /* directorios, como en ls */\n  --font-mono: "DejaVu Sans Mono", Menlo, Consolas, monospace;\n\n  --text-xs: 0.8125rem;  /* mínimo: 13 px */\n  --text-read: 1rem;\n}',
+          },
+        ],
+      },
+      {
+        title: 'Tres problemas que no se veían a simple vista',
+        paragraphs: ['El resultado visual ocupa poco lugar en lo aprendido. Estos hallazgos se repiten en productos más grandes.'],
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              '**Un control que no detectaba la falla.** En un ancho de 390 px, un artículo desbordaba hasta 451. La auditoría del sitio comparaba el contenido con el ancho de la ventana, que en la emulación móvil también crecía, y no informaba el problema. Hubo que comparar contra el ancho pedido.',
+              '**Una dependencia que frenaba a otras.** Los diagramas se cargan desde un servidor externo. La forma de importarlos demoraba el script principal del sitio. Mientras ese script solo agregaba detalles no importaba; cuando pasó a abrir el menú móvil, sí. Ahora se cargan por separado.',
+              '**Un componente legible solo en apariencia.** Los diagramas anchos se achicaban para entrar en la columna, hasta dejar letras de unos 7 px. Ahora conservan su tamaño y se desplazan dentro de su bloque.',
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Qué tiene de Platform Engineering',
+        paragraphs: [
+          'El [documento de plataformas de la CNCF](https://tag-app-delivery.cncf.io/whitepapers/platforms/) propone tratar la plataforma como un producto: se diseña a partir de lo que necesitan sus usuarios y evoluciona con ellos. Un sitio personal no es una plataforma interna, pero comparte la estructura del problema. Hay una base común, varias páginas que dependen de ella y cambios que deben llegar a todas.',
+        ],
+        blocks: [
+          {
+            type: 'table',
+            caption: 'Del rediseño a un producto (análisis propio)',
+            head: ['En el blog', 'En una plataforma', 'Qué mejora en el producto'],
+            rows: [
+              ['Ocho tamaños de texto en el índice y los artículos, donde la hoja de estilos sumaba 73 distintos', 'Defaults compartidos y plantillas', 'Menos decisiones repetidas y una experiencia consistente'],
+              ['Un generador produce todas las páginas', 'Un camino recomendado para crear y desplegar servicios', 'Una mejora llega a todos sin migraciones manuales'],
+              ['URLs, analítica y filtros declarados como intocables', 'Contratos de API y compatibilidad hacia atrás', 'Se puede cambiar por dentro sin romper a quien consume'],
+              ['Revisión de enlaces, contraste y desbordes', 'Controles automáticos en el pipeline', 'Los errores aparecen antes de llegar al usuario'],
+              ['Capturas y una pausa para aprobar', 'Pruebas con equipos reales antes de extender', 'Se corrige la dirección cuando todavía es barato'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'La consistencia también tiene un costo. El [informe DORA de 2024](https://dora.dev/research/2024/dora-report/) asocia las plataformas internas con mejoras de productividad, pero también con una caída del 8% en el throughput. La recomendación es cuidar la autonomía de quienes las usan. Un default sirve cuando ahorra trabajo y admite excepciones justificadas; si obliga a pedir permiso, se convierte en otra cola de espera.',
+          },
+        ],
+      },
+      {
+        title: 'Cómo llevarlo a un producto',
+        paragraphs: ['Para quien lidera un equipo, la secuencia importa más que la herramienta. Esta es una propuesta para empezar sin crear un área nueva.'],
+        blocks: [
+          {
+            type: 'ol',
+            items: [
+              '**Elegir una fricción concreta.** Por ejemplo, cuánto tarda un equipo en publicar un servicio nuevo o cuántas pantallas resuelven distinto el mismo formulario.',
+              '**Medir el punto de partida.** Sin un valor inicial no se puede saber si la mejora existió.',
+              '**Escribir lo que no se puede romper.** URLs, eventos, contratos y permisos. Esa lista protege más que cualquier guía de estilo.',
+              '**Construir un solo camino y probarlo con un equipo.** Extenderlo recién cuando ese equipo lo elija sin que se lo pidan.',
+              '**Automatizar el control y comprobar que falla cuando debe.** Un control que nunca encontró un error todavía no demostró que funciona.',
+            ],
+          },
+          {
+            type: 'table',
+            caption: 'Señales para seguir la mejora',
+            head: ['Pregunta', 'Métrica posible'],
+            rows: [
+              ['¿Ahorra tiempo?', 'Días desde la idea hasta producción'],
+              ['¿Es confiable?', 'Porcentaje de cambios que causan fallas'],
+              ['¿La eligen?', 'Equipos que la usan por decisión propia'],
+              ['¿Se entiende?', 'Tareas completadas sin pedir ayuda'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Para profundizar, el blog tiene un análisis sobre [DevEx, IA y Platform Engineering](/blog/developer-experience-ia-friccion-plataforma/) y otro sobre [plataformas internas que también usan los agentes](/blog/internal-developer-platform-ai-native-agentes/).',
+          },
+        ],
+      },
+      {
+        title: 'Riesgos y vuelta atrás',
+        paragraphs: [
+          'La terminal es una decisión con renuncias. El blog perdió el modo claro, el texto monoespaciado ocupa más espacio y la estética puede no gustarle a todo el mundo. Tampoco hay todavía datos de uso que indiquen si se lee más o menos que antes.',
+          'La primera versión compartía la hoja de estilos con todo el sitio, y la portada y el portfolio heredaron la terminal sin que nadie lo pidiera. Ahora el blog tiene su propia hoja y cada área mantiene su aspecto. En una plataforma ocurre lo mismo: además de decidir qué se comparte, hay que decidir dónde termina el alcance de un cambio.',
+          'La reversión está prevista. El contenido no cambió, el trabajo vive en una rama y buena parte del aspecto depende de valores compartidos. En un producto conviene exigir lo mismo antes de aprobar un cambio amplio: saber qué se observará, durante cuánto tiempo y cómo se vuelve al estado anterior.',
+        ],
+      },
+    ],
+    takeaway: 'Una plataforma mejora un producto cuando reduce decisiones repetidas, protege los contratos y permite cambiar de rumbo a bajo costo. El aspecto de terminal es opcional; esas tres condiciones no.',
+  },
+  {
     slug: 'repositorios-github-claude-agent-sdk-mcp-2027',
     seoTitle: '8 repositorios de GitHub para construir agentes con Claude y MCP en 2027: qué son y en qué estado están',
     seoDescription: 'Claude Agent SDK, MCP SDK, servidores de referencia, cookbooks, cursos y Claude Code: qué es cada repositorio, versión, licencia y estado al 27 de diciembre de 2026, y qué cambió con MCP v2.',
@@ -6688,7 +6832,6 @@ clasificador("La entrega llegó antes de lo previsto")`,
   },
   {
     slug: 'gpt-live-voz-razonamiento-separados-openai-api',
-    featured: true,
     seoTitle: 'GPT-Live-1.1: el modelo de voz y el modelo que razona son dos modelos distintos',
     seoDescription: 'Un análisis de GPT-Live-1.1, el modelo de voz full-duplex de OpenAI: por qué la voz y el razonamiento quedan en modelos separados, cómo funciona la delegación al backend, qué cuesta y qué implica para la ingeniería de agentes de voz.',
     title: 'GPT-Live-1.1: la voz y el razonamiento pasan a ser dos modelos distintos',

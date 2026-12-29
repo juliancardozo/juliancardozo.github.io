@@ -85,6 +85,7 @@ export const pillars = [
       '¿Qué responsabilidades siguen siendo del equipo aunque la infraestructura esté en cloud?',
     ],
     articleSlugs: [
+      'rediseno-blog-terminal-platform-engineering',
       'amazon-eks-capabilities-plataforma-interna-argo-cd-ack-kro',
       'finops-usage-optimization-optimizar-uso',
       'eks-optimizacion-costos-computo-karpenter',

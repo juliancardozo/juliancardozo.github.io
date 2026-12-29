@@ -13,8 +13,7 @@
 <link rel="alternate" hreflang="es" href="https://juliancardozo.github.io/portfolio/" />
 <link rel="alternate" hreflang="en" href="https://juliancardozo.github.io/en/portfolio/" />
 <link rel="alternate" hreflang="x-default" href="https://juliancardozo.github.io/portfolio/" />
-<meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#0e1013" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Julián Cardozo" />
 <meta property="og:locale" content="en_US" />
@@ -73,7 +72,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <button type="button" class="site-menu" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>Menu</button>
     <nav class="site-nav" id="site-nav" aria-label="Site sections">
       <ul>
-        <li><a href="/en/#fortalezas">Strengths</a></li><li><a href="/en/#recorrido">Career</a></li><li><a href="/en/portfolio/">Portfolio</a></li><li><a href="/en/blog/">Blog</a></li><li><a class="site-nav__github" href="https://github.com/juliancardozo" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a></li><li><a href="/en/#contacto" class="site-nav__cta">Contact</a></li>
+        <li><a href="/en/#fortalezas">Strengths</a></li><li><a href="/en/#recorrido">Career</a></li><li><a href="/en/portfolio/" aria-current="page">Portfolio</a></li><li><a href="/en/blog/">Blog</a></li><li><a class="site-nav__github" href="https://github.com/juliancardozo" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a></li><li><a href="/en/#contacto" class="site-nav__cta">Contact</a></li>
       </ul>
     </nav>
     <a class="site-lang" href="/portfolio/" hreflang="es" lang="es" aria-label="Leer esta página en español">ES</a>
@@ -82,17 +81,35 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main id="main">
 
 <section class="pf-hero">
-  <div class="pf-hero__glow" aria-hidden="true"></div>
   <div class="shell pf-hero__inner">
-    <p class="section__eyebrow">Portfolio</p>
-    <h1 class="pf-hero__title">What I built, out in the open.</h1>
-    <p class="pf-hero__lead">Live products, tools and experiments. Each one comes with its site, its code and the articles where I explain how the decisions were made. If a repository is private, write to me: I'd love your feedback or your contribution.</p>
+    <div class="pf-hero__copy">
+      <h1 class="pf-hero__title">What I built, out in the open.</h1>
+      <p class="pf-hero__lead">Live products, tools and experiments. Each one comes with its site, its code and the articles where I explain how the decisions were made. If a repository is private, write to me: I'd love your feedback or your contribution.</p>
+    </div>
+    <nav class="pf-exploded" aria-label="Products in the exploded view">
+      <ol style="--n:6"><li style="--i:0"><a href="#producto-micuota">
+        <span class="pf-exploded__plate"><img src="/assets/img/shots/sm/micuota.jpg" alt="" width="720" height="450" loading="eager" decoding="async" /></span>
+        <span class="pf-exploded__tag"><b>01</b> MiCuota</span>
+      </a></li><li style="--i:1"><a href="#producto-patio">
+        <span class="pf-exploded__plate"><img src="/assets/img/shots/sm/patio.jpg" alt="" width="720" height="450" loading="eager" decoding="async" /></span>
+        <span class="pf-exploded__tag"><b>02</b> Patio</span>
+      </a></li><li style="--i:2"><a href="#producto-milo-care">
+        <span class="pf-exploded__plate"><img src="/assets/img/shots/sm/milo-care.jpg" alt="" width="720" height="450" loading="eager" decoding="async" /></span>
+        <span class="pf-exploded__tag"><b>03</b> Milo Care</span>
+      </a></li><li style="--i:3"><a href="#producto-webspec-ai">
+        <span class="pf-exploded__plate"><img src="/assets/img/shots/sm/webspec-ai.jpg" alt="" width="720" height="450" loading="eager" decoding="async" /></span>
+        <span class="pf-exploded__tag"><b>05</b> WebSpec AI</span>
+      </a></li><li style="--i:4"><a href="#producto-escalaimprov">
+        <span class="pf-exploded__plate"><img src="/assets/img/shots/sm/escalaimprov.jpg" alt="" width="720" height="450" loading="eager" decoding="async" /></span>
+        <span class="pf-exploded__tag"><b>07</b> EscalaImprov</span>
+      </a></li><li style="--i:5"><a href="#producto-neuro-candombe">
+        <span class="pf-exploded__plate"><img src="/assets/img/shots/sm/neuro-candombe.jpg" alt="" width="720" height="450" loading="eager" decoding="async" /></span>
+        <span class="pf-exploded__tag"><b>08</b> Neuro-Candombe</span>
+      </a></li></ol>
+    </nav>
     <dl class="pf-stats">
-      <div class="pf-stats__item"><dt class="pf-stats__value" data-count="23">23</dt><dd class="pf-stats__label">projects in the portfolio</dd></div><div class="pf-stats__item"><dt class="pf-stats__value" data-count="7">7</dt><dd class="pf-stats__label">live today</dd></div><div class="pf-stats__item"><dt class="pf-stats__value" data-count="19">19</dt><dd class="pf-stats__label">public repositories</dd></div><div class="pf-stats__item"><dt class="pf-stats__value" data-count="2">2</dt><dd class="pf-stats__label">private, open to feedback</dd></div>
+      <div class="pf-stats__item"><dt class="pf-stats__value">23</dt><dd class="pf-stats__label">projects in the portfolio</dd></div><div class="pf-stats__item"><dt class="pf-stats__value">7</dt><dd class="pf-stats__label">live today</dd></div><div class="pf-stats__item"><dt class="pf-stats__value">19</dt><dd class="pf-stats__label">public repositories</dd></div><div class="pf-stats__item"><dt class="pf-stats__value">2</dt><dd class="pf-stats__label">private, open to feedback</dd></div>
     </dl>
-  </div>
-  <div class="pf-marquee" aria-hidden="true">
-    <ul class="pf-marquee__track"><li>MiCuota</li><li>Patio</li><li>Milo Care</li><li>compliance-uy</li><li>WebSpec AI</li><li>Casa Médanos</li><li>EscalaImprov</li><li>Neuro-Candombe</li><li>Sombrilleros: Escape from Porto</li><li>ChordLocal</li><li>ChefGPT</li><li>Sensor Data</li><li>Inventory management for a car dealership</li><li>Landing page for a creative studio</li><li>IDP experiment</li><li>lacuerda to txt</li><li>WildFly MDB + SQL Server</li><li>Design patterns in Java</li><li>UcuBooks</li><li>Algorithms and data structures</li><li>Statistics and data science</li><li>Interactive educational resources</li><li>Programming II in C#</li><li>MiCuota</li><li>Patio</li><li>Milo Care</li><li>compliance-uy</li><li>WebSpec AI</li><li>Casa Médanos</li><li>EscalaImprov</li><li>Neuro-Candombe</li><li>Sombrilleros: Escape from Porto</li><li>ChordLocal</li><li>ChefGPT</li><li>Sensor Data</li><li>Inventory management for a car dealership</li><li>Landing page for a creative studio</li><li>IDP experiment</li><li>lacuerda to txt</li><li>WildFly MDB + SQL Server</li><li>Design patterns in Java</li><li>UcuBooks</li><li>Algorithms and data structures</li><li>Statistics and data science</li><li>Interactive educational resources</li><li>Programming II in C#</li></ul>
   </div>
 </section>
 
@@ -107,35 +124,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="section pf-showcase" id="productos" aria-labelledby="pf-showcase-title" data-pf-section>
   <div class="shell">
-    <header class="section__head" data-reveal>
-      <p class="section__eyebrow">Products</p>
+    <header class="section__head">
       <h2 class="section__title" id="pf-showcase-title">Products with a case study</h2>
       <p class="section__lead">The projects where I took an idea from zero to production or to a working MVP: the problem they solve, how they are built and what I wrote because of them.</p>
     </header>
     <ol class="pf-list">
-      <li class="pf-item" data-pf-item data-group="producto">
-  <article class="pf-project" data-reveal>
-    <a class="pf-project__media" href="https://micuota.online/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><div class="pf-frame">
-        <div class="pf-frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>micuota.online</span></div>
-        <div class="pf-frame__screen"><img class="cover cover--photo" src="/assets/img/shots/micuota.jpg" alt="MiCuota.online website: headline &quot;Get paid by link, QR or subscription without chasing payments&quot; next to a sample dashboard with revenue, active links and subscriptions." loading="eager" fetchpriority="high" decoding="async" width="1600" height="1000" /></div>
-      </div></a>
-    <div class="pf-project__body">
-      <p class="pf-project__index" aria-hidden="true">01</p>
-      <p class="card__meta">
-        <span class="card__category">Fintech and payments</span>
-        <span class="badge badge--live"><span class="badge__dot" aria-hidden="true"></span>Live</span>
-        <span class="card__year">2025 – 2026</span>
-      </p>
-      <h3 class="pf-project__title">MiCuota</h3>
-      <p class="pf-project__tagline">Collecting recurring payments without chasing anyone on WhatsApp.</p>
-      <p class="card__origin"><span class="card__origin-label">Origin</span>I spent years in banking and fintech, where a payment is a state machine with reconciliation and auditing behind it.</p>
-      <ul class="chips"><li>Java 25</li><li>Spring Boot 3.5</li><li>Spring Data JPA</li><li>Flyway</li><li>PostgreSQL</li><li>H2</li></ul>
+      <li class="pf-item" id="producto-micuota" data-pf-item data-group="producto">
+  <article class="pf-sheet">
+    <a class="pf-sheet__media" href="https://micuota.online/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><span class="pf-sheet__screen"><img class="cover cover--photo" src="/assets/img/shots/micuota.jpg" alt="MiCuota.online website: headline &quot;Get paid by link, QR or subscription without chasing payments&quot; next to a sample dashboard with revenue, active links and subscriptions." loading="lazy" fetchpriority="low" decoding="async" width="1600" height="1000" /></span>
+      <span class="pf-sheet__address">micuota.online</span></a>
+    <div class="pf-sheet__body">
+      <p class="pf-sheet__ref"><span class="pf-sheet__number" aria-hidden="true">01</span>Fintech and payments</p>
+      <h3 class="pf-sheet__title">MiCuota</h3>
+      <p class="pf-sheet__tagline">Collecting recurring payments without chasing anyone on WhatsApp.</p>
+      <p class="pf-sheet__origin">I spent years in banking and fintech, where a payment is a state machine with reconciliation and auditing behind it.</p>
+      <dl class="pf-specs"><div><dt>Status</dt><dd><span class="badge badge--live"><span class="badge__dot" aria-hidden="true"></span>Live</span></dd></div><div><dt>Period</dt><dd>2025 – 2026</dd></div><div><dt>Stack</dt><dd>Java 25, Spring Boot 3.5, Spring Data JPA, Flyway, PostgreSQL, H2</dd></div><div><dt>Repository</dt><dd>Public repository</dd></div></dl>
       <div class="pf-links">
-        <a class="btn btn--primary" href="https://micuota.online/" target="_blank" rel="noopener noreferrer">Visit MiCuota.online<span class="link__arrow" aria-hidden="true">↗</span></a>
-        <a class="btn btn--ghost" href="https://github.com/juliancardozo/micuota-online-2026-MVP" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Code on GitHub<span class="link__arrow" aria-hidden="true">↗</span></a>
+        <a class="btn btn--primary" href="https://micuota.online/" target="_blank" rel="noopener noreferrer">Visit MiCuota.online</a>
         
+        <a class="btn btn--ghost" href="https://github.com/juliancardozo/micuota-online-2026-MVP" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Code on GitHub</a>
       </div>
-      
       
       <div class="pf-articles">
         <p class="pf-articles__title">Articles about this project</p>
@@ -147,29 +155,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </article>
 </li>
-      <li class="pf-item pf-item--flip" data-pf-item data-group="producto">
-  <article class="pf-project" data-reveal>
-    <a class="pf-project__media" href="/en/projects/patio/" tabindex="-1" aria-hidden="true"><div class="pf-frame">
-        <div class="pf-frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>github.com/juliancardozo/AutoStock-mvp</span></div>
-        <div class="pf-frame__screen"><img class="cover cover--photo" src="/assets/img/shots/patio.jpg" alt="Patio website: headline &quot;Know which cars you have, what they cost you and which one you need to sell first&quot; next to a sample dashboard with stock, reserved, sold and margin." loading="lazy" fetchpriority="low" decoding="async" width="1600" height="1000" /></div>
-      </div></a>
-    <div class="pf-project__body">
-      <p class="pf-project__index" aria-hidden="true">02</p>
-      <p class="card__meta">
-        <span class="card__category">Mobility and platforms</span>
-        <span class="badge badge--build"><span class="badge__dot" aria-hidden="true"></span>Working MVP</span>
-        <span class="card__year">2026</span>
-      </p>
-      <h3 class="pf-project__title">Patio</h3>
-      <p class="pf-project__tagline">A car dealership's inventory, without the shared spreadsheet.</p>
-      <p class="card__origin"><span class="card__origin-label">Origin</span>I set out to sell my car and ended up touring dealerships.</p>
-      <ul class="chips"><li>NestJS</li><li>TypeScript</li><li>PostgreSQL + RLS</li><li>Redis</li><li>Next.js (App Router)</li><li>Docker</li></ul>
+      <li class="pf-item" id="producto-patio" data-pf-item data-group="producto">
+  <article class="pf-sheet">
+    <a class="pf-sheet__media" href="/en/projects/patio/" tabindex="-1" aria-hidden="true"><span class="pf-sheet__screen"><img class="cover cover--photo" src="/assets/img/shots/patio.jpg" alt="Patio website: headline &quot;Know which cars you have, what they cost you and which one you need to sell first&quot; next to a sample dashboard with stock, reserved, sold and margin." loading="lazy" fetchpriority="low" decoding="async" width="1600" height="1000" /></span>
+      <span class="pf-sheet__address">github.com/juliancardozo/AutoStock-mvp</span></a>
+    <div class="pf-sheet__body">
+      <p class="pf-sheet__ref"><span class="pf-sheet__number" aria-hidden="true">02</span>Mobility and platforms</p>
+      <h3 class="pf-sheet__title">Patio</h3>
+      <p class="pf-sheet__tagline">A car dealership's inventory, without the shared spreadsheet.</p>
+      <p class="pf-sheet__origin">I set out to sell my car and ended up touring dealerships.</p>
+      <dl class="pf-specs"><div><dt>Status</dt><dd><span class="badge badge--build"><span class="badge__dot" aria-hidden="true"></span>Working MVP</span></dd></div><div><dt>Period</dt><dd>2026</dd></div><div><dt>Stack</dt><dd>NestJS, TypeScript, PostgreSQL + RLS, Redis, Next.js (App Router), Docker</dd></div><div><dt>Repository</dt><dd>Public repository</dd></div></dl>
       <div class="pf-links">
         
-        <a class="btn btn--ghost" href="https://github.com/juliancardozo/AutoStock-mvp" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Code on GitHub<span class="link__arrow" aria-hidden="true">↗</span></a>
-        <a class="link link--strong" href="/en/projects/patio/">Case study<span class="link__arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="/en/projects/patio/">Case study</a>
+        <a class="btn btn--ghost" href="https://github.com/juliancardozo/AutoStock-mvp" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Code on GitHub</a>
       </div>
-      
       
       <div class="pf-articles">
         <p class="pf-articles__title">Articles about this project</p>
@@ -181,36 +181,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </article>
 </li>
-      <li class="pf-item" data-pf-item data-group="producto">
-  <article class="pf-project" data-reveal>
-    <a class="pf-project__media" href="https://milocare.org/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><div class="pf-frame">
-        <div class="pf-frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>milocare.org</span></div>
-        <div class="pf-frame__screen"><img class="cover cover--photo" src="/assets/img/shots/milo-care.jpg" alt="Milo Care website: headline &quot;Your dog's care, without relying on your memory&quot;, with free access and availability in Argentina and Uruguay." loading="lazy" fetchpriority="low" decoding="async" width="1600" height="1000" /></div>
-      </div></a>
-    <div class="pf-project__body">
-      <p class="pf-project__index" aria-hidden="true">03</p>
-      <p class="card__meta">
-        <span class="card__category">Pet health and wellbeing</span>
-        <span class="badge badge--live"><span class="badge__dot" aria-hidden="true"></span>Live</span>
-        <span class="card__year">2026</span>
-      </p>
-      <h3 class="pf-project__title">Milo Care</h3>
-      <p class="pf-project__tagline">Your dog's health no longer lives in screenshots.</p>
-      <p class="card__origin"><span class="card__origin-label">Origin</span>Milo is my dog. When I had to get his vaccines, medication and checkups in order, I realized the information lived in four different places: a photo of his vaccination card, a chat with the vet, a note on my phone and my memory.</p>
-      <ul class="chips"><li>Node.js 20</li><li>Express 4</li><li>MongoDB + Mongoose 8</li><li>React 18</li><li>Vite 5</li><li>Redux Toolkit</li></ul>
+      <li class="pf-item" id="producto-milo-care" data-pf-item data-group="producto">
+  <article class="pf-sheet">
+    <a class="pf-sheet__media" href="https://milocare.org/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><span class="pf-sheet__screen"><img class="cover cover--photo" src="/assets/img/shots/milo-care.jpg" alt="Milo Care website: headline &quot;Your dog's care, without relying on your memory&quot;, with free access and availability in Argentina and Uruguay." loading="lazy" fetchpriority="low" decoding="async" width="1600" height="1000" /></span>
+      <span class="pf-sheet__address">milocare.org</span></a>
+    <div class="pf-sheet__body">
+      <p class="pf-sheet__ref"><span class="pf-sheet__number" aria-hidden="true">03</span>Pet health and wellbeing</p>
+      <h3 class="pf-sheet__title">Milo Care</h3>
+      <p class="pf-sheet__tagline">Your dog's health no longer lives in screenshots.</p>
+      <p class="pf-sheet__origin">Milo is my dog. When I had to get his vaccines, medication and checkups in order, I realized the information lived in four different places: a photo of his vaccination card, a chat with the vet, a note on my phone and my memory.</p>
+      <dl class="pf-specs"><div><dt>Status</dt><dd><span class="badge badge--live"><span class="badge__dot" aria-hidden="true"></span>Live</span></dd></div><div><dt>Period</dt><dd>2026</dd></div><div><dt>Stack</dt><dd>Node.js 20, Express 4, MongoDB + Mongoose 8, React 18, Vite 5, Redux Toolkit</dd></div><div><dt>Repository</dt><dd><svg class="pf-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 1a3.5 3.5 0 0 0-3.5 3.5V6H4a1.5 1.5 0 0 0-1.5 1.5v6A1.5 1.5 0 0 0 4 15h8a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 12 6h-.5V4.5A3.5 3.5 0 0 0 8 1Zm2 5H6V4.5a2 2 0 1 1 4 0V6Z"/></svg>Access by invitation</dd></div></dl>
       <div class="pf-links">
-        <a class="btn btn--primary" href="https://milocare.org/" target="_blank" rel="noopener noreferrer">Go to Milo Care<span class="link__arrow" aria-hidden="true">↗</span></a>
-        
-        <a class="link link--strong" href="/en/projects/milo-care/">Case study<span class="link__arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--primary" href="https://milocare.org/" target="_blank" rel="noopener noreferrer">Go to Milo Care</a>
+        <a class="btn btn--ghost" href="/en/projects/milo-care/">Case study</a>
+        <a class="btn btn--ghost js-track-portfolio-contact" href="mailto:julian.cardozo.viggiano@gmail.com?subject=Portfolio%20%C2%B7%20Milo%20Care%3A%20feedback%20or%20contribution&amp;body=Hi%20Juli%C3%A1n%2C%0A%0AI%20saw%20Milo%20Care%20in%20your%20portfolio%20and%20I'd%20like%20to%3A%0A%0A%5B%20%5D%20Give%20feedback%0A%5B%20%5D%20Contribute%20to%20the%20project%0A%5B%20%5D%20Ask%20for%20access%20to%20the%20repository%0A%0AMy%20GitHub%20or%20LinkedIn%3A%0A%0AComments%3A%0A"><svg class="pf-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 3.5A1.5 1.5 0 0 1 3.5 2h9A1.5 1.5 0 0 1 14 3.5v.38L8 7.9 2 3.88V3.5Zm0 1.68V12.5A1.5 1.5 0 0 0 3.5 14h9a1.5 1.5 0 0 0 1.5-1.5V5.18L8.42 8.93a.75.75 0 0 1-.84 0L2 5.18Z"/></svg>Contribute or give feedback</a><a class="btn btn--ghost" href="https://github.com/juliancardozo/milo-care" title="Private repository: GitHub will ask for access. Write to me and I will invite you." target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
       </div>
       
-      <div class="pf-private">
-      <p class="pf-private__label"><svg class="pf-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 1a3.5 3.5 0 0 0-3.5 3.5V6H4a1.5 1.5 0 0 0-1.5 1.5v6A1.5 1.5 0 0 0 4 15h8a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 12 6h-.5V4.5A3.5 3.5 0 0 0 8 1Zm2 5H6V4.5a2 2 0 1 1 4 0V6Z"/></svg><span><strong>Private repository</strong> · Access by invitation</span></p>
-      <div class="pf-private__actions">
-        <a class="btn btn--ghost" href="https://github.com/juliancardozo/milo-care" title="Private repository: GitHub will ask for access. Write to me and I will invite you." target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub<span class="link__arrow" aria-hidden="true">↗</span></a>
-        <a class="btn btn--primary js-track-portfolio-contact" href="mailto:julian.cardozo.viggiano@gmail.com?subject=Portfolio%20%C2%B7%20Milo%20Care%3A%20feedback%20or%20contribution&amp;body=Hi%20Juli%C3%A1n%2C%0A%0AI%20saw%20Milo%20Care%20in%20your%20portfolio%20and%20I'd%20like%20to%3A%0A%0A%5B%20%5D%20Give%20feedback%0A%5B%20%5D%20Contribute%20to%20the%20project%0A%5B%20%5D%20Ask%20for%20access%20to%20the%20repository%0A%0AMy%20GitHub%20or%20LinkedIn%3A%0A%0AComments%3A%0A"><svg class="pf-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 3.5A1.5 1.5 0 0 1 3.5 2h9A1.5 1.5 0 0 1 14 3.5v.38L8 7.9 2 3.88V3.5Zm0 1.68V12.5A1.5 1.5 0 0 0 3.5 14h9a1.5 1.5 0 0 0 1.5-1.5V5.18L8.42 8.93a.75.75 0 0 1-.84 0L2 5.18Z"/></svg>Contribute or give feedback</a>
-      </div>
-    </div>
       <div class="pf-articles">
         <p class="pf-articles__title">Articles about this project</p>
         <ul><li><a class="js-track-project-insight" href="/en/blog/milo-care-onboarding-calendario-clinico/">
@@ -224,11 +210,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </article>
 </li>
-      <li class="pf-item pf-item--flip" data-pf-item data-group="ia">
-  <article class="pf-project" data-reveal>
-    <a class="pf-project__media" href="/en/projects/compliance-uy/" tabindex="-1" aria-hidden="true"><div class="pf-frame">
-        <div class="pf-frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>github.com/juliancardozo/compliance-uy · private repository</span></div>
-        <div class="pf-frame__screen"><svg class="cover" viewBox="0 40 390 210" role="img" aria-label="Abstract illustration for the project compliance-uy" focusable="false">
+      <li class="pf-item" id="producto-compliance-uy" data-pf-item data-group="ia">
+  <article class="pf-sheet">
+    <a class="pf-sheet__media" href="/en/projects/compliance-uy/" tabindex="-1" aria-hidden="true"><span class="pf-sheet__screen"><svg class="cover" viewBox="0 40 390 210" role="img" aria-label="Abstract illustration for the project compliance-uy" focusable="false">
     <g class="cover__lines">
       <rect x="40" y="55" width="150" height="180" rx="10" />
       <path d="M64 92 H166" /><path d="M64 122 H150" /><path d="M64 152 H166" /><path d="M64 182 H132" />
@@ -236,32 +220,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <g class="cover__accent">
       <path d="M226 132 l24 26 52 -60" />
       <circle cx="264" cy="145" r="72" />
-    </g></svg></div>
-      </div></a>
-    <div class="pf-project__body">
-      <p class="pf-project__index" aria-hidden="true">04</p>
-      <p class="card__meta">
-        <span class="card__category">Compliance and AI</span>
-        <span class="badge badge--live"><span class="badge__dot" aria-hidden="true"></span>Published tool</span>
-        <span class="card__year">2026</span>
-      </p>
-      <h3 class="pf-project__title">compliance-uy</h3>
-      <p class="pf-project__tagline">Data protection law, turned into an audit of your repository.</p>
-      <p class="card__origin"><span class="card__origin-label">Origin</span>On every project where I handled personal data I found the same scene: the regulation exists, it's public, and still nobody on the technical team knows what it means for the code they're writing.</p>
-      <ul class="chips"><li>Claude Code Skill</li><li>Markdown</li><li>Grep / Glob</li><li>JSON</li></ul>
+    </g></svg></span>
+      <span class="pf-sheet__address">github.com/juliancardozo/compliance-uy · private repository</span></a>
+    <div class="pf-sheet__body">
+      <p class="pf-sheet__ref"><span class="pf-sheet__number" aria-hidden="true">04</span>Compliance and AI</p>
+      <h3 class="pf-sheet__title">compliance-uy</h3>
+      <p class="pf-sheet__tagline">Data protection law, turned into an audit of your repository.</p>
+      <p class="pf-sheet__origin">On every project where I handled personal data I found the same scene: the regulation exists, it's public, and still nobody on the technical team knows what it means for the code they're writing.</p>
+      <dl class="pf-specs"><div><dt>Status</dt><dd><span class="badge badge--live"><span class="badge__dot" aria-hidden="true"></span>Published tool</span></dd></div><div><dt>Period</dt><dd>2026</dd></div><div><dt>Stack</dt><dd>Claude Code Skill, Markdown, Grep / Glob, JSON</dd></div><div><dt>Repository</dt><dd><svg class="pf-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 1a3.5 3.5 0 0 0-3.5 3.5V6H4a1.5 1.5 0 0 0-1.5 1.5v6A1.5 1.5 0 0 0 4 15h8a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 12 6h-.5V4.5A3.5 3.5 0 0 0 8 1Zm2 5H6V4.5a2 2 0 1 1 4 0V6Z"/></svg>Access by invitation</dd></div></dl>
       <div class="pf-links">
         
-        
-        <a class="link link--strong" href="/en/projects/compliance-uy/">Case study<span class="link__arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="/en/projects/compliance-uy/">Case study</a>
+        <a class="btn btn--ghost js-track-portfolio-contact" href="mailto:julian.cardozo.viggiano@gmail.com?subject=Portfolio%20%C2%B7%20compliance-uy%3A%20feedback%20or%20contribution&amp;body=Hi%20Juli%C3%A1n%2C%0A%0AI%20saw%20compliance-uy%20in%20your%20portfolio%20and%20I'd%20like%20to%3A%0A%0A%5B%20%5D%20Give%20feedback%0A%5B%20%5D%20Contribute%20to%20the%20project%0A%5B%20%5D%20Ask%20for%20access%20to%20the%20repository%0A%0AMy%20GitHub%20or%20LinkedIn%3A%0A%0AComments%3A%0A"><svg class="pf-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 3.5A1.5 1.5 0 0 1 3.5 2h9A1.5 1.5 0 0 1 14 3.5v.38L8 7.9 2 3.88V3.5Zm0 1.68V12.5A1.5 1.5 0 0 0 3.5 14h9a1.5 1.5 0 0 0 1.5-1.5V5.18L8.42 8.93a.75.75 0 0 1-.84 0L2 5.18Z"/></svg>Contribute or give feedback</a><a class="btn btn--ghost" href="https://github.com/juliancardozo/compliance-uy" title="Private repository: GitHub will ask for access. Write to me and I will invite you." target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
       </div>
       
-      <div class="pf-private">
-      <p class="pf-private__label"><svg class="pf-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 1a3.5 3.5 0 0 0-3.5 3.5V6H4a1.5 1.5 0 0 0-1.5 1.5v6A1.5 1.5 0 0 0 4 15h8a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 12 6h-.5V4.5A3.5 3.5 0 0 0 8 1Zm2 5H6V4.5a2 2 0 1 1 4 0V6Z"/></svg><span><strong>Private repository</strong> · Access by invitation</span></p>
-      <div class="pf-private__actions">
-        <a class="btn btn--ghost" href="https://github.com/juliancardozo/compliance-uy" title="Private repository: GitHub will ask for access. Write to me and I will invite you." target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub<span class="link__arrow" aria-hidden="true">↗</span></a>
-        <a class="btn btn--primary js-track-portfolio-contact" href="mailto:julian.cardozo.viggiano@gmail.com?subject=Portfolio%20%C2%B7%20compliance-uy%3A%20feedback%20or%20contribution&amp;body=Hi%20Juli%C3%A1n%2C%0A%0AI%20saw%20compliance-uy%20in%20your%20portfolio%20and%20I'd%20like%20to%3A%0A%0A%5B%20%5D%20Give%20feedback%0A%5B%20%5D%20Contribute%20to%20the%20project%0A%5B%20%5D%20Ask%20for%20access%20to%20the%20repository%0A%0AMy%20GitHub%20or%20LinkedIn%3A%0A%0AComments%3A%0A"><svg class="pf-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 3.5A1.5 1.5 0 0 1 3.5 2h9A1.5 1.5 0 0 1 14 3.5v.38L8 7.9 2 3.88V3.5Zm0 1.68V12.5A1.5 1.5 0 0 0 3.5 14h9a1.5 1.5 0 0 0 1.5-1.5V5.18L8.42 8.93a.75.75 0 0 1-.84 0L2 5.18Z"/></svg>Contribute or give feedback</a>
-      </div>
-    </div>
       <div class="pf-articles">
         <p class="pf-articles__title">Articles about this project</p>
         <ul><li><a class="js-track-project-insight" href="/en/blog/agentes-ia-salidas-verificables/">
@@ -272,29 +244,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </article>
 </li>
-      <li class="pf-item" data-pf-item data-group="ia">
-  <article class="pf-project" data-reveal>
-    <a class="pf-project__media" href="https://webspecai.netlify.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><div class="pf-frame">
-        <div class="pf-frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>webspecai.netlify.app</span></div>
-        <div class="pf-frame__screen"><img class="cover cover--photo" src="/assets/img/shots/webspec-ai.jpg" alt="Project creation screen in WebSpec AI: a form with the project name and idea, and flow templates (Full Spec, Landing Page, MVP SaaS, Desktop App, API Backend)." loading="lazy" fetchpriority="low" decoding="async" width="1600" height="1000" /></div>
-      </div></a>
-    <div class="pf-project__body">
-      <p class="pf-project__index" aria-hidden="true">05</p>
-      <p class="card__meta">
-        <span class="card__category">Artificial intelligence</span>
-        <span class="badge badge--live"><span class="badge__dot" aria-hidden="true"></span>Live</span>
-        <span class="card__year">2026</span>
-      </p>
-      <h3 class="pf-project__title">WebSpec AI</h3>
-      <p class="pf-project__tagline">From a vague idea to a specification a team can execute.</p>
-      <p class="card__origin"><span class="card__origin-label">Origin</span>Working with AI on my own products confirmed something I already knew from client projects: the bottleneck was never writing code.</p>
-      <ul class="chips"><li>Next.js 16</li><li>React 19</li><li>TypeScript</li><li>Tailwind CSS</li><li>OpenAI API</li><li>Netlify</li></ul>
+      <li class="pf-item" id="producto-webspec-ai" data-pf-item data-group="ia">
+  <article class="pf-sheet">
+    <a class="pf-sheet__media" href="https://webspecai.netlify.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><span class="pf-sheet__screen"><img class="cover cover--photo" src="/assets/img/shots/webspec-ai.jpg" alt="Project creation screen in WebSpec AI: a form with the project name and idea, and flow templates (Full Spec, Landing Page, MVP SaaS, Desktop App, API Backend)." loading="lazy" fetchpriority="low" decoding="async" width="1600" height="1000" /></span>
+      <span class="pf-sheet__address">webspecai.netlify.app</span></a>
+    <div class="pf-sheet__body">
+      <p class="pf-sheet__ref"><span class="pf-sheet__number" aria-hidden="true">05</span>Artificial intelligence</p>
+      <h3 class="pf-sheet__title">WebSpec AI</h3>
+      <p class="pf-sheet__tagline">From a vague idea to a specification a team can execute.</p>
+      <p class="pf-sheet__origin">Working with AI on my own products confirmed something I already knew from client projects: the bottleneck was never writing code.</p>
+      <dl class="pf-specs"><div><dt>Status</dt><dd><span class="badge badge--live"><span class="badge__dot" aria-hidden="true"></span>Live</span></dd></div><div><dt>Period</dt><dd>2026</dd></div><div><dt>Stack</dt><dd>Next.js 16, React 19, TypeScript, Tailwind CSS, OpenAI API, Netlify</dd></div><div><dt>Repository</dt><dd>Public repository</dd></div></dl>
       <div class="pf-links">
-        <a class="btn btn--primary" href="https://webspecai.netlify.app/" target="_blank" rel="noopener noreferrer">Try WebSpec AI<span class="link__arrow" aria-hidden="true">↗</span></a>
-        <a class="btn btn--ghost" href="https://github.com/juliancardozo/webgpt" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Code on GitHub<span class="link__arrow" aria-hidden="true">↗</span></a>
-        <a class="link link--strong" href="/en/projects/webspec-ai/">Case study<span class="link__arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--primary" href="https://webspecai.netlify.app/" target="_blank" rel="noopener noreferrer">Try WebSpec AI</a>
+        <a class="btn btn--ghost" href="/en/projects/webspec-ai/">Case study</a>
+        <a class="btn btn--ghost" href="https://github.com/juliancardozo/webgpt" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Code on GitHub</a>
       </div>
-      
       
       <div class="pf-articles">
         <p class="pf-articles__title">Articles about this project</p>
@@ -306,29 +270,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </article>
 </li>
-      <li class="pf-item pf-item--flip" data-pf-item data-group="producto">
-  <article class="pf-project" data-reveal>
-    <a class="pf-project__media" href="https://juliancardozo.github.io/vendo.uy/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><div class="pf-frame">
-        <div class="pf-frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>juliancardozo.github.io/vendo.uy</span></div>
-        <div class="pf-frame__screen"><img class="cover cover--photo" src="/assets/img/shots/casa-medanos.jpg" alt="Casa Médanos catalog: &quot;I'm moving and selling everything&quot;, with filters by category and room, a search box, items marked as sold and a WhatsApp sales assistant." loading="lazy" fetchpriority="low" decoding="async" width="1600" height="1000" /></div>
-      </div></a>
-    <div class="pf-project__body">
-      <p class="pf-project__index" aria-hidden="true">06</p>
-      <p class="card__meta">
-        <span class="card__category">E-commerce</span>
-        <span class="badge badge--live"><span class="badge__dot" aria-hidden="true"></span>Live</span>
-        <span class="card__year">2026</span>
-      </p>
-      <h3 class="pf-project__title">Casa Médanos</h3>
-      <p class="pf-project__tagline">Selling an entire house’s contents before moving out.</p>
-      <p class="card__origin"><span class="card__origin-label">Origin</span>I was moving and had to sell the furniture and appliances of an entire house.</p>
-      <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>n8n</li><li>GitHub Pages</li></ul>
+      <li class="pf-item" id="producto-casa-medanos" data-pf-item data-group="producto">
+  <article class="pf-sheet">
+    <a class="pf-sheet__media" href="https://juliancardozo.github.io/vendo.uy/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><span class="pf-sheet__screen"><img class="cover cover--photo" src="/assets/img/shots/casa-medanos.jpg" alt="Casa Médanos catalog: &quot;I'm moving and selling everything&quot;, with filters by category and room, a search box, items marked as sold and a WhatsApp sales assistant." loading="lazy" fetchpriority="low" decoding="async" width="1600" height="1000" /></span>
+      <span class="pf-sheet__address">juliancardozo.github.io/vendo.uy</span></a>
+    <div class="pf-sheet__body">
+      <p class="pf-sheet__ref"><span class="pf-sheet__number" aria-hidden="true">06</span>E-commerce</p>
+      <h3 class="pf-sheet__title">Casa Médanos</h3>
+      <p class="pf-sheet__tagline">Selling an entire house’s contents before moving out.</p>
+      <p class="pf-sheet__origin">I was moving and had to sell the furniture and appliances of an entire house.</p>
+      <dl class="pf-specs"><div><dt>Status</dt><dd><span class="badge badge--live"><span class="badge__dot" aria-hidden="true"></span>Live</span></dd></div><div><dt>Period</dt><dd>2026</dd></div><div><dt>Stack</dt><dd>HTML, CSS, JavaScript, n8n, GitHub Pages</dd></div><div><dt>Repository</dt><dd>Public repository</dd></div></dl>
       <div class="pf-links">
-        <a class="btn btn--primary" href="https://juliancardozo.github.io/vendo.uy/" target="_blank" rel="noopener noreferrer">See the live site<span class="link__arrow" aria-hidden="true">↗</span></a>
-        <a class="btn btn--ghost" href="https://github.com/juliancardozo/vendo.uy" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Code on GitHub<span class="link__arrow" aria-hidden="true">↗</span></a>
-        <a class="link link--strong" href="/en/projects/casa-medanos/">Case study<span class="link__arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--primary" href="https://juliancardozo.github.io/vendo.uy/" target="_blank" rel="noopener noreferrer">See the live site</a>
+        <a class="btn btn--ghost" href="/en/projects/casa-medanos/">Case study</a>
+        <a class="btn btn--ghost" href="https://github.com/juliancardozo/vendo.uy" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Code on GitHub</a>
       </div>
-      
       
       <div class="pf-articles">
         <p class="pf-articles__title">Articles about this project</p>
@@ -340,29 +296,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </article>
 </li>
-      <li class="pf-item" data-pf-item data-group="creativo">
-  <article class="pf-project" data-reveal>
-    <a class="pf-project__media" href="https://jam-uy.netlify.app/app" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><div class="pf-frame">
-        <div class="pf-frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>jam-uy.netlify.app/app</span></div>
-        <div class="pf-frame__screen"><img class="cover cover--photo" src="/assets/img/shots/escalaimprov.jpg" alt="The EscalaImprov app in Study view: root and scale selectors, tabs for keyboard, guitar, fifths, trainer and harmony, with a three-step guide to improvising and a click with BPM." loading="lazy" fetchpriority="low" decoding="async" width="1600" height="1000" /></div>
-      </div></a>
-    <div class="pf-project__body">
-      <p class="pf-project__index" aria-hidden="true">07</p>
-      <p class="card__meta">
-        <span class="card__category">Music and creativity</span>
-        <span class="badge badge--live"><span class="badge__dot" aria-hidden="true"></span>Live</span>
-        <span class="card__year">2026</span>
-      </p>
-      <h3 class="pf-project__title">EscalaImprov</h3>
-      <p class="pf-project__tagline">What I needed to understand to dare to play at a jam session.</p>
-      <p class="card__origin"><span class="card__origin-label">Origin</span>I wanted to play at a jam and I was missing what a lot of people miss: recognizing intervals quickly and knowing which scale fits over which chord, without thinking.</p>
-      <ul class="chips"><li>JavaScript</li><li>HTML</li><li>SVG</li><li>Web Audio</li><li>Electron (versión de escritorio)</li></ul>
+      <li class="pf-item" id="producto-escalaimprov" data-pf-item data-group="creativo">
+  <article class="pf-sheet">
+    <a class="pf-sheet__media" href="https://jam-uy.netlify.app/app" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><span class="pf-sheet__screen"><img class="cover cover--photo" src="/assets/img/shots/escalaimprov.jpg" alt="The EscalaImprov app in Study view: root and scale selectors, tabs for keyboard, guitar, fifths, trainer and harmony, with a three-step guide to improvising and a click with BPM." loading="lazy" fetchpriority="low" decoding="async" width="1600" height="1000" /></span>
+      <span class="pf-sheet__address">jam-uy.netlify.app/app</span></a>
+    <div class="pf-sheet__body">
+      <p class="pf-sheet__ref"><span class="pf-sheet__number" aria-hidden="true">07</span>Music and creativity</p>
+      <h3 class="pf-sheet__title">EscalaImprov</h3>
+      <p class="pf-sheet__tagline">What I needed to understand to dare to play at a jam session.</p>
+      <p class="pf-sheet__origin">I wanted to play at a jam and I was missing what a lot of people miss: recognizing intervals quickly and knowing which scale fits over which chord, without thinking.</p>
+      <dl class="pf-specs"><div><dt>Status</dt><dd><span class="badge badge--live"><span class="badge__dot" aria-hidden="true"></span>Live</span></dd></div><div><dt>Period</dt><dd>2026</dd></div><div><dt>Stack</dt><dd>JavaScript, HTML, SVG, Web Audio, Electron (versión de escritorio)</dd></div><div><dt>Repository</dt><dd>Public repository</dd></div></dl>
       <div class="pf-links">
-        <a class="btn btn--primary" href="https://jam-uy.netlify.app/app" target="_blank" rel="noopener noreferrer">Open the app<span class="link__arrow" aria-hidden="true">↗</span></a>
-        <a class="btn btn--ghost" href="https://github.com/juliancardozo/escalas-app" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Code on GitHub<span class="link__arrow" aria-hidden="true">↗</span></a>
-        <a class="link link--strong" href="/en/projects/escalaimprov/">Case study<span class="link__arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--primary" href="https://jam-uy.netlify.app/app" target="_blank" rel="noopener noreferrer">Open the app</a>
+        <a class="btn btn--ghost" href="/en/projects/escalaimprov/">Case study</a>
+        <a class="btn btn--ghost" href="https://github.com/juliancardozo/escalas-app" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Code on GitHub</a>
       </div>
-      
       
       <div class="pf-articles">
         <p class="pf-articles__title">Articles about this project</p>
@@ -374,73 +322,49 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </article>
 </li>
-      <li class="pf-item pf-item--flip" data-pf-item data-group="ia">
-  <article class="pf-project" data-reveal>
-    <a class="pf-project__media" href="https://ai-candombe.netlify.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><div class="pf-frame">
-        <div class="pf-frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>ai-candombe.netlify.app</span></div>
-        <div class="pf-frame__screen"><svg class="cover" viewBox="0 40 390 210" role="img" aria-label="Abstract illustration for the project Neuro-Candombe" focusable="false">
-    <g class="cover__lines"><path d="M40 160 H120 l24 -56 28 112 26 -78 22 42 h140" /></g>
-    <g class="cover__accent">
-      <circle cx="172" cy="216" r="8" />
-      <path d="M300 70 v40 M280 90 h40" />
-    </g>
-    <g class="cover__soft"><rect x="40" y="228" width="310" height="2" rx="1" /></g></svg></div>
-      </div></a>
-    <div class="pf-project__body">
-      <p class="pf-project__index" aria-hidden="true">08</p>
-      <p class="card__meta">
-        <span class="card__category">AI and music</span>
-        <span class="badge badge--proto"><span class="badge__dot" aria-hidden="true"></span>Prototype</span>
-        <span class="card__year">2026</span>
-      </p>
-      <h3 class="pf-project__title">Neuro-Candombe</h3>
-      <p class="pf-project__tagline">A Transformer that plays chico, repique and piano drums.</p>
-      <p class="card__origin"><span class="card__origin-label">Origin</span>Montevideo's candombe has very precise rules —the chico barely changes, the piano marks the neighborhood, the repique improvises— and at the same time a groove that doesn't fit on a grid.</p>
-      <ul class="chips"><li>Python</li><li>PyTorch</li><li>FastAPI</li><li>NumPy</li><li>Web Audio</li><li>Netlify</li></ul>
+      <li class="pf-item" id="producto-neuro-candombe" data-pf-item data-group="ia">
+  <article class="pf-sheet">
+    <a class="pf-sheet__media" href="https://ai-candombe.netlify.app/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><span class="pf-sheet__screen"><img class="cover cover--photo" src="/assets/img/shots/neuro-candombe.jpg" alt="Neuro Candombe app: &quot;Desfile de llamadas&quot; screen with the Cuareim, Ansina and Gaboto styles and controls for tempo, length, ensemble size and intensity." loading="lazy" fetchpriority="low" decoding="async" width="1600" height="1000" /></span>
+      <span class="pf-sheet__address">ai-candombe.netlify.app</span></a>
+    <div class="pf-sheet__body">
+      <p class="pf-sheet__ref"><span class="pf-sheet__number" aria-hidden="true">08</span>AI and music</p>
+      <h3 class="pf-sheet__title">Neuro-Candombe</h3>
+      <p class="pf-sheet__tagline">A Transformer that plays chico, repique and piano drums.</p>
+      <p class="pf-sheet__origin">Montevideo's candombe has very precise rules —the chico barely changes, the piano marks the neighborhood, the repique improvises— and at the same time a groove that doesn't fit on a grid.</p>
+      <dl class="pf-specs"><div><dt>Status</dt><dd><span class="badge badge--proto"><span class="badge__dot" aria-hidden="true"></span>Prototype</span></dd></div><div><dt>Period</dt><dd>2026</dd></div><div><dt>Stack</dt><dd>Python, PyTorch, FastAPI, NumPy, Web Audio, Netlify</dd></div><div><dt>Repository</dt><dd>Public repository</dd></div></dl>
       <div class="pf-links">
-        <a class="btn btn--primary" href="https://ai-candombe.netlify.app/" target="_blank" rel="noopener noreferrer">Try the app<span class="link__arrow" aria-hidden="true">↗</span></a>
-        <a class="btn btn--ghost" href="https://github.com/juliancardozo/Neuro-Candombe-engine" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Code on GitHub<span class="link__arrow" aria-hidden="true">↗</span></a>
-        <a class="link link--strong" href="/en/projects/neuro-candombe/">Case study<span class="link__arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--primary" href="https://ai-candombe.netlify.app/" target="_blank" rel="noopener noreferrer">Try the app</a>
+        <a class="btn btn--ghost" href="/en/projects/neuro-candombe/">Case study</a>
+        <a class="btn btn--ghost" href="https://github.com/juliancardozo/Neuro-Candombe-engine" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Code on GitHub</a>
       </div>
       <p class="demo-note">Warming up the drumheads: the first generation can take up to a minute. The backend runs on Render's free plan and falls asleep when nobody is playing; like the drums before heading down Isla de Flores, it needs its fire to tune up.</p>
       
-      
     </div>
   </article>
 </li>
-      <li class="pf-item" data-pf-item data-group="creativo">
-  <article class="pf-project" data-reveal>
-    <a class="pf-project__media" href="https://juliancardozo.github.io/galinhas-game/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><div class="pf-frame">
-        <div class="pf-frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>juliancardozo.github.io/galinhas-game</span></div>
-        <div class="pf-frame__screen"><img class="cover cover--photo" src="/assets/img/shots/sombrilleros.jpg" alt="Start screen of Sombrilleros: Escape from Porto, with the 3D beach full of umbrellas and vendors, single-player, couple and story modes, and the three levels to the sea." loading="lazy" fetchpriority="low" decoding="async" width="1600" height="1000" /></div>
-      </div></a>
-    <div class="pf-project__body">
-      <p class="pf-project__index" aria-hidden="true">09</p>
-      <p class="card__meta">
-        <span class="card__category">Games</span>
-        <span class="badge badge--live"><span class="badge__dot" aria-hidden="true"></span>Live</span>
-        <span class="card__year">2026</span>
-      </p>
-      <h3 class="pf-project__title">Sombrilleros: Escape from Porto</h3>
-      <p class="pf-project__tagline">Cross the beach without being sold an umbrella.</p>
-      <p class="card__origin"><span class="card__origin-label">Origin</span>In Porto de Galinhas, getting from the hotel to the water is a negotiation: every few meters someone offers you an umbrella, a tour or &quot;mas tem WiFi!</p>
-      <ul class="chips"><li>TypeScript</li><li>Three.js</li><li>Vite</li><li>Web Audio</li><li>GitHub Actions</li><li>GitHub Pages</li></ul>
+      <li class="pf-item" id="producto-sombrilleros" data-pf-item data-group="creativo">
+  <article class="pf-sheet">
+    <a class="pf-sheet__media" href="https://juliancardozo.github.io/galinhas-game/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><span class="pf-sheet__screen"><img class="cover cover--photo" src="/assets/img/shots/sombrilleros.jpg" alt="Start screen of Sombrilleros: Escape from Porto, with the 3D beach full of umbrellas and vendors, single-player, couple and story modes, and the three levels to the sea." loading="lazy" fetchpriority="low" decoding="async" width="1600" height="1000" /></span>
+      <span class="pf-sheet__address">juliancardozo.github.io/galinhas-game</span></a>
+    <div class="pf-sheet__body">
+      <p class="pf-sheet__ref"><span class="pf-sheet__number" aria-hidden="true">09</span>Games</p>
+      <h3 class="pf-sheet__title">Sombrilleros: Escape from Porto</h3>
+      <p class="pf-sheet__tagline">Cross the beach without being sold an umbrella.</p>
+      <p class="pf-sheet__origin">In Porto de Galinhas, getting from the hotel to the water is a negotiation: every few meters someone offers you an umbrella, a tour or &quot;mas tem WiFi!</p>
+      <dl class="pf-specs"><div><dt>Status</dt><dd><span class="badge badge--live"><span class="badge__dot" aria-hidden="true"></span>Live</span></dd></div><div><dt>Period</dt><dd>2026</dd></div><div><dt>Stack</dt><dd>TypeScript, Three.js, Vite, Web Audio, GitHub Actions, GitHub Pages</dd></div><div><dt>Repository</dt><dd>Public repository</dd></div></dl>
       <div class="pf-links">
-        <a class="btn btn--primary" href="https://juliancardozo.github.io/galinhas-game/" target="_blank" rel="noopener noreferrer">Play<span class="link__arrow" aria-hidden="true">↗</span></a>
-        <a class="btn btn--ghost" href="https://github.com/juliancardozo/galinhas-game" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Code on GitHub<span class="link__arrow" aria-hidden="true">↗</span></a>
-        <a class="link link--strong" href="/en/projects/sombrilleros/">Case study<span class="link__arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--primary" href="https://juliancardozo.github.io/galinhas-game/" target="_blank" rel="noopener noreferrer">Play</a>
+        <a class="btn btn--ghost" href="/en/projects/sombrilleros/">Case study</a>
+        <a class="btn btn--ghost" href="https://github.com/juliancardozo/galinhas-game" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Code on GitHub</a>
       </div>
       
       
-      
     </div>
   </article>
 </li>
-      <li class="pf-item pf-item--flip" data-pf-item data-group="creativo">
-  <article class="pf-project" data-reveal>
-    <a class="pf-project__media" href="/en/projects/chordlocal/" tabindex="-1" aria-hidden="true"><div class="pf-frame">
-        <div class="pf-frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>github.com/juliancardozo/chordyfree</span></div>
-        <div class="pf-frame__screen"><svg class="cover" viewBox="0 40 390 210" role="img" aria-label="Abstract illustration for the project ChordLocal" focusable="false">
+      <li class="pf-item" id="producto-chordlocal" data-pf-item data-group="creativo">
+  <article class="pf-sheet">
+    <a class="pf-sheet__media" href="/en/projects/chordlocal/" tabindex="-1" aria-hidden="true"><span class="pf-sheet__screen"><svg class="cover" viewBox="0 40 390 210" role="img" aria-label="Abstract illustration for the project ChordLocal" focusable="false">
     <g class="cover__lines">
       <path d="M40 148 q30 -70 60 0 t60 0 t60 0 t60 0 t60 0" />
       <path d="M40 200 H350" />
@@ -448,25 +372,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <g class="cover__accent">
       <circle cx="130" cy="200" r="9" /><circle cx="220" cy="200" r="9" /><circle cx="280" cy="200" r="9" />
       <path d="M100 92 q30 -50 60 0" />
-    </g></svg></div>
-      </div></a>
-    <div class="pf-project__body">
-      <p class="pf-project__index" aria-hidden="true">10</p>
-      <p class="card__meta">
-        <span class="card__category">Music and AI</span>
-        <span class="badge badge--live"><span class="badge__dot" aria-hidden="true"></span>Published tool</span>
-        <span class="card__year">2026</span>
-      </p>
-      <h3 class="pf-project__title">ChordLocal</h3>
-      <p class="pf-project__tagline">What Chordify charges for, on your own computer and with no subscription.</p>
-      <p class="card__origin"><span class="card__origin-label">Origin</span>I wanted to learn to play any song, and the tool that solved it, Chordify, charges for transposing, capo or MIDI export.</p>
-      <ul class="chips"><li>Python 3.11</li><li>PyTorch 2.2</li><li>beat_this</li><li>librosa</li><li>basic-pitch</li><li>yt-dlp</li></ul>
+    </g></svg></span>
+      <span class="pf-sheet__address">github.com/juliancardozo/chordyfree</span></a>
+    <div class="pf-sheet__body">
+      <p class="pf-sheet__ref"><span class="pf-sheet__number" aria-hidden="true">10</span>Music and AI</p>
+      <h3 class="pf-sheet__title">ChordLocal</h3>
+      <p class="pf-sheet__tagline">What Chordify charges for, on your own computer and with no subscription.</p>
+      <p class="pf-sheet__origin">I wanted to learn to play any song, and the tool that solved it, Chordify, charges for transposing, capo or MIDI export.</p>
+      <dl class="pf-specs"><div><dt>Status</dt><dd><span class="badge badge--live"><span class="badge__dot" aria-hidden="true"></span>Published tool</span></dd></div><div><dt>Period</dt><dd>2026</dd></div><div><dt>Stack</dt><dd>Python 3.11, PyTorch 2.2, beat_this, librosa, basic-pitch, yt-dlp</dd></div><div><dt>Repository</dt><dd>Public repository</dd></div></dl>
       <div class="pf-links">
         
-        <a class="btn btn--ghost" href="https://github.com/juliancardozo/chordyfree" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Code on GitHub<span class="link__arrow" aria-hidden="true">↗</span></a>
-        <a class="link link--strong" href="/en/projects/chordlocal/">Case study<span class="link__arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="/en/projects/chordlocal/">Case study</a>
+        <a class="btn btn--ghost" href="https://github.com/juliancardozo/chordyfree" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Code on GitHub</a>
       </div>
-      
       
       <div class="pf-articles">
         <p class="pf-articles__title">Articles about this project</p>
@@ -484,192 +402,165 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="section section--alt pf-lab" id="laboratorio" aria-labelledby="pf-lab-title" data-pf-section>
   <div class="shell">
-    <header class="section__head" data-reveal>
-      <p class="section__eyebrow">Lab</p>
+    <header class="section__head">
       <h2 class="section__title" id="pf-lab-title">Tools, experiments and earlier work</h2>
       <p class="section__lead">Prototypes, client work and academic projects. Smaller, but just as verifiable in the code.</p>
     </header>
-    <ul class="pf-lab-grid">
-      <li class="pf-lab-card" data-pf-item data-group="ia" data-reveal>
-  <p class="card__meta">
-    <span class="card__category">Applied AI</span>
-    <span class="badge badge--proto"><span class="badge__dot" aria-hidden="true"></span>Prototype</span>
-    <span class="card__year">2025</span>
-  </p>
-  <h3 class="pf-lab-card__title">ChefGPT</h3>
-  <p class="pf-lab-card__tagline">Recipes from what you already have in the fridge, with a local model.</p>
-  <ul class="chips chips--sm"><li>Spring Boot</li><li>Java 17</li><li>Angular 17</li><li>PostgreSQL</li><li>Ollama</li></ul>
-  <div class="pf-lab-card__links">
+    <ul class="pf-lab-table">
+      <li class="pf-lab-row" data-pf-item data-group="ia">
+  <div class="pf-lab-row__name">
+    <h3>ChefGPT</h3>
+    <p>Recipes from what you already have in the fridge, with a local model.</p>
+  </div>
+  <p class="pf-lab-row__stack">Spring Boot, Java 17, Angular 17, PostgreSQL, Ollama</p>
+  <p class="pf-lab-row__state"><span class="badge badge--proto"><span class="badge__dot" aria-hidden="true"></span>Prototype</span><span>2025</span></p>
+  <div class="pf-lab-row__links">
     
-    <a class="link" href="https://github.com/juliancardozo/chefgpt" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub<span class="link__arrow" aria-hidden="true">↗</span></a>
+    <a class="link" href="https://github.com/juliancardozo/chefgpt" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
   </div>
 </li>
-      <li class="pf-lab-card" data-pf-item data-group="ingenieria" data-reveal>
-  <p class="card__meta">
-    <span class="card__category">Backend</span>
-    <span class="badge badge--proto"><span class="badge__dot" aria-hidden="true"></span>Prototype</span>
-    <span class="card__year">2025</span>
-  </p>
-  <h3 class="pf-lab-card__title">Sensor Data</h3>
-  <p class="pf-lab-card__tagline">Two Spring Boot services for industrial monitoring.</p>
-  <ul class="chips chips--sm"><li>Java</li><li>Spring Boot</li><li>MongoDB</li><li>OpenAPI</li><li>Maven</li></ul>
-  <div class="pf-lab-card__links">
+      <li class="pf-lab-row" data-pf-item data-group="ingenieria">
+  <div class="pf-lab-row__name">
+    <h3>Sensor Data</h3>
+    <p>Two Spring Boot services for industrial monitoring.</p>
+  </div>
+  <p class="pf-lab-row__stack">Java, Spring Boot, MongoDB, OpenAPI, Maven</p>
+  <p class="pf-lab-row__state"><span class="badge badge--proto"><span class="badge__dot" aria-hidden="true"></span>Prototype</span><span>2025</span></p>
+  <div class="pf-lab-row__links">
     
-    <a class="link" href="https://github.com/juliancardozo/datos-sensores" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub<span class="link__arrow" aria-hidden="true">↗</span></a>
+    <a class="link" href="https://github.com/juliancardozo/datos-sensores" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
   </div>
 </li>
-      <li class="pf-lab-card" data-pf-item data-group="ingenieria" data-reveal>
-  <p class="card__meta">
-    <span class="card__category">Clients</span>
-    <span class="badge badge--build"><span class="badge__dot" aria-hidden="true"></span>Delivered</span>
-    <span class="card__year">2026</span>
-  </p>
-  <h3 class="pf-lab-card__title">Inventory management for a car dealership</h3>
-  <p class="pf-lab-card__tagline">A client engagement that turned out to be the origin of Patio.</p>
-  <ul class="chips chips--sm"><li>Next.js 14</li><li>TypeScript</li><li>Tailwind CSS</li></ul>
-  <div class="pf-lab-card__links">
+      <li class="pf-lab-row" data-pf-item data-group="ingenieria">
+  <div class="pf-lab-row__name">
+    <h3>Inventory management for a car dealership</h3>
+    <p>A client engagement that turned out to be the origin of Patio.</p>
+  </div>
+  <p class="pf-lab-row__stack">Next.js 14, TypeScript, Tailwind CSS</p>
+  <p class="pf-lab-row__state"><span class="badge badge--build"><span class="badge__dot" aria-hidden="true"></span>Delivered</span><span>2026</span></p>
+  <div class="pf-lab-row__links">
     
-    <span class="pf-lab-card__note">Client work: code under a confidentiality agreement</span>
+    <span class="pf-lab-row__note">Client work: code under a confidentiality agreement</span>
   </div>
 </li>
-      <li class="pf-lab-card" data-pf-item data-group="ingenieria" data-reveal>
-  <p class="card__meta">
-    <span class="card__category">Clients</span>
-    <span class="badge badge--build"><span class="badge__dot" aria-hidden="true"></span>Delivered</span>
-    <span class="card__year">2026</span>
-  </p>
-  <h3 class="pf-lab-card__title">Landing page for a creative studio</h3>
-  <p class="pf-lab-card__tagline">Scroll-driven storytelling with WebGL, no framework.</p>
-  <ul class="chips chips--sm"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Three.js</li><li>GSAP</li></ul>
-  <div class="pf-lab-card__links">
+      <li class="pf-lab-row" data-pf-item data-group="ingenieria">
+  <div class="pf-lab-row__name">
+    <h3>Landing page for a creative studio</h3>
+    <p>Scroll-driven storytelling with WebGL, no framework.</p>
+  </div>
+  <p class="pf-lab-row__stack">HTML, CSS, JavaScript, Three.js, GSAP</p>
+  <p class="pf-lab-row__state"><span class="badge badge--build"><span class="badge__dot" aria-hidden="true"></span>Delivered</span><span>2026</span></p>
+  <div class="pf-lab-row__links">
     
-    <span class="pf-lab-card__note">Client work: code under a confidentiality agreement</span>
+    <span class="pf-lab-row__note">Client work: code under a confidentiality agreement</span>
   </div>
 </li>
-      <li class="pf-lab-card" data-pf-item data-group="ingenieria" data-reveal>
-  <p class="card__meta">
-    <span class="card__category">Platform</span>
-    <span class="badge badge--proto"><span class="badge__dot" aria-hidden="true"></span>Exploration</span>
-    <span class="card__year">2025</span>
-  </p>
-  <h3 class="pf-lab-card__title">IDP experiment</h3>
-  <p class="pf-lab-card__tagline">Exploring a minimal Internal Developer Platform.</p>
-  <ul class="chips chips--sm"><li>Platform engineering</li></ul>
-  <div class="pf-lab-card__links">
+      <li class="pf-lab-row" data-pf-item data-group="ingenieria">
+  <div class="pf-lab-row__name">
+    <h3>IDP experiment</h3>
+    <p>Exploring a minimal Internal Developer Platform.</p>
+  </div>
+  <p class="pf-lab-row__stack">Platform engineering</p>
+  <p class="pf-lab-row__state"><span class="badge badge--proto"><span class="badge__dot" aria-hidden="true"></span>Exploration</span><span>2025</span></p>
+  <div class="pf-lab-row__links">
     
-    <a class="link" href="https://github.com/juliancardozo/cursor-idp-mvp" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub<span class="link__arrow" aria-hidden="true">↗</span></a>
+    <a class="link" href="https://github.com/juliancardozo/cursor-idp-mvp" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
   </div>
 </li>
-      <li class="pf-lab-card" data-pf-item data-group="creativo" data-reveal>
-  <p class="card__meta">
-    <span class="card__category">Music</span>
-    <span class="badge badge--live"><span class="badge__dot" aria-hidden="true"></span>Published tool</span>
-    <span class="card__year">2024</span>
-  </p>
-  <h3 class="pf-lab-card__title">lacuerda to txt</h3>
-  <p class="pf-lab-card__tagline">Download a band's songbook as text files.</p>
-  <ul class="chips chips--sm"><li>Python</li></ul>
-  <div class="pf-lab-card__links">
+      <li class="pf-lab-row" data-pf-item data-group="creativo">
+  <div class="pf-lab-row__name">
+    <h3>lacuerda to txt</h3>
+    <p>Download a band's songbook as text files.</p>
+  </div>
+  <p class="pf-lab-row__stack">Python</p>
+  <p class="pf-lab-row__state"><span class="badge badge--live"><span class="badge__dot" aria-hidden="true"></span>Published tool</span><span>2024</span></p>
+  <div class="pf-lab-row__links">
     
-    <a class="link" href="https://github.com/juliancardozo/lacuerda-canciones-a-txt" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub<span class="link__arrow" aria-hidden="true">↗</span></a>
+    <a class="link" href="https://github.com/juliancardozo/lacuerda-canciones-a-txt" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
   </div>
 </li>
-      <li class="pf-lab-card" data-pf-item data-group="ingenieria" data-reveal>
-  <p class="card__meta">
-    <span class="card__category">Enterprise</span>
-    <span class="badge badge--proto"><span class="badge__dot" aria-hidden="true"></span>Prototype</span>
-    <span class="card__year">2025</span>
-  </p>
-  <h3 class="pf-lab-card__title">WildFly MDB + SQL Server</h3>
-  <p class="pf-lab-card__tagline">Enterprise messaging proof of concept.</p>
-  <ul class="chips chips--sm"><li>Java</li><li>WildFly</li><li>JMS</li><li>SQL Server</li></ul>
-  <div class="pf-lab-card__links">
+      <li class="pf-lab-row" data-pf-item data-group="ingenieria">
+  <div class="pf-lab-row__name">
+    <h3>WildFly MDB + SQL Server</h3>
+    <p>Enterprise messaging proof of concept.</p>
+  </div>
+  <p class="pf-lab-row__stack">Java, WildFly, JMS, SQL Server</p>
+  <p class="pf-lab-row__state"><span class="badge badge--proto"><span class="badge__dot" aria-hidden="true"></span>Prototype</span><span>2025</span></p>
+  <div class="pf-lab-row__links">
     
-    <a class="link" href="https://github.com/juliancardozo/WildFly-MDB-SQL-Server" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub<span class="link__arrow" aria-hidden="true">↗</span></a>
+    <a class="link" href="https://github.com/juliancardozo/WildFly-MDB-SQL-Server" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
   </div>
 </li>
-      <li class="pf-lab-card" data-pf-item data-group="academico" data-reveal>
-  <p class="card__meta">
-    <span class="card__category">Foundations</span>
-    <span class="badge badge--muted"><span class="badge__dot" aria-hidden="true"></span>Academic work</span>
-    <span class="card__year">2022</span>
-  </p>
-  <h3 class="pf-lab-card__title">Design patterns in Java</h3>
-  <p class="pf-lab-card__tagline">A systematic review of patterns, written to understand them.</p>
-  <ul class="chips chips--sm"><li>Java</li><li>Spring</li></ul>
-  <div class="pf-lab-card__links">
+      <li class="pf-lab-row" data-pf-item data-group="academico">
+  <div class="pf-lab-row__name">
+    <h3>Design patterns in Java</h3>
+    <p>A systematic review of patterns, written to understand them.</p>
+  </div>
+  <p class="pf-lab-row__stack">Java, Spring</p>
+  <p class="pf-lab-row__state"><span class="badge badge--muted"><span class="badge__dot" aria-hidden="true"></span>Academic work</span><span>2022</span></p>
+  <div class="pf-lab-row__links">
     
-    <a class="link" href="https://github.com/juliancardozo/patrones" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub<span class="link__arrow" aria-hidden="true">↗</span></a>
+    <a class="link" href="https://github.com/juliancardozo/patrones" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
   </div>
 </li>
-      <li class="pf-lab-card" data-pf-item data-group="academico" data-reveal>
-  <p class="card__meta">
-    <span class="card__category">Academic work</span>
-    <span class="badge badge--muted"><span class="badge__dot" aria-hidden="true"></span>Academic work</span>
-    <span class="card__year">2018</span>
-  </p>
-  <h3 class="pf-lab-card__title">UcuBooks</h3>
-  <p class="pf-lab-card__tagline">Library management system in Java.</p>
-  <ul class="chips chips--sm"><li>Java</li></ul>
-  <div class="pf-lab-card__links">
+      <li class="pf-lab-row" data-pf-item data-group="academico">
+  <div class="pf-lab-row__name">
+    <h3>UcuBooks</h3>
+    <p>Library management system in Java.</p>
+  </div>
+  <p class="pf-lab-row__stack">Java</p>
+  <p class="pf-lab-row__state"><span class="badge badge--muted"><span class="badge__dot" aria-hidden="true"></span>Academic work</span><span>2018</span></p>
+  <div class="pf-lab-row__links">
     
-    <a class="link" href="https://github.com/juliancardozo/UcubooksV2" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub<span class="link__arrow" aria-hidden="true">↗</span></a>
+    <a class="link" href="https://github.com/juliancardozo/UcubooksV2" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
   </div>
 </li>
-      <li class="pf-lab-card" data-pf-item data-group="academico" data-reveal>
-  <p class="card__meta">
-    <span class="card__category">Academic work</span>
-    <span class="badge badge--muted"><span class="badge__dot" aria-hidden="true"></span>Academic work</span>
-    <span class="card__year">2018</span>
-  </p>
-  <h3 class="pf-lab-card__title">Algorithms and data structures</h3>
-  <p class="pf-lab-card__tagline">The foundation that keeps showing up fifteen years later.</p>
-  <ul class="chips chips--sm"><li>Java</li></ul>
-  <div class="pf-lab-card__links">
+      <li class="pf-lab-row" data-pf-item data-group="academico">
+  <div class="pf-lab-row__name">
+    <h3>Algorithms and data structures</h3>
+    <p>The foundation that keeps showing up fifteen years later.</p>
+  </div>
+  <p class="pf-lab-row__stack">Java</p>
+  <p class="pf-lab-row__state"><span class="badge badge--muted"><span class="badge__dot" aria-hidden="true"></span>Academic work</span><span>2018</span></p>
+  <div class="pf-lab-row__links">
     
-    <a class="link" href="https://github.com/juliancardozo/ExamenAED2" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub<span class="link__arrow" aria-hidden="true">↗</span></a>
+    <a class="link" href="https://github.com/juliancardozo/ExamenAED2" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
   </div>
 </li>
-      <li class="pf-lab-card" data-pf-item data-group="academico" data-reveal>
-  <p class="card__meta">
-    <span class="card__category">Academic work</span>
-    <span class="badge badge--muted"><span class="badge__dot" aria-hidden="true"></span>Academic work</span>
-    <span class="card__year">2023</span>
-  </p>
-  <h3 class="pf-lab-card__title">Statistics and data science</h3>
-  <p class="pf-lab-card__tagline">Probability, applied statistics and a final project in Python.</p>
-  <ul class="chips chips--sm"><li>Python</li><li>Jupyter</li></ul>
-  <div class="pf-lab-card__links">
+      <li class="pf-lab-row" data-pf-item data-group="academico">
+  <div class="pf-lab-row__name">
+    <h3>Statistics and data science</h3>
+    <p>Probability, applied statistics and a final project in Python.</p>
+  </div>
+  <p class="pf-lab-row__stack">Python, Jupyter</p>
+  <p class="pf-lab-row__state"><span class="badge badge--muted"><span class="badge__dot" aria-hidden="true"></span>Academic work</span><span>2023</span></p>
+  <div class="pf-lab-row__links">
     
-    <a class="link" href="https://github.com/juliancardozo/proyecto-final" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub<span class="link__arrow" aria-hidden="true">↗</span></a>
+    <a class="link" href="https://github.com/juliancardozo/proyecto-final" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
   </div>
 </li>
-      <li class="pf-lab-card" data-pf-item data-group="producto" data-reveal>
-  <p class="card__meta">
-    <span class="card__category">Web</span>
-    <span class="badge badge--live"><span class="badge__dot" aria-hidden="true"></span>Live</span>
-    <span class="card__year">2022</span>
-  </p>
-  <h3 class="pf-lab-card__title">Interactive educational resources</h3>
-  <p class="pf-lab-card__tagline">Web teaching material on climate change and interactive learning.</p>
-  <ul class="chips chips--sm"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-  <div class="pf-lab-card__links">
+      <li class="pf-lab-row" data-pf-item data-group="producto">
+  <div class="pf-lab-row__name">
+    <h3>Interactive educational resources</h3>
+    <p>Web teaching material on climate change and interactive learning.</p>
+  </div>
+  <p class="pf-lab-row__stack">HTML, CSS, JavaScript</p>
+  <p class="pf-lab-row__state"><span class="badge badge--live"><span class="badge__dot" aria-hidden="true"></span>Live</span><span>2022</span></p>
+  <div class="pf-lab-row__links">
     
-    <a class="link" href="https://github.com/juliancardozo/mandala-renea-fiapp" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub<span class="link__arrow" aria-hidden="true">↗</span></a>
+    <a class="link" href="https://github.com/juliancardozo/mandala-renea-fiapp" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
   </div>
 </li>
-      <li class="pf-lab-card" data-pf-item data-group="academico" data-reveal>
-  <p class="card__meta">
-    <span class="card__category">Academic work</span>
-    <span class="badge badge--muted"><span class="badge__dot" aria-hidden="true"></span>Archived</span>
-    <span class="card__year">2017</span>
-  </p>
-  <h3 class="pf-lab-card__title">Programming II in C#</h3>
-  <p class="pf-lab-card__tagline">Windows Forms, file handling and a Clash of Clans clone.</p>
-  <ul class="chips chips--sm"><li>C#</li><li>.NET</li><li>Windows Forms</li></ul>
-  <div class="pf-lab-card__links">
+      <li class="pf-lab-row" data-pf-item data-group="academico">
+  <div class="pf-lab-row__name">
+    <h3>Programming II in C#</h3>
+    <p>Windows Forms, file handling and a Clash of Clans clone.</p>
+  </div>
+  <p class="pf-lab-row__stack">C#, .NET, Windows Forms</p>
+  <p class="pf-lab-row__state"><span class="badge badge--muted"><span class="badge__dot" aria-hidden="true"></span>Archived</span><span>2017</span></p>
+  <div class="pf-lab-row__links">
     
-    <a class="link" href="https://github.com/juliancardozo/PROGRAMACIONII-ClashOfClans" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub<span class="link__arrow" aria-hidden="true">↗</span></a>
+    <a class="link" href="https://github.com/juliancardozo/PROGRAMACIONII-ClashOfClans" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
   </div>
 </li>
     </ul>
@@ -680,8 +571,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="section section--contact pf-closing" id="colaborar" aria-labelledby="pf-closing-title">
   <div class="shell">
-    <header class="section__head" data-reveal>
-      <p class="section__eyebrow">Collaboration</p>
+    <header class="section__head">
       <h2 class="section__title" id="pf-closing-title">Want to contribute or give feedback?</h2>
       <p class="section__lead">Private repositories open by invitation. Tell me which project interests you and how you'd like to help: code review, product feedback, testing or ideas. I answer every message.</p>
     </header>

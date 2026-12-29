@@ -13,8 +13,7 @@
 <link rel="alternate" hreflang="es" href="https://juliancardozo.github.io/blog/jvm-memoria-garbage-collection-tuning/" />
 <link rel="alternate" hreflang="en" href="https://juliancardozo.github.io/en/blog/jvm-memoria-garbage-collection-tuning/" />
 <link rel="alternate" hreflang="x-default" href="https://juliancardozo.github.io/blog/jvm-memoria-garbage-collection-tuning/" />
-<meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#000000" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="Julián Cardozo" />
 <meta property="og:locale" content="es_UY" />
@@ -30,9 +29,8 @@
 <meta name="twitter:image" content="https://juliancardozo.github.io/assets/img/og-cover.png" />
 <link rel="alternate" type="application/rss+xml" title="Blog de Julián Cardozo" href="/feed.xml" />
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
-<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="/assets/css/main.css" />
-
+<link rel="preload" href="/assets/fonts/dejavu-sans-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/css/blog.css" />
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -67,13 +65,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header class="site-header">
   <div class="shell site-header__inner">
     <a class="site-header__brand" href="/">
-      <span class="site-header__mark" aria-hidden="true">JC</span>
-      <span class="site-header__name">Julián Cardozo</span>
+      <span aria-hidden="true"><span class="prompt__user">julian@cardozo</span>:<span class="prompt__dir">~</span>$</span>
+      <span class="visually-hidden">Julián Cardozo</span>
     </a>
     <button type="button" class="site-menu" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>Menú</button>
     <nav class="site-nav" id="site-nav" aria-label="Secciones del sitio">
       <ul>
-        <li><a href="/#fortalezas">Fortalezas</a></li><li><a href="/#recorrido">Trayectoria</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/blog/">Blog</a></li><li><a class="site-nav__github" href="https://github.com/juliancardozo" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a></li><li><a href="/#contacto" class="site-nav__cta">Contacto</a></li>
+        <li><a href="/#fortalezas">Fortalezas</a></li><li><a href="/#recorrido">Trayectoria</a></li><li><a href="/portfolio/">Portfolio</a></li><li><a href="/blog/" aria-current="true">Blog</a></li><li><a class="site-nav__github" href="https://github.com/juliancardozo" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a></li><li><a href="/#contacto" class="site-nav__cta">Contacto</a></li>
       </ul>
     </nav>
     <a class="site-lang" href="/en/blog/jvm-memoria-garbage-collection-tuning/" hreflang="en" lang="en" aria-label="Read this page in English">EN</a>
@@ -82,25 +80,31 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main id="main">
 
 <article class="article">
-  <header class="shell article__head">
-    <a class="case__back" href="/blog/"><span aria-hidden="true">←</span> Volver al blog</a>
-    <p class="article__meta"><a class="cat-label" data-cat="arquitectura-plataforma" href="/blog/?categoria=arquitectura-plataforma#articulos">Arquitectura y plataforma</a><time datetime="2026-12-15">15 de diciembre de 2026</time><span>22 min de lectura</span></p>
-    <h1 class="article__title">Memoria y Garbage Collection en la JVM: cómo funcionan y cómo diagnosticarlas en producción</h1>
-    <p class="article__lead">Un servicio de pagos responde bien durante horas y después empieza a demorarse. El consumo de memoria crece, las pausas del Garbage Collector se vuelven frecuentes y, cada tanto, Kubernetes reinicia un pod. Aumentar la memoria parece razonable y a veces oculta el problema por unos días. Este capítulo explica desde el comienzo cómo administra la memoria la JVM, qué hace un recolector y cómo llegar de los síntomas a una causa demostrable antes de modificar un parámetro.</p>
+  <header class="shell article__grid article__head">
+    <a class="article__back" href="/blog/"><span aria-hidden="true">cd .. </span>Volver al blog</a>
+    <div class="article__intro">
+      <p class="prompt" aria-hidden="true"><span class="prompt__user">julian@cardozo</span>:<span class="prompt__dir">~/blog</span>$ less jvm-memoria-garbage-collection-tuning.md</p>
+      <h1 class="article__title">Memoria y Garbage Collection en la JVM: cómo funcionan y cómo diagnosticarlas en producción</h1>
+      <p class="article__lead">Un servicio de pagos responde bien durante horas y después empieza a demorarse. El consumo de memoria crece, las pausas del Garbage Collector se vuelven frecuentes y, cada tanto, Kubernetes reinicia un pod. Aumentar la memoria parece razonable y a veces oculta el problema por unos días. Este capítulo explica desde el comienzo cómo administra la memoria la JVM, qué hace un recolector y cómo llegar de los síntomas a una causa demostrable antes de modificar un parámetro.</p>
+      <p class="article__meta"><a class="cat-label" data-cat="arquitectura-plataforma" href="/blog/?categoria=arquitectura-plataforma#articulos">Arquitectura y plataforma</a><time datetime="2026-12-15">15 de diciembre de 2026</time><span>22 min de lectura</span></p>
+    </div>
   </header>
-  <div class="shell article__layout">
+  <div class="shell article__grid article__layout">
     <aside class="article__aside">
-      <div><p>Pilar</p><a href="/temas/plataforma-arquitectura/" class="js-track-pillar-hub">Platform Engineering y arquitectura <span aria-hidden="true">→</span></a></div>
-      <div><p>Contexto</p>
-      <span>Guía técnica · HotSpot, Java 21 y Kubernetes</span>
-      </div>
+      <nav class="article__toc" id="indice" aria-label="En este artículo">
+        <details data-article-toc>
+          <summary>En este artículo</summary>
+          <ol><li><a href="#resumen">Resumen</a></li><li><a href="#que-ejecuta-la-jvm">Qué ejecuta la JVM</a></li><li><a href="#donde-vive-cada-cosa">Dónde vive cada cosa</a></li><li><a href="#como-decide-la-jvm-que-puede-recolectar">Cómo decide la JVM qué puede recolectar</a></li><li><a href="#el-modelo-generacional">El modelo generacional</a></li><li><a href="#g1-por-dentro">G1 por dentro</a></li><li><a href="#que-recolector-elegir">Qué recolector elegir</a></li><li><a href="#pausa-de-gc-y-fuga-de-memoria-dos-problemas-distintos">Pausa de GC y fuga de memoria: dos problemas distintos</a></li><li><a href="#el-heap-no-es-toda-la-memoria-del-proceso">El heap no es toda la memoria del proceso</a></li><li><a href="#herramientas-que-pregunta-responde-cada-una">Herramientas: qué pregunta responde cada una</a></li><li><a href="#caso-practico-latencia-p99-memoria-en-aumento-y-reinicios">Caso práctico: latencia P99, memoria en aumento y reinicios</a></li><li><a href="#parametros-que-se-puede-decir-sin-medir">Parámetros: qué se puede decir sin medir</a></li><li><a href="#como-trasladarlo-al-equipo">Cómo trasladarlo al equipo</a></li><li><a href="#preguntas-para-una-entrevista-o-una-revision-tecnica">Preguntas para una entrevista o una revisión técnica</a></li><li><a href="#ejercicio-de-consolidacion">Ejercicio de consolidación</a></li><li><a href="#glosario">Glosario</a></li><li><a href="#referencias">Referencias</a></li></ol>
+        </details>
+      </nav>
+      <dl class="article__context">
+      <div><dt>Pilar</dt><dd><a href="/temas/plataforma-arquitectura/" class="js-track-pillar-hub">Platform Engineering y arquitectura</a></dd></div>
+      <div><dt>Contexto</dt><dd>Guía técnica · HotSpot, Java 21 y Kubernetes</dd></div>
+      </dl>
     </aside>
     <div class="article__content">
       
-      <nav class="article__toc" aria-labelledby="article-toc-title">
-        <p id="article-toc-title">En este artículo</p>
-        <ol><li><a href="#resumen">Resumen</a></li><li><a href="#que-ejecuta-la-jvm">Qué ejecuta la JVM</a></li><li><a href="#donde-vive-cada-cosa">Dónde vive cada cosa</a></li><li><a href="#como-decide-la-jvm-que-puede-recolectar">Cómo decide la JVM qué puede recolectar</a></li><li><a href="#el-modelo-generacional">El modelo generacional</a></li><li><a href="#g1-por-dentro">G1 por dentro</a></li><li><a href="#que-recolector-elegir">Qué recolector elegir</a></li><li><a href="#pausa-de-gc-y-fuga-de-memoria-dos-problemas-distintos">Pausa de GC y fuga de memoria: dos problemas distintos</a></li><li><a href="#el-heap-no-es-toda-la-memoria-del-proceso">El heap no es toda la memoria del proceso</a></li><li><a href="#herramientas-que-pregunta-responde-cada-una">Herramientas: qué pregunta responde cada una</a></li><li><a href="#caso-practico-latencia-p99-memoria-en-aumento-y-reinicios">Caso práctico: latencia P99, memoria en aumento y reinicios</a></li><li><a href="#parametros-que-se-puede-decir-sin-medir">Parámetros: qué se puede decir sin medir</a></li><li><a href="#como-trasladarlo-al-equipo">Cómo trasladarlo al equipo</a></li><li><a href="#preguntas-para-una-entrevista-o-una-revision-tecnica">Preguntas para una entrevista o una revisión técnica</a></li><li><a href="#ejercicio-de-consolidacion">Ejercicio de consolidación</a></li><li><a href="#glosario">Glosario</a></li><li><a href="#referencias">Referencias</a></li></ol>
-      </nav>
+      
       
         <section>
           
@@ -131,7 +135,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           
           <p>Cada hilo tiene su propio stack. Cada llamada a un método agrega un frame con sus variables locales, y al terminar ese frame se elimina. El heap, en cambio, es compartido por todos los hilos y contiene los objetos. Metaspace guarda los metadatos de las clases en memoria nativa, fuera del heap.</p><figure class="article__mermaid">
             <figcaption>Stack, heap y referencias</figcaption>
-            <pre class="mermaid" aria-label="El stack del hilo contiene frames con variables locales. Esas variables guardan referencias a objetos del heap, que a su vez se referencian entre sí. Los metadatos de las clases están en Metaspace.">flowchart LR
+            <pre class="mermaid" tabindex="0" aria-label="El stack del hilo contiene frames con variables locales. Esas variables guardan referencias a objetos del heap, que a su vez se referencian entre sí. Los metadatos de las clases están en Metaspace.">flowchart LR
   subgraph STACK[&quot;Stack del hilo http-1&quot;]
     F1[&quot;frame create()&lt;br/&gt;request, payment&quot;]
     F2[&quot;frame validate()&lt;br/&gt;amount&quot;]
@@ -162,7 +166,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           
           <p>El recolector no busca basura. Busca lo que está vivo y considera libre el resto.</p><p>Parte de un conjunto de raíces, los <em>GC Roots</em>: variables locales y parámetros de los hilos activos, campos estáticos de clases cargadas, referencias desde código nativo y algunas estructuras internas. Desde allí recorre las referencias, y todo objeto al que llega es alcanzable.</p><figure class="article__mermaid">
             <figcaption>Objetos alcanzables y no alcanzables</figcaption>
-            <pre class="mermaid" aria-label="Payment y Money son alcanzables desde una variable local. Una respuesta antigua sigue viva porque un mapa estático la referencia. X e Y se apuntan entre sí, pero ninguna raíz llega a ellos: son recolectables.">flowchart LR
+            <pre class="mermaid" tabindex="0" aria-label="Payment y Money son alcanzables desde una variable local. Una respuesta antigua sigue viva porque un mapa estático la referencia. X e Y se apuntan entre sí, pero ninguna raíz llega a ellos: son recolectables.">flowchart LR
   ROOT1[&quot;GC Root&lt;br/&gt;variable local&quot;] --&gt; A[&quot;Payment&quot;]
   A --&gt; B[&quot;Money&quot;]
   ROOT2[&quot;GC Root&lt;br/&gt;campo estático&quot;] --&gt; C[&quot;Map de respuestas&quot;]
@@ -206,7 +210,7 @@ System.out.println(&quot;after: &quot; + (ref.get() != null));    // after: fals
           
           <p>La mayoría de los objetos de un servicio web vive muy poco: el cuerpo de una solicitud, un DTO, el texto de una línea de log. Unos pocos duran tanto como la aplicación. Los recolectores generacionales aprovechan esa diferencia y separan el heap en una generación joven, que se recolecta seguido, y una vieja, que se recolecta menos.</p><figure class="article__mermaid">
             <figcaption>Ciclo de vida de un objeto en un recolector generacional</figcaption>
-            <pre class="mermaid" aria-label="Los objetos nacen en Eden. Los que sobreviven a una recolección joven pasan a Survivor y, tras varias, son promovidos a la generación vieja. El espacio de los inalcanzables se recupera.">flowchart LR
+            <pre class="mermaid" tabindex="0" aria-label="Los objetos nacen en Eden. Los que sobreviven a una recolección joven pasan a Survivor y, tras varias, son promovidos a la generación vieja. El espacio de los inalcanzables se recupera.">flowchart LR
   N[&quot;new Payment()&quot;] --&gt; E[&quot;Eden&quot;]
   E --&gt;|&quot;sigue vivo en la&lt;br/&gt;recolección joven&quot;| S[&quot;Survivor&quot;]
   E --&gt;|&quot;inalcanzable&quot;| X[&quot;Espacio recuperado&quot;]
@@ -227,7 +231,7 @@ System.out.println(&quot;after: &quot; + (ref.get() != null));    // after: fals
           
           <p>Garbage-First (G1) es el recolector por defecto en configuraciones de servidor desde Java 9. Divide el heap en regiones de igual tamaño y asigna a cada una un rol: Eden, Survivor u Old. Las generaciones son conjuntos de regiones que no necesitan ser contiguas. En la prueba, con un heap de 256 MB, las regiones midieron 1 MB.</p><p>Esa división permite recolectar solo una parte del heap en cada pausa. G1 estima cuánto tardará en procesar cada región y elige un conjunto que se ajuste al objetivo de pausa, 200 ms por defecto (<code>-XX:MaxGCPauseMillis</code>). Es un objetivo, no una garantía.</p><figure class="article__mermaid">
             <figcaption>Ciclo de recolección de G1</figcaption>
-            <pre class="mermaid" aria-label="G1 alterna recolecciones jóvenes hasta que la ocupación de la generación vieja supera un umbral. Entonces inicia un marcado concurrente y, si conviene, sigue con recolecciones mixtas. Si se queda sin espacio para copiar objetos, recurre a una recolección completa con pausa.">flowchart TD
+            <pre class="mermaid" tabindex="0" aria-label="G1 alterna recolecciones jóvenes hasta que la ocupación de la generación vieja supera un umbral. Entonces inicia un marcado concurrente y, si conviene, sigue con recolecciones mixtas. Si se queda sin espacio para copiar objetos, recurre a una recolección completa con pausa.">flowchart TD
   Y[&quot;Recolecciones jóvenes&lt;br/&gt;Pause Young (Normal)&quot;] --&gt;|&quot;la generación vieja&lt;br/&gt;supera el umbral IHOP&quot;| CS[&quot;Pause Young (Concurrent Start)&quot;]
   CS --&gt; CM[&quot;Marcado concurrente&lt;br/&gt;la aplicación sigue ejecutando&quot;]
   CM --&gt; RM[&quot;Pause Remark&quot;]
@@ -487,50 +491,100 @@ kubectl get pod -l app=payments \
       
       <p class="article__takeaway">En síntesis: el Garbage Collector resuelve la liberación de memoria y deja en manos del equipo la decisión sobre qué retener. Ante un problema de latencia o de memoria, el orden que mejor funciona es observar el piso después de cada recolección, separar el heap del resto del proceso, formular hipótesis que se puedan descartar y cambiar una variable por vez.</p>
       
-      <aside class="article__linkedin" aria-labelledby="article-linkedin-title">
-      <svg class="article__linkedin-icon" aria-hidden="true" viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
-      <div>
-        <p class="article__conversation-label">Sigamos en LinkedIn</p>
-        <h2 id="article-linkedin-title">¿Te sirvió este artículo? Conectemos en LinkedIn</h2>
-        <p>Ahí comparto cada artículo nuevo, notas cortas sobre arquitectura, IA aplicada y liderazgo de equipos, y las conversaciones que surgen a partir de ellos.</p>
-        <a class="btn btn--primary js-track-linkedin" href="https://www.linkedin.com/in/juliancardozoviggiano/" target="_blank" rel="noopener noreferrer">Seguir en LinkedIn <span aria-hidden="true">↗</span></a>
+      <p class="prompt" aria-hidden="true"><span class="prompt__user">julian@cardozo</span>:<span class="prompt__dir">~/blog</span>$ mail julian</p>
+      <aside class="article__contact" aria-labelledby="article-contact-title">
+      <h2 id="article-contact-title">¿Estás diseñando una arquitectura parecida? Podemos contrastar decisiones y trade-offs.</h2>
+      <p>Si este tema se relaciona con tu producto, equipo o investigación, escribime. Respondo personalmente y sin compromiso comercial. En LinkedIn comparto cada artículo nuevo y las conversaciones que surgen a partir de ellos.</p>
+      <div class="article__contact-actions">
+        <a class="btn btn--primary js-track-conversation" href="mailto:julian.cardozo.viggiano@gmail.com?subject=Conversaci%C3%B3n%20sobre%3A%20Memoria%20y%20Garbage%20Collection%20en%20la%20JVM%3A%20c%C3%B3mo%20funcionan%20y%20c%C3%B3mo%20diagnosticarlas%20en%20producci%C3%B3n&amp;body=%C2%BFEst%C3%A1s%20dise%C3%B1ando%20una%20arquitectura%20parecida%3F%20Podemos%20contrastar%20decisiones%20y%20trade-offs.%0A%0ALlegu%C3%A9%20desde%20el%20art%C3%ADculo%3A%20Memoria%20y%20Garbage%20Collection%20en%20la%20JVM%3A%20c%C3%B3mo%20funcionan%20y%20c%C3%B3mo%20diagnosticarlas%20en%20producci%C3%B3n%0Ahttps%3A%2F%2Fjuliancardozo.github.io%2Fblog%2Fjvm-memoria-garbage-collection-tuning%2F">Escribirme sobre este tema</a>
+        <a class="btn btn--ghost js-track-linkedin" href="https://www.linkedin.com/in/juliancardozoviggiano/" target="_blank" rel="noopener noreferrer">Seguir en LinkedIn</a>
       </div>
-    </aside>
-      <aside class="article__conversation">
-      <p class="article__conversation-label">Continuemos la conversación</p>
-      <h2>¿Estás diseñando una arquitectura parecida? Podemos contrastar decisiones y trade-offs.</h2>
-      <p>Si este tema se relaciona con tu producto, equipo o investigación, escribime. Respondo personalmente y sin compromiso comercial.</p>
-      <a class="btn btn--primary js-track-conversation" href="mailto:julian.cardozo.viggiano@gmail.com?subject=Conversaci%C3%B3n%20sobre%3A%20Memoria%20y%20Garbage%20Collection%20en%20la%20JVM%3A%20c%C3%B3mo%20funcionan%20y%20c%C3%B3mo%20diagnosticarlas%20en%20producci%C3%B3n&amp;body=%C2%BFEst%C3%A1s%20dise%C3%B1ando%20una%20arquitectura%20parecida%3F%20Podemos%20contrastar%20decisiones%20y%20trade-offs.%0A%0ALlegu%C3%A9%20desde%20el%20art%C3%ADculo%3A%20Memoria%20y%20Garbage%20Collection%20en%20la%20JVM%3A%20c%C3%B3mo%20funcionan%20y%20c%C3%B3mo%20diagnosticarlas%20en%20producci%C3%B3n%0Ahttps%3A%2F%2Fjuliancardozo.github.io%2Fblog%2Fjvm-memoria-garbage-collection-tuning%2F">Escribirme sobre este tema</a>
     </aside>
     </div>
   </div>
-  <section class="shell article__related" aria-labelledby="related-articles-title">
-    <p class="section__eyebrow">Seguir leyendo</p>
+  <section class="shell article__grid article__related" aria-labelledby="related-articles-title">
     <h2 id="related-articles-title">Artículos relacionados</h2>
-    <ul>
-      <li data-cat="arquitectura-plataforma"><a href="/blog/mas-alla-de-spring-boot-fundamentos-java-technical-lead/" class="js-track-related-article">
-        <span class="cat-label" data-cat="arquitectura-plataforma">Arquitectura y plataforma</span>
-        <strong>Más allá de Spring Boot: los fundamentos de Java que sostienen las decisiones de un Technical Lead</strong>
-        <small>Qué hay debajo de las abstracciones de Java y Spring Boot, con una plataforma de pagos ficticia como caso: igualdad, memoria, concurrencia, inyección de dependencias, @Transactional, N+1 y recuperación de eventos en Kafka. Incluye resultados de pruebas ejecutadas, ejercicios y preguntas de entrevista.</small>
-      </a></li><li data-cat="arquitectura-plataforma"><a href="/blog/quarkus-java-cloud-native-equipos-spring/" class="js-track-related-article">
-        <span class="cat-label" data-cat="arquitectura-plataforma">Arquitectura y plataforma</span>
-        <strong>Quarkus para equipos Java: qué cambia cuando el framework arranca en el build</strong>
-        <small>Una lectura técnica de la documentación de Quarkus 3.40 pensada para equipos que vienen de Spring: el modelo de arranque en tiempo de compilación, la comparación oficial entre JVM, caché AOT y ejecutable nativo, Dev Services y testing continuo, la capa de compatibilidad con Spring y sus límites, y un plan para evaluarlo sin reescribir un sistema.</small>
-      </a></li><li data-cat="arquitectura-plataforma"><a href="/blog/arquitectura-orientada-eventos-kafka-spring-boot-aws/" class="js-track-related-article">
-        <span class="cat-label" data-cat="arquitectura-plataforma">Arquitectura y plataforma</span>
-        <strong>Arquitectura orientada a eventos en producción: lo que hay que decidir antes de publicar el primer mensaje</strong>
-        <small>Publicar un evento en Kafka es sencillo; sostener en producción un sistema que depende de él, no tanto. Este artículo recorre las decisiones que más pesan con Java, Spring Boot y AWS (idempotencia, reintentos, consistencia eventual, particiones, observabilidad) y los estándares que un Technical Lead o Engineering Manager puede acordar con sus equipos.</small>
-      </a></li>
-    </ul>
-    <p class="article__related-more">
-      <a href="/blog/?categoria=arquitectura-plataforma#articulos" class="js-track-related-category">Más artículos de Arquitectura y plataforma <span aria-hidden="true">→</span></a>
-      <a href="/temas/plataforma-arquitectura/" class="js-track-pillar-hub">Ruta de lectura: Platform Engineering y arquitectura <span aria-hidden="true">→</span></a>
-    </p>
+    <div>
+      <ul class="ledger ledger--undated">
+        <li class="ledger__row">
+          <h3 class="ledger__title"><a href="/blog/mas-alla-de-spring-boot-fundamentos-java-technical-lead/" class="js-track-related-article">Más allá de Spring Boot: los fundamentos de Java que sostienen las decisiones de un Technical Lead</a></h3>
+          <a class="cat-label" data-cat="arquitectura-plataforma" href="/blog/?categoria=arquitectura-plataforma#articulos">Arquitectura y plataforma</a>
+          <span class="ledger__time">24 min</span>
+        </li><li class="ledger__row">
+          <h3 class="ledger__title"><a href="/blog/quarkus-java-cloud-native-equipos-spring/" class="js-track-related-article">Quarkus para equipos Java: qué cambia cuando el framework arranca en el build</a></h3>
+          <a class="cat-label" data-cat="arquitectura-plataforma" href="/blog/?categoria=arquitectura-plataforma#articulos">Arquitectura y plataforma</a>
+          <span class="ledger__time">12 min</span>
+        </li><li class="ledger__row">
+          <h3 class="ledger__title"><a href="/blog/arquitectura-orientada-eventos-kafka-spring-boot-aws/" class="js-track-related-article">Arquitectura orientada a eventos en producción: lo que hay que decidir antes de publicar el primer mensaje</a></h3>
+          <a class="cat-label" data-cat="arquitectura-plataforma" href="/blog/?categoria=arquitectura-plataforma#articulos">Arquitectura y plataforma</a>
+          <span class="ledger__time">9 min</span>
+        </li>
+      </ul>
+      <p class="article__related-more">
+        <a href="/blog/?categoria=arquitectura-plataforma#articulos" class="js-track-related-category">Más artículos de Arquitectura y plataforma</a>
+        <a href="/temas/plataforma-arquitectura/" class="js-track-pillar-hub">Ruta de lectura: Platform Engineering y arquitectura</a>
+      </p>
+    </div>
   </section>
+  <div class="shell article__grid article__console"><section class="console" aria-label="Escribir un comando" data-console data-places="{&quot;home&quot;:&quot;/&quot;,&quot;blog&quot;:&quot;/blog/&quot;,&quot;portfolio&quot;:&quot;/portfolio/&quot;,&quot;newsletter&quot;:&quot;/newsletter/&quot;,&quot;contact&quot;:&quot;/#contacto&quot;}" data-texts="{&quot;clear&quot;:&quot;Limpiar búsqueda y filtros&quot;,&quot;toc&quot;:&quot;Índice&quot;,&quot;left&quot;:&quot;quedan {n} min&quot;,&quot;done&quot;:&quot;fin&quot;,&quot;copy&quot;:&quot;Copiar&quot;,&quot;copied&quot;:&quot;Copiado&quot;,&quot;un&quot;:&quot;{c}: comando no encontrado. Con ayuda se ven las opciones.&quot;,&quot;none&quot;:&quot;No hay artículos que coincidan con «{q}».&quot;,&quot;gone&quot;:&quot;No existe el artículo {q}. Con ls se ve la lista.&quot;,&quot;dir&quot;:&quot;cd: {q}: no existe esa sección. Opciones: {o}.&quot;,&quot;more&quot;:&quot;y {n} más. Se puede acotar con grep.&quot;,&quot;err&quot;:&quot;No se pudo cargar la lista de artículos.&quot;,&quot;who&quot;:&quot;Julián Cardozo, Engineering Manager. Más de 15 años en software.&quot;,&quot;help&quot;:[[&quot;ls&quot;,&quot;últimos artículos&quot;],[&quot;grep kafka&quot;,&quot;buscar artículos&quot;],[&quot;abrir 1&quot;,&quot;abrir un resultado por su número&quot;],[&quot;cd portfolio&quot;,&quot;ir a una sección: inicio, blog, portfolio, newsletter, contacto&quot;],[&quot;whoami&quot;,&quot;quién escribe esto&quot;],[&quot;clear&quot;,&quot;limpiar la pantalla&quot;]]}">
+      <div class="console__output" role="log" data-console-output></div>
+      <form class="console__line" data-console-form hidden>
+        <label for="console-input"><span class="visually-hidden">Escribir un comando</span><span aria-hidden="true"><span class="prompt__user">julian@cardozo</span>:<span class="prompt__dir">~/blog</span>$</span></label>
+        <input id="console-input" type="text" placeholder="probar: ayuda" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" />
+      </form>
+      <p class="console__hints">
+        <button type="button" data-console-run="ayuda" hidden>ayuda</button><button type="button" data-console-run="ls" hidden>ls</button><button type="button" data-console-run="whoami" hidden>whoami</button>
+        <a href="/portfolio/">cd portfolio</a>
+        <a href="/newsletter/">cd newsletter</a>
+        <span class="console__key" data-console-key hidden><kbd>Ctrl K</kbd> para buscar o escribir un comando</span>
+      </p>
+    </section></div>
+  <div class="statusbar" data-statusbar data-minutes="22" hidden>
+    <div class="shell">
+      <a href="#indice">Índice</a>
+      <span class="statusbar__section" aria-hidden="true" data-statusbar-section>jvm-memoria-garbage-collection-tuning.md</span>
+      <span aria-hidden="true" data-statusbar-left></span>
+      <span class="statusbar__percent" aria-hidden="true" data-statusbar-percent>0%</span>
+    </div>
+  </div>
 </article><script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs';
-  const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  mermaid.initialize({ startOnLoad: true, theme: dark ? 'dark' : 'neutral', securityLevel: 'strict', fontFamily: 'Helvetica, Arial, sans-serif', themeVariables: dark ? { fontSize: '15px', edgeLabelBackground: '#161a1f', textColor: '#e9eaed' } : { fontSize: '15px' }, flowchart: { padding: 16 } });
+  // Import dinámico: uno estático demoraría main.js (menú, índice) hasta que responda el CDN.
+  const blocks = document.querySelectorAll('pre.mermaid');
+  const showSource = (visible) => blocks.forEach((block) => { block.style.color = visible ? '' : 'transparent'; });
+  showSource(false);
+  try {
+  const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs');
+  const css = getComputedStyle(document.documentElement);
+  const token = (name) => css.getPropertyValue('--' + name).trim();
+  const [paper, surface, soft, ink, muted, line, accent, accentSoft] = ['paper', 'surface', 'surface-2', 'ink', 'muted', 'line-strong', 'accent', 'accent-soft'].map(token);
+  mermaid.initialize({
+    startOnLoad: false,
+    theme: 'base',
+    securityLevel: 'strict',
+    fontFamily: '"DejaVu Sans Mono", Menlo, monospace',
+    flowchart: { padding: 16 },
+    themeVariables: {
+      darkMode: true,
+      fontSize: '14px', background: paper,
+      primaryColor: surface, primaryTextColor: ink, primaryBorderColor: muted,
+      secondaryColor: accentSoft, secondaryTextColor: ink, secondaryBorderColor: line,
+      tertiaryColor: soft, tertiaryTextColor: ink, tertiaryBorderColor: line,
+      lineColor: muted, textColor: ink, titleColor: ink, edgeLabelBackground: paper,
+      clusterBkg: soft, clusterBorder: line,
+      noteBkgColor: accentSoft, noteTextColor: ink, noteBorderColor: line,
+      pie1: accent, pie2: muted, pie3: line, pie4: accentSoft, pie5: soft, pie6: surface,
+      pieSectionTextColor: paper, pieTitleTextColor: ink, pieLegendTextColor: ink, pieStrokeColor: paper, pieOuterStrokeColor: line
+    }
+  });
+  // Mermaid mide el texto al dibujar: la fuente tiene que estar cargada antes.
+  await document.fonts.load('14px "DejaVu Sans Mono"');
+  await mermaid.run({ nodes: blocks });
+  // Un diagrama ancho se desplaza dentro de su bloque en lugar de achicarse hasta ser ilegible.
+  blocks.forEach((block) => {
+    const svg = block.querySelector('svg');
+    if (svg && svg.viewBox.baseVal) svg.style.minWidth = Math.round(svg.viewBox.baseVal.width * 0.93) + 'px';
+  });
+  } finally { showSource(true); }
 </script>
 </main>
 <footer class="site-footer">

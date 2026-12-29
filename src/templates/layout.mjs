@@ -2,6 +2,23 @@ import { esc, href, githubIcon } from './components.mjs';
 import { site } from '../data/site.js';
 
 /**
+ * Cada área tiene su tema sobre la misma paleta. El blog usa una hoja propia y no carga main.css:
+ * así la terminal no puede filtrarse al resto del sitio, ni al revés.
+ */
+const themes = {
+  base: { sheets: ['main'], font: 'archivo-latin', colors: ['#faf9f6', '#0e1013'] },
+  home: { sheets: ['main', 'home'], scripts: ['home'], font: 'archivo-latin', colors: ['#084a45'] },
+  portfolio: { sheets: ['main', 'portfolio'], font: 'archivo-latin', colors: ['#0e1013'] },
+  blog: { sheets: ['blog'], font: 'dejavu-sans-mono-latin', colors: ['#000000'] },
+};
+
+const themeColor = ([light, dark]) =>
+  dark
+    ? `<meta name="theme-color" content="${light}" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="${dark}" media="(prefers-color-scheme: dark)" />`
+    : `<meta name="theme-color" content="${light}" />`;
+
+/**
  * Shell HTML compartido. Recibe el contenido ya renderizado y arma head, header y footer.
  */
 export const layout = ({
@@ -16,9 +33,10 @@ export const layout = ({
   ogType = 'website',
   // Ruta equivalente de esta pagina en cada idioma: { es: '/blog/', en: '/en/blog/' }.
   alternates = null,
-  // Hojas de estilo adicionales, solo para las paginas que las necesitan.
-  styles = [],
+  // Tema visual: 'blog' (terminal), 'home', 'portfolio' o 'base' (casos, newsletter, temas).
+  theme = 'base',
 }) => {
+  const look = themes[theme];
   const canonical = `${site.baseUrl}${path}`;
   const homePath = href(t);
   const otherLocales = alternates ? Object.entries(alternates).filter(([code]) => code !== t.lang) : [];
@@ -47,8 +65,7 @@ ${
       ].join('\n')
     : ''
 }
-<meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)" />
+${themeColor(look.colors)}
 <meta property="og:type" content="${esc(ogType)}" />
 <meta property="og:site_name" content="${esc(site.author)}" />
 <meta property="og:locale" content="${esc(t.ogLocale)}" />
@@ -64,9 +81,8 @@ ${
 <meta name="twitter:image" content="${esc(ogImage)}" />
 <link rel="alternate" type="application/rss+xml" title="Blog de Julián Cardozo" href="/feed.xml" />
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
-<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="/assets/css/main.css" />
-${styles.map((sheet) => `<link rel="stylesheet" href="${esc(sheet)}" />`).join('\n')}
+<link rel="preload" href="/assets/fonts/${look.font}.woff2" as="font" type="font/woff2" crossorigin />
+${look.sheets.map((sheet) => `<link rel="stylesheet" href="/assets/css/${sheet}.css" />`).join('\n')}
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -101,8 +117,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header class="site-header">
   <div class="shell site-header__inner">
     <a class="site-header__brand" href="${esc(homePath)}">
-      <span class="site-header__mark" aria-hidden="true">JC</span>
-      <span class="site-header__name">${esc(site.author)}</span>
+      ${
+        theme === 'blog'
+          ? `<span aria-hidden="true"><span class="prompt__user">julian@cardozo</span>:<span class="prompt__dir">~</span>$</span>
+      <span class="visually-hidden">${esc(site.author)}</span>`
+          : `<span class="site-header__mark" aria-hidden="true">JC</span>
+      <span class="site-header__name">${esc(site.author)}</span>`
+      }
     </a>
     <button type="button" class="site-menu" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>${esc(t.ui.menu)}</button>
     <nav class="site-nav" id="site-nav" aria-label="${esc(t.ui.navLabel)}">
@@ -113,7 +134,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               return `<li><a class="site-nav__github" href="${esc(site.links.github)}" target="_blank" rel="noopener noreferrer">${githubIcon}${esc(item.label)}</a></li>`;
             }
             const target = item.href.startsWith('/') ? item.href : path === homePath ? item.href : `${homePath}${item.href}`;
-            return `<li><a href="${esc(target)}"${item.cta ? ' class="site-nav__cta"' : ''}>${esc(item.label)}</a></li>`;
+            const current = item.href.startsWith('/') && path.startsWith(item.href) ? ` aria-current="${path === item.href ? 'page' : 'true'}"` : '';
+            return `<li><a href="${esc(target)}"${current}${item.cta ? ' class="site-nav__cta"' : ''}>${esc(item.label)}</a></li>`;
           })
           .join('')}
       </ul>
@@ -143,7 +165,7 @@ ${content}
     </ul>
   </div>
 </footer>
-<script src="/assets/js/main.js" defer></script>
+${['main', ...(look.scripts || [])].map((script) => `<script src="/assets/js/${script}.js" defer></script>`).join('\n')}
 </body>
 </html>
 `;

@@ -424,6 +424,10 @@ export const projects = [
     status: 'prototype',
     year: '2026',
     motif: 'pulse',
+    image: {
+      src: '/assets/img/shots/neuro-candombe.jpg',
+      alt: 'Aplicación Neuro Candombe: pantalla "Desfile de llamadas" con los toques Cuareim, Ansina y Gaboto y los controles de tempo, duración, cuerda e intensidad.',
+    },
     audience: 'Músicos, docentes e investigadores que quieren escuchar, estudiar o reutilizar patrones de candombe.',
     role: 'Modelo, representación de datos, API, frontend y evaluación. Proyecto propio.',
     originStory:

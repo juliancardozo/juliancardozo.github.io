@@ -1,6 +1,141 @@
 /** Artículos que nacen de proyectos y aprendizaje propio, en inglés. Ver src/data/en/articles.js. */
 
 export const projectArticles = {
+  'rediseno-blog-terminal-platform-engineering': {
+    seoTitle: 'Redesigning a blog as a Linux terminal: Platform Engineering lessons for products',
+    seoDescription: 'How this blog was redesigned as a 2000s Linux console and what it teaches about Platform Engineering: tokens, contracts, automated checks and human review applied to products.',
+    title: 'The blog as a terminal: what a redesign teaches about Platform Engineering',
+    description: 'This blog now looks like a Linux console from the 2000s. The article covers how it was done, what went wrong along the way and which Platform Engineering practices help improve any product: shared defaults, explicit contracts, automated checks and review with users.',
+    readingTime: '7 min read',
+    contextLabel: 'Redesign of this site · December 2026',
+    sourceLabel: 'Site source on GitHub',
+    lead: 'The blog now reads like a terminal session: the front page is a cat, search is a grep and the archive advances one screen at a time, as in more. The look is the most visible part, but not the most useful one. The work was changing 120 pages, across Spanish and English, without touching their content or breaking what depended on them. A platform team faces the same problem when it improves a foundation that several products use.',
+    takeaway: 'A platform improves a product when it reduces repeated decisions, protects contracts and makes it cheap to change course. The terminal look is optional; those three conditions are not.',
+    sections: [
+      {
+        title: 'The decision: identity without losing readability',
+        paragraphs: [
+          'The previous design was correct and generic: identical cards, shadows and uppercase labels. Visitors are usually people who lead engineering, recruit technical profiles or write code. They need to recognize technical judgment in seconds and be able to read comfortably for fifteen minutes.',
+          'The Linux console solves the first part because that audience knows it. The second part needs limits. Green is reserved for the prompt, links and whatever is active. Long text is light gray on black, in columns of up to 72 characters. The typeface is DejaVu Sans Mono, derived from Bitstream Vera, which was released in 2003.',
+        ],
+        blocks: [
+          {
+            type: 'table',
+            caption: 'What each terminal element does on the blog',
+            head: ['Element', 'Role on the page'],
+            rows: [
+              ['`cat README`', 'Introduces the blog'],
+              ['`ls -R | grep -i`', 'Is the search field'],
+              ['`--More--(34%)`', 'Loads more articles and shows progress'],
+              ['`ls` colors', 'Tell the five categories apart, always next to their name'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Most commands are set dressing: screen readers skip them and find headings, buttons and fields with ordinary names. The last one on each page does work. It accepts `ls`, `grep kafka` or `cd portfolio`, and `help` lists the options. Anyone who skips the console gets to the same places through the menu and links.',
+          },
+        ],
+      },
+      {
+        title: 'How it was done',
+        paragraphs: [
+          'It started with a written specification: audience, bugs to fix, visual direction, a list of what could not break and the conditions for calling it done. A coding agent (Claude Code) made the changes on a branch. It first fixed ten existing bugs in a separate commit. Then it applied the design to the index and the articles, and stopped to show screenshots.',
+          'The first version met the specification and did not convince me. It was a ledger, sober and orderly, but everything had the same greenish tint. I asked for another direction, the terminal. That detour was cheap for a technical reason: colors, sizes and typefaces already lived in one place.',
+        ],
+        blocks: [
+          {
+            type: 'mermaid',
+            caption: 'The path of each change',
+            description: 'The specification guides the change in the source code. It goes through automated checks and human review. If approved, it extends to the rest of the site; if not convincing, it goes back to the specification.',
+            text: 'flowchart TB\n  A["Specification"] --> B["Change in src/"]\n  B --> C["Automated<br/>checks"]\n  C --> D["Human<br/>review"]\n  D -->|approved| E["Rest of the site"]\n  D -->|not convincing| A',
+          },
+          {
+            type: 'code',
+            lang: 'css',
+            caption: 'Excerpt of the shared values',
+            text: ':root {\n  --paper: #000000;\n  --ink-soft: #c8c8c8;   /* reading text */\n  --accent: #4ee44e;     /* prompt, links and active state */\n  --blue: #7ba2ff;       /* directories, as in ls */\n  --font-mono: "DejaVu Sans Mono", Menlo, Consolas, monospace;\n\n  --text-xs: 0.8125rem;  /* minimum: 13 px */\n  --text-read: 1rem;\n}',
+          },
+        ],
+      },
+      {
+        title: 'Three problems that were not visible at first glance',
+        paragraphs: ['The visual result is a small part of what was learned. These findings also show up in larger products.'],
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              '**A check that missed the failure.** At a width of 390 px, one article overflowed to 451. The site audit compared the content with the window width, which also grew under mobile emulation, so it reported nothing. The comparison had to use the requested width.',
+              '**A dependency that held back others.** Diagrams load from an external server. The way they were imported delayed the main site script. That did not matter while the script only added details; it did once it had to open the mobile menu. They now load separately.',
+              '**A component that only looked readable.** Wide diagrams shrank to fit the column, down to text of about 7 px. They now keep their size and scroll inside their block.',
+            ],
+          },
+        ],
+      },
+      {
+        title: 'What this has to do with Platform Engineering',
+        paragraphs: [
+          'The [CNCF platforms white paper](https://tag-app-delivery.cncf.io/whitepapers/platforms/) proposes treating the platform as a product: it is designed around what its users need and evolves with them. A personal site is not an internal platform, but the problem has the same structure. There is a common base, several pages that depend on it and changes that must reach all of them.',
+        ],
+        blocks: [
+          {
+            type: 'table',
+            caption: 'From the redesign to a product (my own analysis)',
+            head: ['On the blog', 'On a platform', 'What improves in the product'],
+            rows: [
+              ['Eight text sizes in the index and articles, where the stylesheet had 73 different ones', 'Shared defaults and templates', 'Fewer repeated decisions and a consistent experience'],
+              ['One generator produces every page', 'A recommended path to create and deploy services', 'An improvement reaches everyone without manual migrations'],
+              ['URLs, analytics and filters declared off limits', 'API contracts and backward compatibility', 'Internals can change without breaking consumers'],
+              ['Link, contrast and overflow checks', 'Automated checks in the pipeline', 'Errors surface before they reach the user'],
+              ['Screenshots and a pause for approval', 'Trials with real teams before rollout', 'The direction is corrected while it is still cheap'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Consistency also has a cost. The [2024 DORA report](https://dora.dev/research/2024/dora-report/) associates internal platforms with productivity gains, but also with an 8% drop in throughput. The recommendation is to protect the autonomy of the people who use them. A default helps when it saves work and allows justified exceptions; if it forces people to ask for permission, it becomes another queue.',
+          },
+        ],
+      },
+      {
+        title: 'How to apply it to a product',
+        paragraphs: ['For someone leading a team, the sequence matters more than the tool. This is a proposal for getting started without creating a new department.'],
+        blocks: [
+          {
+            type: 'ol',
+            items: [
+              '**Pick one concrete friction.** For example, how long a team takes to ship a new service, or how many screens solve the same form differently.',
+              '**Measure the starting point.** Without an initial value there is no way to know whether anything improved.',
+              '**Write down what cannot break.** URLs, events, contracts and permissions. That list protects more than any style guide.',
+              '**Build a single path and try it with one team.** Extend it only when that team chooses it without being asked.',
+              '**Automate the check and confirm it fails when it should.** A check that has never found an error has not yet shown that it works.',
+            ],
+          },
+          {
+            type: 'table',
+            caption: 'Signals to track the improvement',
+            head: ['Question', 'Possible metric'],
+            rows: [
+              ['Does it save time?', 'Days from idea to production'],
+              ['Is it reliable?', 'Percentage of changes that cause failures'],
+              ['Do people choose it?', 'Teams that use it by their own decision'],
+              ['Is it clear?', 'Tasks completed without asking for help'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'For more depth, the blog has one analysis on [DevEx, AI and Platform Engineering](/en/blog/developer-experience-ia-friccion-plataforma/) and another on [internal platforms that agents also use](/en/blog/internal-developer-platform-ai-native-agentes/), both in Spanish.',
+          },
+        ],
+      },
+      {
+        title: 'Risks and rollback',
+        paragraphs: [
+          'The terminal is a decision with trade-offs. The blog lost its light mode, monospaced text takes more room and the look may not be to everyone\'s taste. There is also no usage data yet to say whether people read more or less than before.',
+          'The first version shared its stylesheet with the whole site, so the home page and the portfolio inherited the terminal without anyone asking for it. The blog now has its own stylesheet and each area keeps its look. Platforms face the same question: besides deciding what is shared, someone has to decide where the reach of a change ends.',
+          'Rollback is planned for. The content did not change, the work lives on a branch and much of the look depends on shared values. A product deserves the same requirement before approving a broad change: knowing what will be observed, for how long and how to return to the previous state.',
+        ],
+      },
+    ],
+  },
   'aws-cloud-practitioner-conceptos-fundamentales': {
     title: "What I'm learning while studying for AWS Cloud Practitioner",
     description: 'Cloud concepts that change engineering and business decisions: shared responsibility, elasticity, security, architecture and cost.',

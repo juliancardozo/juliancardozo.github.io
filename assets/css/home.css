@@ -1,0 +1,339 @@
+/* ============================================================================
+   Portada. Se carga encima de main.css, solo en el inicio.
+   Tema: cartel editorial. Una banda verde petróleo, titulares condensados y
+   secciones separadas por líneas, con el título a la izquierda y el contenido
+   a la derecha. Colores: los de main.css.
+   ========================================================================== */
+
+.page-home {
+  --petrol: #084a45;
+  --radius: 6px;
+  --radius-sm: 4px;
+  --shadow: none;
+  --shadow-lift: none;
+}
+
+/* Bandas petróleo (cabecera, inicio y contacto): la paleta clara sobre fondo oscuro. */
+.page-home .site-header,
+.page-home .hero,
+.page-home .section--contact {
+  --paper: #084a45;
+  --ink: #faf9f6;
+  --ink-soft: #dfeae6;
+  --muted: #b9d3cd;
+  --line: #2f6d66;
+  --line-strong: #6fa39b;
+  --accent: #faf9f6;
+  --accent-ink: #ffffff;
+  background: var(--petrol);
+  color: var(--ink);
+  border: 0;
+}
+.page-home .site-header { backdrop-filter: none; border-bottom: 1px solid var(--line); }
+.page-home .site-header__mark { color: var(--petrol); border-radius: 4px; }
+.page-home .site-nav .site-nav__cta:hover,
+.page-home .site-nav .site-nav__cta[aria-current="true"] { color: var(--petrol); }
+
+.page-home .btn { border-radius: 6px; }
+.page-home .btn:hover { transform: none; }
+.page-home :is(.chips li, .badge) { font-size: 0.8125rem; }
+.page-home :is(.hero, .section--contact) .btn--primary { color: var(--petrol); }
+
+/* ── Inicio ───────────────────────────────────────────────────────────────── */
+
+.page-home .hero { position: relative; isolation: isolate; overflow: clip; padding-block: clamp(2rem, 3vw, 2.75rem) clamp(1.5rem, 2.5vw, 2rem); }
+/* Llega hasta el pie del titular (home.js ajusta el alto): el texto corrido queda sobre fondo liso. */
+.hero__flow {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  width: 100%;
+  height: 30rem;
+  -webkit-mask-image: linear-gradient(#000 78%, transparent);
+  mask-image: linear-gradient(#000 78%, transparent);
+}
+.hero__word { display: inline-block; white-space: nowrap; }
+.hero__letter { display: inline-block; transition: font-weight 0.35s ease-out; }
+.hero__motion {
+  justify-self: end;
+  margin-top: 1.25rem;
+  padding: 0.35rem 0;
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.hero__motion:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 0.25em; }
+.page-home .hero > .shell {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 1.5rem;
+}
+.page-home .hero > .shell > * { grid-column: 1 / -1; }
+
+.page-home .hero__eyebrow {
+  width: fit-content;
+  padding: 0.2rem 0.75rem 0.2rem 0;
+  background: var(--petrol);
+  font-family: inherit;
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-soft);
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
+}
+.page-home .hero__title {
+  max-width: none;
+  font-size: clamp(3.75rem, 13vw, 9.25rem);
+  font-stretch: 75%;
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+/* Tarjeta de búsqueda laboral: papel sobre petróleo; la terracota queda solo en la acción principal. */
+.hero__offer {
+  align-self: start;
+  margin-top: 2rem;
+  padding: 1.5rem 1.75rem 1.75rem;
+  border-radius: 10px;
+  background: #faf9f6;
+  color: #14171b;
+}
+.hero__offer-title { font-size: 1.0625rem; font-weight: 600; line-height: 1.3; letter-spacing: 0; color: #0b5f58; }
+.hero__offer-roles { margin-top: 0.75rem; }
+.hero__offer-roles li {
+  padding-block: 0.6rem;
+  border-top: 1px solid #cfc9bb;
+  font-size: clamp(1.5rem, 2vw, 1.75rem);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+.hero__offer-areas { padding-top: 0.75rem; border-top: 1px solid #cfc9bb; font-size: 1rem; line-height: 1.5; color: #3d434c; }
+.hero__offer-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.25rem; }
+.hero__offer .btn { flex: 1 0 auto; justify-content: center; min-height: 3.25rem; padding-inline: 1rem; font-size: 1rem; }
+.page-home .hero .hero__offer .btn--primary { background: #b4471f; color: #ffffff; }
+.page-home .hero .hero__offer .btn--primary:hover { background: #94380f; }
+.hero__offer .btn--ghost { border-color: #14171b; color: #14171b; }
+.hero__offer .btn--ghost:hover { background: #14171b; color: #ffffff; }
+.hero__offer :focus-visible { outline-color: #0b5f58; }
+
+@media (min-width: 900px) {
+  .page-home .hero > .shell > .hero__lead { grid-column: 1 / 7; }
+  .page-home .hero > .shell > .hero__ctas { grid-column: 1 / 7; align-self: start; }
+  .page-home .hero > .shell > .hero__offer { grid-column: 8 / -1; grid-row: 3 / span 2; margin-top: 0; }
+  .page-home .hero > .shell > .hero__lead { grid-row: 3; }
+}
+
+.page-home .facts { border-color: var(--line-strong); gap: 0; padding-top: 0; }
+.page-home .facts__item { padding: 1.5rem 1.25rem 0 0; }
+.page-home .facts__item + .facts__item { border-left: 1px solid var(--line); padding-left: 1.25rem; }
+.page-home .facts__value { font-size: clamp(2.75rem, 5.5vw, 4.5rem); font-stretch: 75%; font-weight: 700; line-height: 0.95; }
+.page-home .facts__value a { text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
+.page-home .facts__label { font-size: 0.9rem; color: var(--ink-soft); max-width: 24ch; }
+@media (max-width: 720px) {
+  .page-home .facts__item:nth-child(odd) { border-left: 0; padding-left: 0; }
+  .page-home .facts__item:nth-child(n + 3) { margin-top: 1.5rem; }
+}
+
+/* ── Secciones: título a la izquierda, contenido a la derecha ─────────────── */
+
+.page-home .section--alt { background: var(--paper); border-block: 0; }
+.page-home .section { border-top: 1px solid var(--line-strong); }
+.page-home .section__eyebrow { display: none; }
+.page-home .section__title {
+  font-size: clamp(2.25rem, 4.6vw, 3.6rem);
+  font-stretch: 75%;
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 1000px) {
+  .page-home :is(#fortalezas, #recorrido, #liderazgo, #capacidades, #pilares, #contacto) > .shell {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    column-gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+  .page-home :is(#fortalezas, #recorrido, #liderazgo, #capacidades, #pilares, #contacto) > .shell > * { grid-column: 2; }
+  .page-home :is(#fortalezas, #recorrido, #liderazgo, #capacidades, #pilares, #contacto) > .shell > .section__head {
+    grid-column: 1;
+    grid-row: 1 / span 6;
+    position: sticky;
+    top: 6.5rem;
+    margin: 0;
+  }
+}
+
+/* La franja de IA es el único bloque con fondo propio. */
+.page-home .ai-cta { background: var(--surface-2); border-top: 0; padding-block: var(--section-y); }
+.page-home .ai-cta .section__title { max-width: 20ch; }
+/* Las cuatro capas son láminas que se apilan al bajar; cada una deja a la vista el título de la anterior. */
+.page-home .ai-layers { display: block; margin-block: 2.5rem; }
+.page-home .ai-layers li {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem 2rem;
+  padding: 1.25rem clamp(1.25rem, 3vw, 2.25rem) 2rem;
+  border: 0;
+  border-radius: var(--radius);
+  box-shadow: none;
+  --code-line: rgba(255, 255, 255, 0.35);
+  color: #faf9f6;
+}
+.page-home .ai-layers li + li { margin-top: 0.75rem; }
+.page-home .ai-layers li:nth-child(1) { background: #dfeae6; color: #14171b; --code-line: #6fa39b; }
+.page-home .ai-layers li:nth-child(2) { background: #0b5f58; }
+.page-home .ai-layers li:nth-child(3) { background: #084a45; }
+.page-home .ai-layers li:nth-child(4) { background: #14171b; }
+.page-home .ai-layers__title { align-self: start; align-items: center; gap: 1rem; margin: 0; font-size: clamp(1.75rem, 4vw, 3rem); font-stretch: 75%; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+.page-home .ai-layers__title::before { font-family: inherit; font-size: 1rem; font-stretch: 100%; letter-spacing: 0; color: inherit; }
+.page-home .ai-layers p { max-width: 46ch; font-size: clamp(1.05rem, 1.5vw, 1.25rem); color: inherit; }
+.page-home .ai-layers code { background: none; border-color: var(--code-line); }
+@media (min-width: 760px) and (min-height: 640px) {
+  .page-home .ai-layers li { position: sticky; top: calc(5.25rem + var(--layer, 0) * 5rem); min-height: 14rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .page-home .ai-layers li:nth-child(2) { --layer: 1; }
+  .page-home .ai-layers li:nth-child(3) { --layer: 2; }
+  .page-home .ai-layers li:nth-child(4) { --layer: 3; }
+  .page-home .ai-layers li + li { margin-top: 5rem; }
+  /* El texto empieza debajo de la franja visible: apiladas, solo asoman los títulos. */
+  .page-home .ai-layers p { padding-top: 4rem; }
+  /* Tramo final en el que se ven las cuatro juntas. */
+  .page-home .ai-layers::after { content: ""; display: block; height: 8rem; }
+}
+
+/* Fortalezas y temas: lista en dos columnas con líneas, sin cajas. */
+.page-home .pillar-strip,
+.page-home .skills,
+.page-home .principles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 0 2rem;
+  margin: 0;
+}
+.page-home :is(.pillar-card, .skills__group, .principles__item) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--line-strong);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 1.25rem 0 2.25rem;
+}
+.page-home :is(.pillar-card:hover) { transform: none; }
+.page-home :is(.pillar-card h3, .skills__title, .principles__title) {
+  font-size: 1.35rem;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.page-home .principles__title::before { content: none; }
+.page-home :is(.pillar-card p, .skills__body, .principles__body) { margin: 0; font-size: 1rem; color: var(--ink-soft); }
+.page-home .pillar-card .pillar-card__meta { font-family: inherit; font-size: 0.875rem; letter-spacing: 0; text-transform: none; color: var(--accent); }
+.page-home .pillar-card__actions { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin-top: auto; padding-top: 0.4rem; }
+.page-home .skills__list { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.35rem 1rem; }
+
+/* Recorrido: fechas en su propia columna, como un registro. */
+.page-home .path { padding: 0; gap: 0; max-width: none; }
+.page-home .path::before,
+.page-home .path__marker { display: none; }
+.page-home .path__item { border-top: 1px solid var(--line-strong); padding: 1.5rem 0 2rem; }
+.page-home .path__period { font-family: inherit; font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.page-home .path__title { font-size: 1.5rem; }
+.page-home .path__dates { font-family: inherit; font-size: 0.875rem; letter-spacing: 0; }
+.page-home .path__gained { background: none; border: 0; padding: 0; font-size: 1rem; }
+.page-home .path__gained span,
+.page-home .about__future-label { font-family: inherit; font-size: 0.875rem; letter-spacing: 0; text-transform: none; }
+.page-home .about__future { border: 0; border-radius: var(--radius); }
+@media (min-width: 700px) {
+  .page-home .path__item { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); column-gap: 2rem; }
+  .page-home .path__item > * { grid-column: 2; }
+  .page-home .path__item > .path__period { grid-column: 1; grid-row: 1; padding-top: 0.25rem; }
+}
+
+/* Productos */
+.page-home .card { background: none; border: 0; border-top: 1px solid var(--line-strong); border-radius: 0; }
+.page-home .card:hover { transform: none; }
+.page-home .card__cover { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-top: 1.25rem; }
+.page-home .card--lead .card__cover { flex-basis: 56%; border: 1px solid var(--line); }
+.page-home .card__body { padding: 1.25rem 0 1rem; }
+.page-home .card--lead .card__body { padding-left: clamp(1.5rem, 3vw, 2.5rem); }
+.page-home .card__title { font-size: 1.75rem; }
+.page-home .card--lead .card__title { font-size: clamp(2.25rem, 4vw, 3.25rem); font-stretch: 75%; line-height: 1; }
+.page-home :is(.card__category, .card__year, .card__origin-label) { font-family: inherit; font-size: 0.875rem; letter-spacing: 0; text-transform: none; }
+.page-home .github-panel { background: none; border: 0; border-top: 1px solid var(--line-strong); border-radius: 0; padding-inline: 0; }
+@media (max-width: 760px) {
+  .page-home .card--lead .card__body { padding-left: 0; }
+}
+
+/* Contacto */
+.page-home .contact-topics li { padding: 0.7rem 0; border-top: 1px solid var(--line); }
+.page-home .contact-topics li::before { content: none; }
+.page-home .contact-topics { gap: 0 2rem; max-width: none; }
+
+/* ── Movimiento ───────────────────────────────────────────────────────────── */
+
+/* La portada reemplaza la aparición genérica de main.css por animaciones ligadas al scroll.
+   Donde el navegador no las admite, o si se pide menos movimiento, todo se ve quieto y completo. */
+.js .page-home [data-reveal] { opacity: 1; transform: none; transition: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero__letter { animation: letter-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 28ms) backwards; }
+  @keyframes letter-in { from { font-weight: 400; transform: translateY(0.32em) scaleY(0.72); } }
+
+  .hero__offer { animation: offer-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.55s backwards; }
+  @keyframes offer-in { from { clip-path: inset(0 100% 0 0 round 10px); } to { clip-path: inset(0 round 10px); } }
+
+  @supports (animation-timeline: view()) {
+    /* Los títulos suben desde una línea de corte. */
+    .page-home .section__title { animation: title-in linear both; animation-timeline: view(); animation-range: entry 10% entry 170%; }
+    @keyframes title-in { from { clip-path: inset(0 0 100% 0); transform: translateY(45%); } to { clip-path: inset(-10% -5% -20% -5%); transform: none; } }
+
+    /* Las líneas de cada bloque se trazan de izquierda a derecha. */
+    .page-home :is(.pillar-card, .skills__group, .principles__item, .path__item) {
+      border-top-color: transparent;
+      background: linear-gradient(var(--line-strong), var(--line-strong)) 0 0 / 100% 1px no-repeat;
+      animation: rule-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    @keyframes rule-in { from { background-size: 0 1px; } }
+
+    /* Las capturas se abren y se acercan a su tamaño. */
+    .page-home .card__cover { animation: cover-open linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    @keyframes cover-open { from { clip-path: inset(22% 14% 22% 14% round 6px); } to { clip-path: inset(0 round 6px); } }
+    .page-home .card__cover .cover { animation: cover-settle linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    @keyframes cover-settle { from { transform: scale(1.3); } }
+
+    /* El recorrido avanza con la lectura. */
+    @media (min-width: 1000px) {
+      .page-home .path { view-timeline: --path block; }
+      .page-home .path::before {
+        display: block;
+        top: 0;
+        bottom: 0;
+        left: -1.5rem;
+        width: 3px;
+        background: var(--warm);
+        transform-origin: top;
+        animation: path-grow linear both;
+        animation-timeline: --path;
+        animation-range: cover 25% cover 75%;
+      }
+      @keyframes path-grow { from { transform: scaleY(0); } }
+    }
+  }
+}
+
+@media print {
+  .hero__flow, .hero__motion { display: none; }
+}

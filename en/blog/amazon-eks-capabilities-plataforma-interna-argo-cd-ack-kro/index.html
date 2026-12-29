@@ -13,8 +13,7 @@
 <link rel="alternate" hreflang="es" href="https://juliancardozo.github.io/blog/amazon-eks-capabilities-plataforma-interna-argo-cd-ack-kro/" />
 <link rel="alternate" hreflang="en" href="https://juliancardozo.github.io/en/blog/amazon-eks-capabilities-plataforma-interna-argo-cd-ack-kro/" />
 <link rel="alternate" hreflang="x-default" href="https://juliancardozo.github.io/blog/amazon-eks-capabilities-plataforma-interna-argo-cd-ack-kro/" />
-<meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#000000" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="Julián Cardozo" />
 <meta property="og:locale" content="en_US" />
@@ -30,9 +29,8 @@
 <meta name="twitter:image" content="https://juliancardozo.github.io/assets/img/og-cover.png" />
 <link rel="alternate" type="application/rss+xml" title="Blog de Julián Cardozo" href="/feed.xml" />
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
-<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="/assets/css/main.css" />
-
+<link rel="preload" href="/assets/fonts/dejavu-sans-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/css/blog.css" />
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -67,13 +65,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <header class="site-header">
   <div class="shell site-header__inner">
     <a class="site-header__brand" href="/en/">
-      <span class="site-header__mark" aria-hidden="true">JC</span>
-      <span class="site-header__name">Julián Cardozo</span>
+      <span aria-hidden="true"><span class="prompt__user">julian@cardozo</span>:<span class="prompt__dir">~</span>$</span>
+      <span class="visually-hidden">Julián Cardozo</span>
     </a>
     <button type="button" class="site-menu" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>Menu</button>
     <nav class="site-nav" id="site-nav" aria-label="Site sections">
       <ul>
-        <li><a href="/en/#fortalezas">Strengths</a></li><li><a href="/en/#recorrido">Career</a></li><li><a href="/en/portfolio/">Portfolio</a></li><li><a href="/en/blog/">Blog</a></li><li><a class="site-nav__github" href="https://github.com/juliancardozo" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a></li><li><a href="/en/#contacto" class="site-nav__cta">Contact</a></li>
+        <li><a href="/en/#fortalezas">Strengths</a></li><li><a href="/en/#recorrido">Career</a></li><li><a href="/en/portfolio/">Portfolio</a></li><li><a href="/en/blog/" aria-current="true">Blog</a></li><li><a class="site-nav__github" href="https://github.com/juliancardozo" target="_blank" rel="noopener noreferrer"><svg class="icon-github" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a></li><li><a href="/en/#contacto" class="site-nav__cta">Contact</a></li>
       </ul>
     </nav>
     <a class="site-lang" href="/blog/amazon-eks-capabilities-plataforma-interna-argo-cd-ack-kro/" hreflang="es" lang="es" aria-label="Leer esta página en español">ES</a>
@@ -82,25 +80,31 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main id="main">
 
 <article class="article">
-  <header class="shell article__head">
-    <a class="case__back" href="/en/blog/"><span aria-hidden="true">←</span> Back to the blog</a>
-    <p class="article__meta"><a class="cat-label" data-cat="arquitectura-plataforma" href="/en/blog/?categoria=arquitectura-plataforma#articulos">Architecture and platform</a><time datetime="2026-12-26">December 26, 2026</time><span>16 min de lectura</span></p>
-    <h1 class="article__title">Amazon EKS Capabilities: ¿conviene delegar la operación de nuestra plataforma interna a AWS?</h1>
-    <p class="article__lead">Un equipo de plataforma puede pasar buena parte de su tiempo actualizando Argo CD, ajustando réplicas de controladores y revisando por qué uno dejó de reconciliar, sin que los desarrolladores perciban ninguna mejora. El 30 de noviembre de 2025, AWS anunció la disponibilidad general de EKS Capabilities: versiones de Argo CD, AWS Controllers for Kubernetes (ACK) y kro que AWS opera fuera de los nodos del clúster. Un año después, la pregunta ya no es qué son, sino cuándo conviene usarlas. Este artículo parte de una tesis: la madurez de una plataforma no se mide por cuántas herramientas administra el equipo, sino por la autonomía, la seguridad y el valor económico que entrega a los desarrolladores. Desde ahí analizo las tres capacidades, propongo una arquitectura para una fintech ficticia, comparo alternativas, construyo un modelo de costos con precios oficiales y diseño un piloto de 30 días. Todo lo que se atribuye a AWS viene de su documentación, consultada el 26 de diciembre de 2026. Los supuestos, el caso fintech y las recomendaciones son propios y se señalan como tales.</p>
+  <header class="shell article__grid article__head">
+    <a class="article__back" href="/en/blog/"><span aria-hidden="true">cd .. </span>Back to the blog</a>
+    <div class="article__intro">
+      <p class="prompt" aria-hidden="true"><span class="prompt__user">julian@cardozo</span>:<span class="prompt__dir">~/blog</span>$ less amazon-eks-capabilities-plataforma-interna-argo-cd-ack-kro.md</p>
+      <h1 class="article__title">Amazon EKS Capabilities: ¿conviene delegar la operación de nuestra plataforma interna a AWS?</h1>
+      <p class="article__lead">Un equipo de plataforma puede pasar buena parte de su tiempo actualizando Argo CD, ajustando réplicas de controladores y revisando por qué uno dejó de reconciliar, sin que los desarrolladores perciban ninguna mejora. El 30 de noviembre de 2025, AWS anunció la disponibilidad general de EKS Capabilities: versiones de Argo CD, AWS Controllers for Kubernetes (ACK) y kro que AWS opera fuera de los nodos del clúster. Un año después, la pregunta ya no es qué son, sino cuándo conviene usarlas. Este artículo parte de una tesis: la madurez de una plataforma no se mide por cuántas herramientas administra el equipo, sino por la autonomía, la seguridad y el valor económico que entrega a los desarrolladores. Desde ahí analizo las tres capacidades, propongo una arquitectura para una fintech ficticia, comparo alternativas, construyo un modelo de costos con precios oficiales y diseño un piloto de 30 días. Todo lo que se atribuye a AWS viene de su documentación, consultada el 26 de diciembre de 2026. Los supuestos, el caso fintech y las recomendaciones son propios y se señalan como tales.</p>
+      <p class="article__meta"><a class="cat-label" data-cat="arquitectura-plataforma" href="/en/blog/?categoria=arquitectura-plataforma#articulos">Architecture and platform</a><time datetime="2026-12-26">December 26, 2026</time><span>16 min de lectura</span></p>
+    </div>
   </header>
-  <div class="shell article__layout">
+  <div class="shell article__grid article__layout">
     <aside class="article__aside">
-      <div><p>Pillar</p><a href="/en/topics/plataforma-arquitectura/" class="js-track-pillar-hub">Platform engineering and architecture <span aria-hidden="true">→</span></a></div>
-      <div><p>Context</p>
-      <span>Análisis de documentación oficial de AWS · consultada el 26 de diciembre de 2026</span>
-      <a href="https://docs.aws.amazon.com/eks/latest/userguide/capabilities.html" target="_blank" rel="noopener noreferrer">Amazon EKS User Guide: EKS Capabilities (AWS) <span aria-hidden="true">↗</span></a></div>
+      <nav class="article__toc" id="indice" aria-label="In this article">
+        <details data-article-toc>
+          <summary>In this article</summary>
+          <ol><li><a href="#el-problema-de-construir-una-plataforma-interna">El problema de construir una plataforma interna</a></li><li><a href="#las-tres-capacidades">Las tres capacidades</a></li><li><a href="#arquitectura-de-referencia-para-una-fintech">Arquitectura de referencia para una fintech</a></li><li><a href="#la-decision-arquitectonica">La decisión arquitectónica</a></li><li><a href="#finops-el-costo-real-de-la-plataforma">FinOps: el costo real de la plataforma</a></li><li><a href="#platform-engineering-como-producto">Platform Engineering como producto</a></li><li><a href="#plan-de-adopcion-un-piloto-de-30-dias">Plan de adopción: un piloto de 30 días</a></li><li><a href="#lo-que-aprendi-liderando-un-equipo-de-plataforma">Lo que aprendí liderando un equipo de plataforma</a></li><li><a href="#conclusion">Conclusión</a></li><li><a href="#referencias">Referencias</a></li></ol>
+        </details>
+      </nav>
+      <dl class="article__context">
+      <div><dt>Pillar</dt><dd><a href="/en/topics/plataforma-arquitectura/" class="js-track-pillar-hub">Platform engineering and architecture</a></dd></div>
+      <div><dt>Context</dt><dd>Análisis de documentación oficial de AWS · consultada el 26 de diciembre de 2026<br /><a href="https://docs.aws.amazon.com/eks/latest/userguide/capabilities.html" target="_blank" rel="noopener noreferrer">Amazon EKS User Guide: EKS Capabilities (AWS)</a></dd></div>
+      </dl>
     </aside>
     <div class="article__content">
       
-      <nav class="article__toc" aria-labelledby="article-toc-title">
-        <p id="article-toc-title">In this article</p>
-        <ol><li><a href="#el-problema-de-construir-una-plataforma-interna">El problema de construir una plataforma interna</a></li><li><a href="#las-tres-capacidades">Las tres capacidades</a></li><li><a href="#arquitectura-de-referencia-para-una-fintech">Arquitectura de referencia para una fintech</a></li><li><a href="#la-decision-arquitectonica">La decisión arquitectónica</a></li><li><a href="#finops-el-costo-real-de-la-plataforma">FinOps: el costo real de la plataforma</a></li><li><a href="#platform-engineering-como-producto">Platform Engineering como producto</a></li><li><a href="#plan-de-adopcion-un-piloto-de-30-dias">Plan de adopción: un piloto de 30 días</a></li><li><a href="#lo-que-aprendi-liderando-un-equipo-de-plataforma">Lo que aprendí liderando un equipo de plataforma</a></li><li><a href="#conclusion">Conclusión</a></li><li><a href="#referencias">Referencias</a></li></ol>
-      </nav>
+      
       
         <section>
           
@@ -137,7 +141,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           
           <figure class="article__mermaid">
             <figcaption>Del Git y el portal a los recursos de AWS (caso hipotético)</figcaption>
-            <pre class="mermaid" aria-label="El desarrollador crea el servicio desde el portal, que abre un pull request con un recurso JavaService. Argo CD, operado por AWS fuera del clúster, lo sincroniza en la API de Kubernetes. kro lo expande en Deployment, Service, configuración de observabilidad y dos recursos Queue. ACK, también operado por AWS, crea las colas SQS en la cuenta de la aplicación.">flowchart LR
+            <pre class="mermaid" tabindex="0" aria-label="El desarrollador crea el servicio desde el portal, que abre un pull request con un recurso JavaService. Argo CD, operado por AWS fuera del clúster, lo sincroniza en la API de Kubernetes. kro lo expande en Deployment, Service, configuración de observabilidad y dos recursos Queue. ACK, también operado por AWS, crea las colas SQS en la cuenta de la aplicación.">flowchart LR
   DEV[&quot;Desarrollador&quot;] --&gt; PORTAL[&quot;Portal o IDP&lt;br/&gt;(Backstage)&quot;]
   PORTAL --&gt;|pull request| GIT[&quot;Repositorio Git&lt;br/&gt;JavaService&quot;]
   subgraph AWS_PLANE[&quot;Operado por AWS&quot;]
@@ -376,50 +380,100 @@ de vida de la aplicación. Cada recurso tiene una única herramienta dueña.
       
       <p class="article__takeaway">En síntesis: EKS Capabilities traslada a AWS la operación de Argo CD, ACK y kro, a cambio de límites de personalización y de un cargo por hora y por recurso que, en una fintech de 50 servicios, ronda los USD 300 por mes. Conviene cuando las horas que libera superan ese costo y se reinvierten en Golden Paths. Para decidirlo alcanza un piloto de 30 días con línea de base, un único dueño por recurso y protección explícita para todo lo que guarda datos.</p>
       
-      <aside class="article__linkedin" aria-labelledby="article-linkedin-title">
-      <svg class="article__linkedin-icon" aria-hidden="true" viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
-      <div>
-        <p class="article__conversation-label">Let's connect on LinkedIn</p>
-        <h2 id="article-linkedin-title">Found this useful? Connect with me on LinkedIn</h2>
-        <p>I share every new article there, along with short notes on architecture, applied AI and engineering leadership, and the conversations they spark.</p>
-        <a class="btn btn--primary js-track-linkedin" href="https://www.linkedin.com/in/juliancardozoviggiano/" target="_blank" rel="noopener noreferrer">Follow me on LinkedIn <span aria-hidden="true">↗</span></a>
+      <p class="prompt" aria-hidden="true"><span class="prompt__user">julian@cardozo</span>:<span class="prompt__dir">~/blog</span>$ mail julian</p>
+      <aside class="article__contact" aria-labelledby="article-contact-title">
+      <h2 id="article-contact-title">Working on a similar challenge? I'd like to learn the context and compare experiences.</h2>
+      <p>If this topic relates to your product, team or research, write to me. I reply personally and with no sales pitch. On LinkedIn I share every new article and the conversations they spark.</p>
+      <div class="article__contact-actions">
+        <a class="btn btn--primary js-track-conversation" href="mailto:julian.cardozo.viggiano@gmail.com?subject=Conversation%20about%3A%20Amazon%20EKS%20Capabilities%3A%20%C2%BFconviene%20delegar%20la%20operaci%C3%B3n%20de%20nuestra%20plataforma%20interna%20a%20AWS%3F&amp;body=Working%20on%20a%20similar%20challenge%3F%20I'd%20like%20to%20learn%20the%20context%20and%20compare%20experiences.%0A%0AI%20came%20from%20the%20article%3A%20Amazon%20EKS%20Capabilities%3A%20%C2%BFconviene%20delegar%20la%20operaci%C3%B3n%20de%20nuestra%20plataforma%20interna%20a%20AWS%3F%0Ahttps%3A%2F%2Fjuliancardozo.github.io%2Fen%2Fblog%2Famazon-eks-capabilities-plataforma-interna-argo-cd-ack-kro%2F">Write to me about this</a>
+        <a class="btn btn--ghost js-track-linkedin" href="https://www.linkedin.com/in/juliancardozoviggiano/" target="_blank" rel="noopener noreferrer">Follow me on LinkedIn</a>
       </div>
-    </aside>
-      <aside class="article__conversation">
-      <p class="article__conversation-label">Let's keep the conversation going</p>
-      <h2>Working on a similar challenge? I'd like to learn the context and compare experiences.</h2>
-      <p>If this topic relates to your product, team or research, write to me. I reply personally and with no sales pitch.</p>
-      <a class="btn btn--primary js-track-conversation" href="mailto:julian.cardozo.viggiano@gmail.com?subject=Conversation%20about%3A%20Amazon%20EKS%20Capabilities%3A%20%C2%BFconviene%20delegar%20la%20operaci%C3%B3n%20de%20nuestra%20plataforma%20interna%20a%20AWS%3F&amp;body=Working%20on%20a%20similar%20challenge%3F%20I'd%20like%20to%20learn%20the%20context%20and%20compare%20experiences.%0A%0AI%20came%20from%20the%20article%3A%20Amazon%20EKS%20Capabilities%3A%20%C2%BFconviene%20delegar%20la%20operaci%C3%B3n%20de%20nuestra%20plataforma%20interna%20a%20AWS%3F%0Ahttps%3A%2F%2Fjuliancardozo.github.io%2Fen%2Fblog%2Famazon-eks-capabilities-plataforma-interna-argo-cd-ack-kro%2F">Write to me about this</a>
     </aside>
     </div>
   </div>
-  <section class="shell article__related" aria-labelledby="related-articles-title">
-    <p class="section__eyebrow">Keep reading</p>
+  <section class="shell article__grid article__related" aria-labelledby="related-articles-title">
     <h2 id="related-articles-title">Related articles</h2>
-    <ul>
-      <li data-cat="arquitectura-plataforma"><a href="/en/blog/eks-optimizacion-costos-computo-karpenter/" class="js-track-related-article">
-        <span class="cat-label" data-cat="arquitectura-plataforma">Architecture and platform</span>
-        <strong>Costo de cómputo en Amazon EKS: qué optimizar primero y quién decide cada palanca</strong>
-        <small>Un recorrido por las prácticas que recomienda AWS para reducir el costo de cómputo en EKS, en el orden en que conviene aplicarlas: dimensionar las cargas, eliminar la capacidad que nadie usa y elegir cómo pagar la que queda. Incluye ejemplos de configuración corregidos para Karpenter v1 y una propuesta de responsables y métricas.</small>
-      </a></li><li data-cat="arquitectura-plataforma"><a href="/en/blog/finops-usage-optimization-optimizar-uso/" class="js-track-related-article">
-        <span class="cat-label" data-cat="arquitectura-plataforma">Architecture and platform</span>
-        <strong>FinOps Usage Optimization: reducir lo que se consume antes de negociar lo que se paga</strong>
-        <small>Un análisis de la capacidad Usage Optimization del FinOps Framework: por qué el consumo y la tarifa son palancas distintas, qué prácticas incluye, cómo se reparten las responsabilidades entre ingeniería, producto, finanzas y liderazgo, qué distingue cada nivel de madurez y cómo se aplica a cargas de IA.</small>
-      </a></li><li data-cat="liderazgo-producto"><a href="/en/blog/developer-experience-ia-friccion-plataforma/" class="js-track-related-article">
-        <span class="cat-label" data-cat="liderazgo-producto">Leadership and product</span>
-        <strong>Escribimos código más rápido. ¿Desarrollamos mejor software? DevEx, IA y Platform Engineering</strong>
-        <small>El State of Developer Experience 2026 de Atlassian muestra una brecha entre velocidad y fricción. Qué dicen los datos, qué no dicen, y cómo una plataforma interna gestionada como producto, ahora también para agentes, puede cerrarla. Con las novedades de noviembre de 2026.</small>
-      </a></li>
-    </ul>
-    <p class="article__related-more">
-      <a href="/en/blog/?categoria=arquitectura-plataforma#articulos" class="js-track-related-category">More in Architecture and platform <span aria-hidden="true">→</span></a>
-      <a href="/en/topics/plataforma-arquitectura/" class="js-track-pillar-hub">Reading path: Platform engineering and architecture <span aria-hidden="true">→</span></a>
-    </p>
+    <div>
+      <ul class="ledger ledger--undated">
+        <li class="ledger__row">
+          <h3 class="ledger__title"><a href="/en/blog/eks-optimizacion-costos-computo-karpenter/" class="js-track-related-article">Costo de cómputo en Amazon EKS: qué optimizar primero y quién decide cada palanca</a></h3>
+          <a class="cat-label" data-cat="arquitectura-plataforma" href="/en/blog/?categoria=arquitectura-plataforma#articulos">Architecture and platform</a>
+          <span class="ledger__time">12 min</span>
+        </li><li class="ledger__row">
+          <h3 class="ledger__title"><a href="/en/blog/finops-usage-optimization-optimizar-uso/" class="js-track-related-article">FinOps Usage Optimization: reducir lo que se consume antes de negociar lo que se paga</a></h3>
+          <a class="cat-label" data-cat="arquitectura-plataforma" href="/en/blog/?categoria=arquitectura-plataforma#articulos">Architecture and platform</a>
+          <span class="ledger__time">11 min</span>
+        </li><li class="ledger__row">
+          <h3 class="ledger__title"><a href="/en/blog/developer-experience-ia-friccion-plataforma/" class="js-track-related-article">Escribimos código más rápido. ¿Desarrollamos mejor software? DevEx, IA y Platform Engineering</a></h3>
+          <a class="cat-label" data-cat="liderazgo-producto" href="/en/blog/?categoria=liderazgo-producto#articulos">Leadership and product</a>
+          <span class="ledger__time">11 min</span>
+        </li>
+      </ul>
+      <p class="article__related-more">
+        <a href="/en/blog/?categoria=arquitectura-plataforma#articulos" class="js-track-related-category">More in Architecture and platform</a>
+        <a href="/en/topics/plataforma-arquitectura/" class="js-track-pillar-hub">Reading path: Platform engineering and architecture</a>
+      </p>
+    </div>
   </section>
+  <div class="shell article__grid article__console"><section class="console" aria-label="Type a command" data-console data-places="{&quot;home&quot;:&quot;/en/&quot;,&quot;blog&quot;:&quot;/en/blog/&quot;,&quot;portfolio&quot;:&quot;/en/portfolio/&quot;,&quot;newsletter&quot;:&quot;/en/newsletter/&quot;,&quot;contact&quot;:&quot;/en/#contacto&quot;}" data-texts="{&quot;clear&quot;:&quot;Clear search and filters&quot;,&quot;toc&quot;:&quot;Contents&quot;,&quot;left&quot;:&quot;{n} min left&quot;,&quot;done&quot;:&quot;end&quot;,&quot;copy&quot;:&quot;Copy&quot;,&quot;copied&quot;:&quot;Copied&quot;,&quot;un&quot;:&quot;{c}: command not found. Type help to see the options.&quot;,&quot;none&quot;:&quot;No articles match “{q}”.&quot;,&quot;gone&quot;:&quot;There is no article {q}. Use ls to see the list.&quot;,&quot;dir&quot;:&quot;cd: {q}: no such section. Options: {o}.&quot;,&quot;more&quot;:&quot;and {n} more. Narrow it down with grep.&quot;,&quot;err&quot;:&quot;The article list could not be loaded.&quot;,&quot;who&quot;:&quot;Julián Cardozo, Engineering Manager. More than 15 years in software.&quot;,&quot;help&quot;:[[&quot;ls&quot;,&quot;latest articles&quot;],[&quot;grep kafka&quot;,&quot;search articles&quot;],[&quot;open 1&quot;,&quot;open a result by number&quot;],[&quot;cd portfolio&quot;,&quot;go to a section: home, blog, portfolio, newsletter, contact&quot;],[&quot;whoami&quot;,&quot;who writes this&quot;],[&quot;clear&quot;,&quot;clean the screen&quot;]]}">
+      <div class="console__output" role="log" data-console-output></div>
+      <form class="console__line" data-console-form hidden>
+        <label for="console-input"><span class="visually-hidden">Type a command</span><span aria-hidden="true"><span class="prompt__user">julian@cardozo</span>:<span class="prompt__dir">~/blog</span>$</span></label>
+        <input id="console-input" type="text" placeholder="try: help" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" />
+      </form>
+      <p class="console__hints">
+        <button type="button" data-console-run="help" hidden>help</button><button type="button" data-console-run="ls" hidden>ls</button><button type="button" data-console-run="whoami" hidden>whoami</button>
+        <a href="/en/portfolio/">cd portfolio</a>
+        <a href="/en/newsletter/">cd newsletter</a>
+        <span class="console__key" data-console-key hidden><kbd>Ctrl K</kbd> to search or type a command</span>
+      </p>
+    </section></div>
+  <div class="statusbar" data-statusbar data-minutes="16" hidden>
+    <div class="shell">
+      <a href="#indice">Contents</a>
+      <span class="statusbar__section" aria-hidden="true" data-statusbar-section>amazon-eks-capabilities-plataforma-interna-argo-cd-ack-kro.md</span>
+      <span aria-hidden="true" data-statusbar-left></span>
+      <span class="statusbar__percent" aria-hidden="true" data-statusbar-percent>0%</span>
+    </div>
+  </div>
 </article><script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs';
-  const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  mermaid.initialize({ startOnLoad: true, theme: dark ? 'dark' : 'neutral', securityLevel: 'strict', fontFamily: 'Helvetica, Arial, sans-serif', themeVariables: dark ? { fontSize: '15px', edgeLabelBackground: '#161a1f', textColor: '#e9eaed' } : { fontSize: '15px' }, flowchart: { padding: 16 } });
+  // Import dinámico: uno estático demoraría main.js (menú, índice) hasta que responda el CDN.
+  const blocks = document.querySelectorAll('pre.mermaid');
+  const showSource = (visible) => blocks.forEach((block) => { block.style.color = visible ? '' : 'transparent'; });
+  showSource(false);
+  try {
+  const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs');
+  const css = getComputedStyle(document.documentElement);
+  const token = (name) => css.getPropertyValue('--' + name).trim();
+  const [paper, surface, soft, ink, muted, line, accent, accentSoft] = ['paper', 'surface', 'surface-2', 'ink', 'muted', 'line-strong', 'accent', 'accent-soft'].map(token);
+  mermaid.initialize({
+    startOnLoad: false,
+    theme: 'base',
+    securityLevel: 'strict',
+    fontFamily: '"DejaVu Sans Mono", Menlo, monospace',
+    flowchart: { padding: 16 },
+    themeVariables: {
+      darkMode: true,
+      fontSize: '14px', background: paper,
+      primaryColor: surface, primaryTextColor: ink, primaryBorderColor: muted,
+      secondaryColor: accentSoft, secondaryTextColor: ink, secondaryBorderColor: line,
+      tertiaryColor: soft, tertiaryTextColor: ink, tertiaryBorderColor: line,
+      lineColor: muted, textColor: ink, titleColor: ink, edgeLabelBackground: paper,
+      clusterBkg: soft, clusterBorder: line,
+      noteBkgColor: accentSoft, noteTextColor: ink, noteBorderColor: line,
+      pie1: accent, pie2: muted, pie3: line, pie4: accentSoft, pie5: soft, pie6: surface,
+      pieSectionTextColor: paper, pieTitleTextColor: ink, pieLegendTextColor: ink, pieStrokeColor: paper, pieOuterStrokeColor: line
+    }
+  });
+  // Mermaid mide el texto al dibujar: la fuente tiene que estar cargada antes.
+  await document.fonts.load('14px "DejaVu Sans Mono"');
+  await mermaid.run({ nodes: blocks });
+  // Un diagrama ancho se desplaza dentro de su bloque en lugar de achicarse hasta ser ilegible.
+  blocks.forEach((block) => {
+    const svg = block.querySelector('svg');
+    if (svg && svg.viewBox.baseVal) svg.style.minWidth = Math.round(svg.viewBox.baseVal.width * 0.93) + 'px';
+  });
+  } finally { showSource(true); }
 </script>
 </main>
 <footer class="site-footer">

@@ -327,6 +327,9 @@ export const projects = {
   },
 
   'neuro-candombe': {
+    image: {
+      alt: 'Neuro Candombe app: "Desfile de llamadas" screen with the Cuareim, Ansina and Gaboto styles and controls for tempo, length, ensemble size and intensity.',
+    },
     demoLabel: 'Try the app',
     demoNote:
       "Warming up the drumheads: the first generation can take up to a minute. The backend runs on Render's free plan and falls asleep when nobody is playing; like the drums before heading down Isla de Flores, it needs its fire to tune up.",

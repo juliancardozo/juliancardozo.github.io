@@ -8,13 +8,14 @@ export const newsletterForm = ({
   title = t.form.defaultTitle,
   lead = t.form.defaultLead,
   compact = false,
+  label = t.form.label,
   buttonLabel = t.form.defaultButton,
 }) => {
   const f = t.form;
   return `
   <section class="newsletter-signup ${compact ? 'newsletter-signup--compact' : ''}" aria-labelledby="newsletter-signup-title-${esc(source)}">
     <div class="newsletter-signup__copy">
-      <p class="newsletter-panel__label">${esc(f.label)}</p>
+      ${label ? `<p class="newsletter-panel__label">${esc(label)}</p>` : ''}
       <h2 id="newsletter-signup-title-${esc(source)}">${esc(title)}</h2>
       <p>${esc(lead)}</p>
     </div>

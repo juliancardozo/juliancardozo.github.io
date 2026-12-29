@@ -47,96 +47,104 @@ const frameAddress = (project, labels) => {
 const formatDate = (iso, t) =>
   new Date(`${iso}T12:00:00Z`).toLocaleDateString(t.dateLocale, { month: 'short', year: 'numeric', timeZone: 'UTC' });
 
+const articleItem = (article, t) => `<li><a class="js-track-project-insight" href="${href(t, 'blog', article.slug)}">
+              <span class="pf-articles__name">${esc(article.title)}</span>
+              <span class="pf-articles__date">${esc(formatDate(article.date, t))}</span>
+            </a></li>`;
+
 const articleList = (articles, t, labels) =>
   articles.length
     ? `<div class="pf-articles">
         <p class="pf-articles__title">${esc(labels.articles)}</p>
-        <ul>${articles
-          .map(
-            (article) => `<li><a class="js-track-project-insight" href="${href(t, 'blog', article.slug)}">
-              <span class="pf-articles__name">${esc(article.title)}</span>
-              <span class="pf-articles__date">${esc(formatDate(article.date, t))}</span>
-            </a></li>`,
-          )
-          .join('')}</ul>
+        <ul>${articles.map((article) => articleItem(article, t)).join('')}</ul>
       </div>`
     : '';
 
 /** Bloque de enlaces de codigo: GitHub publico, o repositorio privado + contacto por email. */
 const codeLinks = (project, t, labels, email) => {
   if (!project.repositoryUrl) return '';
-  if (!isPrivate(project)) {
-    return `<a class="btn btn--ghost" href="${esc(project.repositoryUrl)}" ${external}>${githubIcon}${esc(labels.code)}<span class="link__arrow" aria-hidden="true">↗</span></a>`;
-  }
+  if (!isPrivate(project)) return `<a class="btn btn--ghost" href="${esc(project.repositoryUrl)}" ${external}>${githubIcon}${esc(labels.code)}</a>`;
   const contact = email
-    ? `<a class="btn btn--primary js-track-portfolio-contact" href="${esc(mailto(email, fill(t.portfolio.mailto.subject, project), fill(t.portfolio.mailto.body, project)))}">${mailIcon}${esc(labels.contribute)}</a>`
+    ? `<a class="btn btn--ghost js-track-portfolio-contact" href="${esc(mailto(email, fill(t.portfolio.mailto.subject, project), fill(t.portfolio.mailto.body, project)))}">${mailIcon}${esc(labels.contribute)}</a>`
     : '';
-  return `<div class="pf-private">
-      <p class="pf-private__label">${lockIcon}<span><strong>${esc(labels.repoPrivate)}</strong> · ${esc(labels.repoPrivateHint)}</span></p>
-      <div class="pf-private__actions">
-        <a class="btn btn--ghost" href="${esc(project.repositoryUrl)}" title="${esc(labels.repoPrivateTitle)}" ${external}>${githubIcon}GitHub<span class="link__arrow" aria-hidden="true">↗</span></a>
-        ${contact}
-      </div>
-    </div>`;
+  return `${contact}<a class="btn btn--ghost" href="${esc(project.repositoryUrl)}" title="${esc(labels.repoPrivateTitle)}" ${external}>${githubIcon}GitHub</a>`;
+};
+
+const anchor = (project) => `producto-${project.slug}`;
+
+/** Productos de la vista de despiece, en orden de arriba hacia abajo. Necesitan captura propia (`image`). */
+const explodedSlugs = ['micuota', 'patio', 'milo-care', 'webspec-ai', 'escalaimprov', 'neuro-candombe'];
+
+/** Vista de despiece del hero: capturas reales apiladas, numeradas igual que las fichas de abajo. */
+const explodedView = (featured, labels) => {
+  const plates = featured
+    .map((project, index) => ({ project, number: pad(index + 1) }))
+    .filter(({ project }) => project.image?.src && explodedSlugs.includes(project.slug));
+  return `<nav class="pf-exploded" aria-label="${esc(labels.exploded)}">
+      <ol style="--n:${plates.length}">${plates
+        .map(
+          ({ project, number }, i) => `<li style="--i:${i}"><a href="#${anchor(project)}">
+        <span class="pf-exploded__plate"><img src="${esc(project.image.src.replace('/shots/', '/shots/sm/'))}" alt="" width="720" height="450" loading="eager" decoding="async" /></span>
+        <span class="pf-exploded__tag"><b>${number}</b> ${esc(project.title.split(':')[0])}</span>
+      </a></li>`,
+        )
+        .join('')}</ol>
+    </nav>`;
 };
 
 const showcaseItem = ({ project, index, group, t, articles, email, labels }) => {
   const target = project.demoUrl || (hasCaseStudy(project) ? projectHref(project, t) : project.repositoryUrl || '');
   const targetExternal = target && /^https?:/.test(target);
-  const media = `<div class="pf-frame">
-        <div class="pf-frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>${esc(frameAddress(project, labels))}</span></div>
-        <div class="pf-frame__screen">${cover(project, t, { eager: index === 0 })}</div>
-      </div>`;
+  const media = `<span class="pf-sheet__screen">${cover(project, t)}</span>
+      <span class="pf-sheet__address">${esc(frameAddress(project, labels))}</span>`;
+  const specs = [
+    [t.ui.status, statusBadge(project.status, t)],
+    [t.ui.year, esc(project.year)],
+    [t.ui.stack, esc(project.stack.slice(0, 6).join(', '))],
+    project.repositoryUrl ? [t.ui.viewRepo, isPrivate(project) ? `${lockIcon}${esc(labels.repoPrivateHint)}` : esc(labels.repoPublic)] : null,
+  ].filter(Boolean);
 
-  return `<li class="pf-item${index % 2 ? ' pf-item--flip' : ''}" data-pf-item data-group="${esc(group)}">
-  <article class="pf-project" data-reveal>
+  return `<li class="pf-item" id="${anchor(project)}" data-pf-item data-group="${esc(group)}">
+  <article class="pf-sheet">
     ${
       target
-        ? `<a class="pf-project__media" href="${esc(target)}"${targetExternal ? ` ${external}` : ''} tabindex="-1" aria-hidden="true">${media}</a>`
-        : `<div class="pf-project__media">${media}</div>`
+        ? `<a class="pf-sheet__media" href="${esc(target)}"${targetExternal ? ` ${external}` : ''} tabindex="-1" aria-hidden="true">${media}</a>`
+        : `<div class="pf-sheet__media" aria-hidden="true">${media}</div>`
     }
-    <div class="pf-project__body">
-      <p class="pf-project__index" aria-hidden="true">${pad(index + 1)}</p>
-      <p class="card__meta">
-        <span class="card__category">${esc(project.categoryLabel)}</span>
-        ${statusBadge(project.status, t)}
-        <span class="card__year">${esc(project.year)}</span>
-      </p>
-      <h3 class="pf-project__title">${esc(project.title)}</h3>
-      <p class="pf-project__tagline">${esc(project.tagline)}</p>
-      <p class="card__origin"><span class="card__origin-label">${esc(t.ui.originLabel)}</span>${esc(originExcerpt(project.originStory))}</p>
-      <ul class="chips">${project.stack.slice(0, 6).map((item) => `<li>${esc(item)}</li>`).join('')}</ul>
+    <div class="pf-sheet__body">
+      <p class="pf-sheet__ref"><span class="pf-sheet__number" aria-hidden="true">${pad(index + 1)}</span>${esc(project.categoryLabel)}</p>
+      <h3 class="pf-sheet__title">${esc(project.title)}</h3>
+      <p class="pf-sheet__tagline">${esc(project.tagline)}</p>
+      <p class="pf-sheet__origin">${esc(originExcerpt(project.originStory))}</p>
+      <dl class="pf-specs">${specs.map(([name, value]) => `<div><dt>${esc(name)}</dt><dd>${value}</dd></div>`).join('')}</dl>
       <div class="pf-links">
-        ${project.demoUrl ? `<a class="btn btn--primary" href="${esc(project.demoUrl)}" ${external}>${esc(project.demoLabel || labels.web)}<span class="link__arrow" aria-hidden="true">↗</span></a>` : ''}
-        ${isPrivate(project) ? '' : codeLinks(project, t, labels, email)}
-        ${hasCaseStudy(project) ? `<a class="link link--strong" href="${projectHref(project, t)}">${esc(labels.caseStudy)}<span class="link__arrow" aria-hidden="true">→</span></a>` : ''}
+        ${project.demoUrl ? `<a class="btn btn--primary" href="${esc(project.demoUrl)}" ${external}>${esc(project.demoLabel || labels.web)}</a>` : ''}
+        ${hasCaseStudy(project) ? `<a class="btn btn--ghost" href="${projectHref(project, t)}">${esc(labels.caseStudy)}</a>` : ''}
+        ${codeLinks(project, t, labels, email)}
       </div>
       ${project.demoNote ? `<p class="demo-note">${esc(project.demoNote)}</p>` : ''}
-      ${isPrivate(project) ? codeLinks(project, t, labels, email) : ''}
       ${articleList(articles, t, labels)}
     </div>
   </article>
 </li>`;
 };
 
-const labItem = ({ project, group, t, email, labels }) => `<li class="pf-lab-card" data-pf-item data-group="${esc(group)}" data-reveal>
-  <p class="card__meta">
-    <span class="card__category">${esc(project.categoryLabel)}</span>
-    ${statusBadge(project.status, t)}
-    <span class="card__year">${esc(project.year)}</span>
-  </p>
-  <h3 class="pf-lab-card__title">${esc(project.title)}</h3>
-  <p class="pf-lab-card__tagline">${esc(project.tagline)}</p>
-  <ul class="chips chips--sm">${(project.stack || []).slice(0, 5).map((item) => `<li>${esc(item)}</li>`).join('')}</ul>
-  <div class="pf-lab-card__links">
-    ${project.demoUrl ? `<a class="link link--strong" href="${esc(project.demoUrl)}" ${external}>${esc(labels.web)}<span class="link__arrow" aria-hidden="true">↗</span></a>` : ''}
+const labItem = ({ project, group, t, email, labels }) => `<li class="pf-lab-row" data-pf-item data-group="${esc(group)}">
+  <div class="pf-lab-row__name">
+    <h3>${esc(project.title)}</h3>
+    <p>${esc(project.tagline)}</p>
+  </div>
+  <p class="pf-lab-row__stack">${esc((project.stack || []).slice(0, 5).join(', '))}</p>
+  <p class="pf-lab-row__state">${statusBadge(project.status, t)}<span>${esc(project.year)}</span></p>
+  <div class="pf-lab-row__links">
+    ${project.demoUrl ? `<a class="link link--strong" href="${esc(project.demoUrl)}" ${external}>${esc(labels.web)}</a>` : ''}
     ${
       project.repositoryUrl
         ? isPrivate(project)
-          ? `<a class="link" href="${esc(project.repositoryUrl)}" title="${esc(labels.repoPrivateTitle)}" ${external}>${lockIcon}${esc(labels.repoPrivate)}<span class="link__arrow" aria-hidden="true">↗</span></a>
+          ? `<a class="link" href="${esc(project.repositoryUrl)}" title="${esc(labels.repoPrivateTitle)}" ${external}>${lockIcon}${esc(labels.repoPrivate)}</a>
              ${email ? `<a class="link link--strong js-track-portfolio-contact" href="${esc(mailto(email, fill(t.portfolio.mailto.subject, project), fill(t.portfolio.mailto.body, project)))}">${mailIcon}${esc(labels.contribute)}</a>` : ''}`
-          : `<a class="link" href="${esc(project.repositoryUrl)}" ${external}>${githubIcon}GitHub<span class="link__arrow" aria-hidden="true">↗</span></a>`
-        : `<span class="pf-lab-card__note">${esc(labels.client)}</span>`
+          : `<a class="link" href="${esc(project.repositoryUrl)}" ${external}>${githubIcon}GitHub</a>`
+        : `<span class="pf-lab-row__note">${esc(labels.client)}</span>`
     }
   </div>
 </li>`;
@@ -162,25 +170,20 @@ export const portfolioPage = ({ t, projects, featured, lab, articles }) => {
     .map((group) => ({ ...group, count: projects.filter((project) => groupOf(project) === group.key).length }))
     .filter((group) => group.count > 0);
 
-  const names = [...featured, ...lab].map((project) => project.title);
 
   return `
 <section class="pf-hero">
-  <div class="pf-hero__glow" aria-hidden="true"></div>
   <div class="shell pf-hero__inner">
-    <p class="section__eyebrow">${esc(p.eyebrow)}</p>
-    <h1 class="pf-hero__title">${esc(p.title)}</h1>
-    <p class="pf-hero__lead">${esc(p.lead)}</p>
+    <div class="pf-hero__copy">
+      <h1 class="pf-hero__title">${esc(p.title)}</h1>
+      <p class="pf-hero__lead">${esc(p.lead)}</p>
+    </div>
+    ${explodedView(featured, p.labels)}
     <dl class="pf-stats">
       ${stats
-        .map(
-          (stat) => `<div class="pf-stats__item"><dt class="pf-stats__value" data-count="${stat.value}">${stat.value}</dt><dd class="pf-stats__label">${esc(stat.label)}</dd></div>`,
-        )
+        .map((stat) => `<div class="pf-stats__item"><dt class="pf-stats__value">${stat.value}</dt><dd class="pf-stats__label">${esc(stat.label)}</dd></div>`)
         .join('')}
     </dl>
-  </div>
-  <div class="pf-marquee" aria-hidden="true">
-    <ul class="pf-marquee__track">${[...names, ...names].map((name) => `<li>${esc(name)}</li>`).join('')}</ul>
   </div>
 </section>
 
@@ -199,8 +202,7 @@ export const portfolioPage = ({ t, projects, featured, lab, articles }) => {
 
 <section class="section pf-showcase" id="productos" aria-labelledby="pf-showcase-title" data-pf-section>
   <div class="shell">
-    <header class="section__head" data-reveal>
-      <p class="section__eyebrow">${esc(p.showcase.eyebrow)}</p>
+    <header class="section__head">
       <h2 class="section__title" id="pf-showcase-title">${esc(p.showcase.title)}</h2>
       <p class="section__lead">${esc(p.showcase.lead)}</p>
     </header>
@@ -224,12 +226,11 @@ export const portfolioPage = ({ t, projects, featured, lab, articles }) => {
 
 <section class="section section--alt pf-lab" id="laboratorio" aria-labelledby="pf-lab-title" data-pf-section>
   <div class="shell">
-    <header class="section__head" data-reveal>
-      <p class="section__eyebrow">${esc(p.lab.eyebrow)}</p>
+    <header class="section__head">
       <h2 class="section__title" id="pf-lab-title">${esc(p.lab.title)}</h2>
       <p class="section__lead">${esc(p.lab.lead)}</p>
     </header>
-    <ul class="pf-lab-grid">
+    <ul class="pf-lab-table">
       ${lab.map((project) => labItem({ project, group: groupOf(project), t, email, labels: p.labels })).join('\n      ')}
     </ul>
   </div>
@@ -239,8 +240,7 @@ export const portfolioPage = ({ t, projects, featured, lab, articles }) => {
 
 <section class="section section--contact pf-closing" id="colaborar" aria-labelledby="pf-closing-title">
   <div class="shell">
-    <header class="section__head" data-reveal>
-      <p class="section__eyebrow">${esc(p.closing.eyebrow)}</p>
+    <header class="section__head">
       <h2 class="section__title" id="pf-closing-title">${esc(p.closing.title)}</h2>
       <p class="section__lead">${esc(p.closing.lead)}</p>
     </header>
