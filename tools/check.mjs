@@ -5,6 +5,7 @@
  *   · un solo <h1> por pagina y jerarquia de encabezados
  *   · enlaces externos sin rel="noopener"
  *   · anchors internos (#id) que no existen en la pagina
+ *   · identidad del autor: firma visible en los articulos y una sola entidad Person en el JSON-LD
  *
  *   node tools/check.mjs
  */
@@ -83,6 +84,29 @@ for (const file of files) {
     if (!/\salt="/.test(tag)) note(rel, `<img> sin alt: ${tag.slice(0, 70)}`);
     if (!/\swidth="/.test(tag) || !/\sheight="/.test(tag)) note(rel, `<img> sin width/height (layout shift): ${tag.slice(0, 70)}`);
     if (!/\sloading="/.test(tag)) note(rel, `<img> sin loading: ${tag.slice(0, 70)}`);
+  }
+
+  // Identidad del autor (ver docs/seo-identidad-autor.md).
+  const english = rel.startsWith(`en${path.sep}`);
+  const aboutPath = english ? '/en/about/' : '/sobre-mi/';
+  if (/<body class="page-article"/.test(html) && !html.includes(`<a rel="author" href="${aboutPath}"`)) note(rel, `artículo sin firma enlazada a ${aboutPath}`);
+  if (/<body class="page-home"/.test(html) && !/<h1[^>]*>(?:(?!<\/h1>)[\s\S])*Julián Cardozo/.test(html)) note(rel, 'el <h1> de la portada no incluye el nombre');
+  for (const [, raw] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    let data;
+    try {
+      data = JSON.parse(raw);
+    } catch {
+      note(rel, 'JSON-LD inválido');
+      continue;
+    }
+    const visit = (node, key = '') => {
+      if (Array.isArray(node)) return node.forEach((item) => visit(item, key));
+      if (!node || typeof node !== 'object') return;
+      const isPerson = node['@type'] === 'Person' || key === 'author' || key === 'publisher';
+      if (isPerson && (node['@type'] !== 'Person' || node['@id'] !== 'https://juliancardozo.github.io/#person')) note(rel, `JSON-LD: ${key || 'Person'} sin @type Person o sin el @id del autor`);
+      for (const [childKey, child] of Object.entries(node)) visit(child, childKey);
+    };
+    visit(data);
   }
 
   if (!/<meta name="description"/.test(html)) note(rel, 'sin meta description');

@@ -224,7 +224,7 @@ const downloadBox = (download, t, articles = []) => {
       <div class="hero__ctas">
         <a class="btn btn--primary js-track-notes-download" href="${esc(download.href)}" download="${esc(download.filename)}" type="application/pdf">${esc(download.label)}<span aria-hidden="true">↓</span></a>
         ${site.links.linkedin ? `<a class="btn btn--ghost js-track-linkedin" href="${esc(site.links.linkedin)}" target="_blank" rel="noopener noreferrer">${esc(a.followLinkedin)}</a>` : ''}
-        <a class="btn btn--ghost" href="${href(t)}">${esc(a.aboutAuthor)}</a>
+        <a class="btn btn--ghost" href="${href(t, 'about')}">${esc(a.aboutAuthor)}</a>
       </div>
       ${companion ? `<p class="notes-download__companion"><a href="${href(t, 'blog', companion.slug)}" class="js-track-related-article">${esc(download.companionLabel || companion.title)} <span aria-hidden="true">→</span></a></p>` : ''}
       ${download.credentialLabel && site.links.awsCert ? `<p class="notes-download__companion"><a href="${esc(site.links.awsCert)}" type="application/pdf" target="_blank" rel="noopener noreferrer" class="js-track-cert">${esc(download.credentialLabel)} <span aria-hidden="true">↗</span></a></p>` : ''}
@@ -351,7 +351,7 @@ export const articlePage = ({ t, article, relatedProject, relatedArticles = [], 
       ${prompt(`less ${article.slug}.md`, '~/blog')}
       <h1 class="article__title">${esc(article.title)}</h1>
       <p class="article__lead">${esc(article.lead)}</p>
-      <p class="article__meta">${categoryLink(t, article)}<time datetime="${esc(article.date)}">${esc(formattedDate(t, article.date))}</time><span>${esc(article.readingTime)}</span></p>
+      <p class="article__meta"><span>${esc(t.about.byline)} <a rel="author" href="${href(t, 'about')}">${esc(site.author)}</a> · ${esc(t.about.jobTitle)}</span>${categoryLink(t, article)}<time datetime="${esc(article.date)}">${esc(formattedDate(t, article.date))}</time><span>${esc(article.readingTime)}</span></p>
     </div>
   </header>
   <div class="shell article__grid article__layout">
@@ -383,6 +383,10 @@ export const articlePage = ({ t, article, relatedProject, relatedArticles = [], 
       ${architectureDiagram(article.architecture, t)}
       <p class="article__takeaway">${esc(article.takeaway)}</p>
       ${article.download ? downloadBox({ ...article.download, companion: null, disclaimer: null, credentialLabel: null, idSuffix: '-end' }, t) : ''}
+      <aside class="article__bio" aria-labelledby="article-bio-title">
+        <h2 id="article-bio-title">${esc(t.about.bioTitle)}</h2>
+        <p>${esc(t.about.definition)} <a href="${href(t, 'about')}">${esc(t.about.bioCta)}</a></p>
+      </aside>
       ${prompt(`mail julian`, '~/blog')}
       ${contactCta(article, t)}
     </div>

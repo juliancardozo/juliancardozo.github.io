@@ -58,8 +58,10 @@ export const home = ({ t, featured, pillars }) => {
 <section class="hero">
   <canvas class="hero__flow" data-flow aria-hidden="true"></canvas>
   <div class="shell">
-    <p class="hero__eyebrow">${esc(t.hero.eyebrow)}</p>
-    <h1 class="hero__title">${esc(t.hero.title)}</h1>
+    <h1 class="hero__heading">
+      <span class="hero__eyebrow">${esc(t.hero.eyebrow)}</span>
+      <span class="hero__title">${esc(t.hero.title)}</span>
+    </h1>
     <p class="hero__lead">${esc(t.hero.lead)}</p>
     <div class="hero__ctas">
       ${t.hero.ctas.map(heroCta).join('')}

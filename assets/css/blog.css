@@ -595,6 +595,10 @@ a.cat-label:hover { color: var(--ink); text-decoration: underline; text-underlin
 .article__lead { margin-top: 1.25rem; max-width: var(--measure); color: var(--ink-soft); font-size: var(--text-read); line-height: 1.6; }
 .article__meta { display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem; margin-top: 1.5rem; color: var(--muted); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
 
+.article__bio { max-width: var(--measure); }
+.article__content .article__bio h2 { font-size: var(--text-lg); }
+.article__bio p { margin-top: 0.75rem; }
+
 .article__layout { padding-bottom: clamp(3.5rem, 7vw, 5.5rem); }
 .article__aside {
   position: sticky;
